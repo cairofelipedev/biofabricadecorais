@@ -27,6 +27,14 @@ class ProductController extends AdminController
         $grid = new Grid(new Product);
 
         $grid->column('id', __('ID'))->sortable();
+        $grid->column('name', 'Nome');
+        $grid->column('type', 'Tipo de produto')->display(function($value){
+            $options = ["" => "Selecione um item", 1 => 'Reserva', 2 => 'Loja', 3 => 'Adoção'];
+            return $options[$value];
+        });
+        $grid->column('value', 'Valor')->display(function($value){
+            return "R$" . $value;
+        });
         $grid->column('created_at', __('Created at'))->display(function($value){
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
         });
@@ -73,7 +81,8 @@ class ProductController extends AdminController
         $form->select('type','Tipo de produto')
             ->options(["" => "Selecione um item", 1 => 'Reserva', 2 => 'Loja', 3 => 'Adoção'])
             ->default("")
-            ->rules('required');
+            ->rules('required')
+            ->attribute('id', 'type-product');
         $form->textarea("description")->rows(10)->rules('required|');
 
         return $form;

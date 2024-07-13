@@ -13,6 +13,10 @@ Route::group([
 
     $router->get('/', 'HomeController@index')->name('home');
     $router->resource('produtos', 'ProductController');
-    // $router->post('/produtos', 'ProductController@index')->name('produtos');
+    $router->resource('reserva-produtos', 'ScheduleProductController');
+    // Route::controller(ProductController::class)->group(function () {
+    //     Route::get('/produtos/{option}/setForm/', 'setForm');
+    // });
+    // $router->get('/produtos/{option}/setForm/', 'ProductController@setForm')->name('produtos-set-form');
 
 });

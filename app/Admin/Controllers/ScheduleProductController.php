@@ -1,0 +1,114 @@
+<?php
+
+namespace App\Admin\Controllers;
+
+use OpenAdmin\Admin\Controllers\AdminController;
+use OpenAdmin\Admin\Form;
+use OpenAdmin\Admin\Grid;
+use OpenAdmin\Admin\Show;
+use OpenAdmin\Admin\Widgets\Table;
+use App\Models\ScheduleProduct;
+use App\Models\Product;
+
+class ScheduleProductController extends AdminController
+{
+    /**
+     * Title for current resource.
+     *
+     * @var string
+     */
+    protected $title = 'Reserva de produtos';
+
+    /**
+     * Make a grid builder.
+     *
+     * @return Grid
+     */
+    protected function grid()
+    {
+        $grid = new Grid(new ScheduleProduct);
+
+        $grid->column('id', __('ID'))
+            ->sortable()
+            ->expand(function ($model) {
+            
+            $bookings = $model->getBookingsProduct(1)->get()->map(function ($booking) {
+                return $booking->only(['id', 'name', 'email', 'phone', 'user_id', 'created_at']);
+            });
+        
+            return new Table(['ID', 'Name', 'E-mail', 'Telefone', 'Usuário', 'Data de criação'], $bookings->toArray());
+        });
+        
+        $grid->column('date', 'Data')->display(function ($value) {
+            return \Carbon\Carbon::parse($value)->format('d/m/Y');
+        });
+        $grid->column('product_id', 'Produto')->display(function($value){
+            $options = ["" => "Selecione um item", 1 => 'Reserva', 2 => 'Loja', 3 => 'Adoção'];
+            return $options[$value];
+        });
+        $grid->column('total_vagas', 'Total de vagas')->display(function($value){
+            $id = $this->getKey();
+            $scheduleProduct = ScheduleProduct::find($id);
+            return $scheduleProduct->total_vacancies;
+        });
+        $grid->column('total_vacancies', 'Total de vagas disponíveis')->display(function($value){
+            $id = $this->getKey();
+            $scheduleProduct = ScheduleProduct::find($id);
+            if ($scheduleProduct) {
+                return $value - count($scheduleProduct->getBookingsProduct($id)->get());
+            }
+            return $value;
+        });
+        $grid->column('created_at', __('Created at'))->display(function($value){
+            return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
+        });
+        $grid->column('updated_at', __('Updated at'))->display(function($value){
+            return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
+        });
+
+        return $grid;
+    }
+
+    /**
+     * Make a show builder.
+     *
+     * @param mixed   $id
+     * @return Show
+     */
+    protected function detail($id)
+    {
+        $show = new Show(ScheduleProduct::findOrFail($id));
+
+        $show->field('id', __('ID'));
+        $show->field('created_at', __('Data de criação'))->as(function ($value) {
+            return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
+        });
+        $show->field('updated_at', __('Data de atualização'))->as(function ($value) {
+            return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
+        });
+
+        return $show;
+    }
+
+    /**
+     * Make a form builder.
+     *
+     * @return Form
+     */
+    protected function form()
+    {
+        $form = new Form(new ScheduleProduct);
+
+        $form->display('id', __('ID'));
+        $form->date('date', 'Data da viagem')
+            ->placeholder(('Selecione uma data'))
+            ->rules('required');
+        $form->number("total_vacancies", "Total de vagas disponíveis")
+            ->rules('required|min:1');
+        $form->select('product_id', 'Produto')
+            ->rules('required')
+            ->options(Product::where('type', 1)->pluck('name', 'id'));
+        
+        return $form;
+    }
+}
