@@ -1,0 +1,77 @@
+.navBar {
+    z-index: 100;
+}
+
+/* Nav Link */
+.navLink {
+    display: flex;
+    gap: 10px;
+    font-size: 16px;
+    letter-spacing: .8px;
+}
+
+.navLink  svg path {
+    stroke: #935DAF;
+}
+
+/* Call To Action */
+.callToAction {
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    padding: 8px 8px 8px 20px;
+    border-radius: 40px;
+    color: #000;
+    gap: 14px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.callToAction:hover {
+    color: #4c1967;
+}
+
+.areaIcon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #B6D048;
+    transition: .3s;
+}
+
+.callToAction:hover .areaIcon{
+    background-color: #7F5CE6;
+}
+
+.callToAction .areaIcon svg {
+    transition: .3s;
+}
+
+.callToAction:hover .areaIcon svg {
+    transform: rotate(45deg);
+}
+
+@media only screen and (max-width: 1400px) {
+    .navBar {
+        padding: 0px 20px;
+    }
+}
+
+@media only screen and (max-width: 500px) {
+    .navBar {
+        padding: 0px;
+    }
+
+    .callToAction {
+        padding: 8px 8px 8px 16px;
+        font-size: 12px;
+    }
+
+    .areaIcon {
+        width: 28px;
+        height: 28px;
+    }
+}

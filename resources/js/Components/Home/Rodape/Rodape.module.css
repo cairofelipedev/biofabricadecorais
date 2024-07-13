@@ -1,0 +1,69 @@
+.container {
+    position: relative;
+    background-color: #7F5DE6;
+    background-color: #4C1967;
+}
+
+/* Gradient Bottom Bar */
+.gradientBottomBar {
+    position: absolute;
+    height: 10px;
+    width: 100%;
+    background: rgb(182,208,72);
+    background: linear-gradient(73deg, rgba(182,208,72,1) 0%, rgba(1,203,209,1) 25%, rgba(183,143,204,1) 50%, rgba(254,82,105,1) 75%, rgba(96,35,128,1) 100%);
+}
+
+
+/* Area Interna */
+.areaInterna {
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+    padding: 20px 80px;
+}
+
+.socialMedia {
+    display: flex;
+    gap: 10px;
+}
+
+.socialMedia li {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #fff;
+}
+
+.socialMedia li svg {
+    height: 16px;
+}
+
+.socialMedia li svg path {
+    fill: #4C1967;
+}
+
+/* Links */
+.links {
+    /* display: flex; */
+    gap: 40px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* Copyright Tag */
+.copyrightTag {
+    font-size: 14px;
+}
+
+@media only screen and (max-width: 1000px) {
+    .areaInterna {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+        padding-top: 40px;
+    }
+}

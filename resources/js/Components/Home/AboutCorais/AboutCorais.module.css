@@ -1,0 +1,223 @@
+.externalContainer {
+    position: relative;
+}
+
+/* Gradient Bottom Bar */
+.gradientBottomBar {
+    position: absolute;
+    top: -87px;
+    height: 10px;
+    width: 100vw;
+    background: rgb(182,208,72);
+    background: linear-gradient(73deg, rgba(182,208,72,1) 0%, rgba(1,203,209,1) 25%, rgba(183,143,204,1) 50%, rgba(254,82,105,1) 75%, rgba(96,35,128,1) 100%);
+}
+
+/* Video Section */
+.imageVideo {
+    position: relative;
+}
+.imageVideo video{
+    border-radius: 20px;
+}
+
+.buttonPlay {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: calc(50% - 40px);
+    left: calc(50% - 40px);
+    height: 80px;
+    width: 80px;
+    border-radius: 50%;
+    background-color: #fff;
+    transition: .3s;
+}
+
+.buttonPlay svg {
+    height: 20px;
+    width: auto;
+    transition: .2s;
+}
+
+.buttonPlay:hover {
+    width: 90px;
+    height: 90px;
+    top: calc(50% - 45px);
+    left: calc(50% - 45px);
+}
+
+/* Title Section */
+.titleSection {
+    font-size: 36px;
+    color: #7F5CE6;
+}
+
+.subtext {
+    color: #838181;
+    margin-top: 20px;
+}
+
+/* Our Numbers */
+.ourNumbers {
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.ourNumbersList {
+    display: flex;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.ourNumbersList li.first {
+    color: #FF6A5A;
+}
+.ourNumbersList li.second {
+    color: #B6D049;
+}
+.ourNumbersList li.last {
+    color: #00CBD1;
+}
+
+.ourNumbersList li h4 {
+    text-align: center;
+    line-height: 140%;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.ourNumbersList li h4 b {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.watchButton {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    color: #B6D049;
+    color: #602380;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: .3s;
+    width: fit-content;
+}
+
+.watchButton .text {
+    position: relative;
+    display: block;
+}
+
+.watchButton .text::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0px;
+    width: 0%;
+    height: 2px;
+    background-color: #7f5ce6;
+    transition: .3s;
+}
+
+.watchButton button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #602380;
+    margin-right: 10px;
+    transition: .3s;
+}
+
+.watchButton:hover {
+    color: #7f5ce6;
+}
+
+.watchButton:hover .text::after {
+    width: 40%;
+}
+
+.watchButton:hover button {
+    background-color: #7f5ce6;
+}
+
+.watchButton button svg {
+    height: 14px;
+}
+
+@media only screen and (max-width: 1400px) {
+    .container {
+        padding: 0px 20px;
+    }
+}
+
+@media only screen and (max-width: 1000px) {
+    .container {
+        padding: 40px 20px 0px 20px;
+    }
+
+    .titleSection {
+        font-size: 32px;
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    .subtext {
+        text-align: center;
+    }
+}
+
+@media only screen and (max-width: 1000px) {
+    .container {
+        max-width: 600px;
+    }
+    /* Gradient Bottom Bar */
+    .gradientBottomBar {
+        position: absolute;
+        top: -27px;
+        height: 10px;
+        width: 100vw;
+        background: rgb(182,208,72);
+        background: linear-gradient(73deg, rgba(182,208,72,1) 0%, rgba(1,203,209,1) 25%, rgba(183,143,204,1) 50%, rgba(254,82,105,1) 75%, rgba(96,35,128,1) 100%);
+    }
+
+    .titleSection {
+        font-size: 28px;
+    }
+
+    .ourNumbersList {
+        justify-content: center;
+    }
+
+    .watchButton {
+        font-size: 18px;
+        margin: 0 auto;
+        margin-top: 20px;
+    }
+
+    .watchButton button {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+@media only screen and (max-width: 700px) {
+    /* Gradient Bottom Bar */
+    .gradientBottomBar {
+        top: -28px;
+    }
+}
+
+@media only screen and (max-width: 400px) {
+    .ourNumbersList {
+        flex-direction: column;
+    }
+
+    .buttonProducts {
+        justify-content: center;
+        width: 100%;
+    }
+}

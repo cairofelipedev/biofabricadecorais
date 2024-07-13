@@ -1,0 +1,80 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-image: url('./backgroundFooter.jpg');
+    background-position: center;
+    padding: 80px 40px 20px  40px;
+    border-radius: 40px 40px 0px 0px;
+    margin: 0px 20px;
+}
+
+/* Logos */
+.logosArea {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+}
+
+.logosArea .sideLogo {
+    height: 40px;
+}
+
+.logosArea .logoPrincipal {
+    height: 100px;
+}
+
+/* Area Links */
+.areaLinks {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 60px;
+}
+
+.areaLinks h2 {
+    font-size: 14px;
+    color: #A394D0;
+    margin-bottom: 20px;
+}
+
+.areaLinks .links {
+    /* display: flex; */
+    gap: 30px;
+    color: #fff;
+}
+
+.areaLinks .links li a {
+    display: flex;
+    font-size: 20px;
+    gap: 16px;
+}
+
+.areaLinks .links li a svg path {
+    fill: #B1A5D6;
+}
+
+@media only screen and (max-width: 1000px) {
+    .areaLinks {
+        width: 100%;
+        max-width: 100%;
+        align-items: start;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .container {
+        margin: 0px 4px;
+    }
+}
+
+@media only screen and (max-width: 500px) {
+    .logosArea {
+        justify-content: center;
+    }
+    .sideLogo {
+        display: none;
+    }
+}

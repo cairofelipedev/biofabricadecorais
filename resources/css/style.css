@@ -1,0 +1,13 @@
+html {
+    overflow-x: hidden;
+}
+
+.callToAction {
+    display: flex;
+    padding: 16px 20px;
+    background-color: #B6D049;
+    color: #fff;
+    width: fit-content;
+    border-radius: 40px;
+    font-size: 14px;
+}

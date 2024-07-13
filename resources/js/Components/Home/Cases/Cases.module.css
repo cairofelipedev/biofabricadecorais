@@ -1,0 +1,155 @@
+.IconTop {
+    margin: 0 auto;
+    margin-bottom: 80px;
+}
+
+/* Cases Area */
+.casesArea {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 80px;
+}
+
+/* Image Area */
+.imageArea {
+    width: 50%;
+}
+
+/* Text Area */
+.textArea {
+    width: 50%;
+}
+
+.textArea h2 {
+    font-size: 36px;
+    line-height: 140%;
+}
+
+.textArea b {
+    color: #B6D049;
+    font-weight: 500;
+}
+
+.textArea p {
+    color: #838181;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+/* benefits List */
+.benefitsList {
+    display: flex;
+    gap: 80px;
+    margin-bottom: 40px;
+}
+
+.benefitsList.hidden {
+    display: none;
+}
+
+.benefit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.benefit .iconArea {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 70px;
+    height: 70px;
+    background-color: #F3F3F3;
+    border-radius: 50%;
+}
+
+.benefit h3 {
+    font-size: 24px;
+    margin-top: 10px;
+}
+
+.benefit p {
+    color: #545454;
+    font-size: 14px;
+    margin-top: 4px;
+    line-height: 120%;
+    max-width: 100px;
+}
+
+/* Button Products */
+.callToAction {
+    display: flex;
+    padding: 16px 20px;
+    background-color: #B6D049;
+    color: #fff;
+    width: fit-content;
+    border-radius: 40px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.callToAction:hover {
+    background-color: #602380;
+}
+
+.callToAction svg {
+    margin-left: 10px;
+    transition: .3s;
+}
+
+.callToAction:hover svg {
+    transform: rotate(45deg);
+}
+
+@media only screen and (max-width: 1400px) {
+    .container {
+        padding: 0px 20px;
+    }
+}
+
+@media only screen and (max-width: 1000px) {
+    .container {
+        max-width: 600px;
+    }
+
+    .IconTop {
+        width: 130px;
+        margin-bottom: 40px;
+    }
+
+    .casesArea {
+        flex-direction: column;
+    }
+
+    .imageArea {
+        width: 100%;
+    }
+
+    .textArea {
+        width: 100%;
+        text-align: center;
+    }
+
+    .textArea h2 {
+        font-size: 28px;
+    }
+
+    .benefitsList {
+        gap: 20px;
+        flex-direction: column;
+    }
+
+    .callToAction {
+        margin: 0 auto;
+    }
+}
+
+
+@media only screen and (max-width: 600px) {
+    .callToAction {
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+    }
+}
