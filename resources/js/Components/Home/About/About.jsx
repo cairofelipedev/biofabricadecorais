@@ -3,12 +3,12 @@ export default function About() {
 
     return (
         <section className={style.externalContainer}>
-            <div className={`max-w-7xl mx-auto flex justify-center items-center  px-2 lg:px-0`}>
-                <div className='py-10 px-24'>
+            <div className={`max-w-7xl mx-auto lg:flex justify-center items-center px-2 lg:px-0`}>
+                <div className='lg:py-10 lg:px-24 py-10 px-5'>
                     <h1 className={`font-versus-medium text-center py-12 text-4xl`}>O que é a <br></br>Biofábrica de Corais?</h1>
-                    <div className="grid grid-cols-3 gap-16">
-                        <div className='pt-24 flex justify-center text-2xl'>
-                            <span class='text-blue-600'>01</span>
+                    <div className="lg:grid grid-cols-3 gap-16">
+                        <div className='lg:py-0 py-4 lg:order-last'>
+                            <img src="./foto01.png" alt="foto01.png" />
                         </div>
                         <div>
                             <div className='text-center'>
@@ -29,16 +29,16 @@ export default function About() {
                                 </a>
                             </div>
                         </div>
-                        <div className=''>
-                            <img src="./foto01.png" alt="foto01.png" />
+                        <div className='pt-24 flex justify-center text-2xl lg:order-first'>
+                            <span class='text-blue-600'>01</span>
                         </div>
                     </div>
                 </div>
             </div>
-            <div className='py-10 px-24'>
+            <div className='lg:py-10 lg:px-24 py-10 px-5'>
                 <h1 className={`font-versus-medium text-center py-12 text-4xl`}>Por que nosso trabalho é <br></br>importante?</h1>
-                <div className="grid grid-cols-3 gap-16">
-                    <div className=''>
+                <div className="lg:grid grid-cols-3 gap-16">
+                    <div className='lg:py-0 py-4'>
                         <img src="./foto02.png" alt="foto02.png" />
                     </div>
                     <div>

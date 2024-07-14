@@ -3,7 +3,7 @@ import style from './ProductCards.module.css';
 export function Card({ img, alt, title, description, iconColor }) {
     return (
         <div className={`${style.cardProduct}`}>
-            <div className='grid grid-cols'>
+            <div className='lg:grid grid-cols'>
                 <div className="relative flex flex-col shadow-md rounded-xl overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300 max-w-sm">
                     <div className="h-auto overflow-hidden">
                         <div className="h-44 overflow-hidden relative">
@@ -41,7 +41,7 @@ export function Card({ img, alt, title, description, iconColor }) {
 
 export default function ProductCards() {
     return (
-        <section className="py-16 px-28">
+        <section className="lg:py-16 lg:px-28 py-10 px-5">
             <div className="container mx-auto text-center mb-10">
                 <h1 className="text-4xl mb-6">Ajudamos o ecossistema<br />em várias frentes</h1>
             </div>
