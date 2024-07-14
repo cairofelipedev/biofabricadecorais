@@ -4,7 +4,7 @@ export default function Products() {
 
     return (
         <>
-            <div className={`${style.container} max-w-7xl mx-auto py-10`}>
+            <div className={`${style.container} max-w-7xl mx-auto lg:py-10`}>
                 <div className="">
                     {/* Text Area */}
                     <div className='text-center lg:px-44'>

@@ -41,7 +41,7 @@ export function Card({ img, alt, title, description, iconColor }) {
 
 export default function ProductCards() {
     return (
-        <section className="lg:py-16 lg:px-28 py-10 px-5">
+        <section className="lg:py-16 lg:px-28 py-5 px-5">
             <div className="container mx-auto text-center mb-10">
                 <h1 className="text-4xl mb-6">Ajudamos o ecossistema<br />em várias frentes</h1>
             </div>
