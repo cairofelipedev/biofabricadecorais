@@ -7,7 +7,6 @@
 
 .titleSection {
     font-size: 36px;
-    color: #7F5CE6;
 }
 
 .subtext {
@@ -23,23 +22,21 @@
 
 .ourNumbers h3 {
     font-size: 18px;
-    color: #7F5CE6;
+    color: #00CBD1;
 }
 
 .ourNumbersList {
-    display: flex;
-    gap: 40px;
     margin-top: 20px;
 }
 
 .ourNumbersList li.first {
-    color: #FF6A5A;
+    color: #0084ff;
 }
 .ourNumbersList li.second {
-    color: #B6D049;
+    color: #0084ff;
 }
 .ourNumbersList li.last {
-    color: #00CBD1;
+    color: #0084ff;
 }
 
 .ourNumbersList li h4 {
@@ -55,15 +52,25 @@
 .buttonProducts {
     display: flex;
     padding: 16px 20px;
-    background-color: #7F5CE6;
-    color: #fff;
+    background-color: #0400ff;
+    color: #ffffff;
+    width: fit-content;
+    border-radius: 40px;
+    font-size: 14px;transition: .3s;
+}
+
+.buttonProducts2 {
+    display: flex;
+    padding: 16px 20px;
+    color: #000000;
     width: fit-content;
     border-radius: 40px;
     font-size: 14px;transition: .3s;
 }
 
 .buttonProducts:hover {
-    background-color: #602380;
+    background-color: #0400ff;
+    color: #fff;
 }
 
 .buttonProducts svg {
