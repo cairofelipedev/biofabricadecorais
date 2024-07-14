@@ -1,5 +1,5 @@
-import style from './AboutCorais.module.css'
-export default function AboutCorais() {
+import style from './About.module.css'
+export default function About() {
 
     return (
         <section className={style.externalContainer}>

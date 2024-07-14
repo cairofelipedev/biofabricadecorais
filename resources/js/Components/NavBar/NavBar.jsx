@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from '@inertiajs/react';
-import { FiMenu, FiExternalLink } from 'react-icons/fi';
-import { FaTimesCircle } from "react-icons/fa";
+// import { FiMenu, FiExternalLink } from 'react-icons/fi';
+// import { FaTimesCircle } from "react-icons/fa";
 
 import style from './NavBar.module.css';
 

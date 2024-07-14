@@ -9,7 +9,7 @@
     height: 10px;
     width: 100vw;
     background: rgb(182,208,72);
-    background: linear-gradient(73deg, rgba(182,208,72,1) 0%, rgba(1,203,209,1) 25%, rgba(183,143,204,1) 50%, rgba(254,82,105,1) 75%, rgba(96,35,128,1) 100%);
+    background: linear-gradient(73deg, rgba(182,208,72,1) 0%, rgba(1,203,209,1) 25%, rgba(183,143,204,1) 50%, rgba(254,82,105,1) 75%, rgb(16, 148, 236) 100%);
 }
 
 /* Video Section */

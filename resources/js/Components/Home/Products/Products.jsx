@@ -1,4 +1,3 @@
-import SimpleSlider from "../SliderProducts/SliderProducts";
 import style from './Products.module.css'
 
 export default function Products() {
@@ -50,10 +49,6 @@ export default function Products() {
                                 </defs>
                             </svg>
                         </a>
-                    </div>
-
-                    <div className="">
-                        <SimpleSlider />
                     </div>
                 </div>
             </div>
