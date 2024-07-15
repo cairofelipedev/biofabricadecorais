@@ -35,4 +35,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+Route::get('/adote-um-coral', function () {
+    return Inertia::render('AdoptCoral');
+});
+
+require __DIR__ . '/auth.php';
