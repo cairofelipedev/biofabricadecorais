@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from '@inertiajs/react';
-// import { FiMenu, FiExternalLink } from 'react-icons/fi';
-// import { FaTimesCircle } from "react-icons/fa";
+import { FiMenu, FiExternalLink } from 'react-icons/fi';
+import { FaTimesCircle } from "react-icons/fa";
 
 import style from './NavBar.module.css';
 
@@ -29,44 +29,40 @@ export default function NavBar({ scrollEffect = false }) {
 
     return (
         <>
-            <nav className={`${style.navBar} fixed w-full transition-colors duration-300 ${isMenuOpen ? 'bg-primary' : scrollEffect ? (isScrolled ? 'bg-primary' : 'bg-transparent') : 'bg-primary'} z-20`}>
+            <nav className={`${style.navBar} w-full transition-colors duration-300 ${isMenuOpen ? 'bg-primary' : scrollEffect ? (isScrolled ? 'bg-primary' : 'bg-transparent') : 'bg-primary'} z-20`}>
                 <div className="max-w-7xl mx-auto flex justify-between items-center lg:py-5 px-4 lg:px-0">
-                    <img src="/images/logo.png" alt="Logo" className={`lg:hidden lg:absolute lg:left-[50%] ${scrollEffect ? (isScrolled ? 'bg-transparent' : 'bg-primary') : 'bg-primary'} p-5 rounded-full w-20`} />
+                    <img src="./logo.png" alt="Logo" className={`lg:hidden lg:absolute lg:left-[50%] ${scrollEffect ? (isScrolled ? 'bg-transparent' : 'bg-primary') : 'bg-primary'} p-5 rounded-full w-20`} />
                     {/* Mobile Menu Button */}
 
+                    {/* Logo */}
+                    <a href="/" className={`hidden lg:block lg:left-[50%] ${scrollEffect ? (isScrolled ? 'bg-transparent' : 'bg-primary') : 'bg-primary'} p-5 rounded-full w-20`}>
+                        <img src="./logo.png" alt="Logo" />
+                    </a>
 
                     {/* Desktop Menu */}
-                    <div className={`lg:flex text-white space-x-10 font-versus-medium hidden`}>
-                        <Link href="/seja-um-franqueado" className={style.navLink}>
-                            Quem Somos
-                            <FiExternalLink className="ml-2" />
-                        </Link>
-                        <Link href="/produto/creme-de-ninho" className={style.navLink}>
-                            Produtos
-                            <FiExternalLink className="ml-2" />
+                    <div className={`lg:flex text-black space-x-10 font-versus-medium hidden`}>
+                        <Link href="/" className={style.navLink}>
+                            Parceiras
                         </Link>
                         <Link href="/" className={style.navLink}>
-                            Unidades
-                            <FiExternalLink className="ml-2" />
+                            Experiências
                         </Link>
-                        {/* <Link href="/" className={style.navLink}>
-                            Área do Franqueado
-                            <FiExternalLink className="ml-2" />
-                        </Link> */}
+                        <Link href="/" className={style.navLink}>
+                            Adoção
+                        </Link>
+                        <Link href="/" className={style.navLink}>
+                            Loja
+                        </Link>
+                        <Link href="/" className={style.navLink}>
+                            Impacto
+                        </Link>
                     </div>
 
-                    {/* Logo */}
-                    <a href="/" className={`hidden lg:block lg:absolute lg:left-[50%] ${scrollEffect ? (isScrolled ? 'bg-transparent' : 'bg-primary') : 'bg-primary'} p-5 rounded-full w-20`}>
-                        <img src="/images/logo.png" alt="Logo"  />
-                    </a>
                     {/* Call To Action */}
                     <div className="flex items-center space-x-[8px]">
-                        <Link href="area-do-franqueado" className="bg-[#7f5ce6] text-white lg:flex flex font-criteria hidden lg:block text-[13px] h-max box-border py-[10px] px-[20px] rounded-full border border-[#7f5ce6] hover:bg-[#b6d049] hover:border-[#b6d049] hover:text-[#000] duration-[.3s]">
-                            Área do Franqueado
-                        </Link>
                         <div className="flex space-x-2">
-                            <a href='/seja-um-franqueado' className={`${style.callToAction} font-criteria`}>
-                                Seja um franqueado
+                            <a href='/adote-um-coral' className={`${style.callToAction} font-criteria`}>
+                                Adote um coral
 
                                 <div className={style.areaIcon}>
                                     <svg width="122" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -87,28 +83,36 @@ export default function NavBar({ scrollEffect = false }) {
                         </div>
                     </div>
                 </div>
-                <div className={`lg:hidden lg:flex text-white space-x-10 font-versus-medium ${isMenuOpen ? 'block' : 'hidden'} bg-primary`}>
+                <div className={`lg:hidden lg:flex text-black space-x-10 font-versus-medium ${isMenuOpen ? 'block' : 'hidden'} bg-primary`}>
                     <div className="justify-center flex py-5">
                         <div>
                             <Link href="/" className={`${style.navLink}`}>
                                 <h1 className="text-3xl"> Home</h1>
-                                <FiExternalLink className="lg:ml-2" />
+                                {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
                             <Link href="/seja-um-franqueado" className={`${style.navLink}`}>
-                                <h1 className="text-3xl"> Quem somos</h1>
-                                <FiExternalLink className="lg:ml-2" />
+                                <h1 className="text-3xl"> Parceiras</h1>
+                                {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
                             <Link href="/produto/creme-de-ninho" className={`${style.navLink}`}>
-                                <h1 className="text-3xl">Produtos</h1>
-                                <FiExternalLink className="lg:ml-2" />
+                                <h1 className="text-3xl">Experiências</h1>
+                                {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
                             <Link href="/" className={`${style.navLink}`}>
-                                <h1 className="text-3xl">Unidades</h1>
-                                <FiExternalLink className="lg:ml-2" />
+                                <h1 className="text-3xl">Adoção</h1>
+                                {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
-                            <Link href="area-do-franqueado" className={`${style.navLink}`}>
-                                <h1 className="text-3xl">Área do Franqueado</h1>
-                                <FiExternalLink className="lg:ml-2" />
+                            <Link href="/" className={`${style.navLink}`}>
+                                <h1 className="text-3xl">Loja</h1>
+                                {/* <FiExternalLink className="lg:ml-2" /> */}
+                            </Link>
+                            <Link href="/" className={`${style.navLink}`}>
+                                <h1 className="text-3xl">Impacto</h1>
+                                {/* <FiExternalLink className="lg:ml-2" /> */}
+                            </Link>
+                            <Link href="adote-um-coral" className={`${style.navLink}`}>
+                                <h1 className="text-3xl">Adote um coral</h1>
+                                {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
                         </div>
                     </div>

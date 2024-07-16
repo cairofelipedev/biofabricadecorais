@@ -11,7 +11,7 @@
 }
 
 .navLink  svg path {
-    stroke: #935DAF;
+    stroke: #0084ff;
 }
 
 /* Call To Action */
@@ -38,12 +38,12 @@
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background-color: #B6D048;
+    background-color: #008bfd;
     transition: .3s;
 }
 
 .callToAction:hover .areaIcon{
-    background-color: #7F5CE6;
+    background-color: #0011fd;
 }
 
 .callToAction .areaIcon svg {
