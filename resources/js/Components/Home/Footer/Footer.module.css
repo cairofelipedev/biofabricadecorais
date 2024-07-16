@@ -2,20 +2,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    background-image: url('./backgroundFooter.jpg');
+    background-image: url('./backgroundFooter.png');
     background-position: center;
-    padding: 80px 40px 20px  40px;
-    border-radius: 40px 40px 0px 0px;
-    margin: 0px 20px;
-}
-
-/* Logos */
-.logosArea {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    max-width: 600px;
 }
 
 .logosArea .sideLogo {
@@ -35,8 +23,8 @@
 }
 
 .areaLinks h2 {
-    font-size: 14px;
-    color: #A394D0;
+    font-size: 18px;
+    color: #ffffff;
     margin-bottom: 20px;
 }
 
@@ -54,6 +42,46 @@
 
 .areaLinks .links li a svg path {
     fill: #B1A5D6;
+}
+
+/* Call To Action */
+.callToAction {
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    padding: 8px 8px 8px 20px;
+    border-radius: 40px;
+    color: #000;
+    gap: 14px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.callToAction:hover {
+    color: #4c1967;
+}
+
+.callToAction:hover .areaIcon{
+    background-color: #0011fd;
+}
+
+.callToAction .areaIcon svg {
+    transition: .3s;
+}
+
+.callToAction:hover .areaIcon svg {
+    transform: rotate(45deg);
+}
+
+.areaIcon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #008bfd;
+    transition: .3s;
 }
 
 @media only screen and (max-width: 1000px) {
@@ -76,5 +104,9 @@
     }
     .sideLogo {
         display: none;
+    }
+    .callToAction {
+        padding: 8px 8px 8px 16px;
+        font-size: 12px;
     }
 }

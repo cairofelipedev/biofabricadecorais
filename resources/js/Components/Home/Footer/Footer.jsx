@@ -1,3 +1,5 @@
+import { BsArrowRight } from "react-icons/bs";
+import { BsArrowUp } from "react-icons/bs";
 import style from './Footer.module.css'
 
 export default function Footer() {
@@ -5,82 +7,72 @@ export default function Footer() {
         <section className={`${style.container} mx-auto`}>
             {/* logos */}
             <div className={style.logosArea}>
-                <img className={style.sideLogo} src="../images/logoFooter1.png" alt="Selo Segue o Lider" />
-                
-                <img className={style.logoPrincipal} src="../images/logoFooter3.png" alt="Selo Segue o Lider" />
-                
-                <img className={style.sideLogo} src="../images/logoFooter2.png" alt="Selo Segue o Lider" />
+                <img className='w-44 pt-5' src="./logofooter.png" alt="logo" />
             </div>
-            
+            <div className="text-center pt-5">
+                <h1 className="text-3xl text-white">Biofábrica de corais</h1>
+                <p className="text-white">Você pode ajudar a Salvar os oceano junto conosco nesse jornada agora mesmo!</p>
+            </div>
+
+            <div className="py-5">
+                <form method="/post" action="" class="flex flex-rows items-center justify-center">
+                    <div class="flex flex-col gap-y-8 h-12 space-x-2 w-auto">
+                        <input type="email" id="email" name="email" required class="bg-transparent border-2 rounded-full py-4 px-6 text-[16px] leading-[22.4px] font-light placeholder:text-white text-white" placeholder="E-mail Address" />
+                    </div>
+                    <div className="pt-2 pl-2">
+                        <button type="submit" class="max-w-[200px] h-auto rounded-full bg-white text-black py-4 px-6">
+                            <span class="text-teal-900 font-semibold">Subscribe</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
             {/* Area Links */}
             <div className={style.areaLinks}>
-                <h2 className='font-criteria'>A FRANQUIA QUE MAIS CRESCE NO BRASIL</h2>
+                <h2 className='font-criteria font-extrabold'>EXPLORE</h2>
                 <ul className={`${style.links} lg:flex`}>
                     {/* Link */}
                     <li>
-                        <a href="" className='font-versus-medium'>
-                            Quem somos
-                            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <g clip-path="url(#clip0_206_140)">
-                                <path d="M15.8476 6.36441C15.8476 5.81198 15.399 5.36341 14.8466 5.36341L7.77552 5.36341C7.22309 5.36341 6.77452 5.81198 6.77452 6.36441C6.77452 6.91684 7.22309 7.36541 7.77552 7.36541L12.4358 7.3632L5.65641 14.1426C5.26529 14.5337 5.26529 15.1657 5.65641 15.5568C6.04753 15.9479 6.6795 15.9479 7.07062 15.5568L13.8478 8.77962L13.85 13.4355C13.85 13.9879 14.2986 14.4365 14.851 14.4365C15.4034 14.4365 15.852 13.9879 15.852 13.4355L15.852 6.36441H15.8476Z" fill="white"/>
-                                </g>
-                                <defs>
-                                <clipPath id="clip0_206_140">
-                                <rect width="14" height="16" fill="white" transform="translate(0 9.90039) rotate(-45)"/>
-                                </clipPath>
-                                </defs>
-                            </svg>
+                        <a href="" className='font-versus-medium inline-block text-white hover:text-blue-400 hover:underline'>
+                            Impacto
                         </a>
                     </li>
                     {/* Link */}
                     <li>
-                        <a href="" className='font-versus-medium'>
-                            Produtos
-                            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <g clip-path="url(#clip0_206_140)">
-                                <path d="M15.8476 6.36441C15.8476 5.81198 15.399 5.36341 14.8466 5.36341L7.77552 5.36341C7.22309 5.36341 6.77452 5.81198 6.77452 6.36441C6.77452 6.91684 7.22309 7.36541 7.77552 7.36541L12.4358 7.3632L5.65641 14.1426C5.26529 14.5337 5.26529 15.1657 5.65641 15.5568C6.04753 15.9479 6.6795 15.9479 7.07062 15.5568L13.8478 8.77962L13.85 13.4355C13.85 13.9879 14.2986 14.4365 14.851 14.4365C15.4034 14.4365 15.852 13.9879 15.852 13.4355L15.852 6.36441H15.8476Z" fill="white"/>
-                                </g>
-                                <defs>
-                                <clipPath id="clip0_206_140">
-                                <rect width="14" height="16" fill="white" transform="translate(0 9.90039) rotate(-45)"/>
-                                </clipPath>
-                                </defs>
-                            </svg>
+                        <a href="" className='font-versus-medium inline-block text-white hover:text-blue-400 hover:underline'>
+                            Adote um coral
                         </a>
                     </li>
                     {/* Link */}
                     <li>
-                        <a href="" className='font-versus-medium'>
-                            Unidades
-                            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <g clip-path="url(#clip0_206_140)">
-                                <path d="M15.8476 6.36441C15.8476 5.81198 15.399 5.36341 14.8466 5.36341L7.77552 5.36341C7.22309 5.36341 6.77452 5.81198 6.77452 6.36441C6.77452 6.91684 7.22309 7.36541 7.77552 7.36541L12.4358 7.3632L5.65641 14.1426C5.26529 14.5337 5.26529 15.1657 5.65641 15.5568C6.04753 15.9479 6.6795 15.9479 7.07062 15.5568L13.8478 8.77962L13.85 13.4355C13.85 13.9879 14.2986 14.4365 14.851 14.4365C15.4034 14.4365 15.852 13.9879 15.852 13.4355L15.852 6.36441H15.8476Z" fill="white"/>
-                                </g>
-                                <defs>
-                                <clipPath id="clip0_206_140">
-                                <rect width="14" height="16" fill="white" transform="translate(0 9.90039) rotate(-45)"/>
-                                </clipPath>
-                                </defs>
-                            </svg>
+                        <a href="" className='font-versus-medium inline-block text-white hover:text-blue-400 hover:underline'>
+                            Experiências
                         </a>
                     </li>
                     {/* Link */}
                     <li>
-                        <a href="" className='font-versus-medium'>
-                            Fale conosco
-                            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <g clip-path="url(#clip0_206_140)">
-                                <path d="M15.8476 6.36441C15.8476 5.81198 15.399 5.36341 14.8466 5.36341L7.77552 5.36341C7.22309 5.36341 6.77452 5.81198 6.77452 6.36441C6.77452 6.91684 7.22309 7.36541 7.77552 7.36541L12.4358 7.3632L5.65641 14.1426C5.26529 14.5337 5.26529 15.1657 5.65641 15.5568C6.04753 15.9479 6.6795 15.9479 7.07062 15.5568L13.8478 8.77962L13.85 13.4355C13.85 13.9879 14.2986 14.4365 14.851 14.4365C15.4034 14.4365 15.852 13.9879 15.852 13.4355L15.852 6.36441H15.8476Z" fill="white"/>
-                                </g>
-                                <defs>
-                                <clipPath id="clip0_206_140">
-                                <rect width="14" height="16" fill="white" transform="translate(0 9.90039) rotate(-45)"/>
-                                </clipPath>
-                                </defs>
-                            </svg>
+                        <a href="" className='font-versus-medium inline-block text-white hover:text-blue-400 hover:underline'>
+                            Parceiras
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="" className='font-versus-medium inline-block text-white hover:text-blue-400 hover:underline'>
+                            Loja
                         </a>
                     </li>
                 </ul>
+            </div>
+            <a className='py-10'>
+                <button class="btn-default overflow-hidden relative w-64 bg-blue-500 text-white hover:text-black py-4 px-4 rounded-full font-bold uppercase transition-all duration-100 -- hover:shadow-md border border-stone-100 hover:bg-gradient-to-t hover:from-stone-100 before:to-stone-50 hover:-translate-y-[3px] flex items-center justify-center">
+                    <h1 class="relative pr-5">Adote um coral</h1><BsArrowRight />
+
+                </button>
+            </a>
+            <div className="py-3">
+                <div className="border border-white p-5 rounded-full text-white">
+                    <BsArrowUp />
+                </div>
             </div>
         </section>
     )
