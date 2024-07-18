@@ -6,17 +6,19 @@ import Cases from "@/Components/Home/Cases/Cases";
 import CarroselDepoimentos from "@/Components/Home/carroselDepoimentos/CarroselDepoimentos";
 import Rodape from "@/Components/Home/Rodape/Rodape";
 import Footer from "@/Components/Home/Footer/Footer";
+import Hero from "@/Components/Home/Hero/Hero";
 
 export default function Home() {
     return (
         <>
-            <NavBar scrollEffect={true} />
+            {/* <NavBar scrollEffect={true} /> */}
+            <Hero />
             <About />
             <ProductCards />
             <Products />
             <Cases />
-            <CarroselDepoimentos />
-            <Rodape />
+            {/* <CarroselDepoimentos /> */}
+            {/* <Rodape /> */}
             <Footer />
         </>
     );
