@@ -1,79 +1,67 @@
-import { BsArrowRight } from "react-icons/bs";
-import { BsArrowUp } from "react-icons/bs";
-import style from './Footer.module.css'
+import style from './Footer.module.scss'
+import { Link } from '@inertiajs/react'
 
 export default function Footer() {
     return (
-        <section className={`${style.container} mx-auto`}>
-            {/* logos */}
-            <div className={style.logosArea}>
-                <img className='w-44 pt-5' src="./logofooter.png" alt="logo" />
-            </div>
-            <div className="text-center pt-5">
-                <h1 className="text-3xl text-white">Biofábrica de corais</h1>
-                <p className="text-white">Você pode ajudar a Salvar os oceano junto conosco nesse jornada agora mesmo!</p>
-            </div>
+        <section className={style.container}>
+            {/* Internal Conteiner */}
+            <article className={style.internalContainer}>
 
-            <div className="py-5">
-                <form method="/post" action="" class="flex flex-rows items-center justify-center">
-                    <div class="flex flex-col gap-y-8 h-12 space-x-2 w-auto">
-                        <input type="email" id="email" name="email" required class="bg-transparent border-2 rounded-full py-4 px-6 text-[16px] leading-[22.4px] font-light placeholder:text-white text-white" placeholder="E-mail Address" />
+                {/* Background Video */}
+                <video className={style.videoBackground} 
+                    src="./video/background.mp4"
+                    autoPlay='true'
+                    loop='true'>    
+                </video>
+
+                {/* Scroll Animation */}
+                <span className={style.scrollAnimationArea}>
+                    <div className={style.mouseBody}>
+                        <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
+                        </svg>
                     </div>
-                    <div className="pt-2 pl-2">
-                        <button type="submit" class="max-w-[200px] h-auto rounded-full bg-white text-black py-4 px-6">
-                            <span class="text-teal-900 font-semibold">Subscribe</span>
-                        </button>
-                    </div>
-                </form>
-            </div>
+                </span>
 
-            {/* Area Links */}
-            <div className={style.areaLinks}>
-                <h2 className='font-criteria font-extrabold'>EXPLORE</h2>
-                <ul className={`${style.links} lg:flex`}>
-                    {/* Link */}
-                    <li>
-                        <a href="" className='font-versus-medium inline-block text-white hover:text-blue-400 hover:underline'>
-                            Impacto
-                        </a>
-                    </li>
-                    {/* Link */}
-                    <li>
-                        <a href="" className='font-versus-medium inline-block text-white hover:text-blue-400 hover:underline'>
-                            Adote um coral
-                        </a>
-                    </li>
-                    {/* Link */}
-                    <li>
-                        <a href="" className='font-versus-medium inline-block text-white hover:text-blue-400 hover:underline'>
-                            Experiências
-                        </a>
-                    </li>
-                    {/* Link */}
-                    <li>
-                        <a href="" className='font-versus-medium inline-block text-white hover:text-blue-400 hover:underline'>
-                            Parceiras
-                        </a>
-                    </li>
+                {/* Hero Text */}
+                <div className={style.heroTextArea}>
+                    {/* logo */}
+                    <img className={style.logo} src="./logoWhite.png" alt="logo" />
 
-                    <li>
-                        <a href="" className='font-versus-medium inline-block text-white hover:text-blue-400 hover:underline'>
-                            Loja
-                        </a>
-                    </li>
-                </ul>
-            </div>
-            <a className='py-10'>
-                <button class="btn-default overflow-hidden relative w-64 bg-blue-500 text-white hover:text-black py-4 px-4 rounded-full font-bold uppercase transition-all duration-100 -- hover:shadow-md border border-stone-100 hover:bg-gradient-to-t hover:from-stone-100 before:to-stone-50 hover:-translate-y-[3px] flex items-center justify-center">
-                    <h1 class="relative pr-5">Adote um coral</h1><BsArrowRight />
-
-                </button>
-            </a>
-            <div className="py-3">
-                <div className="border border-white p-5 rounded-full text-white">
-                    <BsArrowUp />
+                    <h1>Biofábrica de corais</h1>
+                    <p>Você pode ajudar a Salvar os oceano junto conosco nesse jornada agora mesmo!</p>
+                    
+                    <form action="">
+                        <input type="text" placeholder='Digite seu e-mail' />
+                        <button>inscreva-se</button>
+                    </form>
                 </div>
-            </div>
+
+                {/* Navbar */}
+                <div className={style.navBar}>
+                    <h2>Explore</h2>
+                    <nav>
+                        <Link href='#'>Impacto</Link>
+                        <Link href='#'>Adote um coral</Link>
+                        <Link href='#'>Experiências</Link>
+                        <Link href='#'>Parceiras</Link>
+                        <Link href='#'>Loja</Link>
+                    </nav>
+                    <Link href='#' className={style.callToActionPrincipal}>
+                        Adote um coral
+                        <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
+                        </svg>
+                    </Link>
+                </div>
+
+                {/* Dot */}
+                <div className={style.dotDecorator}>
+                    <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
+                    </svg>
+                </div>
+            </article>
         </section>
     )
 }

@@ -10,7 +10,9 @@ export default function Hero() {
                 {/* Background Video */}
                 <video className={style.videoBackground} 
                     src="./video/background.mp4"
-                    autoPlay='true'>    
+                    autoPlay='true'
+                    loop='true'
+                >  
                 </video>
 
                 {/* Navbat */}
