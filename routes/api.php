@@ -21,3 +21,4 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 Route::resource('/users', UserController::class)->middleware('auth.basic');
 Route::resource('/bookings', BookingController::class);
+Route::post('/bookings/pagar/', [BookingController::class, 'pagar']);
