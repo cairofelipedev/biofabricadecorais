@@ -9,7 +9,7 @@ export default function Hero() {
 
                 {/* Background Video */}
                 <video className={style.videoBackground} 
-                    src="./video/background.mp4"
+                    src="./video/backgroundFooter.mp4"
                     autoPlay='true'
                     loop='true'
                 >  

@@ -1,3 +1,62 @@
+// Top Footer
+.topFooter {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    margin-bottom: 50px;
+    max-width: 700px;
+    width: 95%;
+
+    h1 {
+        font-size: 36px;
+        margin-bottom: 20px;
+    }
+
+    // Cosial List
+    .socialList {
+        display: flex;
+        margin-top: 30px;
+        gap: 12px;
+
+        li a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 56px;
+            height: 56px;
+            background-color: #F4F4F4;
+            border: 1px solid #E4E4E4;
+            border-radius: 50%;
+
+            svg {
+                height: 20px;
+            }
+        }
+    }
+
+    // FLoating Images
+    .floatingImage {
+        position: absolute;
+    }
+
+    .floatingImage.first {
+        left: -80px;
+    }
+    .floatingImage.second {
+        bottom: -80px;
+        right: 0px;
+        z-index: -1;
+    }
+    .floatingImage.third {
+        top: -40px;
+        right: -80px;
+    }
+}
+
+// Footer
 .container {
     display: flex;
     justify-content: center;
