@@ -3,6 +3,8 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\CartsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -19,3 +21,8 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 Route::resource('/users', UserController::class)->middleware('auth.basic');
+Route::resource('/bookings', BookingController::class);
+Route::post('/bookings/pagar/', [BookingController::class, 'pagar']);
+Route::get('/cart', [CartsController::class, 'getCart']);
+Route::post('/cart/add', [CartsController::class, 'addItem']);
+Route::post('/cart/remove', [CartsController::class, 'removeItem']);
