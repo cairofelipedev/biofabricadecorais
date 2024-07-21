@@ -1,0 +1,291 @@
+<?php
+
+namespace App\Http\Controllers;
+use DateTime;
+use Illuminate\Http\Request;
+use App\Models\Booking;
+use App\Models\CartsItems;
+use App\Models\Carts;
+use App\Models\Product;
+use App\Models\Payment;
+use App\Services\PagSeguroService;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Session;
+class BookingController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        //
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $booking = new Booking();
+        
+        $booking->schedule_product_id = $request->schedule_product_id;
+        $booking->save();
+        return $booking;
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+    }
+
+    public function pagar(Request $request){
+        $forma_pagamento = $request->type;
+        if (!in_array($forma_pagamento, array('1', '2', '3'))){
+            abort(response(["detail" => "Forma de pagamento inválida"], status: 400));
+        }
+        $validator = Validator::make($request->all(), [
+            'cart_id' => ['required', 'integer'],
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255'],
+            'cpf_cnpj' => ['required', 'string', 'max:14'],
+            'address.street' => ['required', 'string', 'max:255'],
+            'address.bairro' => ['required', 'string', 'max:255'],
+            'address.complement' => ['string', 'max:255'],
+            'address.number' => ['required', 'string', 'max:255'],
+            'address.city' => ['required', 'string', 'max:255'],
+            'address.state' => ['required', 'string', 'max:2'], 
+            'address.cep' => ['required', 'string', 'max:10'],
+        ]);
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Validation errors',
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+        $session_id = Session::getId();
+        $cart_id = Carts::where('session_id', $session_id)->firstOrFail();
+        $products = CartsItems::join('carts', 'carts_items.cart_id', '=', 'carts.id')
+            ->join('product', 'carts_items.product_id', '=', 'product.id')
+            ->where('carts.session_id', $session_id)
+            ->select('product.name', 'carts_items.quantity', 'product.value')
+            ->get();
+        
+        $total = 0;
+        $array_products = array();
+        foreach($products as $product){
+            $objeto = (object) [
+                "name" => $product->name,
+                "quantity" => $product->quantity ?? 1,
+                "unit_amount" => $product->value * 100
+            ];
+            $total += $product->value * 100;
+            array_push($array_products, $objeto);
+        }
+        $base = [
+            "reference_id" => "ex-00001",
+            "customer" => [
+                "name" => $request->name,
+                "email" => $request->email,
+                "tax_id" => $request->cpf_cnpj,
+                // "phones" => [
+                //     (object) [
+                //         "country" => "55",
+                //         "area" => "11",
+                //         "number" => "999999999",
+                //         "type" => "MOBILE"
+                //     ]
+                // ]
+            ],
+            "items" => $array_products
+                // (object) [
+                //     "name" => '$product->name',
+                //     "quantity" => $request->qnt ?? 1,
+                //     "unit_amount" => $product->value * 100
+                // ]
+            ,
+            "shipping" => (object) [
+                "address" => [
+                    "street" => $request->address['street'],
+                    "number" => $request->address['number'],
+                    "complement" => $request->address['complement'] ?? null,
+                    "locality" => $request->address['bairro'],
+                    "city" => $request->address['city'],
+                    "region_code" => $request->address['state'],
+                    "country" => "BRA",
+                    "postal_code" => $request->address['cep']
+                ]
+            ],
+            "notification_urls" => [
+                "https://meusite.com/notificacoes"
+            ]
+        ];
+        $status = 'PE';
+        
+        if ($forma_pagamento == '1'){
+            $data = [
+                "qr_codes" => [
+                    (object) [
+                        "amount" => [
+                            "value" => $total
+                        ],
+                        "expiration_date" => "2024-10-10T20:15:59-03:00"
+                    ]
+                ],
+            ];
+            $merged = array_merge_recursive($base, $data);
+        }else if ($forma_pagamento == '2'){
+            $data = [
+                "charges" => [
+                    (object) [
+                        "reference_id" => "referencia da cobranca",
+                        "description" => "descricao da cobranca",
+                        "amount" => (object) [
+                            "value" => $total,
+                            "currency" => "BRL"
+                        ],
+                        "payment_method" => (object) [
+                            "type" => "BOLETO",
+                            "boleto" => (object) [
+                                "due_date" => "2024-10-10",
+                                "instruction_lines" => (object) [
+                                    "line_1" => "Pagamento processado para DESC Fatura",
+                                    "line_2" => "Via PagSeguro"
+                                ],
+                                "holder" => (object) [
+                                    "name" => $request->name,
+                                    "tax_id" => $request->cpf_cnpj,
+                                    "email" => $request->email,
+                                    "address" => (object) [
+                                        "street" => $request->address['street'],
+                                        "number" => $request->address['number'],
+                                        "complement" => $request->address['complement'] ?? null,
+                                        "locality" => $request->address['bairro'],
+                                        "city" => $request->address['city'],
+                                        "region_code" => $request->address['state'],
+                                        "country" => "BR",
+                                        "postal_code" => $request->address['cep']
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ]
+                ]
+            ];
+            $merged = array_merge_recursive($base, $data);
+        }else if ($forma_pagamento == '3'){
+            $validator = Validator::make($request->all(), [
+                "number" => ['required', 'string', 'max:16'],
+                "exp_month" => ['required', 'string', 'max:2'],
+                "exp_year" => ['required', 'string', 'max:4'],
+                "security_code" => ['required', 'string', 'max:3'],
+            ]);
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation errors',
+                    'errors' => $validator->errors(),
+                ], 422);
+            }
+            $data = [
+                "charges" => [
+                    (object) [
+                        "reference_id" => "referencia da cobranca",
+                        "description" => "descricao da cobranca",
+                        "amount" => (object) [
+                            "value" => $total,
+                            "currency" => "BRL"
+                        ],
+                        "payment_method" => (object) [
+                            "type" => "CREDIT_CARD",
+                            "installments" => 1,
+                            "capture" => true,
+                            "card" => (object) [
+                                "number" => $request->number,
+                                "exp_month" => $request->exp_month,
+                                "exp_year" => $request->exp_year,
+                                "security_code" => $request->security_code,
+                                "holder" => (object) [
+                                    "name" => $request->name,
+                                    "tax_id" => $request->cpf_cnpj
+                                ],
+                                "store" => false
+                            ]
+                        ]
+                    ]
+                ]
+            ];
+            $status = 'PA';
+            $merged = array_merge_recursive($base, $data);
+        }
+        $data = $merged;
+        $pagseguro = new PagSeguroService();
+        $payment = new Payment();
+        $response = $pagseguro->criarPedido($data);
+        $payment->order_id = $response->id;
+        $payment->type_payment = $request->type;
+        $payment->value = $product->value;
+        $payment->status = $status;
+        $payment->cart_id = $cart_id->id;
+        $payment->qrcode = $response->qr_codes[0]->links[0]->href ?? null;
+        $payment->qrcode_base64 = $response->qr_codes[0]->links[1]->href ?? null;
+        $payment->qrcode_text = $response->qr_codes[0]->text ?? null;
+        $payment->reference_id = $response->reference_id;
+        $payment->data_expiracao_qrcode = $response->qr_codes[0]->expiration_date[0]->text ?? null;
+        $payment->boleto_pdf = $response->charges[0]->links[0]->href ?? null;
+        $payment->boleto_png = $response->charges[0]->links[1]->href ?? null;
+        $payment->barcode = $response->charges[0]->payment_method->boleto->barcode ?? null;
+        $payment->barcode_formatado = $response->charges[0]->payment_method->boleto->formatted_barcode ?? null;
+        $payment->boleto_id = $response->charges[0]->payment_method->boleto->barcode ?? null;
+        
+        $payment->data_vencimento_boleto = $response->charges[0]->payment_method->boleto->due_date ?? null;
+        $payment->reference_code_credit_card = $response->charges[0]->payment_response->reference ?? null;
+        $payment->credit_card_id = $response->charges[0]->id ?? null;
+        try{
+            $data = new DateTime($response->charges[0]->paid_at);
+            $payment->data_pagamento = $data->format('Y-m-d H:i:s') ?? null;
+
+        } catch (\Exception $e) {
+            $payment->data_pagamento = $response->charges[0]->paid_at ?? null;
+        }
+        $payment->save();
+        $cart_id->isActive = false;
+        $cart_id->save();
+        return response(["response"=>$payment]);
+    }
+}

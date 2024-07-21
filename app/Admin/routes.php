@@ -12,5 +12,12 @@ Route::group([
 ], function (Router $router) {
 
     $router->get('/', 'HomeController@index')->name('home');
+    $router->resource('produtos', 'ProductController');
+    $router->resource('reserva-produtos', 'ScheduleProductController');
+    $router->resource('pagamentos', 'PagamentosController');
+    // Route::controller(ProductController::class)->group(function () {
+    //     Route::get('/produtos/{option}/setForm/', 'setForm');
+    // });
+    // $router->get('/produtos/{option}/setForm/', 'ProductController@setForm')->name('produtos-set-form');
 
 });
