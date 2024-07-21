@@ -62,7 +62,6 @@
     justify-content: center;
     align-items: center;
     width: 100%;
-    // height: 100vh;
     padding-bottom: 5vh;
 }
 
@@ -70,8 +69,7 @@
     position: relative;
     background-color: #0000005c;
     width: 95vw;
-    // height: 95vh;
-    border-radius: 20px;
+    border-radius: 40px;
     padding: 20px;
 
     .videoBackground {
@@ -82,7 +80,7 @@
         height: 100%;
         object-fit: cover;
         z-index: -1;
-        border-radius: 20px;
+        border-radius: 40px;
     }
 }
 

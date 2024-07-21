@@ -38,6 +38,7 @@ export function Card({ img, alt, title, description, iconColor }) {
 export default function ProductCards() {
     return (
         <section className={style.container}>
+            {/* Title Area */}
             <div className={style.titleArea}>
                 <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <g clip-path="url(#clip0_148_29)">

@@ -1,70 +1,73 @@
-import style from './About.module.css'
+import style from './About.module.scss'
 export default function About() {
 
     return (
-        <section className={style.externalContainer}>
-            <div className={`max-w-7xl mx-auto lg:flex justify-center items-center px-2 lg:px-0`}>
-                <div className='lg:py-10 lg:px-24 py-10 px-5'>
-                    <h1 className={`font-versus-medium text-center py-12 text-4xl`}>O que é a <br></br>Biofábrica de Corais?</h1>
-                    <div className="lg:grid grid-cols-3 gap-16">
-                        <div className='lg:py-0 py-4 lg:order-last'>
-                            <img src="./foto01.png" alt="foto01.png" />
-                        </div>
-                        <div>
-                            <div className='text-center'>
-                                <p className='pb-4'>
-                                    Somos uma startup de biotecnologia e restauração de ecossistemas recifais que atua com o foco em gerar produtos, processos e serviços que contribuam para a restauração e resiliência de corais.
-                                </p>
-                                <p className='pt-4'>
-                                    A Biofábrica de Corais desenvolve uma série de atividades que envolvem a educação ambiental e a utilização de ferramentas biotecnológicas para gerar processos e serviços que favoreçam a restauração dos recifes, através do cultivo de corais.
-                                </p>
-                                <a
-                                    href=""
-                                    class="py-10 relative inline-flex items-center justify-center leading-normal no-underline pb-1 text-black font-sans font-bold text-sm uppercase hover:text-blue-600 focus:outline-none focus:ring-inset focus:ring-blue-500 transition group text-blue-600"
-                                >
-                                    Saiba mais
-                                    <span
-                                        class="absolute bottom-0 left-0 w-full h-0.5 bg-blue-600 origin-bottom-right transform transition duration-200 ease-out scale-x-0 group-hover:scale-x-100 group-hover:origin-bottom-left"
-                                    ></span>
-                                </a>
-                            </div>
-                        </div>
-                        <div className='pt-24 flex justify-center text-2xl lg:order-first'>
-                            <span class='text-blue-600'>01</span>
-                        </div>
-                    </div>
+        <>
+            <section className={style.container}>
+                        
+                {/* Text Area */}
+                <div className={style.textArea}>
+                    {/* Title */}
+                    <h1 className={style.title}>O que é a <br></br>Biofábrica de Corais?</h1>
+                    {/* Description */}
+                    <p className={style.description}>
+                        Somos uma startup de biotecnologia e restauração de ecossistemas recifais que atua com o foco em gerar produtos, processos e serviços que contribuam para a restauração e resiliência de corais.
+                        <br /><br />
+                        A Biofábrica de Corais desenvolve uma série de atividades que envolvem a educação ambiental e a utilização de ferramentas biotecnológicas para gerar processos e serviços que favoreçam a restauração dos recifes, através do cultivo de corais.
+                    </p>
+                    {/* Plus Button */}
+                    <a href="" class={style.plusButton}>
+                        <svg width="15" height="18" viewBox="0 0 15 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8.57185 2.8125C8.57185 2.19023 8.09305 1.6875 7.50042 1.6875C6.90778 1.6875 6.42899 2.19023 6.42899 2.8125V7.875H1.60756C1.01493 7.875 0.536133 8.37773 0.536133 9C0.536133 9.62227 1.01493 10.125 1.60756 10.125H6.42899V15.1875C6.42899 15.8098 6.90778 16.3125 7.50042 16.3125C8.09305 16.3125 8.57185 15.8098 8.57185 15.1875V10.125H13.3933C13.9859 10.125 14.4647 9.62227 14.4647 9C14.4647 8.37773 13.9859 7.875 13.3933 7.875H8.57185V2.8125Z" fill="white"/>
+                        </svg>
+                    </a>
                 </div>
-            </div>
-            <div className='lg:py-10 lg:px-24 py-10 px-5'>
-                <h1 className={`font-versus-medium text-center py-12 text-4xl`}>Por que nosso trabalho é <br></br>importante?</h1>
-                <div className="lg:grid grid-cols-3 gap-16">
-                    <div className='lg:py-0 py-4'>
-                        <img src="./foto02.png" alt="foto02.png" />
-                    </div>
-                    <div>
-                        <div className='text-center'>
-                            <p className='pb-4'>
-                                Somos uma startup de biotecnologia e restauração de ecossistemas recifais que atua com o foco em gerar produtos, processos e serviços que contribuam para a restauração e resiliência de corais.
-                            </p>
-                            <p className='pt-4'>
-                                A Biofábrica de Corais desenvolve uma série de atividades que envolvem a educação ambiental e a utilização de ferramentas biotecnológicas para gerar processos e serviços que favoreçam a restauração dos recifes, através do cultivo de corais.
-                            </p>
-                            <a
-                                href=""
-                                class="py-10 relative inline-flex items-center justify-center leading-normal no-underline pb-1 text-black font-sans font-bold text-sm uppercase hover:text-blue-600 focus:outline-none focus:ring-inset focus:ring-blue-500 transition group text-blue-600"
-                            >
-                                Saiba mais
-                                <span
-                                    class="absolute bottom-0 left-0 w-full h-0.5 bg-blue-600 origin-bottom-right transform transition duration-200 ease-out scale-x-0 group-hover:scale-x-100 group-hover:origin-bottom-left"
-                                ></span>
-                            </a>
-                        </div>
-                    </div>
-                    <div className='pt-24 flex justify-center text-2xl'>
-                        <span class='text-blue-600'>02</span>
-                    </div>
+
+                {/* Floating Image */}
+                <div className={`${style.floatingImage} ${style.first}`}>
+                    <img src="./floatingImageAbout1.png" alt="foto01.png" />
                 </div>
-            </div>
-        </section>
+
+                {/* Counter */}
+                <div className={`${style.counter} ${style.first}`}>
+                    01
+                </div>
+            
+            </section>
+
+
+            <section className={style.container}>
+                        
+                {/* Text Area */}
+                <div className={style.textArea}>
+                    {/* Title */}
+                    <h1 className={style.title}>Por que nosso trabalho é<br></br>importante?</h1>
+                    {/* Description */}
+                    <p className={style.description}>
+                        Atuar em prol dos recifes de corais é uma das ações mais urgentes e  emergentes deste início deste século.  Os recifes de corais são fundamentais para a manutenção da  biodiversidade, a proteção da costa e a promoção da economia, enquanto esses ecossistemas estão seriamente ameaçados devido às  ações humanas e mudanças climáticas. 
+                        <br /><br />
+                        Segundo o IPCC (2022), estima-se que até 2050, 90% dos corais podem  ser extintos, devido ao fenômeno de “branqueamento de corais”, que  pode provocar mortalidade nos corais e é causado sobretudo pelo  aquecimento global.
+                    </p>
+                    {/* Plus Button */}
+                    <a href="" class={style.plusButton}>
+                        <svg width="15" height="18" viewBox="0 0 15 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8.57185 2.8125C8.57185 2.19023 8.09305 1.6875 7.50042 1.6875C6.90778 1.6875 6.42899 2.19023 6.42899 2.8125V7.875H1.60756C1.01493 7.875 0.536133 8.37773 0.536133 9C0.536133 9.62227 1.01493 10.125 1.60756 10.125H6.42899V15.1875C6.42899 15.8098 6.90778 16.3125 7.50042 16.3125C8.09305 16.3125 8.57185 15.8098 8.57185 15.1875V10.125H13.3933C13.9859 10.125 14.4647 9.62227 14.4647 9C14.4647 8.37773 13.9859 7.875 13.3933 7.875H8.57185V2.8125Z" fill="white"/>
+                        </svg>
+                    </a>
+                </div>
+
+                {/* Floating Image */}
+                <div className={`${style.floatingImage} ${style.second}`}>
+                    <img src="./floatingImageAbout2.png" alt="foto01.png" />
+                </div>
+
+                {/* Counter */}
+                <div className={`${style.counter} ${style.second}`}>
+                    02
+                </div>
+            
+            </section>
+        
+        </>
     );
 }
