@@ -9,11 +9,10 @@ import Hero from "@/Components/Home/Hero/Hero";
 export default function Home() {
     return (
         <>
-            {/* <NavBar scrollEffect={true} /> */}
             <Hero />
             <About />
             <ProductCards />
-            <Products />
+            {/* <Products /> */}
             <Cases />
             <Footer />
         </>
