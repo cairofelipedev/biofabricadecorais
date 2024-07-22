@@ -1,9 +1,27 @@
+.container {
+    display: flex;
+    gap: 20px;
+    max-width: 1360px;
+    margin: 0 auto;
+    margin-bottom: 180px;
+}
+
+// Filters Container
+.filtersContainer {
+    position: sticky;
+    top: 20px;
+    min-width: 340px;
+    height: 470px;
+    border-radius: 20px;
+    background-color: #F0F0F0;
+}
+
+// Contaienr Cards
 .containerCards {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     column-gap: 20px;
     row-gap: 60px;
-    max-width: 1000px;
 }
 
 .card {

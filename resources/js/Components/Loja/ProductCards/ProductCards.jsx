@@ -1,5 +1,23 @@
 import style from './ProductCards.module.scss'
 
+export default function ResultCards() {
+    return (
+        <section className={style.container}>
+            <Filters />
+            <ProductCards />
+        </section>
+    )
+}
+
+// Filters
+export function Filters() {
+    return (
+        <aside className={style.filtersContainer}>
+            
+        </aside>
+    )
+}
+
 const data = [
     {   
         image: 'https://coralgardeners.org/cdn/shop/files/CG_22_09_15_MERCH-CG-E-COMMERCE_RBRN_1494.jpg?v=1670180612&width=1000',
@@ -46,7 +64,7 @@ const data = [
         price: '120,00'
     },
 
-    
+
     {   
         image: 'https://coralgardeners.org/cdn/shop/files/CG_22_09_15_MERCH-CG-E-COMMERCE_RBRN_1494.jpg?v=1670180612&width=1000',
         nameProduct: 'Camiseta Jordan Flight Masculina',
@@ -71,7 +89,7 @@ const data = [
 ]
 
 // Grid Cards
-export default function ProductCards() {
+export function ProductCards() {
     return (
         <section className={style.containerCards}>
             {
