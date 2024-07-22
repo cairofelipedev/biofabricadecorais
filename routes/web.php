@@ -39,4 +39,8 @@ Route::get('/adote-um-coral', function () {
     return Inertia::render('AdoptCoral');
 });
 
+Route::get('/pagamento', function () {
+    return Inertia::render('Payment/Payment');
+});
+
 require __DIR__ . '/auth.php';
