@@ -83,7 +83,7 @@ export default function Footer() {
 
                     {/* Background Video */}
                     <video className={style.videoBackground} 
-                        src="./video/background.mp4"
+                        src="./video/video1.mp4"
                         autoPlay='true'
                         loop='true'>    
                     </video>

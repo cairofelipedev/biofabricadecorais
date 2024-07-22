@@ -1,6 +1,7 @@
 import style from './Hero.module.scss'
+import { Link } from '@inertiajs/react'
 
-export default function Hero() {
+export default function HeroLoja() {
     return (
         <section className={style.container}>
             {/* Internal Conteiner */}
@@ -8,7 +9,7 @@ export default function Hero() {
 
                 {/* Background Video */}
                 <video className={style.videoBackground} 
-                    src="./video/backgroundFooter.mp4"
+                    src="./video/background.mp4"
                     autoPlay='true'
                     loop='true'
                 >  
@@ -55,23 +56,10 @@ export default function Hero() {
 
                 {/* Hero Text */}
                 <div className={style.heroTextArea}>
-                    <h1>Você pode ajudar a Salvar os oceanos</h1>
-                    <p>Você pode ajudar a Salvar os oceano junto conosco nesse jornada agora mesmo!</p>
-                    <div className={style.buttonsArea}>
-                        <Link className={style.secondaryCallToAction}>Sobre o projeto</Link>
-                        <Link className={style.callToAction}>Adote um coral</Link>
-                    </div>
+                    <h1>Loja</h1>
+                    <p>Você pode ajudar a Salvar os oceano junto conosco <br /> nesse jornada agora mesmo!</p>
                 </div>
 
-                {/* Dot */}
-                <div className={style.dotDecorator}></div>
-                
-                {/* Scroll Animation */}
-                <span className={style.scrollAnimationArea}>
-                    <div className={style.mouseBody}>
-                        <div className={style.dot}></div>
-                    </div>
-                </span>
             </article>
         </section>
     )
