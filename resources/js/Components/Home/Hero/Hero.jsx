@@ -12,6 +12,7 @@ export default function Hero() {
                     src="./video/backgroundFooter.mp4"
                     autoPlay='true'
                     loop='true'
+                    muted='true'
                 >  
                 </video>
 

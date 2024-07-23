@@ -85,7 +85,9 @@ export default function Footer() {
                     <video className={style.videoBackground} 
                         src="./video/video1.mp4"
                         autoPlay='true'
-                        loop='true'>    
+                        loop='true'
+                        muted='true'
+                    >    
                     </video>
 
                     {/* Scroll Animation */}

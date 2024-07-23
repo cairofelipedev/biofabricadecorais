@@ -1,0 +1,59 @@
+.container {
+    max-width: 1360px;
+    margin: 0 auto;
+    margin-top: 120px;
+}
+
+.contentArea {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    .sectionTitle {
+        text-align: center;
+        font-size: 32px;
+    }
+
+    .subTitle {
+        text-align: center;
+
+        span {
+            font-weight: 600;
+            color: #35BBED;
+        }
+    }
+}
+
+// Numbers Area
+.numbersArea {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 60px;
+    max-width: 920px;
+    width: 95%;
+    border-radius: 20px;
+    padding: 30px;
+    margin-top: 40px;
+    background-color: #F3F5F8;
+    border: 1px solid #E8E8E8;
+
+    .numbers {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: #233145;
+
+        h3 {
+            margin-top: 10px;
+            font-size: 24px;
+            font-weight: 800;
+
+            b {
+                color: #35BBED;
+            }
+        }
+
+    }
+}
