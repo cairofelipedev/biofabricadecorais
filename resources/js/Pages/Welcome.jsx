@@ -6,6 +6,7 @@ import Cases from "@/Components/Home/Cases/Cases";
 import Footer from "@/Components/Home/Footer/Footer";
 import Hero from "@/Components/Home/Hero/Hero";
 import Parcerias from "@/Pages/Parcerias/Parcerias";
+import Experiences from "@/Pages/Experiences/Experiences";
 
 export default function Home() {
     return (
@@ -16,6 +17,7 @@ export default function Home() {
             <Products />
             <Cases />
             {/* <Parcerias /> */}
+            {/* <Experiences /> */}
             <Footer />
         </>
     );

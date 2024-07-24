@@ -1,0 +1,109 @@
+// Container
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0px 20px;
+}
+
+.titleArea {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    font-weight: bolder;
+    font-size: 42px;
+    margin-top: 10px;
+    margin-bottom: 40px;
+    color: #003eb0;
+    line-height: 120%;
+}
+
+// Card
+.cardProduct {
+    margin-bottom: 20px;
+}
+
+// Image Area
+.imageArea {
+    width: 400px;
+    height: 320px;
+
+    width: 100%;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 40px;
+
+    }
+}
+
+.infoArea {
+    padding: 10px;
+
+    .title {
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .description {
+        width: 200px;
+        height: 220px;
+        font-size: 25px;
+        margin-top: 15px;
+        color: #324668;
+    }
+
+    // Buttons Area
+    .buttonsArea {
+        display: flex;
+        gap: 10px;
+
+        align-items: center;
+        margin-top: 20px;
+        justify-content: center;
+
+        .callToAction {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 15px;
+            gap: 10px;
+            color: #fff;
+            background-color: #11af03;
+            padding: 16px 16px 16px 24px;
+            border-radius: 40px;
+        }
+
+        .plusButton {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            color: #fff;
+            background-color: #233145;
+
+            svg {
+                height: 15px;
+            }
+        }
+    }
+}
+
+.cardProduct .callToAction svg {
+    height: 20px;
+    transition: .3s;
+    transform: rotate(45deg);
+}
+
+.callToAction:hover {
+    background-color: #00b7ff;
+}
