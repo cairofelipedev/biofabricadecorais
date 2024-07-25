@@ -7,15 +7,17 @@ import Footer from "@/Components/Home/Footer/Footer";
 import Hero from "@/Components/Home/Hero/Hero";
 import Parcerias from "@/Pages/Parcerias/Parcerias";
 import Experiences from "@/Pages/Experiences/Experiences";
+import Parceiros from "@/Components/Home/Parceiros/Parceiros";
 
 export default function Home() {
     return (
         <>
             <Hero />
             <About />
-            <ProductCards />
+            {/* <ProductCards /> */}
             <Products />
             <Cases />
+            <Parceiros />
             {/* <Parcerias /> */}
             {/* <Experiences /> */}
             <Footer />
