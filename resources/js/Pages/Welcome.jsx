@@ -16,8 +16,8 @@ export default function Home() {
             <ProductCards />
             <Products />
             <Cases />
-            {/* <Parcerias /> */}
-            {/* <Experiences /> */}
+            {/* <Parcerias />
+            <Experiences /> */}
             <Footer />
         </>
     );

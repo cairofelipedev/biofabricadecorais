@@ -48,4 +48,9 @@ Route::get('/pagamento', function () {
     return Inertia::render('Payment/Payment');
 });
 
+Route::get('/parceiros', function () {
+    return Inertia::render('Parceiros/Index');
+});
+
+
 require __DIR__ . '/auth.php';
