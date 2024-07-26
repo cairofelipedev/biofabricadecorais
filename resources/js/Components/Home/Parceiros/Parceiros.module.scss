@@ -117,10 +117,10 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        padding: 18px 18px 18px 30px;
+        padding: 14px 24px 14px 24px;
         border-radius: 40px;
         font-weight: 500;
-        background-color: #0049C4;
+        background-color: #35BBED;
         color: #fff;
 
         svg {
@@ -130,9 +130,9 @@
     }
 
     .callToActionSecondary {
-        padding: 18px 30px;
+        padding: 14px 24px;
         border-radius: 40px;
-        color: #0049C4;
-        border: 1px solid #0049C4;
+        color: #233145;
+        border: 1px solid #233145;
     }
 }
