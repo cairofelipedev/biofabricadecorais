@@ -1,10 +1,24 @@
 import style from './Hero.module.scss'
 import { Link } from '@inertiajs/react'
 import { motion, useScroll, useTransform } from 'framer-motion'
+import Lenis from 'lenis';
 import { useRef } from 'react';
 
 
 export default function Hero() {
+
+    const lenis = new Lenis()
+
+    lenis.on('scroll', (e) => {
+    console.log(e)
+    })
+
+    function raf(time) {
+    lenis.raf(time)
+    requestAnimationFrame(raf)
+    }
+
+    requestAnimationFrame(raf)
 
     const container = useRef();
     const { scrollYProgress } = useScroll({
