@@ -1,7 +1,15 @@
-import style from './Parcerias.module.scss'
-export default function Parcerias() {
+import style from './Partnerships.module.scss'
+import Footer from "@/Components/Home/Footer/Footer";
+import Hero from "@/Components/Home/Hero/Hero";
+export default function Partnerships() {
+
+
 
     return (
+        <>
+        <Hero />
+        
+
         <section className={style.container}>
 
             <div className={style.textArea}>
@@ -143,6 +151,12 @@ export default function Parcerias() {
                 <img src="https://biofabricadecorais.com/wp-content/uploads/2022/10/5a3bf4ae48694dbb9835e377307ce7d6.png" alt="Coral" className={style.gridImage} />
             </div>
         </section>
+        
+        <Footer />
+        
+        
+        </>
 
     );
 }
+
