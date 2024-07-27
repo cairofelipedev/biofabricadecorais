@@ -1,7 +1,10 @@
 import style from './Experiences.module.scss';
+import Footer from "@/Components/Home/Footer/Footer";
+import Hero from "@/Components/Home/Hero/Hero";
 
 export function Card({ img, alt, title, description, iconColor }) {
     return (
+        
         <div className={`${style.cardProduct}`}>
             {/* Image Area */}
             <div className={style.imageArea}>
@@ -28,6 +31,8 @@ export function Card({ img, alt, title, description, iconColor }) {
 
 export default function ProductCards() {
     return (
+        <>
+        <Hero />
         <section className={style.container}>
             {/* Title Area */}
             <div className={style.titleArea}>
@@ -61,5 +66,9 @@ export default function ProductCards() {
                 />
             </div>
         </section>
+        <Footer />
+        
+        
+        </>
     );
 }

@@ -1,0 +1,138 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 240px;
+}
+
+.titleSection {
+    font-size: 32px;
+    margin-top: 10px;
+}
+// Grid Cards
+.gridCards {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    grid-template-rows: 340px 270px;
+    width: 100%;
+    margin-top: 40px;
+    gap: 20px;
+
+    .principalCard {
+        position: relative;
+        grid-column: 1/span 3;
+    }
+
+    .minorCard {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        background-color: #F1F1F1;
+        border-radius: 20px;
+
+        img {
+            width: 200px;
+        }
+    }
+
+    .midCard {
+        position: relative;
+
+        .areaText {
+            background: linear-gradient(73deg, rgba(0,0,0,0.5998774509803921) 0%, rgba(0,0,0,0.1) 90%, rgba(0, 0, 0, 0) 100%);
+        }
+    }
+
+    .backgroundImageCard {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 20px;
+    }
+
+    .areaText {
+        position: absolute;
+        left: 0px;
+        top: 0px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 20px 40px;
+        height: 100%;
+        width: 50%;
+        background: linear-gradient(73deg, rgba(0,0,0,0.5998774509803921) 0%, rgba(0,0,0,0.1) 90%, rgba(0,0,0,0) 100%);
+        color: #fff;
+
+        img {
+            width: 90px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 500;
+        }
+
+        p {
+            font-size: 14px;
+        }
+    }
+
+    .numberCard {
+        position: absolute;
+        bottom: -12px;
+        right: -12px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 80px;
+        height: 80px;
+        font-size: 32px;
+        border-radius: 50%;
+        font-weight: 500;
+        color: #0049C4;
+        background-color: #fff;
+    }
+}
+
+
+.textDescription {
+    text-align: center;
+    font-size: 18px;
+    margin-top: 40px;
+
+    b {
+        color: #0049C4;
+    }
+}
+
+.buttonsArea {
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+    gap: 10px;
+
+    .callToActionPrincipal {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 24px 14px 24px;
+        border-radius: 40px;
+        font-weight: 500;
+        background-color: #35BBED;
+        color: #fff;
+
+        svg {
+            height: 15px;
+            fill: #fff;
+        }
+    }
+
+    .callToActionSecondary {
+        padding: 14px 24px;
+        border-radius: 40px;
+        color: #233145;
+        border: 1px solid #233145;
+    }
+}

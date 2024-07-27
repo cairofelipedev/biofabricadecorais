@@ -8,20 +8,7 @@ USE App\Models\CartsItems;
 
 class CartsController extends Controller
 {
-    public function getCart(Request $request)
-    {
-        if ($request->user()) {
-            // Associado ao usuário logado
-            $cart = Carts::firstOrCreate(['user_id' => $request->user()->id]);
-        } else {
-            // Associado à sessão
-            $session_id = $request->session()->getId();
-            $cart = Carts::firstOrCreate(['session_id' => $session_id]);
-        }
-
-        return $cart;
-    }
-
+    
     public function addItem(Request $request)
     {
         $cart = $this->getCart($request);
@@ -31,10 +18,10 @@ class CartsController extends Controller
             'product_id' => $request->product_id,
             'quantity' => $request->quantity,
         ]);
-
+        
         return response()->json(['message' => 'Item added to cart', 'item' => $cartItem]);
     }
-
+    
     public function removeItem(Request $request)
     {
         $cart = $this->getCart($request);
@@ -45,7 +32,21 @@ class CartsController extends Controller
             $cartItem->delete();
             return response()->json(['message' => 'Item removed from cart']);
         }
-
+        
         return response()->json(['message' => 'Item not found in cart'], 404);
+    
+    }
+    private function getCart(Request $request)
+    {
+        if ($request->user()) {
+            // Associado ao usuário logado
+            $cart = Carts::firstOrCreate(['user_id' => $request->user()->id]);
+        } else {
+            // Associado à sessão
+            $session_id = $request->session()->getId();
+            $cart = Carts::firstOrCreate(['session_id' => $session_id]);
+        }
+    
+        return $cart;
     }
 }

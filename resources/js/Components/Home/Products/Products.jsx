@@ -4,8 +4,10 @@ export default function Products() {
 
     return (
         <section className={`${style.container}`}>
+
             {/* Content Area */}
             <div className={style.contentArea}>
+
                 <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <g clip-path="url(#clip0_141_1111)">
                     <path d="M20 12.5C20.6904 12.5 21.25 11.9404 21.25 11.25C21.25 10.5596 20.6904 10 20 10C19.3096 10 18.75 10.5596 18.75 11.25C18.75 11.9404 19.3096 12.5 20 12.5Z" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -25,6 +27,12 @@ export default function Products() {
 
                 {/* Numbers Area */}
                 <div className={style.numbersArea}>
+                    {/* Images Floating */}
+                    <img className={`${style.floatingImage} ${style.first}`} src="./floatingImage4.png" alt="Image Floating" />
+                    <img className={`${style.floatingImage} ${style.second}`} src="./floatingImage5.png" alt="Image Floating" />
+                    <img className={`${style.floatingImage} ${style.third}`} src="./floatingImage6.png" alt="Image Floating" />
+                    <img className={`${style.floatingImage} ${style.fouth}`} src="./floatingImage7.png" alt="Image Floating" />
+
                     {/* Numbers */}
                     <div className={style.numbers}>
                         <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -80,6 +88,17 @@ export default function Products() {
                         <p>Pessoas impactadas</p>
                     </div>
                 </div>
+                <div className={style.buttonsArea}>
+                {/* call to action Principal */}
+                <a href="" className={style.callToActionPrincipal}>
+                    Seja um parceiro
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg>
+                </a>
+                {/* call to action Secondary */}
+                <a href="" className={style.callToActionSecondary}>
+                    Todos os parceiros
+                </a>
+            </div>
             </div>
         </section >
     );

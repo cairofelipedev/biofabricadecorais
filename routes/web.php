@@ -48,9 +48,16 @@ Route::get('/pagamento', function () {
     return Inertia::render('Payment/Payment');
 });
 
-Route::get('/parceiros', function () {
-    return Inertia::render('Parceiros/Index');
+Route::get('/Experiences', function () {
+    return Inertia::render('Experiences/Experiences');
 });
 
+Route::get('/Partnerships', function () {
+    return Inertia::render('Partnerships/Partnerships');
+});
+
+Route::get('/BlogPage', function () {
+    return Inertia::render('Blog/BlogPage');
+});
 
 require __DIR__ . '/auth.php';
