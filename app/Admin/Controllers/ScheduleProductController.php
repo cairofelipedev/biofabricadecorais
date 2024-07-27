@@ -9,6 +9,8 @@ use OpenAdmin\Admin\Show;
 use OpenAdmin\Admin\Widgets\Table;
 use App\Models\ScheduleProduct;
 use App\Models\Product;
+use Illuminate\Support\Facades\Validator;
+use Carbon\Carbon;
 
 class ScheduleProductController extends AdminController
 {
@@ -32,7 +34,7 @@ class ScheduleProductController extends AdminController
             ->sortable()
             ->expand(function ($model) {
             
-            $bookings = $model->getBookingsProduct(1)->get()->map(function ($booking) {
+            $bookings = $model->getBookingsProduct($model->id)->get()->map(function ($booking) {
                 return $booking->only(['id', 'name', 'email', 'phone', 'user_id', 'created_at']);
             });
         
@@ -108,7 +110,39 @@ class ScheduleProductController extends AdminController
         $form->select('product_id', 'Produto')
             ->rules('required')
             ->options(Product::where('type', 1)->pluck('name', 'id'));
-        
+        $form->saving(function (Form $form) {
+
+            $inputDate = Carbon::parse($form->date);
+            $currentDate = Carbon::now();
+
+            // Validação manual
+            $validator = Validator::make(
+                ['date' => $inputDate],
+                ['date' => 'after_or_equal:'.$currentDate->toDateString()],
+                [
+                    'after_or_equal' => 'A data não pode ser menor que a data atual.',
+                ]
+            );
+
+            if ($validator->fails()) {
+                // Redireciona de volta com mensagens de erro
+                return back()->withInput()->withErrors($validator);
+            }
+
+            $validator = Validator::make(
+                ['total_vacancies' => $form->total_vacancies],
+                ['total_vacancies' => 'numeric|min:1'],
+                [
+                    'numeric' => 'O valor deve ser um número.',
+                    'min' => 'O valor não pode ser menor que zero.',
+                ]
+            );
+
+            if ($validator->fails()) {
+                // Redireciona de volta com mensagens de erro
+                return back()->withInput()->withErrors($validator);
+            }
+        });
         return $form;
     }
 }
