@@ -34,8 +34,13 @@ class CartsController extends Controller
         }
         
         return response()->json(['message' => 'Item not found in cart'], 404);
-    
     }
+
+    public function consultarCart(Request $request){
+        $cart = $this->getCart($request);
+        return response()->json($cart->items);
+    }
+
     private function getCart(Request $request)
     {
         if ($request->user()) {
