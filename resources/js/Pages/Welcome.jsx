@@ -6,6 +6,7 @@ import Footer from "@/Components/Home/Footer/Footer";
 import Hero from "@/Components/Home/Hero/Hero";
 import CarroucelPartnerships from "@/Components/Home/CarroucelPartnerships/CarroucelPartnerships";
 import Parceiros from "@/Components/Home/Parceiros/Parceiros";
+import AreaProducts from "@/Components/Home/AreaProducts/AreaProducts";
 
 export default function Home() {
     return (
@@ -13,6 +14,7 @@ export default function Home() {
             <Hero />
             <About />
             {/* <ProductCards /> */}
+            <AreaProducts />
             <Products />
             <Cases />
             <Parceiros />
