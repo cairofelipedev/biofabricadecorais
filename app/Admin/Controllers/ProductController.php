@@ -7,6 +7,7 @@ use OpenAdmin\Admin\Form;
 use OpenAdmin\Admin\Grid;
 use OpenAdmin\Admin\Show;
 use App\Models\Product;
+use Illuminate\Support\Facades\Validator;
 
 class ProductController extends AdminController
 {
@@ -83,7 +84,23 @@ class ProductController extends AdminController
             ->default("")
             ->rules('required')
             ->attribute('id', 'type-product');
-        $form->textarea("description")->rows(10)->rules('required|');
+        $form->textarea("description", 'Descrição do produto')->rows(10)->rules('required|');
+        $form->saving(function (Form $form) {
+            $floatValue = floatval($form->value);
+            $validator = Validator::make(
+                ['value' => $floatValue],
+                ['value' => 'numeric|min:0'],
+                [
+                    'numeric' => 'O valor deve ser um número.',
+                    'min' => 'O valor não pode ser menor que zero.',
+                ]
+            );
+
+            if ($validator->fails()) {
+                // Redireciona de volta com mensagens de erro
+                return back()->withInput()->withErrors($validator);
+            }
+        });
 
         return $form;
     }

@@ -9,8 +9,11 @@ use App\Models\Carts;
 use App\Models\Product;
 use App\Models\Payment;
 use App\Services\PagSeguroService;
+use Illuminate\Mail\Mailables\Content;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Session;
+use Termwind\Components\Raw;
+
 class BookingController extends Controller
 {
     /**
@@ -117,6 +120,55 @@ class BookingController extends Controller
             $total += $product->value * 100;
             array_push($array_products, $objeto);
         }
+        $base = $this->getBasePayload($request, $array_products);
+
+        $status = 'PE';
+        
+        if ($forma_pagamento == '1'){
+            $data = [
+                "qr_codes" => [
+                    (object) [
+                        "amount" => [
+                            "value" => $total
+                        ],
+                        "expiration_date" => "2024-10-10T20:15:59-03:00"
+                    ]
+                ],
+            ];
+            $merged = array_merge_recursive($base, $data);
+        }else if ($forma_pagamento == '2'){
+            $data = $this->getBodyBoleto($request, $total);
+            $merged = array_merge_recursive($base, $data);
+        }else if ($forma_pagamento == '3'){
+            $validator = Validator::make($request->all(), [
+                "number" => ['required', 'string', 'max:16'],
+                "exp_month" => ['required', 'string', 'max:2'],
+                "exp_year" => ['required', 'string', 'max:4'],
+                "security_code" => ['required', 'string', 'max:3'],
+            ]);
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation errors',
+                    'errors' => $validator->errors(),
+                ], 422);
+            }
+            $data = $this->getBodyCreditCard($request, $total);
+            $status = 'PA';
+            $merged = array_merge_recursive($base, $data);
+        }
+        $data = $merged;
+        $pagseguro = new PagSeguroService();
+        try{
+            $response = $pagseguro->criarPedido($data);
+            $payment = $this->criarPaymentInstance($response, $request, $status, $cart_id, $total);
+            return response()->json($payment);
+        } catch(\Exception $e){
+            return response()->json(json_decode($e->getMessage()), 200);
+        }
+    }
+
+    private function getBasePayload(Request $request, array $array_products): array{
         $base = [
             "reference_id" => "ex-00001",
             "customer" => [
@@ -132,13 +184,7 @@ class BookingController extends Controller
                 //     ]
                 // ]
             ],
-            "items" => $array_products
-                // (object) [
-                //     "name" => '$product->name',
-                //     "quantity" => $request->qnt ?? 1,
-                //     "unit_amount" => $product->value * 100
-                // ]
-            ,
+            "items" => $array_products,
             "shipping" => (object) [
                 "address" => [
                     "street" => $request->address['street'],
@@ -155,111 +201,87 @@ class BookingController extends Controller
                 "https://meusite.com/notificacoes"
             ]
         ];
-        $status = 'PE';
-        
-        if ($forma_pagamento == '1'){
-            $data = [
-                "qr_codes" => [
-                    (object) [
-                        "amount" => [
-                            "value" => $total
-                        ],
-                        "expiration_date" => "2024-10-10T20:15:59-03:00"
-                    ]
-                ],
-            ];
-            $merged = array_merge_recursive($base, $data);
-        }else if ($forma_pagamento == '2'){
-            $data = [
-                "charges" => [
-                    (object) [
-                        "reference_id" => "referencia da cobranca",
-                        "description" => "descricao da cobranca",
-                        "amount" => (object) [
-                            "value" => $total,
-                            "currency" => "BRL"
-                        ],
-                        "payment_method" => (object) [
-                            "type" => "BOLETO",
-                            "boleto" => (object) [
-                                "due_date" => "2024-10-10",
-                                "instruction_lines" => (object) [
-                                    "line_1" => "Pagamento processado para DESC Fatura",
-                                    "line_2" => "Via PagSeguro"
-                                ],
-                                "holder" => (object) [
-                                    "name" => $request->name,
-                                    "tax_id" => $request->cpf_cnpj,
-                                    "email" => $request->email,
-                                    "address" => (object) [
-                                        "street" => $request->address['street'],
-                                        "number" => $request->address['number'],
-                                        "complement" => $request->address['complement'] ?? null,
-                                        "locality" => $request->address['bairro'],
-                                        "city" => $request->address['city'],
-                                        "region_code" => $request->address['state'],
-                                        "country" => "BR",
-                                        "postal_code" => $request->address['cep']
-                                    ]
+        return $base;
+    }
+    
+    private function getBodyBoleto(Request $request, int $total): array{
+        $data = [
+            "charges" => [
+                (object) [
+                    "reference_id" => "referencia da cobranca",
+                    "description" => "descricao da cobranca",
+                    "amount" => (object) [
+                        "value" => $total,
+                        "currency" => "BRL"
+                    ],
+                    "payment_method" => (object) [
+                        "type" => "BOLETO",
+                        "boleto" => (object) [
+                            "due_date" => "2024-10-10",
+                            "instruction_lines" => (object) [
+                                "line_1" => "Pagamento processado para DESC Fatura",
+                                "line_2" => "Via PagSeguro"
+                            ],
+                            "holder" => (object) [
+                                "name" => $request->name,
+                                "tax_id" => $request->cpf_cnpj,
+                                "email" => $request->email,
+                                "address" => (object) [
+                                    "street" => $request->address['street'],
+                                    "number" => $request->address['number'],
+                                    "complement" => $request->address['complement'] ?? null,
+                                    "locality" => $request->address['bairro'],
+                                    "city" => $request->address['city'],
+                                    "region_code" => $request->address['state'],
+                                    "country" => "BR",
+                                    "postal_code" => $request->address['cep']
                                 ]
                             ]
                         ]
                     ]
                 ]
-            ];
-            $merged = array_merge_recursive($base, $data);
-        }else if ($forma_pagamento == '3'){
-            $validator = Validator::make($request->all(), [
-                "number" => ['required', 'string', 'max:16'],
-                "exp_month" => ['required', 'string', 'max:2'],
-                "exp_year" => ['required', 'string', 'max:4'],
-                "security_code" => ['required', 'string', 'max:3'],
-            ]);
-            if ($validator->fails()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Validation errors',
-                    'errors' => $validator->errors(),
-                ], 422);
-            }
-            $data = [
-                "charges" => [
-                    (object) [
-                        "reference_id" => "referencia da cobranca",
-                        "description" => "descricao da cobranca",
-                        "amount" => (object) [
-                            "value" => $total,
-                            "currency" => "BRL"
-                        ],
-                        "payment_method" => (object) [
-                            "type" => "CREDIT_CARD",
-                            "installments" => 1,
-                            "capture" => true,
-                            "card" => (object) [
-                                "number" => $request->number,
-                                "exp_month" => $request->exp_month,
-                                "exp_year" => $request->exp_year,
-                                "security_code" => $request->security_code,
-                                "holder" => (object) [
-                                    "name" => $request->name,
-                                    "tax_id" => $request->cpf_cnpj
-                                ],
-                                "store" => false
-                            ]
+            ]
+        ];
+        return $data;
+    }
+
+    private function getBodyCreditCard(Request $request, int $total): array {
+        $data = [
+            "charges" => [
+                (object) [
+                    "reference_id" => "referencia da cobranca",
+                    "description" => "descricao da cobranca",
+                    "amount" => (object) [
+                        "value" => $total,
+                        "currency" => "BRL"
+                    ],
+                    "payment_method" => (object) [
+                        "type" => "CREDIT_CARD",
+                        "installments" => 1,
+                        "capture" => true,
+                        "card" => (object) [
+                            "number" => $request->number,
+                            "exp_month" => $request->exp_month,
+                            "exp_year" => $request->exp_year,
+                            "security_code" => $request->security_code,
+                            "holder" => (object) [
+                                "name" => $request->name,
+                                "tax_id" => $request->cpf_cnpj
+                            ],
+                            "store" => false
                         ]
                     ]
                 ]
-            ];
-            $status = 'PA';
-            $merged = array_merge_recursive($base, $data);
-        }
-        $data = $merged;
-        $pagseguro = new PagSeguroService();
+            ]
+        ];
+        return $data;
+    }
+
+    private function criarPaymentInstance(object $response, Request $request, string $status, Carts $cart_id, int $total): Payment{
         $payment = new Payment();
-        $response = $pagseguro->criarPedido($data);
         $payment->order_id = $response->id;
         $payment->type_payment = $request->type;
-        $payment->value = $product->value;
+        $payment->value = $total;
         $payment->status = $status;
         $payment->cart_id = $cart_id->id;
         $payment->qrcode = $response->qr_codes[0]->links[0]->href ?? null;
@@ -286,6 +308,6 @@ class BookingController extends Controller
         $payment->save();
         $cart_id->isActive = false;
         $cart_id->save();
-        return response(["response"=>$payment]);
+        return $payment;
     }
 }

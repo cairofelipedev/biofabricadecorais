@@ -23,6 +23,6 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::resource('/users', UserController::class)->middleware('auth.basic');
 Route::resource('/bookings', BookingController::class);
 Route::post('/bookings/pagar/', [BookingController::class, 'pagar']);
-Route::get('/cart', [CartsController::class, 'getCart']);
+// Route::get('/cart', [CartsController::class, 'getCart']);
 Route::post('/cart/add', [CartsController::class, 'addItem']);
 Route::post('/cart/remove', [CartsController::class, 'removeItem']);
