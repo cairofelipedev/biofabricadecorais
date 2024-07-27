@@ -1,61 +1,23 @@
 /* Cases Area */
 .casesArea {
     display: flex;
-    gap: 40px;
-    margin-bottom: 40px;
-}
-
-/* Text Area */
-.textArea {
-    width: 50%;
-
-    .title {
-        font-size: 24px;
-        font-weight: 600;
-    }
-
-    .date {
-        display: block;
-        font-size: 14px;
-        color: #35BBED;
-    }
-
-    .quote {
-        margin: 10px 0px;
-    }
-
-    // Buttons Area
-    .buttonsArea {
-        display: flex;
-        gap: 10px;
-        margin-top: 20px;
-
-        .prevButton,
-        .nextButton {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 54px;
-            height: 54px;
-            border-radius: 50%;
-            background-color: #EAF1F3;
-        }
-
-        .prevButton svg {
-            transform: rotate(180deg);
-        }
-    }
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 120px;
 }
 
 /* Image Area */
 .imageArea {
     position: relative;
-    width: 50%;
+    max-width: 800px;
+    aspect-ratio: 16/9;
+    width: 95%;
     height: fit-content;
 
     img {
         width: 100%;
-        height: 280px;
+        height: 100%;
         object-fit: cover;
         border-radius: 20px;
     }
@@ -63,23 +25,30 @@
     // Button Play
     .buttonPlay {
         position: absolute;
-        left: calc(50% - 40px);
-        top: calc(50% - 40px);
+        left: calc(50% - 55px);
+        top: calc(50% - 55px);
         display: flex;
         justify-content: center;
         align-items: center;
-        width: 80px;
-        height: 80px;
+        width: 110px;
+        height: 110px;
         border-radius: 50%;
         background-color: #fff;
+
+        svg {
+            height: 24px;
+            width: 24px;
+        }
     }
 
     // Elipse Blue
     .elipseBlue {
         position: absolute;
-        left: -50px;
-        bottom: -50px;
+        left: -80px;
+        bottom: -80px;
         z-index: -1;
+        width: 170px;
+        height: 170px;
     }
 
     // Lines
@@ -88,5 +57,30 @@
         right: 20px;
         bottom: -30px;
         z-index: -1;
+    }
+}
+
+
+.areaButton {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    color: #0049C4;
+    font-size: 18px;
+    gap: 20px;
+    margin-top: 20px;
+
+    .iconArea {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #0049C4;
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        
+        svg path {
+            fill: #fff;
+        }
     }
 }
