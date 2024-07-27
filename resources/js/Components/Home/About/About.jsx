@@ -1,9 +1,28 @@
+import { useRef } from 'react';
 import style from './About.module.scss'
+import { motion, useScroll, useTransform } from 'framer-motion';
+
 export default function About() {
+    // Container 1
+    const container2 = useRef()
+    const { scrollYProgress } = useScroll ({
+        target: container2,
+        offset: ['start end', 'end start']
+    })
+
+    // COntainer 2
+    const container1 = useRef()
+    const { scrollYProgress2 } = useScroll ({
+        target: container1,
+        offset: ['start end', 'end start']
+    })
+
+    const topFloatingSm = useTransform(scrollYProgress, [0, 1], [50, -100])
+    const topFloatingLg = useTransform(scrollYProgress, [0, 1], [300, -100])
 
     return (
         <>
-            <section className={style.container}>
+            <section className={style.container} ref={container1}>
                         
                 {/* Text Area */}
                 <div className={style.textArea}>
@@ -24,9 +43,13 @@ export default function About() {
                 </div>
 
                 {/* Floating Image */}
-                <div className={`${style.floatingImage} ${style.first}`}>
+                <motion.div 
+                    className={`${style.floatingImage} ${style.first}`}
+                    scrollYProgress={scrollYProgress}
+                    style={{top: topFloatingSm}}
+                >
                     <img src="./floatingImageAbout1.png" alt="foto01.png" />
-                </div>
+                </motion.div>
 
                 {/* Counter */}
                 <div className={`${style.counter} ${style.first}`}>
@@ -36,7 +59,7 @@ export default function About() {
             </section>
 
 
-            <section className={style.container}>
+            <section className={style.container} ref={container2}>
                         
                 {/* Text Area */}
                 <div className={style.textArea}>
@@ -57,9 +80,13 @@ export default function About() {
                 </div>
 
                 {/* Floating Image */}
-                <div className={`${style.floatingImage} ${style.second}`}>
+                <motion.div 
+                    className={`${style.floatingImage} ${style.second}`}
+                    scrollYProgress={scrollYProgress}
+                    style={{top: topFloatingLg}}
+                >
                     <img src="./floatingImageAbout2.png" alt="foto01.png" />
-                </div>
+                </motion.div>
 
                 {/* Counter */}
                 <div className={`${style.counter} ${style.second}`}>
