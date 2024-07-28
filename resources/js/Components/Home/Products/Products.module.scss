@@ -2,7 +2,7 @@
     max-width: 1360px;
     margin: 0 auto;
     margin-top: 140px;
-    margin-bottom: 80px;
+    margin-bottom: 40px;
 }
 
 .contentArea {
@@ -14,9 +14,12 @@
     .sectionTitle {
         text-align: center;
         font-size: 32px;
+        font-weight: 400;
+        margin-top: 20px;
     }
 
     .subTitle {
+        margin-top: 20px;
         text-align: center;
 
         span {
@@ -37,10 +40,12 @@
     width: 95%;
     border-radius: 20px;
     padding: 30px;
-    margin-top: 40px;
+    margin-top: 20px;
     margin-bottom: 30px;
-    background-color: #F3F5F8;
-    border: 1px solid #E8E8E8;
+
+    svg path{
+        stroke: #35BBED;
+    }
 
     // FLoating Images
     .floatingImage {
@@ -71,11 +76,10 @@
         flex-direction: column;
         align-items: center;
         color: #233145;
-        
 
         h3 {
             margin-top: 10px;
-            font-size: 24px;
+            font-size: 48px;
             font-weight: 800;
 
             b {

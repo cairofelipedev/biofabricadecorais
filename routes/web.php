@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
@@ -42,6 +43,9 @@ Route::get('/adote-um-coral', function () {
 Route::get('/loja', function () {
     return Inertia::render('Shop');
 });
+
+Route::get('/loja/produto/{id}', [ProductController::class, 'getProduct']);
+
 
 Route::get('/pagamento', function () {
     return Inertia::render('Payment/Payment');

@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CartsController;
+use App\Http\Controllers\ProductController;
 
 /*
 |--------------------------------------------------------------------------
@@ -23,6 +24,13 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::resource('/users', UserController::class)->middleware('auth.basic');
 Route::resource('/bookings', BookingController::class);
 Route::post('/bookings/pagar/', [BookingController::class, 'pagar']);
-// Route::get('/cart', [CartsController::class, 'getCart']);
 Route::post('/cart/add', [CartsController::class, 'addItem']);
+Route::get('/cart', [CartsController::class, 'consultarCart']);
 Route::post('/cart/remove', [CartsController::class, 'removeItem']);
+
+Route::controller(ProductController::class)->prefix('produtos')->group(function () {
+    Route::get('/loja', 'getProdutosLoja');
+    Route::get('/adocao', 'getProdutosAdocao');
+    Route::get('/reserva', 'getProdutosReserva');
+    Route::get('/loja/{id}', [ProductController::class, 'getProdutoById']);
+});
