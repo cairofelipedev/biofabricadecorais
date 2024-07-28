@@ -1,61 +1,61 @@
 import style from './Hero.module.scss'
 import { Link } from '@inertiajs/react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import Lenis from 'lenis';
-import { useRef } from 'react';
-
+import Lenis from 'lenis'
+import { useRef, useEffect } from 'react'
 
 export default function Hero() {
-
     const lenis = new Lenis()
 
-    lenis.on('scroll', (e) => {
-    console.log(e)
-    })
+    useEffect(() => {
+        lenis.on('scroll', (e) => {
+            console.log(e)
+        })
 
-    function raf(time) {
-    lenis.raf(time)
-    requestAnimationFrame(raf)
-    }
+        function raf(time) {
+            lenis.raf(time)
+            requestAnimationFrame(raf)
+        }
 
-    requestAnimationFrame(raf)
+        requestAnimationFrame(raf)
 
-    const container = useRef();
+        return () => {
+            lenis.destroy()
+        }
+    }, [lenis])
+
+    const container = useRef()
     const { scrollYProgress } = useScroll({
         target: container,
         offset: ['start start', 'end end'],
-    });
+    })
 
-    const width = useTransform(scrollYProgress, [0, 1], ["100vw", "85vw"])
-    const height = useTransform(scrollYProgress, [0, 1], ["100vh", "85vh"])
-    const borderRadius = useTransform(scrollYProgress, [0, 1], ["0px", "40px"])
-    
+    const width = useTransform(scrollYProgress, [0, 0.5], ["100vw", "85vw"])
+    const height = useTransform(scrollYProgress, [0, 0.5], ["100vh", "85vh"])
+    const borderRadius = useTransform(scrollYProgress, [0, 0.5], ["0px", "40px"])
 
     return (
         <section className={style.offContainer} ref={container}>
             <div className={style.container}>
-
-                {/* Internal Conteiner */}
+                {/* Internal Container */}
                 <motion.article 
                     className={style.internalContainer}
                     scrollYProgress={scrollYProgress}
-                    style={{width, height, borderRadius}}
+                    style={{ width, height, borderRadius }}
                 >
-
                     {/* Background Video */}
                     <motion.video className={style.videoBackground} 
                         src="./video/backgroundFooter.mp4"
-                        autoPlay='true'
-                        loop='true'
-                        muted='true'
+                        autoPlay
+                        loop
+                        muted
                         scrollYProgress={scrollYProgress}
-                        style={{borderRadius}}
-                    >  
-                    </motion.video>
+                        style={{ borderRadius }}
+                    />  
 
-                    {/* Navbat */}
+                    {/* Navbar */}
                     <nav className={style.navBar}>
-                        {/* logo */}
+                        {/* Logo */}
                         <img className={style.logo} src="./logoWhite.png" alt="logo" />
 
                         {/* Links */}
@@ -70,15 +70,15 @@ export default function Hero() {
                         <div className={style.buttonsArea}>
                             <button className={style.shopButton}>
                                 <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <g clip-path="url(#clip0_164_273)">
-                                    <path d="M8.75 12.5L15 5L21.25 12.5" stroke="#35BBED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M26.25 12.5L23.75 22.5C23.6331 23.2165 23.3189 23.8591 22.8621 24.3159C22.4053 24.7726 21.8349 25.0147 21.25 25H8.75C8.16513 25.0147 7.59465 24.7726 7.13786 24.3159C6.68106 23.8591 6.36688 23.2165 6.25 22.5L3.75 12.5H26.25Z" stroke="#35BBED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M15 21.25C16.3807 21.25 17.5 20.1307 17.5 18.75C17.5 17.3693 16.3807 16.25 15 16.25C13.6193 16.25 12.5 17.3693 12.5 18.75C12.5 20.1307 13.6193 21.25 15 21.25Z" stroke="#35BBED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <g clipPath="url(#clip0_164_273)">
+                                        <path d="M8.75 12.5L15 5L21.25 12.5" stroke="#35BBED" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                        <path d="M26.25 12.5L23.75 22.5C23.6331 23.2165 23.3189 23.8591 22.8621 24.3159C22.4053 24.7726 21.8349 25.0147 21.25 25H8.75C8.16513 25.0147 7.59465 24.7726 7.13786 24.3159C6.68106 23.8591 6.36688 23.2165 6.25 22.5L3.75 12.5H26.25Z" stroke="#35BBED" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                        <path d="M15 21.25C16.3807 21.25 17.5 20.1307 17.5 18.75C17.5 17.3693 16.3807 16.25 15 16.25C13.6193 16.25 12.5 17.3693 12.5 18.75C12.5 20.1307 13.6193 21.25 15 21.25Z" stroke="#35BBED" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                                     </g>
                                     <defs>
-                                    <clipPath id="clip0_164_273">
-                                    <rect width="30" height="30" fill="white"/>
-                                    </clipPath>
+                                        <clipPath id="clip0_164_273">
+                                            <rect width="30" height="30" fill="white"/>
+                                        </clipPath>
                                     </defs>
                                 </svg>
                             </button>
