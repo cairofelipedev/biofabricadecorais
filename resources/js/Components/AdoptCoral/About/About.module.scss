@@ -2,7 +2,6 @@
     position: relative;
     max-width: 1300px;
     margin: 0 auto;
-    margin-bottom: 40px;
 }
 
 /* Text Area */
@@ -19,21 +18,34 @@
 
     .title {
         font-size: 32px;
+        color: #fff;
     }
 
     .description {
         font-size: 15px;
-        color: #324668;
+        color: #B9C5F3;
     }
 
     .plusButton {
+        position: relative;
         display: flex;
         justify-content: center;
         align-items: center;
         width: 54px;
         height: 54px;
         border-radius: 50%;
-        background-color: #2B4CC5;
+        background-color: transparent;
+        border: 1px solid #fff;
+    }
+
+    .plusButton::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: -100px;
+        height: 100px;
+        width: 1px;
+        background-color: #fff;
     }
 }
 
@@ -64,11 +76,21 @@
         border-radius: 20px;
     }
 }
+.floatingImage.three {
+    top: 300px;
+    right: -80px;
+
+    img {
+        width: 350px;
+        height: 250px;
+        border-radius: 20px;
+        object-fit: cover;
+    }
+}
 
 // Counter
 .counter {
-    position: absolute;
-    font-size: 120px;
+    font-size: 96px;
     font-weight: 900;
     color: #EDF1FF;
 }

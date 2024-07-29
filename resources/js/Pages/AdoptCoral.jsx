@@ -1,6 +1,7 @@
 
 import About from "@/Components/AdoptCoral/About/About";
 import Hero from "@/Components/AdoptCoral/Hero/Hero";
+import TextParallax from "@/Components/Home/TextParallax/TextParallax";
 
 export default function AdoptCoral() {
     return (
@@ -8,6 +9,8 @@ export default function AdoptCoral() {
             <Hero />
 
             <About />
+
+            
         </main>
         
     );

@@ -9,9 +9,10 @@ export default function HeroLoja() {
 
                 {/* Background Video */}
                 <video className={style.videoBackground} 
-                    src="./video/background.mp4"
+                    src="./video/video3.mp4"
                     autoPlay='true'
                     loop='true'
+                    muted='true'
                 >  
                 </video>
 
