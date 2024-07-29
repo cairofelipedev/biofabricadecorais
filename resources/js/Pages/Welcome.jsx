@@ -8,6 +8,7 @@ import CarroucelPartnerships from "@/Components/Home/CarroucelPartnerships/Carro
 import Parceiros from "@/Components/Home/Parceiros/Parceiros";
 import { Head } from "@inertiajs/react";
 import AreaProducts from "@/Components/Home/AreaProducts/AreaProducts";
+import TextParallax from "@/Components/Home/TextParallax/TextParallax";
 
 export default function Home() {
     return (
@@ -19,6 +20,7 @@ export default function Home() {
             <AreaProducts />
             <Products />
             <Cases />
+            <TextParallax />
             {/* <Parceiros /> */}
             {/* <CarroucelPartnerships /> */}
             <Footer />
