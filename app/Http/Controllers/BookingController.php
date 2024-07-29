@@ -234,6 +234,7 @@ class BookingController extends Controller
                                     "city" => $request->address['city'],
                                     "region_code" => $request->address['state'],
                                     "country" => "BR",
+                                    "region" => $request->address['city'],
                                     "postal_code" => $request->address['cep']
                                 ]
                             ]
