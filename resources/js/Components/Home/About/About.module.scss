@@ -47,7 +47,9 @@
     right: -80px;
 
     img {
-        height: 360px;
+        width: 350px;
+        // height: 360px;
+        border-radius: 20px;
     }
 }
 
@@ -57,6 +59,9 @@
 
     img {
         height: 440px;
+        width: 380px;
+        object-fit: cover;
+        border-radius: 20px;
     }
 }
 

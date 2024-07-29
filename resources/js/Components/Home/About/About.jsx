@@ -48,7 +48,7 @@ export default function About() {
                     scrollYProgress={scrollYProgress}
                     style={{top: topFloatingSm}}
                 >
-                    <img src="./floatingImageAbout1.png" alt="foto01.png" />
+                    <img src="./gifs/giphy3.gif" alt="foto01.png" />
                 </motion.div>
 
                 {/* Counter */}
@@ -85,7 +85,7 @@ export default function About() {
                     scrollYProgress={scrollYProgress}
                     style={{top: topFloatingLg}}
                 >
-                    <img src="./floatingImageAbout2.png" alt="foto01.png" />
+                    <img src="./gifs/giphy4.gif" alt="foto01.png" />
                 </motion.div>
 
                 {/* Counter */}
