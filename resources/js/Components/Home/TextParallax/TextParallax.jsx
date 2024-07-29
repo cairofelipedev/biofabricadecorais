@@ -9,7 +9,7 @@ export default function TextParallax() {
                 gif1={'./gifs/giphy.gif'}
                 gif2={'./gifs/giphy3.gif'}
             />
-            <SlideText 
+            <SlideTextMiddle
                 text1={''}
                 text2={'* Por um bem maior e um oceano'}
                 gif1={'./gifs/giphy5.gif'}
@@ -29,6 +29,17 @@ export default function TextParallax() {
 export function SlideText({text1, text2, gif1, gif2}) {
     return (
         <div className={style.slideText}>
+            <p className={style.text1}>{text1}</p>
+            <img className={style.gif1} src={gif1} alt="Gif 1" />
+            <p className={style.text2}>{text2}</p>
+            <img className={style.gif2} src={gif2} alt="Gif 2" />
+        </div>
+    )
+}
+
+export function SlideTextMiddle({text1, text2, gif1, gif2}) {
+    return (
+        <div className={`${style.slideText} ${style.middleText}`}>
             <p className={style.text1}>{text1}</p>
             <img className={style.gif1} src={gif1} alt="Gif 1" />
             <p className={style.text2}>{text2}</p>
