@@ -33,9 +33,11 @@
 .numbersArea {
     position: relative;
     display: flex;
-    justify-content: space-around;
+    // justify-content: space-around;
+    justify-content: center;
     align-items: center;
-    gap: 60px;
+
+    gap: 140px;
     max-width: 920px;
     width: 95%;
     border-radius: 20px;
@@ -79,7 +81,7 @@
 
         h3 {
             margin-top: 10px;
-            font-size: 48px;
+            font-size: 42px;
             font-weight: 800;
 
             b {
