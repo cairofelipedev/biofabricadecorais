@@ -32,4 +32,5 @@ Route::controller(ProductController::class)->prefix('produtos')->group(function 
     Route::get('/loja', 'getProdutosLoja');
     Route::get('/adocao', 'getProdutosAdocao');
     Route::get('/reserva', 'getProdutosReserva');
+    Route::get('/loja/{id}', [ProductController::class, 'getProdutoById']);
 });

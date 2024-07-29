@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Product;
+use Inertia\Inertia;
 
 class ProductController extends Controller
 {
@@ -11,7 +12,7 @@ class ProductController extends Controller
 
     public function __construct()
     {
-        $this->model = new Product();        
+        $this->model = new Product();
     }
 
     public function getProdutosLoja()
@@ -27,5 +28,17 @@ class ProductController extends Controller
     public function getProdutosReserva()
     {
         return $this->model->getProdutoByType(1);
+    }
+
+    public function getProdutoById($id)
+    {
+        return $this->model->find($id);
+    }
+
+    public function getProduct($id)
+    {
+        return Inertia::render('Loja/Product/Show', [
+            'id' => $id,
+        ]);
     }
 }

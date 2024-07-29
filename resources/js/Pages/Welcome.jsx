@@ -6,11 +6,13 @@ import Footer from "@/Components/Home/Footer/Footer";
 import Hero from "@/Components/Home/Hero/Hero";
 import CarroucelPartnerships from "@/Components/Home/CarroucelPartnerships/CarroucelPartnerships";
 import Parceiros from "@/Components/Home/Parceiros/Parceiros";
+import { Head } from "@inertiajs/react";
 import AreaProducts from "@/Components/Home/AreaProducts/AreaProducts";
 
 export default function Home() {
     return (
         <>
+            <Head title="Página Inicial" />
             <Hero />
             <About />
             {/* <ProductCards /> */}
