@@ -4,6 +4,7 @@ import axios from 'axios';
 import Swal from 'sweetalert2';
 import Modal from 'react-modal';
 import Hero from '@/Components/Loja/Hero/HeroShop';
+import CarroucelProducts from "@/Components/Loja/Product/CarroucelProducts";
 
 export default function HeroProduct() {
     const { props } = usePage();
@@ -57,17 +58,15 @@ export default function HeroProduct() {
         try {
             const response = await axios.get('/api/cart');
             if (response.data.length === 0) {
-                // Nenhum carrinho existente, adicionar item ao carrinho
                 const addItemResponse = await axios.post('/api/cart/add', {
                     product_id: id,
                     quantity: 1,
                 });
                 Swal.fire('Sucesso', addItemResponse.data.message, 'success');
-                fetchCartItems(); // Recarregar itens do carrinho para obter o ID
+                fetchCartItems();
             } else {
-                // Carrinho já existe, apenas abrir o modal
                 Swal.fire('Info', 'Produto já está no carrinho', 'info');
-                fetchCartItems(); // Recarregar itens do carrinho para obter o ID
+                fetchCartItems();
             }
             setModalIsOpen(true);
         } catch (error) {
@@ -81,10 +80,9 @@ export default function HeroProduct() {
             const response = await axios.get('/api/cart');
             setCartItems(response.data);
             if (response.data.length > 0) {
-                // Atualizar o cart_id em paymentData
                 setPaymentData(prevData => ({
                     ...prevData,
-                    cart_id: response.data[0].id // Assumindo que o cart_id está no primeiro item
+                    cart_id: response.data[0].id
                 }));
             }
         } catch (error) {
@@ -102,7 +100,6 @@ export default function HeroProduct() {
     };
 
     const handlePaymentClick = () => {
-        // O cart_id já foi definido em fetchCartItems
         setShowPaymentForm(true);
     };
 
@@ -155,21 +152,45 @@ export default function HeroProduct() {
                 ) : (
                     product && (
                         <div className="bg-white shadow-md rounded p-6">
-                            <h1 className="text-2xl font-bold mb-4">{product.name}</h1>
-                            <p className="text-lg font-semibold mb-4">{product.value}</p>
-                            <button onClick={addToCart} className="bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-700 mr-2">
-                                Adicionar ao Carrinho
-                            </button>
-                            <button onClick={openModal} className="bg-green-500 text-white py-2 px-4 rounded hover:bg-green-700">
-                                Ver Carrinho
-                            </button>
+                            <div className="flex flex-col md:flex-row">
+                                <img 
+                                    src="https://biofabricadecorais.com/wp-content/webp-express/webp-images/uploads/2022/09/cientista_home_2-1022x1024.png.webp" 
+                                    alt={product.name} 
+                                    className="w-full md:w-1/3 mr-4 mb-4 md:mb-0" 
+                                />
+                                <div className="flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <h1 className="text-3xl font-bold mb-4">{product.name}</h1>
+                                        <p className="text-xl font-bold mb-4">{product.value}</p>
+                                        <p className="mb-4">{product.description}</p>
+                                    </div>
+                                    <div className="flex mt-4">
+                                        <button 
+                                            onClick={addToCart} 
+                                            className="bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-700 mr-2"
+                                        >
+                                            Adicionar ao Carrinho
+                                        </button>
+                                        <button 
+                                            onClick={openModal} 
+                                            className="bg-green-500 text-white py-2 px-4 rounded hover:bg-green-700"
+                                        >
+                                            Ver Carrinho
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="mt-10">
+                                <CarroucelProducts />
+                            </div>
                         </div>
                     )
                 )}
+    
                 <Modal
                     isOpen={modalIsOpen}
                     onRequestClose={closeModal}
-                    className="fixed right-0 top-0 w-1/3 h-full bg-white shadow-lg p-4 overflow-y-auto"
+                    className="fixed right-0 top-0 w-full md:w-1/3 h-full bg-white shadow-lg p-4 overflow-y-auto"
                     overlayClassName="fixed inset-0 bg-black bg-opacity-50"
                 >
                     <h2 className="text-2xl font-bold mb-4">Carrinho</h2>
@@ -184,17 +205,23 @@ export default function HeroProduct() {
                             ))}
                         </ul>
                     )}
-                    <button onClick={closeModal} className="mt-4 bg-red-500 text-white py-2 px-4 rounded hover:bg-red-700">
+                    <button 
+                        onClick={closeModal} 
+                        className="mt-4 bg-red-500 text-white py-2 px-4 rounded hover:bg-red-700"
+                    >
                         Fechar Carrinho
                     </button>
-                    <button onClick={handlePaymentClick} className="mt-4 bg-indigo-600 text-white py-2 px-4 rounded hover:bg-indigo-700">
+                    <button 
+                        onClick={handlePaymentClick} 
+                        className="mt-4 bg-indigo-600 text-white py-2 px-4 rounded hover:bg-indigo-700"
+                    >
                         Ir para Pagamento
                     </button>
-
+    
                     {showPaymentForm && (
                         <form onSubmit={handlePaymentSubmit} className="space-y-4 mt-4">
                             <input type="hidden" name="cart_id" value={paymentData.cart_id} />
-
+    
                             <div>
                                 <label className="block text-sm font-medium text-gray-700">Forma de Pagamento</label>
                                 <select
@@ -210,7 +237,7 @@ export default function HeroProduct() {
                                 </select>
                                 {errors.type && <div className="text-red-600">{errors.type}</div>}
                             </div>
-
+    
                             {/* Campos de Dados Pessoais */}
                             <div>
                                 <label className="block text-sm font-medium text-gray-700">Nome</label>
@@ -223,7 +250,7 @@ export default function HeroProduct() {
                                 />
                                 {errors.name && <div className="text-red-600">{errors.name}</div>}
                             </div>
-
+    
                             <div>
                                 <label className="block text-sm font-medium text-gray-700">Email</label>
                                 <input
@@ -235,7 +262,7 @@ export default function HeroProduct() {
                                 />
                                 {errors.email && <div className="text-red-600">{errors.email}</div>}
                             </div>
-
+    
                             <div>
                                 <label className="block text-sm font-medium text-gray-700">CPF/CNPJ</label>
                                 <input
@@ -247,92 +274,23 @@ export default function HeroProduct() {
                                 />
                                 {errors.cpf_cnpj && <div className="text-red-600">{errors.cpf_cnpj}</div>}
                             </div>
-
+    
                             {/* Campos de Endereço */}
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700">Rua</label>
-                                <input
-                                    type="text"
-                                    name="address.street"
-                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                                    value={paymentData.address.street}
-                                    onChange={handlePaymentChange}
-                                />
-                                {errors.address?.street && <div className="text-red-600">{errors.address.street}</div>}
-                            </div>
-
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700">Bairro</label>
-                                <input
-                                    type="text"
-                                    name="address.bairro"
-                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                                    value={paymentData.address.bairro}
-                                    onChange={handlePaymentChange}
-                                />
-                                {errors.address?.bairro && <div className="text-red-600">{errors.address.bairro}</div>}
-                            </div>
-
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700">Complemento</label>
-                                <input
-                                    type="text"
-                                    name="address.complement"
-                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                                    value={paymentData.address.complement}
-                                    onChange={handlePaymentChange}
-                                />
-                                {errors.address?.complement && <div className="text-red-600">{errors.address.complement}</div>}
-                            </div>
-
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700">Número</label>
-                                <input
-                                    type="text"
-                                    name="address.number"
-                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                                    value={paymentData.address.number}
-                                    onChange={handlePaymentChange}
-                                />
-                                {errors.address?.number && <div className="text-red-600">{errors.address.number}</div>}
-                            </div>
-
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700">Cidade</label>
-                                <input
-                                    type="text"
-                                    name="address.city"
-                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                                    value={paymentData.address.city}
-                                    onChange={handlePaymentChange}
-                                />
-                                {errors.address?.city && <div className="text-red-600">{errors.address.city}</div>}
-                            </div>
-
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700">Estado</label>
-                                <input
-                                    type="text"
-                                    name="address.state"
-                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                                    value={paymentData.address.state}
-                                    onChange={handlePaymentChange}
-                                />
-                                {errors.address?.state && <div className="text-red-600">{errors.address.state}</div>}
-                            </div>
-
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700">CEP</label>
-                                <input
-                                    type="text"
-                                    name="address.cep"
-                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                                    value={paymentData.address.cep}
-                                    onChange={handlePaymentChange}
-                                />
-                                {errors.address?.cep && <div className="text-red-600">{errors.address.cep}</div>}
-                            </div>
-
+                            <h3 className="text-lg font-medium text-gray-900">Endereço</h3>
+                            {['street', 'bairro', 'complement', 'number', 'city', 'state', 'cep'].map((field) => (
+                                <div key={field}>
+                                    <label className="block text-sm font-medium text-gray-700">{field.charAt(0).toUpperCase() + field.slice(1)}</label>
+                                    <input
+                                        type="text"
+                                        name={`address.${field}`}
+                                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                                        value={paymentData.address[field]}
+                                        onChange={handlePaymentChange}
+                                    />
+                                    {errors[`address.${field}`] && <div className="text-red-600">{errors[`address.${field}`]}</div>}
+                                </div>
+                            ))}
+    
                             {/* Campos de Cartão de Crédito */}
                             {paymentData.type === '3' && (
                                 <>
@@ -347,7 +305,6 @@ export default function HeroProduct() {
                                         />
                                         {errors.number && <div className="text-red-600">{errors.number}</div>}
                                     </div>
-
                                     <div>
                                         <label className="block text-sm font-medium text-gray-700">Mês de Expiração</label>
                                         <input
@@ -359,7 +316,6 @@ export default function HeroProduct() {
                                         />
                                         {errors.exp_month && <div className="text-red-600">{errors.exp_month}</div>}
                                     </div>
-
                                     <div>
                                         <label className="block text-sm font-medium text-gray-700">Ano de Expiração</label>
                                         <input
@@ -371,7 +327,6 @@ export default function HeroProduct() {
                                         />
                                         {errors.exp_year && <div className="text-red-600">{errors.exp_year}</div>}
                                     </div>
-
                                     <div>
                                         <label className="block text-sm font-medium text-gray-700">Código de Segurança</label>
                                         <input
@@ -385,21 +340,20 @@ export default function HeroProduct() {
                                     </div>
                                 </>
                             )}
-
-                            <button
-                                type="submit"
-                                className="bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-700"
-                                disabled={isSubmitting}
-                            >
-                                {isSubmitting ? 'Enviando...' : 'Pagar'}
+    
+                            {errorMessage && <div className="text-red-600">{errorMessage}</div>}
+                            {successMessage && <div className="text-green-600">{successMessage}</div>}
+    
+                            <button type="submit" className="w-full bg-green-500 text-white py-2 px-4 rounded hover:bg-green-700">
+                                {isSubmitting ? 'Processando...' : 'Realizar Pagamento'}
                             </button>
-                            {successMessage && <div className="text-green-600 mt-4">{successMessage}</div>}
-                            {errorMessage && <div className="text-red-600 mt-4">{errorMessage}</div>}
                         </form>
                     )}
                 </Modal>
             </section>
+   
+    );
+    
         </>
-
     );
 }
