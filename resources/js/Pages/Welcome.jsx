@@ -22,7 +22,7 @@ export default function Home() {
             <Cases />
             <TextParallax />
             {/* <Parceiros /> */}
-            {/* <CarroucelPartnerships /> */}
+            <CarroucelPartnerships />
             <Footer />
         </>
     );
