@@ -1,0 +1,238 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    background-color: #152560;
+}
+
+// Top Footer
+.topFooter {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    margin-bottom: 50px;
+    margin-top: 60px;
+    max-width: 700px;
+    width: 95%;
+    color: #FFFFFF;
+
+    h1 {
+        font-size: 36px;
+        margin-bottom: 20px;
+    }
+
+    // Cosial List
+    .socialList {
+        display: flex;
+        margin-top: 30px;
+        gap: 12px;
+
+        li a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 56px;
+            height: 56px;
+            background-color: #F4F4F4;
+            border: 1px solid #E4E4E4;
+            border-radius: 50%;
+
+            svg {
+                height: 20px;
+
+                path {
+                    fill: #152560;
+                }
+            }
+        }
+    }
+
+    // FLoating Images
+    .floatingImage {
+        position: absolute;
+    }
+
+    .floatingImage.first {
+        left: -80px;
+    }
+    .floatingImage.second {
+        bottom: -80px;
+        right: 0px;
+        z-index: -1;
+    }
+    .floatingImage.third {
+        top: -40px;
+        right: -80px;
+    }
+}
+
+// Footer
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding-bottom: 5vh;
+}
+
+.internalContainer {
+    position: relative;
+    background-color: #0000005c;
+    width: 95vw;
+    border-radius: 40px;
+    padding: 20px;
+
+    .videoBackground {
+        position: absolute;
+        opacity: 0.7;
+        left: 0px;
+        top: 0px;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+        border-radius: 40px;
+    }
+}
+
+// Hero Text
+.heroTextArea {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 100px;
+    gap: 10px;
+    color: #fff;
+    z-index: 9;
+
+    h1 {
+        font-size: 48px;
+    }
+
+    form {
+        display: flex;
+        border: 1px solid #fff;
+        border-radius: 80px;
+        padding: 8px ;
+
+        input {
+            padding-left: 20px;
+            color: #fff;
+            background-color: transparent; 
+            border: none;
+            width: 400px;
+        }
+        input::placeholder {
+            color: #fff;
+        }
+
+        button {
+            font-size: 14px;
+            font-weight: 600;
+            background-color: #35BBED;
+            padding: 14px 22px;
+            border-radius: 40px;
+            color: #000;
+        }
+    }
+
+}
+
+// Navbar
+.navBar {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 1360px;
+    margin: 0 auto;
+    margin-top: 40px;
+    margin-bottom: 120px;
+    color: #fff;
+    z-index: 9;
+
+    h2 {
+        font-size: 24px;
+        font-weight: 500;
+    }
+    nav {
+        display: flex;
+        gap: 40px;
+        color: #D9D9D9;
+    }
+
+    .callToActionPrincipal {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background-color: #35BBED;
+        padding: 14px 20px;
+        border-radius: 40px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #000;
+    }
+}
+
+// Dot Decorator
+.dotDecorator {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    bottom: 40px;
+    left: calc(50% - 24px);
+    width: 48px;
+    height: 48px;
+    background-color: transparent;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    z-index: 9;
+
+    svg {
+        transform: rotate(-90deg);
+        path {
+            fill: #fff;
+        }
+    }
+}
+
+// Scroll Animation
+.scrollAnimationArea {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    position: absolute;
+    top: -50px;
+    left: calc(50% - 60px);
+    width: 80px;
+    height: 80px;
+    background-color: #152560;
+    border-radius: 50%;
+    z-index: 99;
+
+    .mouseBody {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 48px;
+        height: 48px;
+        border: 1px solid #ffffff;
+        border-radius: 80px;
+        margin-bottom: 16px;
+
+        svg {
+            transform: rotate(90deg);
+
+            path {
+                fill: #fff;
+            }
+        }
+    }
+}

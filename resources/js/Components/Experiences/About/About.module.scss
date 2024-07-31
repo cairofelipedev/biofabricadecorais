@@ -1,0 +1,156 @@
+.container {
+    position: relative;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* Text Area */
+.textArea {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 40px 20px;
+    gap: 20px;
+    max-width: 560px;
+    text-align: center;
+    margin: 0 auto;
+
+    .title {
+        font-size: 32px;
+        color: #fff;
+    }
+
+    .description {
+        font-size: 15px;
+        color: #B9C5F3;
+    }
+
+    .plusButton {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background-color: transparent;
+        border: 1px solid #fff;
+    }
+
+    .plusButton::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: -100px;
+        height: 100px;
+        width: 1px;
+        background-color: #fff;
+    }
+}
+
+// Floating Image
+.floatingImage {
+    position: absolute;
+}
+
+.floatingImage.first {
+    top: 50px;
+    right: -80px;
+
+    img {
+        width: 350px;
+        // height: 360px;
+        border-radius: 20px;
+    }
+}
+
+.floatingImage.second {
+    top: 50px;
+    left: -80px;
+
+    img {
+        height: 440px;
+        width: 380px;
+        object-fit: cover;
+        border-radius: 20px;
+    }
+}
+.floatingImage.three {
+    top: 300px;
+    right: -80px;
+
+    img {
+        width: 350px;
+        height: 250px;
+        border-radius: 20px;
+        object-fit: cover;
+    }
+}
+
+// Counter
+.counter {
+    font-size: 96px;
+    font-weight: 900;
+    color: #EDF1FF;
+}
+
+.counter.first {
+    top: calc(50% - 80px);
+    left: 160px;
+}
+.counter.second {
+    top: calc(50% - 80px);
+    right: 160px;
+}
+
+// call To Action
+.callToAction {
+    display: flex;
+    align-items: center;
+    padding: 20px 40px;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 18px;
+    border-radius: 80px;
+    color: #2B4CC5;
+    background-color: #fff;
+
+}
+
+@media only screen and (max-width: 1400px) {
+    .container {
+        padding: 0px 20px;
+    }
+}
+
+@media only screen and (max-width: 1000px) {
+    .container {
+        padding: 40px 20px 0px 20px;
+    }
+
+    .titleSection {
+        font-size: 32px;
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    .subtext {
+        text-align: center;
+    }
+}
+
+@media only screen and (max-width: 1000px) {
+    .container {
+        max-width: 600px;
+    }
+    /* Gradient Bottom Bar */
+    .gradientBottomBar {
+        position: absolute;
+        top: -27px;
+        height: 10px;
+        width: 100vw;
+        background: rgb(182,208,72);
+        background: linear-gradient(73deg, rgba(182,208,72,1) 0%, rgba(1,203,209,1) 25%, rgba(183,143,204,1) 50%, rgba(254,82,105,1) 75%, rgba(96,35,128,1) 100%);
+    }
+}

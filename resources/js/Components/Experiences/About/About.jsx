@@ -1,0 +1,196 @@
+import { useRef } from 'react';
+import style from './About.module.scss'
+import { motion, useScroll, useTransform } from 'framer-motion';
+
+export default function About() {
+    // Container 1
+    const container2 = useRef()
+    const { scrollYProgress } = useScroll ({
+        target: container2,
+        offset: ['start end', 'end start']
+    })
+
+    // COntainer 2
+    const container1 = useRef()
+    const { scrollYProgress2 } = useScroll ({
+        target: container1,
+        offset: ['start end', 'end start']
+    })
+
+    const topFloatingSm = useTransform(scrollYProgress, [0, 1], [50, -100])
+    const topFloatingLg = useTransform(scrollYProgress, [0, 1], [300, -100])
+
+    return (
+        <>
+            <section className={style.container} ref={container1}>
+                        
+                {/* Text Area */}
+                <div className={style.textArea}>
+                    {/* Counter */}
+                    <div className={`${style.counter} ${style.first}`}>
+                        01
+                    </div>
+                    {/* Title */}
+                    <h1 className={style.title}>Despertar Coralíneo</h1>
+                    {/* Description */}
+                    <p className={style.description}>
+                        Uma experiência exclusiva de cultivo de corais
+                    </p>
+                    {/* Plus Button */}
+                    <a href="" class={style.plusButton}>
+                        <svg width="15" height="18" viewBox="0 0 15 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8.57185 2.8125C8.57185 2.19023 8.09305 1.6875 7.50042 1.6875C6.90778 1.6875 6.42899 2.19023 6.42899 2.8125V7.875H1.60756C1.01493 7.875 0.536133 8.37773 0.536133 9C0.536133 9.62227 1.01493 10.125 1.60756 10.125H6.42899V15.1875C6.42899 15.8098 6.90778 16.3125 7.50042 16.3125C8.09305 16.3125 8.57185 15.8098 8.57185 15.1875V10.125H13.3933C13.9859 10.125 14.4647 9.62227 14.4647 9C14.4647 8.37773 13.9859 7.875 13.3933 7.875H8.57185V2.8125Z" fill="white"/>
+                        </svg>
+                    </a>
+                    {/* Image Product*/}
+                    <img src="./TurismoRegerativo.png" alt="" />
+                    {/* Call To Ation */}
+                    <a href="" className={style.callToAction}>
+                        Agende Agora
+                        <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="#2B4CC5"/>
+                        </svg>
+                    </a>
+                </div>
+
+                {/* Floating Image */}
+                <motion.div 
+                    className={`${style.floatingImage} ${style.first}`}
+                    scrollYProgress={scrollYProgress}
+                    style={{top: topFloatingSm}}
+                >
+                    <img src="./gifs/giphy3.gif" alt="foto01.png" />
+                </motion.div>
+            
+            </section>
+
+
+            <section className={style.container} ref={container2}>
+                        
+                {/* Text Area */}
+                <div className={style.textArea}>
+                    {/* Counter */}
+                    <div className={`${style.counter} ${style.second}`}>
+                        02
+                    </div>
+                    {/* Title */}
+                    <h1 className={style.title}>Propósito Recifal</h1>
+                    {/* Description */}
+                    <p className={style.description}>
+                        Uma experiência única com jangada, flutuação, coral e ciência
+                    </p>
+                    {/* Plus Button */}
+                    <a href="" class={style.plusButton}>
+                        <svg width="15" height="18" viewBox="0 0 15 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8.57185 2.8125C8.57185 2.19023 8.09305 1.6875 7.50042 1.6875C6.90778 1.6875 6.42899 2.19023 6.42899 2.8125V7.875H1.60756C1.01493 7.875 0.536133 8.37773 0.536133 9C0.536133 9.62227 1.01493 10.125 1.60756 10.125H6.42899V15.1875C6.42899 15.8098 6.90778 16.3125 7.50042 16.3125C8.09305 16.3125 8.57185 15.8098 8.57185 15.1875V10.125H13.3933C13.9859 10.125 14.4647 9.62227 14.4647 9C14.4647 8.37773 13.9859 7.875 13.3933 7.875H8.57185V2.8125Z" fill="white"/>
+                        </svg>
+                    </a>
+                    {/* Image Product*/}
+                    <img src="./TurismoRegerativo2.png" alt="" />
+                    {/* Call To Ation */}
+                    <a href="" className={style.callToAction}>
+                        Agende Agora
+                        <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="#2B4CC5"/>
+                        </svg>
+                    </a>
+                </div>
+
+                {/* Floating Image */}
+                <motion.div 
+                    className={`${style.floatingImage} ${style.second}`}
+                    scrollYProgress={scrollYProgress}
+                    style={{top: topFloatingLg}}
+                >
+                    <img src="./gifs/giphy4.gif" alt="foto01.png" />
+                </motion.div>
+            
+            </section>
+
+            <section className={style.container} ref={container1}>
+                        
+                {/* Text Area */}
+                <div className={style.textArea}>
+                    {/* Counter */}
+                    <div className={`${style.counter} ${style.first}`}>
+                        03
+                    </div>
+                    {/* Title */}
+                    <h1 className={style.title}>Liberdade Azul</h1>
+                    {/* Description */}
+                    <p className={style.description}>
+                        Um registro memorável da sua experiência de regenerar corais
+                    </p>
+                    {/* Plus Button */}
+                    <a href="" class={style.plusButton}>
+                        <svg width="15" height="18" viewBox="0 0 15 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8.57185 2.8125C8.57185 2.19023 8.09305 1.6875 7.50042 1.6875C6.90778 1.6875 6.42899 2.19023 6.42899 2.8125V7.875H1.60756C1.01493 7.875 0.536133 8.37773 0.536133 9C0.536133 9.62227 1.01493 10.125 1.60756 10.125H6.42899V15.1875C6.42899 15.8098 6.90778 16.3125 7.50042 16.3125C8.09305 16.3125 8.57185 15.8098 8.57185 15.1875V10.125H13.3933C13.9859 10.125 14.4647 9.62227 14.4647 9C14.4647 8.37773 13.9859 7.875 13.3933 7.875H8.57185V2.8125Z" fill="white"/>
+                        </svg>
+                    </a>
+                    {/* Image Product*/}
+                    <img src="./TurismoRegerativo3.png" alt="" />
+                    {/* Call To Ation */}
+                    <a href="" className={style.callToAction}>
+                        Agende Agora
+                        <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="#2B4CC5"/>
+                        </svg>
+                    </a>
+                </div>
+
+                {/* Floating Image */}
+                <motion.div 
+                    className={`${style.floatingImage} ${style.three}`}
+                    scrollYProgress={scrollYProgress}
+                    style={{top: topFloatingLg}}
+                >
+                    <img src="./gifs/giphy2.gif" alt="foto01.png" />
+                </motion.div>
+            
+            </section>
+
+            <section className={style.container} ref={container2}>
+                        
+                {/* Text Area */}
+                <div className={style.textArea}>
+                    {/* Counter */}
+                    <div className={`${style.counter} ${style.second}`}>
+                        04
+                    </div>
+                    {/* Title */}
+                    <h1 className={style.title}>Imersão oceânica</h1>
+                    {/* Description */}
+                    <p className={style.description}>
+                        Um mergulho no mundo dos corais
+                    </p>
+                    {/* Plus Button */}
+                    <a href="" class={style.plusButton}>
+                        <svg width="15" height="18" viewBox="0 0 15 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8.57185 2.8125C8.57185 2.19023 8.09305 1.6875 7.50042 1.6875C6.90778 1.6875 6.42899 2.19023 6.42899 2.8125V7.875H1.60756C1.01493 7.875 0.536133 8.37773 0.536133 9C0.536133 9.62227 1.01493 10.125 1.60756 10.125H6.42899V15.1875C6.42899 15.8098 6.90778 16.3125 7.50042 16.3125C8.09305 16.3125 8.57185 15.8098 8.57185 15.1875V10.125H13.3933C13.9859 10.125 14.4647 9.62227 14.4647 9C14.4647 8.37773 13.9859 7.875 13.3933 7.875H8.57185V2.8125Z" fill="white"/>
+                        </svg>
+                    </a>
+                    {/* Image Product*/}
+                    <img src="./TurismoRegerativo4.png" alt="" />
+                    {/* Call To Ation */}
+                    <a href="" className={style.callToAction}>
+                        Agende Agora
+                        <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="#2B4CC5"/>
+                        </svg>
+                    </a>
+                </div>
+
+                {/* Floating Image */}
+                <motion.div 
+                    className={`${style.floatingImage} ${style.second}`}
+                    scrollYProgress={scrollYProgress}
+                    style={{top: topFloatingLg}}
+                >
+                    <img src="./gifs/giphy4.gif" alt="foto01.png" />
+                </motion.div>
+            
+            </section>
+        
+        </>
+    );
+}
