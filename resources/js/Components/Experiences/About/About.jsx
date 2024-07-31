@@ -4,9 +4,9 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 
 export default function About() {
     // Container 1
-    const container2 = useRef()
+    const container = useRef()
     const { scrollYProgress } = useScroll ({
-        target: container2,
+        target: container.current,
         offset: ['start end', 'end start']
     })
 
@@ -18,11 +18,14 @@ export default function About() {
     })
 
     const topFloatingSm = useTransform(scrollYProgress, [0, 1], [50, -100])
-    const topFloatingLg = useTransform(scrollYProgress, [0, 1], [300, -100])
+    const topFloatingLg = useTransform(scrollYProgress, [0, 1], [300, -200])
 
     return (
         <>
-            <section className={style.container} ref={container1}>
+            {/* BackGorund Gradient TOp */}
+            <div className={style.backgroundGradientTop}></div>
+
+            <section className={style.container} ref={container}>
                         
                 {/* Text Area */}
                 <div className={style.textArea}>
@@ -57,7 +60,7 @@ export default function About() {
                 <motion.div 
                     className={`${style.floatingImage} ${style.first}`}
                     scrollYProgress={scrollYProgress}
-                    style={{top: topFloatingSm}}
+                    style={{top: topFloatingLg}}
                 >
                     <img src="./gifs/giphy3.gif" alt="foto01.png" />
                 </motion.div>
@@ -65,7 +68,7 @@ export default function About() {
             </section>
 
 
-            <section className={style.container} ref={container2}>
+            <section className={style.container} ref={container}>
                         
                 {/* Text Area */}
                 <div className={style.textArea}>
@@ -100,14 +103,14 @@ export default function About() {
                 <motion.div 
                     className={`${style.floatingImage} ${style.second}`}
                     scrollYProgress={scrollYProgress}
-                    style={{top: topFloatingLg}}
+                    style={{top: topFloatingSm}}
                 >
                     <img src="./gifs/giphy4.gif" alt="foto01.png" />
                 </motion.div>
             
             </section>
 
-            <section className={style.container} ref={container1}>
+            <section className={style.container} ref={container}>
                         
                 {/* Text Area */}
                 <div className={style.textArea}>
@@ -149,7 +152,7 @@ export default function About() {
             
             </section>
 
-            <section className={style.container} ref={container2}>
+            <section className={style.container} ref={container}>
                         
                 {/* Text Area */}
                 <div className={style.textArea}>

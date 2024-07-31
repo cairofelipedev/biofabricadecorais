@@ -1,7 +1,29 @@
 import style from './Hero.module.scss'
 import { Link } from '@inertiajs/react'
+import Lenis from 'lenis'
+import { useEffect } from 'react'
 
 export default function HeroExperiences() {
+
+    const lenis = new Lenis()
+
+    useEffect(() => {
+        lenis.on('scroll', (e) => {
+            console.log(e)
+        })
+
+        function raf(time) {
+            lenis.raf(time)
+            requestAnimationFrame(raf)
+        }
+
+        requestAnimationFrame(raf)
+
+        return () => {
+            lenis.destroy()
+        }
+    }, [lenis])
+
     return (
         <section className={style.container}>
             {/* Internal Conteiner */}

@@ -1,0 +1,120 @@
+.contianer {
+   padding-bottom: 140px;
+    background: linear-gradient(0deg, rgba(21,37,95,1) 0%, rgba(43,76,197,1) 100%);
+}
+
+
+// Cards Area
+.cardsArea {
+    max-width: 1300px;
+    display: flex;
+    margin: 0 auto;
+    gap: 20px;
+
+    .card {
+        display: flex;
+        border-radius: 20px;
+        gap: 20px;
+        padding: 20px;
+        border: 1px solid #fff;
+        
+        // Number
+        .number {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            font-size: 40px;
+            font-weight: 600;
+            border: 1px solid #8999d2;
+            color: #fff;
+        }
+
+        // Information Area
+        .informationArea {
+            color: #fff;
+
+            h1 {
+                font-size: 24px;
+                font-weight: 500;
+            }
+
+            p {
+                margin-top: 10px;
+                font-size: 14px;
+            }
+        }
+    }
+}
+
+// Links Area
+.linksArea {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+    margin-top: 40px;
+
+    .link {
+        display: flex;
+        gap: 40px;
+        line-height: 100%;
+        font-weight: 700;
+        color: #fff;
+
+        svg path {
+           fill: #fff; 
+        }
+    }
+}
+
+.link.first {
+    font-size: 5vw;
+    svg {
+        height: 4vw;
+        width: 4vw;
+    }
+}
+.link.second {
+    font-size: 4vw;
+    opacity: .8;
+    svg {
+        height: 3vw;
+        width: 3vw;
+    }
+}
+.link.three {
+    font-size: 3vw;
+    opacity: .6;
+    svg {
+        height: 2vw;
+        width: 2vw;
+    }
+}
+.link.four {
+    font-size: 2vw;
+    opacity: .4;
+    svg {
+        height: 1vw;
+        width: 1vw;
+    }
+}
+.link.five {
+    font-size: 1vw;
+    opacity: .2;
+    svg {
+        height: 1vw;
+        width: 1vw;
+    }
+}
+.link.six {
+    font-size: .7vw;
+    opacity: .1;
+    svg {
+        height: .5vw;
+        width: .5vw;
+    }
+}

@@ -1,0 +1,40 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 1vh;
+    overflow: hidden;
+    margin: 120px 0px 180px 0px;
+}
+
+.slideText {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    gap: 20px;
+
+    p {
+        font-weight: 600;
+        font-size: 4vw;
+    }
+
+    .text1 {
+        color: #ffffff;
+    }
+
+    .text2 {
+        color: #1C283B;
+    }
+
+    img {
+        height: 6vw;
+        border-radius: 10px;
+        width: 400px;
+        object-fit: cover;
+    }
+}
+
+.slideText.middleText {
+    .text2 {
+        color: #35BBED;
+    }
+}
