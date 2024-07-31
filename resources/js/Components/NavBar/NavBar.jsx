@@ -29,14 +29,14 @@ export default function NavBar({ scrollEffect = false }) {
 
     return (
         <>
-            <nav className={`${style.navBar} w-full transition-colors duration-300 ${isMenuOpen ? 'bg-primary' : scrollEffect ? (isScrolled ? 'bg-primary' : 'bg-transparent') : 'bg-primary'} z-20`}>
-                <div className="max-w-7xl mx-auto flex justify-between items-center lg:py-5 px-4 lg:px-0">
-                    <img src="./logo.png" alt="Logo" className={`lg:hidden lg:absolute lg:left-[50%] ${scrollEffect ? (isScrolled ? 'bg-transparent' : 'bg-primary') : 'bg-primary'} p-5 rounded-full w-20`} />
+            <nav className={`w-full fixed transition-colors duration-300 ${isMenuOpen ? 'bg-bfcblue' : scrollEffect ? (isScrolled ? 'bg-bfcblue' : 'bg-transparent') : 'bg-bfcblue'} z-20`}>
+                <div className="max-w-7xl mx-auto flex justify-between items-center px-4 lg:px-0">
+                    <img src="/logoWhite.png" alt="Logo" className={`lg:hidden lg:absolute lg:left-[50%] p-5 rounded-full`} />
                     {/* Mobile Menu Button */}
 
                     {/* Logo */}
-                    <a href="/" className={`hidden lg:block lg:left-[50%] ${scrollEffect ? (isScrolled ? 'bg-transparent' : 'bg-primary') : 'bg-primary'} p-5 rounded-full w-20`}>
-                        <img src="./logo.png" alt="Logo" />
+                    <a href="/" className={`hidden lg:block lg:left-[50%] p-5 rounded-full`}>
+                        <img src="/logoWhite.png"  alt="Logo" />
                     </a>
 
                     {/* Desktop Menu */}
@@ -83,7 +83,7 @@ export default function NavBar({ scrollEffect = false }) {
                         </div>
                     </div>
                 </div>
-                <div className={`lg:hidden lg:flex text-black space-x-10 font-versus-medium ${isMenuOpen ? 'block' : 'hidden'} bg-primary`}>
+                <div className={`lg:hidden lg:flex text-black space-x-10 font-versus-medium ${isMenuOpen ? 'block' : 'hidden'} bg-bfcblue`}>
                     <div className="justify-center flex py-5">
                         <div>
                             <Link href="/" className={`${style.navLink}`}>

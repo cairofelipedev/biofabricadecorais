@@ -18,7 +18,8 @@ export default {
             colors: {
                 primary: '#fff',
                 second: '#0011fd',
-                third: '#008bfd'
+                third: '#008bfd',
+                bfcblue: '#1e3a8a'
             }
         },
     },

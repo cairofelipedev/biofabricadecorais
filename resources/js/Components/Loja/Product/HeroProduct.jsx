@@ -145,7 +145,6 @@ export default function HeroProduct() {
 
     return (
         <>
-            <Hero />
             <section className="container mx-auto p-4">
                 {loading ? (
                     <div className="text-center">carregando...</div>
@@ -153,10 +152,10 @@ export default function HeroProduct() {
                     product && (
                         <div className="bg-white shadow-md rounded p-6">
                             <div className="flex flex-col md:flex-row">
-                                <img 
-                                    src="https://biofabricadecorais.com/wp-content/webp-express/webp-images/uploads/2022/09/cientista_home_2-1022x1024.png.webp" 
-                                    alt={product.name} 
-                                    className="w-full md:w-1/3 mr-4 mb-4 md:mb-0" 
+                                <img
+                                    src="https://biofabricadecorais.com/wp-content/webp-express/webp-images/uploads/2022/09/cientista_home_2-1022x1024.png.webp"
+                                    alt={product.name}
+                                    className="w-full md:w-1/3 mr-4 mb-4 md:mb-0"
                                 />
                                 <div className="flex-1 flex flex-col justify-between">
                                     <div>
@@ -165,14 +164,14 @@ export default function HeroProduct() {
                                         <p className="mb-4">{product.description}</p>
                                     </div>
                                     <div className="flex mt-4">
-                                        <button 
-                                            onClick={addToCart} 
+                                        <button
+                                            onClick={addToCart}
                                             className="bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-700 mr-2"
                                         >
                                             Adicionar ao Carrinho
                                         </button>
-                                        <button 
-                                            onClick={openModal} 
+                                        <button
+                                            onClick={openModal}
                                             className="bg-green-500 text-white py-2 px-4 rounded hover:bg-green-700"
                                         >
                                             Ver Carrinho
@@ -186,7 +185,7 @@ export default function HeroProduct() {
                         </div>
                     )
                 )}
-    
+
                 <Modal
                     isOpen={modalIsOpen}
                     onRequestClose={closeModal}
@@ -205,23 +204,23 @@ export default function HeroProduct() {
                             ))}
                         </ul>
                     )}
-                    <button 
-                        onClick={closeModal} 
+                    <button
+                        onClick={closeModal}
                         className="mt-4 bg-red-500 text-white py-2 px-4 rounded hover:bg-red-700"
                     >
                         Fechar Carrinho
                     </button>
-                    <button 
-                        onClick={handlePaymentClick} 
+                    <button
+                        onClick={handlePaymentClick}
                         className="mt-4 bg-indigo-600 text-white py-2 px-4 rounded hover:bg-indigo-700"
                     >
                         Ir para Pagamento
                     </button>
-    
+
                     {showPaymentForm && (
                         <form onSubmit={handlePaymentSubmit} className="space-y-4 mt-4">
                             <input type="hidden" name="cart_id" value={paymentData.cart_id} />
-    
+
                             <div>
                                 <label className="block text-sm font-medium text-gray-700">Forma de Pagamento</label>
                                 <select
@@ -237,7 +236,7 @@ export default function HeroProduct() {
                                 </select>
                                 {errors.type && <div className="text-red-600">{errors.type}</div>}
                             </div>
-    
+
                             {/* Campos de Dados Pessoais */}
                             <div>
                                 <label className="block text-sm font-medium text-gray-700">Nome</label>
@@ -250,7 +249,7 @@ export default function HeroProduct() {
                                 />
                                 {errors.name && <div className="text-red-600">{errors.name}</div>}
                             </div>
-    
+
                             <div>
                                 <label className="block text-sm font-medium text-gray-700">Email</label>
                                 <input
@@ -262,7 +261,7 @@ export default function HeroProduct() {
                                 />
                                 {errors.email && <div className="text-red-600">{errors.email}</div>}
                             </div>
-    
+
                             <div>
                                 <label className="block text-sm font-medium text-gray-700">CPF/CNPJ</label>
                                 <input
@@ -274,7 +273,7 @@ export default function HeroProduct() {
                                 />
                                 {errors.cpf_cnpj && <div className="text-red-600">{errors.cpf_cnpj}</div>}
                             </div>
-    
+
                             {/* Campos de Endereço */}
                             <h3 className="text-lg font-medium text-gray-900">Endereço</h3>
                             {['street', 'bairro', 'complement', 'number', 'city', 'state', 'cep'].map((field) => (
@@ -290,7 +289,7 @@ export default function HeroProduct() {
                                     {errors[`address.${field}`] && <div className="text-red-600">{errors[`address.${field}`]}</div>}
                                 </div>
                             ))}
-    
+
                             {/* Campos de Cartão de Crédito */}
                             {paymentData.type === '3' && (
                                 <>
@@ -340,10 +339,10 @@ export default function HeroProduct() {
                                     </div>
                                 </>
                             )}
-    
+
                             {errorMessage && <div className="text-red-600">{errorMessage}</div>}
                             {successMessage && <div className="text-green-600">{successMessage}</div>}
-    
+
                             <button type="submit" className="w-full bg-green-500 text-white py-2 px-4 rounded hover:bg-green-700">
                                 {isSubmitting ? 'Processando...' : 'Realizar Pagamento'}
                             </button>
@@ -351,9 +350,6 @@ export default function HeroProduct() {
                     )}
                 </Modal>
             </section>
-   
-    );
-    
         </>
     );
 }
