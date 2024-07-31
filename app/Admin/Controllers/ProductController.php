@@ -85,6 +85,16 @@ class ProductController extends AdminController
             ->rules('required')
             ->attribute('id', 'type-product');
         $form->textarea("description", 'Descrição do produto')->rows(10)->rules('required|');
+        $form->image('img', 'Imagem principal')
+            ->uniqueName()
+            ->removable()
+            ->downloadable()
+            ->help('Tamanho máximo: 2MB');
+        $form->multipleImage('images', 'Imagens')
+            ->uniqueName()
+            ->removable()
+            ->downloadable()
+            ->help('Tamanho máximo: 2MB por imagem');
         $form->saving(function (Form $form) {
             $floatValue = floatval($form->value);
             $validator = Validator::make(
