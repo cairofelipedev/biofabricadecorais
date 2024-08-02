@@ -1,6 +1,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head } from '@inertiajs/react';
 import React, { useState } from 'react';
+import { Link } from '@inertiajs/react';
 
 
 export default function Dashboard({ auth }) {
@@ -23,37 +24,53 @@ export default function Dashboard({ auth }) {
 
             <div className="py-6">
                 <div className="max-w-7xl mx-auto sm:px-6 lg:px-8">
+                    <h1 className='font-versus-medium text-[40px] text-acaipurple mt-[40px]'>Dashboard</h1>
                     <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg p-10">
                         {/* <h1 className='font-versus-medium text-[40px] text-acaipurple'>Avisos</h1>
                         <div className="text-gray-500 text-lg">Nenhum cadastro no momento</div> */}
-                        <h1 className='font-versus-medium text-[40px] text-acaipurple mt-[40px]'>Produtos</h1>
                         <div className="pt-5">
-                            <div className="grid gap-[16px] xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2">
-                                <div className='bg-black'>
-                                    Produto 1
+                            <div className="grid justify-center gap-[16px] xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 h-32">
+                                <div className='bg-bfcblue text-white text-xl rounded w-64 flex justify-center items-center'>
+                                    <Link href="/">
+                                        Produtos
+                                    </Link>
                                 </div>
-                                <div>
-                                    Produto 1
+                                <div className='bg-bfcblue text-white text-xl rounded w-64 flex justify-center items-center'>
+                                    <Link href="/">
+                                        Reservas
+                                    </Link>
                                 </div>
-                                <div>
-                                    Produto 1
+                                <div className='bg-bfcblue text-white text-xl rounded w-64 flex justify-center items-center'>
+                                    <Link href="/">
+                                        Adoção
+                                    </Link>
                                 </div>
-                                <div>
-                                    Produto 1
+                                <div className='bg-bfcblue text-white text-xl rounded w-64 flex justify-center items-center'>
+                                    <Link href="/">
+                                        DASH4
+                                    </Link>
                                 </div>
-                                <div>
-                                    Produto 1
+                                <div className='bg-bfcblue text-white text-xl rounded w-64 flex justify-center items-center'>
+                                    <Link href="/">
+                                        DASH5
+                                    </Link>
                                 </div>
-                                <div>
-                                    Produto 1
+                                <div className='bg-bfcblue text-white text-xl rounded w-64 flex justify-center items-center'>
+                                    <Link href="/">
+                                        DASH6
+                                    </Link>
                                 </div>
-                                <div>
-                                    Produto 1
+                                <div className='bg-bfcblue text-white text-xl rounded w-64 flex justify-center items-center'>
+                                    <Link href="/">
+                                        DASH7
+                                    </Link>
                                 </div>
-                                <div>
-                                    Produto 1
+                                <div className='bg-bfcblue text-white text-xl rounded w-64 flex justify-center items-center'>
+                                    <Link href="/">
+                                        DASH8
+                                    </Link>
                                 </div>
-                                
+
                                 {/* <article onClick={openModal} className='cursor-pointer'>
                                     <div>
                                         <div className="grid grid-col-2">
@@ -100,7 +117,7 @@ export default function Dashboard({ auth }) {
                                         </div>
                                     </div>
                                 </article> */}
-                                
+
                                 {/* <article onClick={openModal} className='cursor-pointer'>
                                     <div>
                                         <div className="">
@@ -147,7 +164,7 @@ export default function Dashboard({ auth }) {
                                         </div>
                                     </div>
                                 </article> */}
-                                
+
                                 {/* <article onClick={openModal} className='cursor-pointer'>
                                     <div>
                                         <div className="">
