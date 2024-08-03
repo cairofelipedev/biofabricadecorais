@@ -103,6 +103,17 @@
         position: static;
     }
 
+    .floatingImage.first {
+        img {
+            height: 300px;
+        }
+    }
+    .floatingImage.second {
+        img {
+            height: 300px;
+        }
+    }
+
     .counter.first {
         font-size: 24px;
         top: 10px;
@@ -120,28 +131,18 @@
         padding: 40px 20px 0px 20px;
     }
 
-    .titleSection {
-        font-size: 32px;
-        margin-top: 20px;
-        text-align: center;
+    .counter.first {
+        top: 40px;
     }
-
-    .subtext {
-        text-align: center;
+    .counter.second {
+        top: 40px;
     }
 }
 
-@media only screen and (max-width: 1000px) {
-    .container {
-        max-width: 600px;
-    }
-    /* Gradient Bottom Bar */
-    .gradientBottomBar {
-        position: absolute;
-        top: -27px;
-        height: 10px;
-        width: 100vw;
-        background: rgb(182,208,72);
-        background: linear-gradient(73deg, rgba(182,208,72,1) 0%, rgba(1,203,209,1) 25%, rgba(183,143,204,1) 50%, rgba(254,82,105,1) 75%, rgba(96,35,128,1) 100%);
+@media only screen and (max-width: 600px) {
+    .textArea {
+        .title {
+            font-size: 24px;
+        }
     }
 }
