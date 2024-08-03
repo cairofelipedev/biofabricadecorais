@@ -22,8 +22,10 @@
     }
 
     .description {
+        font-weight: 500;
         font-size: 15px;
         color: #324668;
+        color: #787878;
     }
 
     .plusButton {
@@ -69,8 +71,9 @@
 .counter {
     position: absolute;
     font-size: 120px;
-    font-weight: 900;
-    color: #EDF1FF;
+    font-weight: 300;
+    font-style: italic;
+    color: #ECECEC;
 }
 
 .counter.first {
@@ -85,6 +88,30 @@
 @media only screen and (max-width: 1400px) {
     .container {
         padding: 0px 20px;
+    }
+}
+
+@media only screen and (max-width: 1200px) {
+
+    .container {
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: center;
+    }
+
+    .floatingImage {
+        position: static;
+    }
+
+    .counter.first {
+        font-size: 24px;
+        top: 10px;
+        left: calc(50% - 12px);
+    }
+    .counter.second {
+        font-size: 24px;
+        top: 10px;
+        left: calc(50% - 12px);
     }
 }
 

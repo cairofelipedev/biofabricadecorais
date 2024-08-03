@@ -16,6 +16,7 @@ html::-webkit-scrollbar {
 html {
     -ms-overflow-style: none;  /* IE and Edge */
     scrollbar-width: none;  /* Firefox */
+    font-family: "Manrope", sans-serif;
 }
 
 html.lenis, html.lenis body {
