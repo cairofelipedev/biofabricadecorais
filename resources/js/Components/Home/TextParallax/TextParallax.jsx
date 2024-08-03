@@ -33,6 +33,7 @@ export function SlideText({text1, text2, gif1, gif2}) {
             <img className={style.gif1} src={gif1} alt="Gif 1" />
             <p className={style.text2}>{text2}</p>
             <img className={style.gif2} src={gif2} alt="Gif 2" />
+            <p className={style.text1}>{text1}</p>
         </div>
     )
 }

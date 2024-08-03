@@ -14,17 +14,19 @@
     .sectionTitle {
         text-align: center;
         font-size: 32px;
-        font-weight: 400;
+        // font-weight: 500;
         margin-top: 20px;
+        // font-family: 'Montserrat Alternates';
     }
 
     .subTitle {
         margin-top: 20px;
         text-align: center;
+        color: #787878;
 
         span {
-            font-weight: 600;
-            color: #35BBED;
+            font-weight: 700;
+            color: #2b4cc5;
         }
     }
 }
@@ -33,20 +35,19 @@
 .numbersArea {
     position: relative;
     display: flex;
-    // justify-content: space-around;
     justify-content: center;
     align-items: center;
-
     gap: 140px;
     max-width: 920px;
     width: 95%;
     border-radius: 20px;
-    padding: 30px;
-    margin-top: 20px;
-    margin-bottom: 30px;
+    padding: 0px 30px;
+    margin-top: 40px;
+    margin-bottom: 0px;
 
     svg path{
-        stroke: #35BBED;
+        display: none;
+        stroke: #b0d7e5;
     }
 
     // FLoating Images
@@ -82,7 +83,7 @@
         h3 {
             margin-top: 10px;
             font-size: 42px;
-            font-weight: 800;
+            font-weight: 400;
 
             b {
                 color: #35BBED;
@@ -119,5 +120,50 @@
         border-radius: 40px;
         color: #233145;
         border: 1px solid #233145;
+    }
+}
+
+
+@media only screen and (max-width: 1000px) {
+    .contentArea {
+        max-width: 1000px;
+        width: 100%;
+        padding: 0px 20px;
+    }
+
+    .numbersArea {
+        justify-content: space-around;
+        gap: 0px;
+        text-align: center;
+        .numbers {
+            h3 {
+                font-size: 32px;
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 900px) {
+    .floatingImage {
+        display: none;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .contentArea {
+        .sectionTitle {
+            font-size: 24px;
+        }
+    }
+
+    .numbersArea {
+        flex-direction: column;
+        margin-top: 10px;
+
+        .numbers {
+            h3 {
+                font-size: 28px;
+            }
+        }
     }
 }
