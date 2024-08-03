@@ -6,16 +6,22 @@ use Illuminate\Http\Request;
 use App\Models\Booking;
 use App\Models\CartsItems;
 use App\Models\Carts;
-use App\Models\Product;
 use App\Models\Payment;
 use App\Services\PagSeguroService;
-use Illuminate\Mail\Mailables\Content;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Session;
-use Termwind\Components\Raw;
+use App\Services\CarrinhoService;
+
 
 class BookingController extends Controller
 {
+
+    protected $carrinhoService;
+
+    public function __construct()
+    {
+        $this->carrinhoService = new CarrinhoService();
+    }
     /**
      * Display a listing of the resource.
      */
@@ -102,7 +108,7 @@ class BookingController extends Controller
             ], 422);
         }
         $session_id = Session::getId();
-        $cart_id = Carts::where('session_id', $session_id)->firstOrFail();
+        $cart_id = $this->getCart($request);//Carts::where('session_id', $session_id)->firstOrFail();
         $products = CartsItems::join('carts', 'carts_items.cart_id', '=', 'carts.id')
             ->join('product', 'carts_items.product_id', '=', 'product.id')
             ->where('carts.session_id', $session_id)
@@ -310,5 +316,10 @@ class BookingController extends Controller
         $cart_id->isActive = false;
         $cart_id->save();
         return $payment;
+    }
+
+    private function getCart(Request $request)
+    {
+        return $this->carrinhoService->getCart($request);
     }
 }
