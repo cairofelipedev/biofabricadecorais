@@ -9,7 +9,7 @@ export default function ResultCards() {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        axios.get(`/api/produtos/loja`)
+        axios.get(`/api/produtos/`)
             .then(response => {
                 setProducts(response.data);
                 setLoading(false);
