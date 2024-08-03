@@ -22,8 +22,10 @@
     }
 
     .description {
+        font-weight: 500;
         font-size: 15px;
         color: #324668;
+        color: #787878;
     }
 
     .plusButton {
@@ -69,8 +71,9 @@
 .counter {
     position: absolute;
     font-size: 120px;
-    font-weight: 900;
-    color: #EDF1FF;
+    font-weight: 300;
+    font-style: italic;
+    color: #ECECEC;
 }
 
 .counter.first {
@@ -88,33 +91,58 @@
     }
 }
 
-@media only screen and (max-width: 1000px) {
+@media only screen and (max-width: 1200px) {
+
     .container {
-        padding: 40px 20px 0px 20px;
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: center;
     }
 
-    .titleSection {
-        font-size: 32px;
-        margin-top: 20px;
-        text-align: center;
+    .floatingImage {
+        position: static;
     }
 
-    .subtext {
-        text-align: center;
+    .floatingImage.first {
+        img {
+            height: 300px;
+        }
+    }
+    .floatingImage.second {
+        img {
+            height: 300px;
+        }
+    }
+
+    .counter.first {
+        font-size: 24px;
+        top: 10px;
+        left: calc(50% - 12px);
+    }
+    .counter.second {
+        font-size: 24px;
+        top: 10px;
+        left: calc(50% - 12px);
     }
 }
 
 @media only screen and (max-width: 1000px) {
     .container {
-        max-width: 600px;
+        padding: 40px 20px 0px 20px;
     }
-    /* Gradient Bottom Bar */
-    .gradientBottomBar {
-        position: absolute;
-        top: -27px;
-        height: 10px;
-        width: 100vw;
-        background: rgb(182,208,72);
-        background: linear-gradient(73deg, rgba(182,208,72,1) 0%, rgba(1,203,209,1) 25%, rgba(183,143,204,1) 50%, rgba(254,82,105,1) 75%, rgba(96,35,128,1) 100%);
+
+    .counter.first {
+        top: 40px;
+    }
+    .counter.second {
+        top: 40px;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .textArea {
+        .title {
+            font-size: 24px;
+        }
     }
 }
