@@ -45,6 +45,7 @@ export default function HeroProduct() {
                 const response = await axios.get(`/api/produtos/loja/${id}`);
                 setProduct(response.data);
                 setLoading(false);
+                console.log(response.data)
             } catch (error) {
                 console.error('Erro ao buscar produto:', error);
                 setLoading(false);
@@ -151,25 +152,28 @@ export default function HeroProduct() {
                 ) : (
                     product && (
                         <div className="bg-white shadow-md rounded p-6">
-                            <div className="flex flex-col md:flex-row">
-                                <img
-                                    src="https://biofabricadecorais.com/wp-content/webp-express/webp-images/uploads/2022/09/cientista_home_2-1022x1024.png.webp"
-                                    alt={product.name}
-                                    className="w-full md:w-1/3 mr-4 mb-4 md:mb-0"
-                                />
+                            <div className="grid grid-cols-2 gap-10">
+                                <div className="grid grid-cols-5 gap-3">
+                                    <div className="col-span-3">
+                                        <img className="rounded-xl h-full w-full object-cover" src={`/uploads/${product.img}`} />
+                                    </div>
+                                    <div className="col-span-2">
+                                        <CarroucelProducts images={product.images} />
+                                    </div>
+                                </div>
                                 <div className="flex-1 flex flex-col justify-between">
                                     <div>
                                         <h1 className="text-3xl font-bold mb-4">{product.name}</h1>
-                                        <p className="text-xl font-bold mb-4">{product.value}</p>
+                                        <p className="text-xl font-bold mb-4">R$ {product.value}</p>
                                         <p className="mb-4">{product.description}</p>
-                                    </div>
-                                    <div className="flex mt-4">
                                         <button
                                             onClick={addToCart}
-                                            className="bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-700 mr-2"
+                                            className="bg-bfcblue text-white py-2 px-4 rounded-full hover:bg-blue-700 mr-2"
                                         >
                                             Adicionar ao Carrinho
                                         </button>
+                                    </div>
+                                    <div className="flex mt-4">
                                         <button
                                             onClick={openModal}
                                             className="bg-green-500 text-white py-2 px-4 rounded hover:bg-green-700"
@@ -178,9 +182,6 @@ export default function HeroProduct() {
                                         </button>
                                     </div>
                                 </div>
-                            </div>
-                            <div className="mt-10">
-                                <CarroucelProducts />
                             </div>
                         </div>
                     )

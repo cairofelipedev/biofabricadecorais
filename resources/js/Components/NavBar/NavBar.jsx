@@ -29,7 +29,7 @@ export default function NavBar({ scrollEffect = false }) {
 
     return (
         <>
-            <nav className={`w-full fixed transition-colors duration-300 ${isMenuOpen ? 'bg-bfcblue' : scrollEffect ? (isScrolled ? 'bg-bfcblue' : 'bg-transparent') : 'bg-bfcblue'} z-20`}>
+            <nav className={`w-full transition-colors duration-300 ${isMenuOpen ? 'bg-bfcblue' : scrollEffect ? (isScrolled ? 'bg-bfcblue' : 'bg-transparent') : 'bg-bfcblue'} z-20`}>
                 <div className="max-w-7xl mx-auto flex justify-between items-center px-4 lg:px-0">
                     <img src="/logoWhite.png" alt="Logo" className={`lg:hidden lg:absolute lg:left-[50%] p-5 rounded-full`} />
                     {/* Mobile Menu Button */}
@@ -41,19 +41,19 @@ export default function NavBar({ scrollEffect = false }) {
 
                     {/* Desktop Menu */}
                     <div className={`lg:flex text-black space-x-10 font-versus-medium hidden`}>
-                        <Link href="/" className={style.navLink}>
+                        <Link href="/" className="text-white">
                             Parceiras
                         </Link>
-                        <Link href="/" className={style.navLink}>
+                        <Link href="/" className="text-white">
                             Experiências
                         </Link>
-                        <Link href="/" className={style.navLink}>
+                        <Link href="/" className="text-white">
                             Adoção
                         </Link>
-                        <Link href="/" className={style.navLink}>
+                        <Link href="/" className="text-white">
                             Loja
                         </Link>
-                        <Link href="/" className={style.navLink}>
+                        <Link href="/" className="text-white">
                             Impacto
                         </Link>
                     </div>
@@ -86,31 +86,31 @@ export default function NavBar({ scrollEffect = false }) {
                 <div className={`lg:hidden lg:flex text-black space-x-10 font-versus-medium ${isMenuOpen ? 'block' : 'hidden'} bg-bfcblue`}>
                     <div className="justify-center flex py-5">
                         <div>
-                            <Link href="/" className={`${style.navLink}`}>
+                            <Link href="/" className={`$"text-white"`}>
                                 <h1 className="text-3xl"> Home</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
-                            <Link href="/seja-um-franqueado" className={`${style.navLink}`}>
+                            <Link href="/seja-um-franqueado" className={`$"text-white"`}>
                                 <h1 className="text-3xl"> Parceiras</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
-                            <Link href="/produto/creme-de-ninho" className={`${style.navLink}`}>
+                            <Link href="/produto/creme-de-ninho" className={`$"text-white"`}>
                                 <h1 className="text-3xl">Experiências</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
-                            <Link href="/" className={`${style.navLink}`}>
+                            <Link href="/" className={`$"text-white"`}>
                                 <h1 className="text-3xl">Adoção</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
-                            <Link href="/" className={`${style.navLink}`}>
+                            <Link href="/" className={`$"text-white"`}>
                                 <h1 className="text-3xl">Loja</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
-                            <Link href="/" className={`${style.navLink}`}>
+                            <Link href="/" className={`$"text-white"`}>
                                 <h1 className="text-3xl">Impacto</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
-                            <Link href="adote-um-coral" className={`${style.navLink}`}>
+                            <Link href="adote-um-coral" className={`$"text-white"`}>
                                 <h1 className="text-3xl">Adote um coral</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>

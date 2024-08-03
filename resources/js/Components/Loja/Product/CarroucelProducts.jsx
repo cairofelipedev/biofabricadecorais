@@ -1,36 +1,36 @@
 import React from 'react';
 import Slider from 'react-slick';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
 
-const Swiper = () => {
+const CarroucelProducts = ({ images }) => {
   const settings = {
-    dots: true,
-    infinite: true,
     speed: 500,
-    slidesToShow: 4,
-    slidesToScroll: 1
+    infinite: true,
+    slidesToShow: 2,
+    slidesToScroll: 1,
+    vertical: true,
+    arrows: false, // Remove as setas
+    verticalSwiping: true, // Permite o deslizamento vertical
   };
 
-  const images = [
-    "https://biofabricadecorais.com/wp-content/webp-express/webp-images/uploads/2022/09/cientista_home_2-1022x1024.png.webp",
-    "https://biofabricadecorais.com/wp-content/webp-express/webp-images/uploads/2022/09/cientista_home_2-1022x1024.png.webp",
-    "https://biofabricadecorais.com/wp-content/webp-express/webp-images/uploads/2022/09/cientista_home_2-1022x1024.png.webp",
-    "https://biofabricadecorais.com/wp-content/webp-express/webp-images/uploads/2022/09/cientista_home_2-1022x1024.png.webp",
-    "https://biofabricadecorais.com/wp-content/webp-express/webp-images/uploads/2022/09/cientista_home_2-1022x1024.png.webp",
-    "https://biofabricadecorais.com/wp-content/webp-express/webp-images/uploads/2022/09/cientista_home_2-1022x1024.png.webp",
-    
-  ];
+  console.log('Received images:', images);
 
   return (
     <div>
       <Slider {...settings}>
-        {images.map((image, index) => (
-          <div key={index}>
-            <img src={image} alt={`Slide ${index + 1}`} />
-          </div>
-        ))}
+        {images && images.length > 0 ? (
+          images.map((image, index) => (
+            <div key={index}>
+              <img src={`/uploads/${image}`} alt={image.alt} className="w-full h-full object-cover rounded" />
+            </div>
+          ))
+        ) : (
+          <p>Nenhuma imagem disponível</p>
+        )}
       </Slider>
     </div>
   );
 };
 
-export default Swiper;
+export default CarroucelProducts;

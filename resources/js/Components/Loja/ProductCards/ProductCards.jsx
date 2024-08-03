@@ -21,7 +21,7 @@ export default function ResultCards() {
     }, []);
 
     return (
-        <section className="grid grid-cols-3">
+        <section className="grid grid-cols-3 px-10 gap-4">
             <div>
                 <Filters />
             </div>
@@ -44,7 +44,7 @@ export function Filters() {
 // Grid Cards
 export function ProductCards({ products, loading }) {
     return (
-        <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             {loading ? (
                 Array(8).fill(0).map((_, index) => (
                     <SkeletonCard key={index} />
@@ -56,6 +56,7 @@ export function ProductCards({ products, loading }) {
                         id={product.id}
                         name={product.name}
                         price={product.value}
+                        image={product.img}
                     />
                 ))
             )}
@@ -81,9 +82,10 @@ export function SkeletonCard() {
 }
 
 // Card
-export function Card({ name, price, id }) {
+export function Card({ name, price, id, image }) {
     return (
         <article className={style.card}>
+            <img className="rounded-xl w-full object-cover h-96" src={`/uploads/${image}`} />
             <h1 className={style.nameProduct}>{name}</h1>
             <div className={style.buyArea}>
                 <div className={style.priceArea}>
