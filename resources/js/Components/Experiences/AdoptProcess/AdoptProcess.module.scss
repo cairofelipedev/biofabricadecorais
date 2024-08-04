@@ -122,7 +122,13 @@
 @media only screen and (max-width: 1000px) {
     .contianer {
         height: 200px;
+
+        .cardsArea {
+            display: flex;
+            flex-direction: column;
+        }
     }
+
     .linksArea {
         display: none;
     }

@@ -1,8 +1,8 @@
 .contianer {
+    padding: 0px 20px;
    padding-bottom: 140px;
     background: linear-gradient(0deg, rgba(21,37,95,1) 0%, rgba(43,76,197,1) 100%);
 }
-
 
 // Cards Area
 .cardsArea {
@@ -116,5 +116,28 @@
     svg {
         height: .5vw;
         width: .5vw;
+    }
+}
+
+@media only screen and (max-width: 1000px) {
+    .cardsArea {
+        display: flex;
+        flex-direction: column;
+        max-width: 500px;
+        width: 100%;
+    }
+
+    .linksArea {
+        display: none;
+    }
+}
+
+@media only screen and (max-width: 450px) {
+    .card {
+        flex-direction: column;
+
+        .number {
+            width: fit-content;
+        }
     }
 }
