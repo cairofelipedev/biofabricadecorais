@@ -146,3 +146,53 @@
         }
     }
 }
+
+
+//  Line
+.containerLine {
+    position: absolute;
+    top: 140vh;
+    width: 100%;
+    left: 0px;
+    // z-index: -1;
+}
+.containerLine2 {
+    position: absolute;
+    top: 160vh;
+    width: 100%;
+    left: 0px;
+    // z-index: -1;
+}
+
+.line {
+    width: 100vw;
+    color: #DDE4EF;
+
+    path {
+        stroke-dasharray: 2700;
+        stroke-dashoffset: 2700;
+        animation: paintLine linear both;
+        animation-timeline: view();
+        animation-range-end: 95%;
+    }
+}
+.line2 {
+    width: 100vw;
+    color: #DDE4EF;
+
+    path {
+        stroke-dasharray: 2700;
+        stroke-dashoffset: 2700;
+        animation: paintLine linear both;
+        animation-timeline: view();
+        animation-range-end: 90%;
+    }
+}
+
+@keyframes paintLine {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+// 2625.232666015625
