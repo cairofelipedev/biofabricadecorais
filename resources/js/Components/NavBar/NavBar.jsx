@@ -4,6 +4,7 @@ import { FiMenu, FiExternalLink } from 'react-icons/fi';
 import { FaTimesCircle } from "react-icons/fa";
 
 import style from './NavBar.module.css';
+import CartModal from '../Cart/CartModal';
 
 export default function NavBar({ scrollEffect = false }) {
     const [isScrolled, setIsScrolled] = useState(false);
@@ -29,88 +30,66 @@ export default function NavBar({ scrollEffect = false }) {
 
     return (
         <>
-            <nav className={`w-full fixed transition-colors duration-300 ${isMenuOpen ? 'bg-bfcblue' : scrollEffect ? (isScrolled ? 'bg-bfcblue' : 'bg-transparent') : 'bg-bfcblue'} z-20`}>
+            <nav className={`w-full transition-colors duration-300 ${isMenuOpen ? 'bg-bfcblue' : scrollEffect ? (isScrolled ? 'bg-bfcblue' : 'bg-transparent') : 'bg-bfcblue'} z-20`}>
                 <div className="max-w-7xl mx-auto flex justify-between items-center px-4 lg:px-0">
                     <img src="/logoWhite.png" alt="Logo" className={`lg:hidden lg:absolute lg:left-[50%] p-5 rounded-full`} />
                     {/* Mobile Menu Button */}
 
                     {/* Logo */}
                     <a href="/" className={`hidden lg:block lg:left-[50%] p-5 rounded-full`}>
-                        <img src="/logoWhite.png"  alt="Logo" />
+                        <img src="/logoWhite.png" alt="Logo" />
                     </a>
 
                     {/* Desktop Menu */}
                     <div className={`lg:flex text-black space-x-10 font-versus-medium hidden`}>
-                        <Link href="/" className={style.navLink}>
+                        <Link href="/" className="text-white">
                             Parceiras
                         </Link>
-                        <Link href="/" className={style.navLink}>
+                        <Link href="/" className="text-white">
                             Experiências
                         </Link>
-                        <Link href="/" className={style.navLink}>
+                        <Link href="/" className="text-white">
                             Adoção
                         </Link>
-                        <Link href="/" className={style.navLink}>
+                        <Link href="/" className="text-white">
                             Loja
                         </Link>
-                        <Link href="/" className={style.navLink}>
+                        <Link href="/" className="text-white">
                             Impacto
                         </Link>
                     </div>
 
                     {/* Call To Action */}
-                    <div className="flex items-center space-x-[8px]">
-                        <div className="flex space-x-2">
-                            <a href='/adote-um-coral' className={`${style.callToAction} font-criteria`}>
-                                Adote um coral
-
-                                <div className={style.areaIcon}>
-                                    <svg width="122" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <g clip-path="url(#clip0_206_140)">
-                                            <path d="M15.8476 6.36441C15.8476 5.81198 15.399 5.36341 14.8466 5.36341L7.77552 5.36341C7.22309 5.36341 6.77452 5.81198 6.77452 6.36441C6.77452 6.91684 7.22309 7.36541 7.77552 7.36541L12.4358 7.3632L5.65641 14.1426C5.26529 14.5337 5.26529 15.1657 5.65641 15.5568C6.04753 15.9479 6.6795 15.9479 7.07062 15.5568L13.8478 8.77962L13.85 13.4355C13.85 13.9879 14.2986 14.4365 14.851 14.4365C15.4034 14.4365 15.852 13.9879 15.852 13.4355L15.852 6.36441H15.8476Z" fill="white" />
-                                        </g>
-                                        <defs>
-                                            <clipPath id="clip0_206_140">
-                                                <rect width="14" height="16" fill="white" transform="translate(0 9.90039) rotate(-45)" />
-                                            </clipPath>
-                                        </defs>
-                                    </svg>
-                                </div>
-                            </a>
-                            <button className="lg:hidden" onClick={toggleMenu}>
-                                {isMenuOpen ? <FaTimesCircle className="text-white text-2xl" /> : <FiMenu className="text-white text-2xl" />}
-                            </button>
-                        </div>
-                    </div>
+                    <CartModal />
                 </div>
                 <div className={`lg:hidden lg:flex text-black space-x-10 font-versus-medium ${isMenuOpen ? 'block' : 'hidden'} bg-bfcblue`}>
                     <div className="justify-center flex py-5">
                         <div>
-                            <Link href="/" className={`${style.navLink}`}>
+                            <Link href="/" className={`$"text-white"`}>
                                 <h1 className="text-3xl"> Home</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
-                            <Link href="/seja-um-franqueado" className={`${style.navLink}`}>
+                            <Link href="/seja-um-franqueado" className={`$"text-white"`}>
                                 <h1 className="text-3xl"> Parceiras</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
-                            <Link href="/produto/creme-de-ninho" className={`${style.navLink}`}>
+                            <Link href="/produto/creme-de-ninho" className={`$"text-white"`}>
                                 <h1 className="text-3xl">Experiências</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
-                            <Link href="/" className={`${style.navLink}`}>
+                            <Link href="/" className={`$"text-white"`}>
                                 <h1 className="text-3xl">Adoção</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
-                            <Link href="/" className={`${style.navLink}`}>
+                            <Link href="/" className={`$"text-white"`}>
                                 <h1 className="text-3xl">Loja</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
-                            <Link href="/" className={`${style.navLink}`}>
+                            <Link href="/" className={`$"text-white"`}>
                                 <h1 className="text-3xl">Impacto</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
-                            <Link href="adote-um-coral" className={`${style.navLink}`}>
+                            <Link href="adote-um-coral" className={`$"text-white"`}>
                                 <h1 className="text-3xl">Adote um coral</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>

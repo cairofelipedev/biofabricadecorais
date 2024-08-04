@@ -10,9 +10,10 @@ class Product extends Model
     use HasFactory;
     protected $table = 'product';
 
-    public static function getProdutoByType(int $type): object{
+    public static function getProdutoByType(int $type): object
+    {
         return self::query()
-            ->select('id', 'name', 'description', 'value')
+            ->select('id', 'name', 'description', 'value', 'img')
             ->where('type', $type)
             ->get();
     }

@@ -1,8 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { usePage } from '@inertiajs/react';
 import axios from 'axios';
+import Swal from 'sweetalert2';
 
-const PaymentPage = () => {
-    const [data, setData] = useState({
+
+export default function HeroProduct() {
+    const [cartItems, setCartItems] = useState([]);
+    const [paymentData, setPaymentData] = useState({
         type: '',
         cart_id: '',
         name: '',
@@ -22,18 +26,37 @@ const PaymentPage = () => {
         exp_year: '',
         security_code: ''
     });
-
     const [errors, setErrors] = useState({});
-    const [response, setResponse] = useState(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [successMessage, setSuccessMessage] = useState('');
     const [errorMessage, setErrorMessage] = useState('');
 
-    const handleChange = (e) => {
+
+    const fetchCartItems = async () => {
+        try {
+            const response = await axios.get('/api/cart');
+            setCartItems(response.data);
+            console.log(response.data)
+            if (response.data.length > 0) {
+                setPaymentData(prevData => ({
+                    ...prevData,
+                    cart_id: response.data[0].id
+                }));
+            }
+        } catch (error) {
+            console.error('Erro ao buscar itens do carrinho:', error);
+        }
+    };
+
+    useEffect(() => {
+        fetchCartItems();
+    }, []);
+
+    const handlePaymentChange = (e) => {
         const { name, value } = e.target;
         if (name.includes('address.')) {
             const addressField = name.split('.')[1];
-            setData(prevData => ({
+            setPaymentData(prevData => ({
                 ...prevData,
                 address: {
                     ...prevData.address,
@@ -41,260 +64,183 @@ const PaymentPage = () => {
                 }
             }));
         } else {
-            setData(prevData => ({
+            setPaymentData(prevData => ({
                 ...prevData,
                 [name]: value
             }));
         }
     };
 
-    const handleSubmit = (e) => {
+    const handlePaymentSubmit = async (e) => {
         e.preventDefault();
         setIsSubmitting(true);
+        try {
+            const response = await axios.post('/api/bookings/pagar', paymentData);
+            if (response.status === 200) {
+                setSuccessMessage('Pagamento realizado com sucesso!');
+                setErrorMessage('');
+                Swal.fire('Sucesso', 'Pagamento realizado com sucesso!', 'success');
+                window.location.href = '/obrigado';
+            } else {
+                throw new Error('Erro no pagamento');
+            }
+        } catch (error) {
+            if (error.response && error.response.data.errors) {
+                setErrors(error.response.data.errors);
+            }
+            setErrorMessage('Erro ao processar pagamento.');
+            Swal.fire('Erro', 'Erro ao processar pagamento.', 'error');
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
-    useEffect(() => {
-        if (isSubmitting) {
-            axios.post('/bookings/pagar', data)
-                .then(response => {
-                    setResponse(response.data);
-                    setErrors({});
-                    setSuccessMessage('Pagamento realizado com sucesso!');
-                    setErrorMessage('');
-                })
-                .catch(error => {
-                    if (error.response && error.response.data.errors) {
-                        setErrors(error.response.data.errors);
-                    }
-                    setErrorMessage('Erro ao processar pagamento.');
-                })
-                .finally(() => {
-                    setIsSubmitting(false);
-                });
-        }
-    }, [isSubmitting, data]);
-
     return (
-        <div className="container mx-auto p-4">
-            <h1 className="text-2xl font-bold mb-4">Pagamento</h1>
-            <form onSubmit={handleSubmit} className="space-y-4">
-                {/* Campo Forma de Pagamento */}
-                <div>
-                    <label className="block text-sm font-medium text-gray-700">Forma de Pagamento</label>
-                    <select
-                        name="type"
-                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                        value={data.type}
-                        onChange={handleChange}
-                    >
-                        <option value="" disabled>Selecione</option>
-                        <option value="1">Pix</option>
-                        <option value="2">Boleto</option>
-                        <option value="3">Cartão de Crédito</option>
-                    </select>
-                    {errors.type && <div className="text-red-600">{errors.type}</div>}
-                </div>
-
-                {/* Campos de Dados Pessoais */}
-                <div>
-                    <label className="block text-sm font-medium text-gray-700">Nome</label>
-                    <input
-                        type="text"
-                        name="name"
-                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                        value={data.name}
-                        onChange={handleChange}
-                    />
-                    {errors.name && <div className="text-red-600">{errors.name}</div>}
-                </div>
-
-                <div>
-                    <label className="block text-sm font-medium text-gray-700">Email</label>
-                    <input
-                        type="email"
-                        name="email"
-                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                        value={data.email}
-                        onChange={handleChange}
-                    />
-                    {errors.email && <div className="text-red-600">{errors.email}</div>}
-                </div>
-
-                <div>
-                    <label className="block text-sm font-medium text-gray-700">CPF/CNPJ</label>
-                    <input
-                        type="text"
-                        name="cpf_cnpj"
-                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                        value={data.cpf_cnpj}
-                        onChange={handleChange}
-                    />
-                    {errors.cpf_cnpj && <div className="text-red-600">{errors.cpf_cnpj}</div>}
-                </div>
-
-                {/* Campos de Endereço */}
-                <div>
-                    <label className="block text-sm font-medium text-gray-700">Endereço</label>
-                    <input
-                        type="text"
-                        name="address.street"
-                        placeholder="Rua"
-                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                        value={data.address.street}
-                        onChange={handleChange}
-                    />
-                    {errors['address.street'] && <div className="text-red-600">{errors['address.street']}</div>}
-                </div>
-
-                {/* Campos de Endereço Continuados */}
-                <div>
-                    <input
-                        type="text"
-                        name="address.bairro"
-                        placeholder="Bairro"
-                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                        value={data.address.bairro}
-                        onChange={handleChange}
-                    />
-                    {errors['address.bairro'] && <div className="text-red-600">{errors['address.bairro']}</div>}
-                </div>
-
-                <div>
-                    <input
-                        type="text"
-                        name="address.complement"
-                        placeholder="Complemento"
-                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                        value={data.address.complement}
-                        onChange={handleChange}
-                    />
-                    {errors['address.complement'] && <div className="text-red-600">{errors['address.complement']}</div>}
-                </div>
-
-                <div>
-                    <input
-                        type="text"
-                        name="address.number"
-                        placeholder="Número"
-                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                        value={data.address.number}
-                        onChange={handleChange}
-                    />
-                    {errors['address.number'] && <div className="text-red-600">{errors['address.number']}</div>}
-                </div>
-
-                <div>
-                    <input
-                        type="text"
-                        name="address.city"
-                        placeholder="Cidade"
-                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                        value={data.address.city}
-                        onChange={handleChange}
-                    />
-                    {errors['address.city'] && <div className="text-red-600">{errors['address.city']}</div>}
-                </div>
-
-                <div>
-                    <input
-                        type="text"
-                        name="address.state"
-                        placeholder="Estado"
-                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                        value={data.address.state}
-                        onChange={handleChange}
-                    />
-                    {errors['address.state'] && <div className="text-red-600">{errors['address.state']}</div>}
-                </div>
-
-                <div>
-                    <input
-                        type="text"
-                        name="address.cep"
-                        placeholder="CEP"
-                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                        value={data.address.cep}
-                        onChange={handleChange}
-                    />
-                    {errors['address.cep'] && <div className="text-red-600">{errors['address.cep']}</div>}
-                </div>
-
-                {/* Campos Específicos para Cartão de Crédito */}
-                {data.type === '3' && (
-                    <>
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700">Número do Cartão</label>
-                            <input
-                                type="text"
-                                name="number"
-                                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                                value={data.number}
-                                onChange={handleChange}
-                            />
-                            {errors.number && <div className="text-red-600">{errors.number}</div>}
-                        </div>
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700">Mês de Expiração</label>
-                            <input
-                                type="text"
-                                name="exp_month"
-                                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                                value={data.exp_month}
-                                onChange={handleChange}
-                            />
-                            {errors.exp_month && <div className="text-red-600">{errors.exp_month}</div>}
-                        </div>
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700">Ano de Expiração</label>
-                            <input
-                                type="text"
-                                name="exp_year"
-                                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                                value={data.exp_year}
-                                onChange={handleChange}
-                            />
-                            {errors.exp_year && <div className="text-red-600">{errors.exp_year}</div>}
-                        </div>
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700">Código de Segurança</label>
-                            <input
-                                type="text"
-                                name="security_code"
-                                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                                value={data.security_code}
-                                onChange={handleChange}
-                            />
-                            {errors.security_code && <div className="text-red-600">{errors.security_code}</div>}
-                        </div>
-                    </>
+        <>
+            <section className="container mx-auto p-4">
+                <h2 className="text-2xl font-bold mb-4">Carrinho</h2>
+                {cartItems.length === 0 ? (
+                    <p>Seu carrinho está vazio.</p>
+                ) : (
+                    <ul>
+                        {cartItems.map((item) => (
+                            <li key={item.id} className="border-b py-2">
+                                Produto ID: {item.product_id} - Quantidade: {item.quantity}
+                            </li>
+                        ))}
+                    </ul>
                 )}
 
-                <div>
-                    <button
-                        type="submit"
-                        className="w-full inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
-                    >
-                        Pagar
+                <form onSubmit={handlePaymentSubmit} className="space-y-4 mt-4">
+                    <input type="hidden" name="cart_id" value={paymentData.cart_id} />
+
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700">Forma de Pagamento</label>
+                        <select
+                            name="type"
+                            className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                            value={paymentData.type}
+                            onChange={handlePaymentChange}
+                        >
+                            <option value="" disabled>Selecione</option>
+                            <option value="1">Pix</option>
+                            <option value="2">Boleto</option>
+                            <option value="3">Cartão de Crédito</option>
+                        </select>
+                        {errors.type && <div className="text-red-600">{errors.type}</div>}
+                    </div>
+
+                    {/* Campos de Dados Pessoais */}
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700">Nome</label>
+                        <input
+                            type="text"
+                            name="name"
+                            className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                            value={paymentData.name}
+                            onChange={handlePaymentChange}
+                        />
+                        {errors.name && <div className="text-red-600">{errors.name}</div>}
+                    </div>
+
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700">Email</label>
+                        <input
+                            type="email"
+                            name="email"
+                            className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                            value={paymentData.email}
+                            onChange={handlePaymentChange}
+                        />
+                        {errors.email && <div className="text-red-600">{errors.email}</div>}
+                    </div>
+
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700">CPF/CNPJ</label>
+                        <input
+                            type="text"
+                            name="cpf_cnpj"
+                            className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                            value={paymentData.cpf_cnpj}
+                            onChange={handlePaymentChange}
+                        />
+                        {errors.cpf_cnpj && <div className="text-red-600">{errors.cpf_cnpj}</div>}
+                    </div>
+
+                    {/* Campos de Endereço */}
+                    <h3 className="text-lg font-medium text-gray-900">Endereço</h3>
+                    {['street', 'bairro', 'complement', 'number', 'city', 'state', 'cep'].map((field) => (
+                        <div key={field}>
+                            <label className="block text-sm font-medium text-gray-700">{field.charAt(0).toUpperCase() + field.slice(1)}</label>
+                            <input
+                                type="text"
+                                name={`address.${field}`}
+                                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                                value={paymentData.address[field]}
+                                onChange={handlePaymentChange}
+                            />
+                            {errors[`address.${field}`] && <div className="text-red-600">{errors[`address.${field}`]}</div>}
+                        </div>
+                    ))}
+
+                    {/* Campos de Cartão de Crédito */}
+                    {paymentData.type === '3' && (
+                        <>
+                            <div>
+                                <label className="block text-sm font-medium text-gray-700">Número do Cartão</label>
+                                <input
+                                    type="text"
+                                    name="number"
+                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                                    value={paymentData.number}
+                                    onChange={handlePaymentChange}
+                                />
+                                {errors.number && <div className="text-red-600">{errors.number}</div>}
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium text-gray-700">Mês de Expiração</label>
+                                <input
+                                    type="text"
+                                    name="exp_month"
+                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                                    value={paymentData.exp_month}
+                                    onChange={handlePaymentChange}
+                                />
+                                {errors.exp_month && <div className="text-red-600">{errors.exp_month}</div>}
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium text-gray-700">Ano de Expiração</label>
+                                <input
+                                    type="text"
+                                    name="exp_year"
+                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                                    value={paymentData.exp_year}
+                                    onChange={handlePaymentChange}
+                                />
+                                {errors.exp_year && <div className="text-red-600">{errors.exp_year}</div>}
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium text-gray-700">Código de Segurança</label>
+                                <input
+                                    type="text"
+                                    name="security_code"
+                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                                    value={paymentData.security_code}
+                                    onChange={handlePaymentChange}
+                                />
+                                {errors.security_code && <div className="text-red-600">{errors.security_code}</div>}
+                            </div>
+                        </>
+                    )}
+
+                    {errorMessage && <div className="text-red-600">{errorMessage}</div>}
+                    {successMessage && <div className="text-green-600">{successMessage}</div>}
+
+                    <button type="submit" className="w-full bg-green-500 text-white py-2 px-4 rounded hover:bg-green-700">
+                        {isSubmitting ? 'Processando...' : 'Realizar Pagamento'}
                     </button>
-                </div>
-            </form>
-
-            {/* Mensagem de Sucesso ou Erro */}
-            {successMessage && (
-                <div className="mt-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded">
-                    <h2 className="text-lg font-semibold">Sucesso</h2>
-                    <p>{successMessage}</p>
-                </div>
-            )}
-
-            {errorMessage && (
-                <div className="mt-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded">
-                    <h2 className="text-lg font-semibold">Erro</h2>
-                    <p>{errorMessage}</p>
-                </div>
-            )}
-        </div>
+                </form>
+            </section>
+        </>
     );
-};
-
-export default PaymentPage;
+}

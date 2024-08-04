@@ -41,4 +41,8 @@ class ProductController extends Controller
             'id' => $id,
         ]);
     }
+    public function getAllProducts()
+    {
+        return $this->model->all();
+    }
 }

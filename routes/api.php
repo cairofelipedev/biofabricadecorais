@@ -29,6 +29,7 @@ Route::get('/cart', [CartsController::class, 'consultarCart']);
 Route::post('/cart/remove', [CartsController::class, 'removeItem']);
 
 Route::controller(ProductController::class)->prefix('produtos')->group(function () {
+    Route::get('/', 'getAllProducts');
     Route::get('/loja', 'getProdutosLoja');
     Route::get('/adocao', 'getProdutosAdocao');
     Route::get('/reserva', 'getProdutosReserva');
