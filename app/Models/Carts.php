@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Models\CartSItems;
+use App\Models\CartsItems;
 use App\Models\User;
 
 class Carts extends Model
@@ -15,7 +15,7 @@ class Carts extends Model
 
     public function items()
     {
-        return $this->hasMany(CartSItems::class, 'cart_id', 'id')
+        return $this->hasMany(CartsItems::class, 'cart_id', 'id')
             ->join('product as p', 'p.id', '=', 'product_id')
             ->select('carts_items.id', 'product_id', 'quantity', 'p.name', 'p.img');
     }
