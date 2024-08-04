@@ -16,11 +16,16 @@
     margin-top: 60px;
     max-width: 700px;
     width: 95%;
-    color: #FFFFFF;
 
     h1 {
-        font-size: 36px;
+        font-family: 'Montserrat Alternates';
+        font-size: 32px;
         margin-bottom: 20px;
+        color: #fff;
+    }
+
+    p {
+        color: #929ec6;
     }
 
     // Cosial List
@@ -35,15 +40,14 @@
             align-items: center;
             width: 56px;
             height: 56px;
-            background-color: #F4F4F4;
-            border: 1px solid #E4E4E4;
+            border: 1px solid #415188;
             border-radius: 50%;
 
             svg {
                 height: 20px;
 
                 path {
-                    fill: #152560;
+                    fill: #fff;
                 }
             }
         }
@@ -79,14 +83,14 @@
 
 .internalContainer {
     position: relative;
-    background-color: #0000005c;
+    background-color: #061440;
     width: 95vw;
     border-radius: 40px;
     padding: 20px;
 
     .videoBackground {
         position: absolute;
-        opacity: 0.7;
+        opacity: 0.4;
         left: 0px;
         top: 0px;
         width: 100%;
@@ -109,7 +113,14 @@
     z-index: 9;
 
     h1 {
-        font-size: 48px;
+        // font-family: 'Montserrat Alternates';
+        font-size: 42px;
+    }
+
+    p {
+        opacity: 0.8;
+        text-align: center;
+        margin-bottom: 10px;
     }
 
     form {
@@ -153,8 +164,8 @@
     margin: 0 auto;
     margin-top: 40px;
     margin-bottom: 120px;
-    color: #fff;
     z-index: 9;
+    color: #fff;
 
     h2 {
         font-size: 24px;
@@ -191,14 +202,15 @@
     width: 48px;
     height: 48px;
     background-color: transparent;
-    border: 1px solid #fff;
+    // border: 1px solid #fff;
+    background-color: #0049c4;
     border-radius: 50%;
     z-index: 9;
 
     svg {
         transform: rotate(-90deg);
         path {
-            fill: #fff;
+            fill: #ffffff;
         }
     }
 }
@@ -210,12 +222,12 @@
     align-items: flex-end;
     position: absolute;
     top: -50px;
-    left: calc(50% - 60px);
+    left: calc(50% - 40px);
     width: 80px;
     height: 80px;
     background-color: #152560;
     border-radius: 50%;
-    z-index: 99;
+    z-index: 10;
 
     .mouseBody {
         display: flex;
@@ -223,15 +235,54 @@
         align-items: center;
         width: 48px;
         height: 48px;
-        border: 1px solid #ffffff;
+        border: 1px solid #d9dde6;
         border-radius: 80px;
         margin-bottom: 16px;
 
         svg {
-            transform: rotate(90deg);
-
+            height: 20px;
             path {
                 fill: #fff;
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .topFooter {
+        text-align: center;
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+    }
+    .navBar {
+        h2 {
+            font-size: 22px;
+        }
+
+        nav {
+            gap: 20px;
+            flex-direction: column;
+            align-items: center ;
+        }
+    }
+
+    .heroTextArea {
+        h1 {
+            font-size: 28px;
+        }
+
+        p {
+            br {
+                display: none;
+            }
+        }
+        form {
+            width: 100%;
+
+            input {
+                width: 100%;
             }
         }
     }

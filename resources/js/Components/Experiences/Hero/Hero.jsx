@@ -54,18 +54,7 @@ export default function HeroExperiences() {
                     {/* Buttons Area */}
                     <div className={style.buttonsArea}>
                         <button className={style.shopButton}>
-                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <g clip-path="url(#clip0_164_273)">
-                                <path d="M8.75 12.5L15 5L21.25 12.5" stroke="#35BBED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M26.25 12.5L23.75 22.5C23.6331 23.2165 23.3189 23.8591 22.8621 24.3159C22.4053 24.7726 21.8349 25.0147 21.25 25H8.75C8.16513 25.0147 7.59465 24.7726 7.13786 24.3159C6.68106 23.8591 6.36688 23.2165 6.25 22.5L3.75 12.5H26.25Z" stroke="#35BBED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M15 21.25C16.3807 21.25 17.5 20.1307 17.5 18.75C17.5 17.3693 16.3807 16.25 15 16.25C13.6193 16.25 12.5 17.3693 12.5 18.75C12.5 20.1307 13.6193 21.25 15 21.25Z" stroke="#35BBED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </g>
-                                <defs>
-                                <clipPath id="clip0_164_273">
-                                <rect width="30" height="30" fill="white"/>
-                                </clipPath>
-                                </defs>
-                            </svg>
+                            <img src="./icons/brazilIcon.png" alt="" />
                         </button>
 
                         <Link className={style.callToAction}>

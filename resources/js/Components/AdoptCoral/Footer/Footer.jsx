@@ -93,9 +93,10 @@ export default function Footer() {
                     {/* Scroll Animation */}
                     <span className={style.scrollAnimationArea}>
                         <div className={style.mouseBody}>
-                            <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
+                            <svg width="40" height="39" viewBox="0 0 40 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M29.1395 19.776L39.6035 25.44L34.8995 33.312L24.3396 27.072L24.5315 38.688H15.5075L15.6035 26.976L5.04355 33.312L0.435547 25.44L10.8995 19.776L0.435547 14.016L5.04355 6.144L15.6035 12.48L15.5075 0.768005H24.5315L24.3396 12.48L34.8995 6.144L39.6035 14.016L29.1395 19.776Z" fill="#0049c4"/>
                             </svg>
+
                         </div>
                     </span>
 
@@ -104,12 +105,16 @@ export default function Footer() {
                         {/* logo */}
                         <img className={style.logo} src="./logoWhite.png" alt="logo" />
 
-                        <h1>Biofábrica de corais</h1>
-                        <p>Você pode ajudar a Salvar os oceano junto conosco nesse jornada agora mesmo!</p>
+                        <h1>Newsletter</h1>
+                        <p>Você pode ajudar a Salvar os oceano junto conosco <br /> nesse jornada agora mesmo!</p>
                         
                         <form action="">
                             <input type="text" placeholder='Digite seu e-mail' />
-                            <button>inscreva-se</button>
+                            <button>
+                                <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
+                                </svg>
+                            </button>
                         </form>
                     </div>
 
@@ -123,12 +128,7 @@ export default function Footer() {
                             <Link href='#'>Parceiras</Link>
                             <Link href='#'>Loja</Link>
                         </nav>
-                        <Link href='#' className={style.callToActionPrincipal}>
-                            Adote um coral
-                            <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
-                            </svg>
-                        </Link>
+                        
                     </div>
 
                     {/* Dot */}
