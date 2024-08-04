@@ -118,3 +118,12 @@
         width: .5vw;
     }
 }
+
+@media only screen and (max-width: 1000px) {
+    .contianer {
+        height: 200px;
+    }
+    .linksArea {
+        display: none;
+    }
+}
