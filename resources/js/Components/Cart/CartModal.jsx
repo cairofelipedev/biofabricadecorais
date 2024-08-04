@@ -58,16 +58,18 @@ const CartModal = () => {
                     </svg>
                 </button>
 
-                <Link href="/adote-um-coral" className="flex justify-center items-center gap-2 bg-[#35BBED] px-10 py-3 rounded-full">
-                    Adote um coral
-                    <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black" />
-                    </svg>
+                <Link href="/adote-um-coral" className="lg:block hidden bg-[#35BBED] px-10 py-3 rounded-full">
+                    <div className="flex justify-center items-center gap-3">
+                        Adote um coral
+                        <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black" />
+                        </svg>
+                    </div>
                 </Link>
             </div>
 
             <animated.div isOpen={modalIsOpen}
-                onRequestClose={closeModal} style={modalAnimation} className="fixed right-0 top-0 w-1/4 h-full bg-white shadow-lg p-4 overflow-y-auto">
+                onRequestClose={closeModal} style={modalAnimation} className="z-10 fixed right-0 top-0 lg:w-1/4 w-full h-full bg-white shadow-lg p-4 overflow-y-auto">
                 <h2 className="text-2xl font-bold mb-4">Carrinho</h2>
                 {cartItems.length === 0 ? (
                     <p>Seu carrinho está vazio.</p>

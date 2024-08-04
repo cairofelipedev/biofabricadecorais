@@ -68,19 +68,19 @@ export default function HeroProduct() {
                 ) : (
                     product && (
                         <div className="bg-white shadow-md rounded p-6">
-                            <div className="grid grid-cols-2 gap-10">
-                                <div className="grid grid-cols-5 gap-3">
-                                    <div className="col-span-3">
+                            <div className="lg:grid lg:grid-cols-2 lg:gap-10">
+                                <div className="lg:grid lg:grid-cols-5 gap-3">
+                                    <div className="col-span-3 mb-2">
                                         <img className="rounded-xl h-full w-full object-cover" src={`/uploads/${product.img}`} />
                                     </div>
-                                    <div className="col-span-2">
+                                    <div className="col-span-2 order-last md:order-first">
                                         <CarroucelProducts images={product.images} />
                                     </div>
                                 </div>
                                 <div className="flex-1 flex flex-col justify-between">
-                                    <div>
+                                    <div className="pt-5">
                                         <h1 className="text-3xl font-bold mb-4">{product.name}</h1>
-                                        <p className="text-xl font-bold mb-4">R$ {product.value}</p>
+                                        <p className="text-2xl font-bold mb-4 text-bfcblue">R$ {product.value}</p>
                                         <p className="mb-4">{product.description}</p>
                                         <button
                                             onClick={addToCart}
