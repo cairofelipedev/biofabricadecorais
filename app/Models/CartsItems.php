@@ -11,6 +11,8 @@ class CartsItems extends Model
 {
     use HasFactory;
 
+    protected $table = 'carts_items';
+
     protected $fillable = ['cart_id', 'product_id', 'quantity'];
 
     public function cart()
