@@ -21,7 +21,7 @@ export default function Home() {
             <Products />
             <Cases />
             <TextParallax />
-            {/* <Parceiros /> */}
+            <Parceiros />
             <Footer />
         </>
     );
