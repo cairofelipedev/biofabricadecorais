@@ -24,7 +24,7 @@ export default function About() {
         <>  
             <div className={style.containerLine}>
                 <svg className={style.line} width="1920" height="1111" viewBox="0 0 1920 1111" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M1923 1C1818.5 11.6667 1620.8 93 1666 333C1711.2 573 1594.5 666 1530.5 682.5C1294.5 712.833 829.9 822.2 859.5 1017C889.1 1211.8 298.167 1056.5 -1 954.5" stroke="#2B4CC5"/>
+                    <path d="M1923 1C1818.5 11.6667 1620.8 93 1666 333C1711.2 573 1594.5 666 1530.5 682.5C1294.5 712.833 829.9 822.2 859.5 1017C889.1 1211.8 298.167 1056.5 -1 954.5" stroke="#35bbed"/>
                 </svg> 
             </div>
             <div className={style.containerLine2}>
