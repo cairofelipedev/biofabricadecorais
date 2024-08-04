@@ -1,12 +1,15 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import Swal from 'sweetalert2';
 import { Link } from '@inertiajs/react';
 import { useSpring, animated } from '@react-spring/web';
+import { IoIosCloseCircle } from "react-icons/io";
+import { RiDeleteBin6Line } from "react-icons/ri";
 
 const CartModal = () => {
     const [modalIsOpen, setModalIsOpen] = useState(false);
     const [cartItems, setCartItems] = useState([]);
+    const [hasItems, setHasItems] = useState(false);
 
     const openModal = async () => {
         try {
@@ -25,15 +28,30 @@ const CartModal = () => {
 
     const removeItemFromCart = async (productId) => {
         try {
-            console.log('Removendo item:', productId);
             await axios.post('/api/cart/remove', { product_id: productId });
-            setCartItems(cartItems.filter(item => item.product_id !== productId));
+            const updatedCartItems = cartItems.filter(item => item.product_id !== productId);
+            setCartItems(updatedCartItems);
+            setHasItems(updatedCartItems.length > 0);
             Swal.fire('Sucesso', 'Item removido do carrinho', 'success');
         } catch (error) {
             console.error('Erro ao remover item do carrinho:', error);
             Swal.fire('Erro', 'Não foi possível remover o item do carrinho', 'error');
         }
     };
+
+    const fetchCartItems = async () => {
+        try {
+            const response = await axios.get('/api/cart');
+            setCartItems(response.data);
+            setHasItems(response.data.length > 0);
+        } catch (error) {
+            console.error('Erro ao buscar itens do carrinho:', error);
+        }
+    };
+
+    useEffect(() => {
+        fetchCartItems();
+    }, []);
 
     const modalAnimation = useSpring({
         transform: modalIsOpen ? 'translateX(0%)' : 'translateX(100%)',
@@ -42,8 +60,8 @@ const CartModal = () => {
 
     return (
         <>
-            <div className="flex justify-center items-center gap-10">
-                <button onClick={openModal} className="bg-white h-12 w-12 flex justify-center items-center rounded-full">
+            <div className="flex justify-center items-center gap-10 relative">
+                <button onClick={openModal} className="bg-white h-12 w-12 flex justify-center items-center rounded-full relative">
                     <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <g clipPath="url(#clip0_164_273)">
                             <path d="M8.75 12.5L15 5L21.25 12.5" stroke="#35BBED" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -56,6 +74,11 @@ const CartModal = () => {
                             </clipPath>
                         </defs>
                     </svg>
+                    {hasItems && (
+                        <div className="absolute top-0 right-0 bg-red-500 text-white text-xs w-4 h-4 flex justify-center items-center rounded-full">
+                            +
+                        </div>
+                    )}
                 </button>
 
                 <Link href="/adote-um-coral" className="lg:block hidden bg-[#35BBED] px-10 py-3 rounded-full">
@@ -70,32 +93,41 @@ const CartModal = () => {
 
             <animated.div isOpen={modalIsOpen}
                 onRequestClose={closeModal} style={modalAnimation} className="z-10 fixed right-0 top-0 lg:w-1/4 w-full h-full bg-white shadow-lg p-4 overflow-y-auto">
-                <h2 className="text-2xl font-bold mb-4">Carrinho</h2>
+                <div className="flex justify-between">
+                    <h2 className="text-2xl font-bold">Carrinho</h2>
+
+                    <button
+                        onClick={closeModal}
+                    >
+                        <IoIosCloseCircle className="text-bfcblue text-2xl" />
+                    </button>
+                </div>
                 {cartItems.length === 0 ? (
-                    <p>Seu carrinho está vazio.</p>
+                    <>
+                        <p>Seu carrinho está vazio.</p>
+                    </>
+
                 ) : (
-                    <ul>
+                    <div>
                         {cartItems.map((item) => (
-                            <li key={item.id} className="border-b py-2 flex justify-between items-center">
-                                <div>
-                                    Produto ID: {item.product_id} - Quantidade: {item.quantity}
+                            <div key={item.id} className="border-b py-2">
+                                <div className="flex justify-between">
+                                    <img className="rounded-xl w-20 object-cover" src={`/uploads/${item.img}`} />
+                                    {item.name}
+                                    <div className="flex">
+                                        <button
+                                            onClick={() => removeItemFromCart(item.product_id)}
+                                            className="flex items-center gap-2 text-red-500 py-1 px-2 rounded hover:bg-red-700"
+                                        >
+                                            <RiDeleteBin6Line />
+                                            Remover
+                                        </button>
+                                    </div>
                                 </div>
-                                <button
-                                    onClick={() => removeItemFromCart(item.product_id)}
-                                    className="bg-red-500 text-white py-1 px-2 rounded hover:bg-red-700"
-                                >
-                                    Remover
-                                </button>
-                            </li>
+                            </div>
                         ))}
-                    </ul>
+                    </div>
                 )}
-                <button
-                    onClick={closeModal}
-                    className="mt-4 bg-red-500 text-white py-2 px-4 rounded hover:bg-red-700"
-                >
-                    Fechar Carrinho
-                </button>
                 <Link href="/pagamento">
                     <button
                         className="mt-4 bg-indigo-600 text-white py-2 px-4 rounded hover:bg-indigo-700"

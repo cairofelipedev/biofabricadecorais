@@ -16,8 +16,8 @@ class Carts extends Model
     public function items()
     {
         return $this->hasMany(CartSItems::class, 'cart_id', 'id')
-                    ->join('product as p', 'p.id', '=', 'product_id')
-                    ->select('carts_items.id', 'product_id', 'quantity', 'p.name');
+            ->join('product as p', 'p.id', '=', 'product_id')
+            ->select('carts_items.id', 'product_id', 'quantity', 'p.name', 'p.img');
     }
 
     public function user()

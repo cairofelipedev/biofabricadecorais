@@ -40,6 +40,7 @@ export default function HeroProduct() {
                     quantity: 1,
                 });
                 Swal.fire('Sucesso', addItemResponse.data.message, 'success');
+                window.location.reload(); 
             } else {
                 // Se não estiver vazio, verifica se o produto já está no carrinho
                 const productInCart = cartItems.find(item => item.product_id == id);
