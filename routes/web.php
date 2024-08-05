@@ -55,6 +55,11 @@ Route::get('/turismo-regenerativo', function () {
     return Inertia::render('Experiences/Experiences');
 });
 
+Route::get('/obrigado', function () {
+    return Inertia::render('Obrigado');
+});
+
+
 Route::get('/Partnerships', function () {
     return Inertia::render('Partnerships/Partnerships');
 });

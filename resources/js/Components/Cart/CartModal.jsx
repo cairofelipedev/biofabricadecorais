@@ -105,6 +105,7 @@ const CartModal = () => {
                 {cartItems.length === 0 ? (
                     <>
                         <p>Seu carrinho está vazio.</p>
+                        <Link href="/loja" className="text-bfcblue">Visite a loja para adicionar um produto.</Link>
                     </>
 
                 ) : (
@@ -126,15 +127,16 @@ const CartModal = () => {
                                 </div>
                             </div>
                         ))}
+                        <Link href="/pagamento">
+                            <button
+                                className="w-[100%] font-semibold mt-4 transition-[.2s] bg-[#35bbed] text-white py-[14px] px-4 rounded-full hover:bg-[#1e3a8a]"
+                            >
+                                Ir para Pagamento
+                            </button>
+                        </Link>
                     </div>
                 )}
-                <Link href="/pagamento">
-                    <button
-                        className="w-[100%] font-semibold mt-4 transition-[.2s] bg-[#35bbed] text-white py-[14px] px-4 rounded-full hover:bg-[#1e3a8a]"
-                    >
-                        Ir para Pagamento
-                    </button>
-                </Link>
+
             </animated.div>
         </>
     );
