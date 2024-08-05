@@ -21,13 +21,9 @@ export default function ResultCards() {
     }, []);
 
     return (
-        <section className="grid grid-cols-3 px-10 gap-4">
-            <div>
-                <Filters />
-            </div>
-            <div className="col-span-2">
-                <ProductCards products={products} loading={loading} />
-            </div>
+        <section className={style.container}>
+            <Filters />
+            <ProductCards products={products} loading={loading} />
         </section>
     );
 }
@@ -37,6 +33,16 @@ export function Filters() {
     return (
         <aside className={style.filtersContainer}>
             {/* Conteúdo dos filtros */}
+            <img src="https://coralgardeners.org/cdn/shop/files/RBRNCG-0766.jpg?v=1670835919&width=1000" alt="" />
+            <div className={style.textFilter}>
+                <h2>Ajude o nossa causa consumindo os produtos BFC</h2>
+                <a href="">
+                    Ver todos
+                    <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="#fff"/>
+                    </svg>
+                </a>
+            </div>
         </aside>
     );
 }
@@ -44,7 +50,7 @@ export function Filters() {
 // Grid Cards
 export function ProductCards({ products, loading }) {
     return (
-        <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        <section className={style.containerCards}>
             {loading ? (
                 Array(8).fill(0).map((_, index) => (
                     <SkeletonCard key={index} />
@@ -85,13 +91,20 @@ export function SkeletonCard() {
 export function Card({ name, price, id, image }) {
     return (
         <article className={style.card}>
-            <img className="rounded-xl w-full object-cover h-96" src={`/uploads/${image}`} />
+            <div className={style.imageArea}>
+                <img src={`/uploads/${image}`} />
+            </div>
             <h1 className={style.nameProduct}>{name}</h1>
             <div className={style.buyArea}>
                 <div className={style.priceArea}>
                     <h2 className={style.price}>R$ {price}</h2>
                 </div>
-                <a className={style.buyButton} href={`/loja/produto/${id}`}>Comprar</a>
+                <a className={style.buyButton} href={`/loja/produto/${id}`}>
+                    Comprar
+                    <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="#fff"/>
+                    </svg>
+                </a>
             </div>
         </article>
     );
