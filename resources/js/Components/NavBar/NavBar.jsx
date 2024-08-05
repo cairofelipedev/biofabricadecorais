@@ -30,7 +30,7 @@ export default function NavBar({ scrollEffect = false }) {
 
     return (
         <>
-            <nav className={`w-full transition-colors duration-300 ${isMenuOpen ? 'bg-bfcblue' : scrollEffect ? (isScrolled ? 'bg-bfcblue' : 'bg-transparent') : 'bg-bfcblue'} z-20`}>
+            <nav className={`absolute w-full transition-colors duration-300 ${isMenuOpen ? 'bg-bfcblue' : scrollEffect ? (isScrolled ? 'bg-bfcblue' : 'bg-transparent') : 'bg-bfcblue'} z-20`}>
                 <div className="max-w-7xl mx-auto flex justify-between items-center px-4 lg:px-0">
                     <img src="/logoWhite.png" alt="Logo" className={`lg:hidden lg:absolute lg:left-[50%] p-5 rounded-full`} />
                     {/* Mobile Menu Button */}
@@ -43,19 +43,19 @@ export default function NavBar({ scrollEffect = false }) {
                     {/* Desktop Menu */}
                     <div className={`lg:flex text-black space-x-10 font-versus-medium hidden`}>
                         <Link href="/" className="text-white">
-                            Parceiras
+                            Home
                         </Link>
-                        <Link href="/" className="text-white">
-                            Experiências
-                        </Link>
-                        <Link href="/" className="text-white">
+                        <Link href="/adote-um-coral" className="text-white">
                             Adoção
                         </Link>
-                        <Link href="/" className="text-white">
+                        <Link href="/turismo-regenerativo" className="text-white">
+                            Turismo Regenerativo
+                        </Link>
+                        <Link href="/loja" className="text-white">
                             Loja
                         </Link>
                         <Link href="/" className="text-white">
-                            Impacto
+                            Contato
                         </Link>
                     </div>
 
