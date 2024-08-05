@@ -5,10 +5,14 @@ import AreaCards from "@/Components/AdoptCoral/AreaCards/AreaCards";
 import Footer from "@/Components/AdoptCoral/Footer/Footer";
 import Hero from "@/Components/AdoptCoral/Hero/Hero";
 import TextParallax from "@/Components/Home/TextParallax/TextParallax";
+import NavBar from "@/Components/NavBar/NavBar";
+import { Head } from "@inertiajs/react";
 
 export default function AdoptCoral() {
     return (
         <main className="blueBackground">
+            <Head title="Adote Um Coral" />
+            <NavBar scrollEffect="true" />
             <Hero />
 
             <About />
@@ -19,6 +23,6 @@ export default function AdoptCoral() {
 
             <Footer />
         </main>
-        
+
     );
 }
