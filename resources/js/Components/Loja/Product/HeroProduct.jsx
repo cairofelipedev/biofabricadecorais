@@ -68,13 +68,13 @@ export default function HeroProduct() {
                     <div className="text-center">carregando...</div>
                 ) : (
                     product && (
-                        <div className="bg-white shadow-md rounded p-6">
+                        <div className="bg-white rounded p-6">
                             <div className="lg:grid lg:grid-cols-2 lg:gap-10">
-                                <div className="lg:grid lg:grid-cols-5 gap-3">
-                                    <div className="col-span-3 mb-2">
-                                        <img className="rounded-xl h-full w-full object-cover" src={`/uploads/${product.img}`} />
+                                <div className="lg:grid lg:grid-cols-5 gap-3 ">
+                                    <div className="col-span-3 mb-2 h-[100%]">
+                                        <img className="rounded-xl w-full object-cover " src={`/uploads/${product.img}`} />
                                     </div>
-                                    <div className="col-span-2 order-last md:order-first">
+                                    <div className="col-span-2 order-last md:order-first ">
                                         <CarroucelProducts images={product.images} />
                                     </div>
                                 </div>
@@ -82,12 +82,12 @@ export default function HeroProduct() {
                                     <div className="pt-5">
                                         <h1 className="text-3xl font-bold mb-4">{product.name}</h1>
                                         <p className="text-2xl font-bold mb-4 text-bfcblue">R$ {product.value}</p>
-                                        <p className="mb-4">{product.description}</p>
+                                        <p className="mb-4 text-[#787878] text-[15px]">{product.description}</p>
                                         <button
                                             onClick={addToCart}
-                                            className="bg-bfcblue text-white py-2 px-4 rounded-full hover:bg-blue-700 mr-2"
+                                            className="bg-bfcblue transition-[.2s] text-white mt-[10px] py-[10px] px-[20px] font-semibold rounded-full hover:bg-[#35bbed] mr-2"
                                         >
-                                            Adicionar ao Carrinho
+                                            +  Adicionar ao Carrinho
                                         </button>
                                     </div>
                                 </div>

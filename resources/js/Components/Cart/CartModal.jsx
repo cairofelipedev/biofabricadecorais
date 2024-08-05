@@ -93,13 +93,13 @@ const CartModal = () => {
 
             <animated.div isOpen={modalIsOpen}
                 onRequestClose={closeModal} style={modalAnimation} className="z-10 fixed right-0 top-0 lg:w-1/4 w-full h-full bg-white shadow-lg p-4 overflow-y-auto">
-                <div className="flex justify-between">
-                    <h2 className="text-2xl font-bold">Carrinho</h2>
+                <div className="flex justify-between mb-[20px]">
+                    <h2 className="text-[20px] font-bold">Carrinho</h2>
 
                     <button
                         onClick={closeModal}
                     >
-                        <IoIosCloseCircle className="text-bfcblue text-2xl" />
+                        <IoIosCloseCircle className="text-bfcblue text-[34px] hover:text-red-500 transition-[.2s]" />
                     </button>
                 </div>
                 {cartItems.length === 0 ? (
@@ -111,13 +111,13 @@ const CartModal = () => {
                     <div>
                         {cartItems.map((item) => (
                             <div key={item.id} className="border-b py-2">
-                                <div className="flex justify-between">
-                                    <img className="rounded-xl w-20 object-cover" src={`/uploads/${item.img}`} />
-                                    {item.name}
-                                    <div className="flex">
+                                <div className="flex gap-[20px]">
+                                    <img className="rounded-xl w-[100px] h-[100px] object-cover" src={`/uploads/${item.img}`} />
+                                    <div className="flex flex-col justify-between gap-[10px]">
+                                        {item.name}
                                         <button
                                             onClick={() => removeItemFromCart(item.product_id)}
-                                            className="flex items-center gap-2 text-red-500 py-1 px-2 rounded hover:bg-red-700"
+                                            className="flex rounded-full items-center gap-2  py-1 px-2 rounded bg-red-500 text-[#fff]"
                                         >
                                             <RiDeleteBin6Line />
                                             Remover
@@ -130,7 +130,7 @@ const CartModal = () => {
                 )}
                 <Link href="/pagamento">
                     <button
-                        className="mt-4 bg-indigo-600 text-white py-2 px-4 rounded hover:bg-indigo-700"
+                        className="w-[100%] font-semibold mt-4 transition-[.2s] bg-[#35bbed] text-white py-[14px] px-4 rounded-full hover:bg-[#1e3a8a]"
                     >
                         Ir para Pagamento
                     </button>
