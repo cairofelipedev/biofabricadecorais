@@ -40,7 +40,7 @@
         position: relative;
 
         .areaText {
-            background: linear-gradient(73deg, rgba(0,0,0,0.5998774509803921) 0%, rgba(0,0,0,0.1) 90%, rgba(0, 0, 0, 0) 100%);
+            background: linear-gradient(90deg, rgba(0,0,0,0.5998774509803921) 0%, rgba(0,0,0,0.1) 90%, rgba(0, 0, 0, 0) 100%);
             border-radius: 20px;
         }
     }
@@ -62,7 +62,7 @@
         padding: 20px 40px;
         height: 100%;
         width: 50%;
-        background: linear-gradient(73deg, rgba(0,0,0,0.5998774509803921) 0%, rgba(0,0,0,0.1) 90%, rgba(0,0,0,0) 100%);
+        background: linear-gradient(90deg, rgba(0,0,0,0.5998774509803921) 0%, rgba(0,0,0,0.1) 90%, rgba(0,0,0,0) 100%);
         border-radius: 20px;
         color: #fff;
 
@@ -136,5 +136,46 @@
         border-radius: 40px;
         color: #233145;
         border: 1px solid #233145;
+    }
+}
+
+@media only screen and (max-width: 1000px) {
+    .gridCards {
+        .areaText {
+            width: 100%;
+        }
+    }
+}
+
+@media only screen and (max-width: 800px) {
+    .gridCards {
+        grid-template-columns: 1fr;
+        grid-template-rows: 300px 300px 300px;
+        
+        .numberCard {
+            top: -10px;
+        }
+
+        .areaText {
+            img {
+                width: 60px;
+            }
+            h1 {
+                font-size: 24px;
+            }
+        }
+    }
+
+    .principalCard {
+        position: relative;
+        grid-column: 1/4;
+    }
+
+    .minorCard {
+        grid-column: 1/4;
+    }
+
+    .midCard {
+        grid-column: 1/4;
     }
 }
