@@ -30,68 +30,74 @@ export default function NavBar({ scrollEffect = false }) {
 
     return (
         <>
-            <nav className={`w-full transition-colors duration-300 ${isMenuOpen ? 'bg-bfcblue' : scrollEffect ? (isScrolled ? 'bg-bfcblue' : 'bg-transparent') : 'bg-bfcblue'} z-20`}>
+            <nav className={`absolute w-full transition-colors duration-300 ${isMenuOpen ? 'bg-bfcblue' : scrollEffect ? (isScrolled ? 'bg-bfcblue' : 'bg-transparent') : 'bg-bfcblue'} z-20`}>
                 <div className="max-w-7xl mx-auto flex justify-between items-center px-4 lg:px-0">
-                    <img src="/logoWhite.png" alt="Logo" className={`lg:hidden lg:absolute lg:left-[50%] p-5 rounded-full`} />
-                    {/* Mobile Menu Button */}
+                    <Link href="/" >
+                        <img src="/logoWhite.png" alt="Logo" className={`lg:hidden lg:absolute lg:left-[50%] p-5 rounded-full`} />
+                    </Link>
 
                     {/* Logo */}
-                    <a href="/" className={`hidden lg:block lg:left-[50%] p-5 rounded-full`}>
+                    <Link href="/" className={`hidden lg:block lg:left-[50%] p-5 rounded-full`}>
                         <img src="/logoWhite.png" alt="Logo" />
-                    </a>
+                    </Link>
 
                     {/* Desktop Menu */}
                     <div className={`lg:flex text-black space-x-10 font-versus-medium hidden`}>
                         <Link href="/" className="text-white">
-                            Parceiras
+                            Home
                         </Link>
-                        <Link href="/" className="text-white">
-                            Experiências
-                        </Link>
-                        <Link href="/" className="text-white">
+                        <Link href="/adote-um-coral" className="text-white">
                             Adoção
                         </Link>
-                        <Link href="/" className="text-white">
+                        <Link href="/turismo-regenerativo" className="text-white">
+                            Turismo Regenerativo
+                        </Link>
+                        <Link href="/loja" className="text-white">
                             Loja
                         </Link>
                         <Link href="/" className="text-white">
-                            Impacto
+                            Contato
                         </Link>
                     </div>
 
                     {/* Call To Action */}
-                    <CartModal />
+                    <div className="flex gap-2">
+                        <CartModal />
+                        <button className="lg:hidden" onClick={toggleMenu}>
+                            {isMenuOpen ? <FaTimesCircle className="text-white text-2xl" /> : <FiMenu className="text-white text-2xl" />}
+                        </button>
+                    </div>
                 </div>
                 <div className={`lg:hidden lg:flex text-black space-x-10 font-versus-medium ${isMenuOpen ? 'block' : 'hidden'} bg-bfcblue`}>
-                    <div className="justify-center flex py-5">
-                        <div>
-                            <Link href="/" className={`$"text-white"`}>
-                                <h1 className="text-3xl"> Home</h1>
+                    <div className="justify-center flex text-white">
+                        <div className="">
+                            <Link href="/">
+                                <h1 className="text-2xl mb-2"> Home</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
-                            <Link href="/seja-um-franqueado" className={`$"text-white"`}>
-                                <h1 className="text-3xl"> Parceiras</h1>
+                            <Link href="/seja-um-franqueado">
+                                <h1 className="text-2xl mb-2"> Parceiras</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
-                            <Link href="/produto/creme-de-ninho" className={`$"text-white"`}>
-                                <h1 className="text-3xl">Experiências</h1>
+                            <Link href="/produto/creme-de-ninho">
+                                <h1 className="text-2xl mb-2">Experiências</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
-                            <Link href="/" className={`$"text-white"`}>
-                                <h1 className="text-3xl">Adoção</h1>
+                            <Link href="/adote-um-coral">
+                                <h1 className="text-2xl mb-2">Adoção</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
-                            <Link href="/" className={`$"text-white"`}>
-                                <h1 className="text-3xl">Loja</h1>
+                            <Link href="/loja">
+                                <h1 className="text-2xl mb-2">Loja</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
-                            <Link href="/" className={`$"text-white"`}>
-                                <h1 className="text-3xl">Impacto</h1>
-                                {/* <FiExternalLink className="lg:ml-2" /> */}
-                            </Link>
-                            <Link href="adote-um-coral" className={`$"text-white"`}>
-                                <h1 className="text-3xl">Adote um coral</h1>
-                                {/* <FiExternalLink className="lg:ml-2" /> */}
+                            <Link href="/adote-um-coral">
+                                <div className="flex justify-center items-center gap-3 bg-[#35BBED] py-3 rounded-full px-10 mb-4">
+                                    Adote um coral
+                                    <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black" />
+                                    </svg>
+                                </div>
                             </Link>
                         </div>
                     </div>

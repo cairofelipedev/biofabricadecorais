@@ -95,151 +95,175 @@ export default function HeroProduct() {
         }
     };
 
+    const fieldTranslations = {
+        street: 'Rua',
+        bairro: 'Bairro',
+        complement: 'Complemento',
+        number: 'Número',
+        city: 'Cidade',
+        state: 'Estado',
+        cep: 'CEP'
+    };
+
     return (
         <>
-            <section className="container mx-auto p-4">
-                <h2 className="text-2xl font-bold mb-4">Carrinho</h2>
-                {cartItems.length === 0 ? (
-                    <p>Seu carrinho está vazio.</p>
-                ) : (
-                    <ul>
-                        {cartItems.map((item) => (
-                            <li key={item.id} className="border-b py-2">
-                                Produto ID: {item.product_id} - Quantidade: {item.quantity}
-                            </li>
-                        ))}
-                    </ul>
-                )}
-
-                <form onSubmit={handlePaymentSubmit} className="space-y-4 mt-4">
-                    <input type="hidden" name="cart_id" value={paymentData.cart_id} />
-
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700">Forma de Pagamento</label>
-                        <select
-                            name="type"
-                            className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                            value={paymentData.type}
-                            onChange={handlePaymentChange}
-                        >
-                            <option value="" disabled>Selecione</option>
-                            <option value="1">Pix</option>
-                            <option value="2">Boleto</option>
-                            <option value="3">Cartão de Crédito</option>
-                        </select>
-                        {errors.type && <div className="text-red-600">{errors.type}</div>}
+            <section className="lg:grid lg:grid-cols-2 mx-auto lg:gap-10 lg:h-screen">
+                <div className="lg:pl-72 pt-5 px-4">
+                    <div className="flex justify-between items-center">
+                        <img src="/logo.png" alt="Logo" className={``} />
+                        <h2 className="text-2xl font-bold text-bfcblue">Pagamento</h2>
                     </div>
+                    <form onSubmit={handlePaymentSubmit} className="space-y-4 mt-4">
+                        <input type="hidden" name="cart_id" value={paymentData.cart_id} />
 
-                    {/* Campos de Dados Pessoais */}
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700">Nome</label>
-                        <input
-                            type="text"
-                            name="name"
-                            className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                            value={paymentData.name}
-                            onChange={handlePaymentChange}
-                        />
-                        {errors.name && <div className="text-red-600">{errors.name}</div>}
-                    </div>
+                        <div>
+                            <label className="text-lg font-medium text-gray-900">Forma de Pagamento</label>
+                            <select
+                                name="type"
+                                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bfcblue focus:border-bfcblue sm:text-sm"
+                                value={paymentData.type}
+                                onChange={handlePaymentChange}
+                            >
+                                <option value="" disabled>Selecione</option>
+                                <option value="1">Pix</option>
+                                <option value="2">Boleto</option>
+                                <option value="3">Cartão de Crédito</option>
+                            </select>
+                            {errors.type && <div className="text-red-600">{errors.type}</div>}
+                        </div>
 
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700">Email</label>
-                        <input
-                            type="email"
-                            name="email"
-                            className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                            value={paymentData.email}
-                            onChange={handlePaymentChange}
-                        />
-                        {errors.email && <div className="text-red-600">{errors.email}</div>}
-                    </div>
-
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700">CPF/CNPJ</label>
-                        <input
-                            type="text"
-                            name="cpf_cnpj"
-                            className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                            value={paymentData.cpf_cnpj}
-                            onChange={handlePaymentChange}
-                        />
-                        {errors.cpf_cnpj && <div className="text-red-600">{errors.cpf_cnpj}</div>}
-                    </div>
-
-                    {/* Campos de Endereço */}
-                    <h3 className="text-lg font-medium text-gray-900">Endereço</h3>
-                    {['street', 'bairro', 'complement', 'number', 'city', 'state', 'cep'].map((field) => (
-                        <div key={field}>
-                            <label className="block text-sm font-medium text-gray-700">{field.charAt(0).toUpperCase() + field.slice(1)}</label>
+                        {/* Campos de Dados Pessoais */}
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700">Nome</label>
                             <input
                                 type="text"
-                                name={`address.${field}`}
-                                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                                value={paymentData.address[field]}
+                                name="name"
+                                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bfcblue focus:border-bfcblue sm:text-sm"
+                                value={paymentData.name}
                                 onChange={handlePaymentChange}
                             />
-                            {errors[`address.${field}`] && <div className="text-red-600">{errors[`address.${field}`]}</div>}
+                            {errors.name && <div className="text-red-600">{errors.name}</div>}
                         </div>
-                    ))}
 
-                    {/* Campos de Cartão de Crédito */}
-                    {paymentData.type === '3' && (
-                        <>
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700">Número do Cartão</label>
-                                <input
-                                    type="text"
-                                    name="number"
-                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                                    value={paymentData.number}
-                                    onChange={handlePaymentChange}
-                                />
-                                {errors.number && <div className="text-red-600">{errors.number}</div>}
-                            </div>
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700">Mês de Expiração</label>
-                                <input
-                                    type="text"
-                                    name="exp_month"
-                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                                    value={paymentData.exp_month}
-                                    onChange={handlePaymentChange}
-                                />
-                                {errors.exp_month && <div className="text-red-600">{errors.exp_month}</div>}
-                            </div>
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700">Ano de Expiração</label>
-                                <input
-                                    type="text"
-                                    name="exp_year"
-                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                                    value={paymentData.exp_year}
-                                    onChange={handlePaymentChange}
-                                />
-                                {errors.exp_year && <div className="text-red-600">{errors.exp_year}</div>}
-                            </div>
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700">Código de Segurança</label>
-                                <input
-                                    type="text"
-                                    name="security_code"
-                                    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                                    value={paymentData.security_code}
-                                    onChange={handlePaymentChange}
-                                />
-                                {errors.security_code && <div className="text-red-600">{errors.security_code}</div>}
-                            </div>
-                        </>
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700">Email</label>
+                            <input
+                                type="email"
+                                name="email"
+                                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bfcblue focus:border-bfcblue sm:text-sm"
+                                value={paymentData.email}
+                                onChange={handlePaymentChange}
+                            />
+                            {errors.email && <div className="text-red-600">{errors.email}</div>}
+                        </div>
+
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700">CPF/CNPJ</label>
+                            <input
+                                type="text"
+                                name="cpf_cnpj"
+                                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bfcblue focus:border-bfcblue sm:text-sm"
+                                value={paymentData.cpf_cnpj}
+                                onChange={handlePaymentChange}
+                            />
+                            {errors.cpf_cnpj && <div className="text-red-600">{errors.cpf_cnpj}</div>}
+                        </div>
+
+                        {/* Campos de Endereço */}
+                        <h3 className="text-lg font-medium text-gray-900">Endereço</h3>
+                        <div className="grid grid-cols-2 gap-5">
+                            {['street', 'bairro', 'complement', 'number', 'city', 'state', 'cep'].map((field) => (
+                                <div key={field}>
+                                    {fieldTranslations[field]}
+                                    <input
+                                        type="text"
+                                        name={`address.${field}`}
+                                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bfcblue focus:border-bfcblue sm:text-sm"
+                                        value={paymentData.address[field]}
+                                        onChange={handlePaymentChange}
+                                    />
+                                    {errors[`address.${field}`] && <div className="text-red-600">{errors[`address.${field}`]}</div>}
+                                </div>
+                            ))}
+                        </div>
+                        {/* Campos de Cartão de Crédito */}
+                        {paymentData.type === '3' && (
+                            <>
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700">Número do Cartão</label>
+                                    <input
+                                        type="text"
+                                        name="number"
+                                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bfcblue focus:border-bfcblue sm:text-sm"
+                                        value={paymentData.number}
+                                        onChange={handlePaymentChange}
+                                    />
+                                    {errors.number && <div className="text-red-600">{errors.number}</div>}
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700">Mês de Expiração</label>
+                                    <input
+                                        type="text"
+                                        name="exp_month"
+                                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bfcblue focus:border-bfcblue sm:text-sm"
+                                        value={paymentData.exp_month}
+                                        onChange={handlePaymentChange}
+                                    />
+                                    {errors.exp_month && <div className="text-red-600">{errors.exp_month}</div>}
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700">Ano de Expiração</label>
+                                    <input
+                                        type="text"
+                                        name="exp_year"
+                                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bfcblue focus:border-bfcblue sm:text-sm"
+                                        value={paymentData.exp_year}
+                                        onChange={handlePaymentChange}
+                                    />
+                                    {errors.exp_year && <div className="text-red-600">{errors.exp_year}</div>}
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700">Código de Segurança</label>
+                                    <input
+                                        type="text"
+                                        name="security_code"
+                                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bfcblue focus:border-bfcblue sm:text-sm"
+                                        value={paymentData.security_code}
+                                        onChange={handlePaymentChange}
+                                    />
+                                    {errors.security_code && <div className="text-red-600">{errors.security_code}</div>}
+                                </div>
+                            </>
+                        )}
+
+                        {errorMessage && <div className="text-red-600">{errorMessage}</div>}
+                        {successMessage && <div className="text-green-600">{successMessage}</div>}
+
+                        <button type="submit" className="w-full bg-bfcblue text-white py-2 px-4 rounded-full hover:bg-green-700">
+                            {isSubmitting ? 'Processando...' : 'Realizar Pagamento'}
+                        </button>
+                    </form>
+                </div>
+                <div className="bg-gray-100 lg:pr-72 pt-5  lg:pl-10 px-5">
+                    <div className="flex justify-between items-center">
+                        <img src="/pagseguro-logo.png" alt="Logo" className={`w-40`} />
+                        <h2 className="lg:text-2xl text-lg font-bold text-bfcblue">Compra 100% Segura</h2>
+                    </div>
+                    {cartItems.length === 0 ? (
+                        <p>Seu carrinho está vazio.</p>
+                    ) : (
+                        <ul>
+                            {cartItems.map((item) => (
+                                <div key={item.id} className="border-b py-2 pt-20">
+                                    <div className="flex justify-between items-center">
+                                        <img className="rounded-xl w-40 object-cover" src={`/uploads/${item.img}`} />
+                                        <h1 className="text-xl">{item.name} - 1x</h1>
+                                    </div>
+                                </div>
+                            ))}
+                        </ul>
                     )}
-
-                    {errorMessage && <div className="text-red-600">{errorMessage}</div>}
-                    {successMessage && <div className="text-green-600">{successMessage}</div>}
-
-                    <button type="submit" className="w-full bg-green-500 text-white py-2 px-4 rounded hover:bg-green-700">
-                        {isSubmitting ? 'Processando...' : 'Realizar Pagamento'}
-                    </button>
-                </form>
+                </div>
             </section>
         </>
     );

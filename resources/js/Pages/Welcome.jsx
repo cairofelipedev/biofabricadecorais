@@ -9,11 +9,13 @@ import Parceiros from "@/Components/Home/Parceiros/Parceiros";
 import { Head } from "@inertiajs/react";
 import AreaProducts from "@/Components/Home/AreaProducts/AreaProducts";
 import TextParallax from "@/Components/Home/TextParallax/TextParallax";
+import NavBar from "@/Components/NavBar/NavBar";
 
 export default function Home() {
     return (
         <>
             <Head title="Página Inicial" />
+            <NavBar scrollEffect="true" />
             <Hero />
             <About />
             {/* <ProductCards /> */}

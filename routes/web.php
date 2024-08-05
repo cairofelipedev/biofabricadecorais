@@ -51,7 +51,7 @@ Route::get('/pagamento', function () {
     return Inertia::render('Payment/Payment');
 });
 
-Route::get('/Experiences', function () {
+Route::get('/turismo-regenerativo', function () {
     return Inertia::render('Experiences/Experiences');
 });
 
