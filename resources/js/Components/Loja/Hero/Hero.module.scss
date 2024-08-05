@@ -9,31 +9,35 @@
 
 .internalContainer {
     position: relative;
-    background-color: #0000005c;
-    width: 100%;
-    height: 100%;
+    background-color: #000000;
+    width: 100vw;
+    height: auto;
     border-radius: 40px;
     padding: 20px;
+    z-index: 10;
 
     .videoBackground {
         position: absolute;
+        opacity: 0.7;
         left: 0px;
         top: 0px;
         width: 100%;
         height: 100%;
         object-fit: cover;
-        z-index: -1;
+        z-index: 1;
         border-radius: 40px;
     }
 }
 
 // NavBar
 .navBar {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
     max-width: 1360px;
     margin: 0 auto;
+    z-index: 9;
 
     .areaLinks {
         display: flex;
@@ -45,6 +49,8 @@
         display: flex;
         gap: 10px;
         align-items: center;
+        color: #071443;
+        font-weight: 700;
 
         .shopButton {
             display: flex;
@@ -60,7 +66,7 @@
             display: flex;
             gap: 10px;
             align-items: center;
-            background-color: #35BBED;
+            background-color: #35bbed;
             padding: 14px 20px;
             border-radius: 40px;
             font-weight: 500;
@@ -71,19 +77,191 @@
 
 // Hero Text
 .heroTextArea {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     margin-top: 10vh;
-    margin-bottom: 60px;
     gap: 10px;
     color: #fff;
+    z-index: 9;
 
     h1 {
-        font-size: 48px;
+        text-align: center;
+        font-family: "Montserrat Alternates", sans-serif;
+        font-size: 44px;
+        font-weight: 400;
+        width: calc(85vw - 40px);
     }
 
     p {
+        font-weight: 400;
+        margin-top: 0px;
+        margin-bottom: 20px;
         text-align: center;
+    }
+
+    .callToAction {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100px;
+        height: 100px;
+        font-weight: 600;
+        padding: 14px 20px;
+        border-radius: 50%;
+        color: #000000;
+        background-color: #35BBED;
+
+        svg {
+            height: 18px;
+            width: auto;
+            transform: rotate(90deg);
+        }
+    }
+
+    .buttonsArea {
+        display: flex;
+        margin-top: 10px;
+
+        
+    }
+}
+
+// Bottom Area
+.containerBottomArea {
+    position: absolute;
+    width: 100%;
+    left: 0px;
+    bottom: 20px;
+    z-index: 9;
+    padding: 0px 20px;
+
+    .bottomArea {        
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        max-width: 1300px;
+        margin: 0 auto;
+        color: #fff;
+    
+        // icon Area
+        .iconArea {
+            display: flex;
+            gap: 10px;
+            max-width: 380px;
+    
+            p {
+                opacity: .8;
+            }
+        }
+        
+        // Social Icons
+        .socialIcons {
+            display: flex;
+            gap: 20px;
+    
+            a {
+             opacity: .4;
+                svg path{
+                    fill: #fff;
+                }
+            }
+        }
+    }
+}
+
+// Dot Decorator
+.dotDecorator {
+    position: absolute;
+    bottom: 80px;
+    left: calc(50% - 5px);
+    width: 10px;
+    height: 10px;
+    background-color: #35bbed;
+    border-radius: 50%;
+    z-index: 9;
+}
+
+// Scroll Animation
+.scrollAnimationArea {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    position: absolute;
+    bottom: -50px;
+    left: calc(50% - 60px);
+    width: 120px;
+    height: 120px;
+    background-color: #fff;
+    border-radius: 50%;
+    z-index: 9;
+
+    .mouseBody {
+        display: flex;
+        justify-content: center;
+        width: 17px;
+        height: 28px;
+        border: 1px solid #000000;
+        border-radius: 80px;
+        margin-top: 30px;
+
+        .dot {
+            display: block;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background-color: #000000;
+            margin-top: 9px;
+        }
+    }
+}
+
+@media only screen and (max-width: 1000px) {
+    .navBar {
+        .areaLinks {
+            display: none;
+        }
+    }
+
+    .heroTextArea {
+        h1 {
+            font-size: 32px;
+        }
+    }
+
+    .containerBottomArea {
+        .bottomArea {
+            justify-content: flex-end;
+            .iconArea {
+                display: none;
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .navBar {
+        .buttonsArea {
+            .shopButton {
+                display: none;
+            }
+        }
+    }
+
+    .heroTextArea {
+        h1 {
+            font-size: 28px;
+        }
+
+        .callToAction {
+            width: 60px;
+            height: 60px;
+        }
+    }
+
+    .containerBottomArea {
+        display: none;
     }
 }

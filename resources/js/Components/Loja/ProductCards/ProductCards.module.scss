@@ -2,6 +2,8 @@
     display: flex;
     gap: 20px;
     max-width: 1360px;
+    width: 100%;
+    padding: 0px 20px;
     margin: 0 auto;
     margin-bottom: 180px;
 }
@@ -14,6 +16,34 @@
     height: 470px;
     border-radius: 20px;
     background-color: #F0F0F0;
+    overflow: hidden;
+
+    img {
+        width: 100%;
+        height: 100%;
+    }
+
+    .textFilter {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        z-index: 99;
+
+        h2 {
+            font-family: 'Montserrat Alternates', sans-serif;
+            color: #fff;
+            font-size: 20px;
+            margin-top: 10px;
+        }
+
+        a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffffb8;
+        }
+    }
+    
 }
 
 // Contaienr Cards
@@ -22,9 +52,11 @@
     grid-template-columns: 1fr 1fr 1fr;
     column-gap: 20px;
     row-gap: 60px;
+    width: 100%;
 }
 
 .card {
+    width: 100%;
     // Image Area
     .imageArea {
         position: relative;
@@ -36,6 +68,8 @@
             width: 100%;
             object-fit: cover;
             border-radius: 20px;
+            transition: .2s;
+            filter: brightness(.9);
         }
 
         .discount {
@@ -57,9 +91,11 @@
     // Name
     .nameProduct {
         margin-top: 10px;
-        font-size: 18px;
+        font-size: 20px;
         font-weight: 500;
+        font-family: 'Montserrat Alternates', sans-serif;
         color: #000000;
+        transition: .2s;
     }
 
     // Buy Area
@@ -67,7 +103,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-top: 10px;
+        margin-top: 4px;
 
         .priceArea {
             .discount {
@@ -79,19 +115,78 @@
 
             .price {
                 font-size: 20px;
-                font-weight: 800;
+                font-weight: 600;
                 color: #0049C4;
+                transition: .2s;
             }
         }
 
         .buyButton {
-            padding: 10px 20px;
-            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 20px;
+            border-radius: 40px;
             font-size: 14px;
             font-weight: 600;
             color: #ffffff;
-            background-color: #0049C4;
+            background-color: #35bbed;
+            transition: .3s;
+        }
+
+        .buyButton:hover {
+            background-color: #0049c4;
         }
     }
 }
 
+.card:hover {
+    .imageArea {
+        img {
+            filter: brightness(1.1);
+        }
+    }
+    .nameProduct {
+        color: #000000;
+    }
+
+}
+
+@media only screen and (max-width: 1300px) {
+    .container {
+        max-width: 1000px;
+        gap: 0px;
+    }
+
+    .filtersContainer {
+        display: none;
+    }
+}
+
+@media only screen and (max-width: 900px) {
+    .containerCards  {
+        width: 100%;
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .card {
+        .imageArea {
+            height: 200px;
+        }
+    }
+}
+
+@media only screen and (max-width: 500px) {
+    .container {
+        padding: 0px 40px;
+    }
+    .containerCards  {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        width: 100%;
+    }
+}
