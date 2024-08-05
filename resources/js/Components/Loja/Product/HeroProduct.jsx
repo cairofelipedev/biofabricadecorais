@@ -63,7 +63,7 @@ export default function HeroProduct() {
 
     return (
         <>
-            <section className="container mx-auto p-4">
+            <section className="container mx-auto p-4 pt-32">
                 {loading ? (
                     <div className="text-center">carregando...</div>
                 ) : (
