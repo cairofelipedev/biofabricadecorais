@@ -5,24 +5,6 @@ import Lenis from 'lenis'
 import { useRef, useEffect } from 'react'
 
 export default function Hero() {
-    const lenis = new Lenis()
-
-    useEffect(() => {
-        lenis.on('scroll', (e) => {
-            console.log(e)
-        })
-
-        function raf(time) {
-            lenis.raf(time)
-            requestAnimationFrame(raf)
-        }
-
-        requestAnimationFrame(raf)
-
-        return () => {
-            lenis.destroy()
-        }
-    }, [lenis])
 
     const container = useRef()
     const { scrollYProgress } = useScroll({

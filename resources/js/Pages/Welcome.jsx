@@ -10,10 +10,11 @@ import { Head } from "@inertiajs/react";
 import AreaProducts from "@/Components/Home/AreaProducts/AreaProducts";
 import TextParallax from "@/Components/Home/TextParallax/TextParallax";
 import NavBar from "@/Components/NavBar/NavBar";
+import Inner from "@/Components/Inner/Inner";
 
 export default function Home() {
     return (
-        <>
+        <Inner key={'home'}>
             <Head title="Página Inicial" />
             <NavBar scrollEffect="true" />
             <Hero />
@@ -25,6 +26,6 @@ export default function Home() {
             <TextParallax />
             <Parceiros />
             <Footer />
-        </>
+        </Inner>
     );
 }

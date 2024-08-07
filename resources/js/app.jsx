@@ -22,7 +22,9 @@ createInertiaApp({
         favicon.href = '/favicon.png';
         document.head.appendChild(favicon);
 
-        root.render(<App {...props} />);
+        root.render(
+            <App {...props}></App>
+        );
     },
     progress: {
         color: '#4B5563',
