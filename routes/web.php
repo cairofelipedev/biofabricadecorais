@@ -36,7 +36,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::get('/adote-um-coral', function () {
+Route::get('/adote', function () {
     return Inertia::render('AdoptCoral');
 });
 
@@ -51,7 +51,7 @@ Route::get('/pagamento', function () {
     return Inertia::render('Payment/Payment');
 });
 
-Route::get('/turismo-regenerativo', function () {
+Route::get('/turismoregenerativo', function () {
     return Inertia::render('Experiences/Experiences');
 });
 

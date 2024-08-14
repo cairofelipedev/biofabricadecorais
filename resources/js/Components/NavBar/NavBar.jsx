@@ -46,14 +46,17 @@ export default function NavBar({ scrollEffect = false }) {
                         <Link href="/" className="text-white">
                             Home
                         </Link>
-                        <Link href="/adote-um-coral" className="text-white">
+                        <Link href="/adote" className="text-white">
                             Adoção
                         </Link>
-                        <Link href="/turismo-regenerativo" className="text-white">
+                        <Link href="/turismoregenerativo" className="text-white">
                             Turismo Regenerativo
                         </Link>
                         <Link href="/loja" className="text-white">
                             Loja
+                        </Link>
+                        <Link href="/educabio" className="text-white">
+                            Educa Bio
                         </Link>
                         <Link href="/" className="text-white">
                             Contato
@@ -83,7 +86,7 @@ export default function NavBar({ scrollEffect = false }) {
                                 <h1 className="text-2xl mb-2">Experiências</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
-                            <Link href="/adote-um-coral">
+                            <Link href="/adote">
                                 <h1 className="text-2xl mb-2">Adoção</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
@@ -91,7 +94,7 @@ export default function NavBar({ scrollEffect = false }) {
                                 <h1 className="text-2xl mb-2">Loja</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
-                            <Link href="/adote-um-coral">
+                            <Link href="/adote">
                                 <div className="flex justify-center items-center gap-3 bg-[#35BBED] py-3 rounded-full px-10 mb-4">
                                     Adote um coral
                                     <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">

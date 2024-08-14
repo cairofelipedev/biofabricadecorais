@@ -81,7 +81,7 @@ const CartModal = () => {
                     )}
                 </button>
 
-                <Link href="/adote-um-coral" className="lg:block hidden bg-[#35BBED] px-10 py-3 rounded-full">
+                <Link href="/adote" className="lg:block hidden bg-[#35BBED] px-10 py-3 rounded-full">
                     <div className="flex justify-center items-center gap-3">
                         Adote um coral
                         <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
