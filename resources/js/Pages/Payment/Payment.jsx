@@ -3,7 +3,6 @@ import { usePage } from '@inertiajs/react';
 import axios from 'axios';
 import Swal from 'sweetalert2';
 
-
 export default function HeroProduct() {
     const [cartItems, setCartItems] = useState([]);
     const [paymentData, setPaymentData] = useState({
@@ -30,13 +29,12 @@ export default function HeroProduct() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [successMessage, setSuccessMessage] = useState('');
     const [errorMessage, setErrorMessage] = useState('');
-
+    const [pixData, setPixData] = useState(null);  // Estado para armazenar os dados do Pix
 
     const fetchCartItems = async () => {
         try {
             const response = await axios.get('/api/cart');
             setCartItems(response.data);
-            console.log(response.data)
             if (response.data.length > 0) {
                 setPaymentData(prevData => ({
                     ...prevData,
@@ -77,10 +75,13 @@ export default function HeroProduct() {
         try {
             const response = await axios.post('/api/bookings/pagar', paymentData);
             if (response.status === 200) {
+                if (response.data.type_payment === "1") {
+                    setPixData(response.data);  // Armazena os dados do Pix
+                    console.log(response.data);
+                }
                 setSuccessMessage('Pagamento realizado com sucesso!');
                 setErrorMessage('');
                 Swal.fire('Sucesso', 'Pagamento realizado com sucesso!', 'success');
-                window.location.href = '/obrigado';
             } else {
                 throw new Error('Erro no pagamento');
             }
@@ -95,22 +96,12 @@ export default function HeroProduct() {
         }
     };
 
-    const fieldTranslations = {
-        street: 'Rua',
-        bairro: 'Bairro',
-        complement: 'Complemento',
-        number: 'Número',
-        city: 'Cidade',
-        state: 'Estado',
-        cep: 'CEP'
-    };
-
     return (
         <>
             <section className="lg:grid lg:grid-cols-2 mx-auto lg:gap-10 lg:h-screen">
                 <div className="lg:pl-72 pt-5 px-4">
                     <div className="flex justify-between items-center">
-                        <img src="/logo.png" alt="Logo" className={``} />
+                        <img src="/logo.png" alt="Logo" />
                         <h2 className="text-2xl font-bold text-bfcblue">Pagamento</h2>
                     </div>
                     <form onSubmit={handlePaymentSubmit} className="space-y-4 mt-4">
@@ -174,7 +165,7 @@ export default function HeroProduct() {
                         <div className="grid grid-cols-2 gap-5">
                             {['street', 'bairro', 'complement', 'number', 'city', 'state', 'cep'].map((field) => (
                                 <div key={field}>
-                                    {fieldTranslations[field]}
+                                    <label className="block text-sm font-medium text-gray-700">{field}</label>
                                     <input
                                         type="text"
                                         name={`address.${field}`}
@@ -186,6 +177,7 @@ export default function HeroProduct() {
                                 </div>
                             ))}
                         </div>
+
                         {/* Campos de Cartão de Crédito */}
                         {paymentData.type === '3' && (
                             <>
@@ -236,13 +228,39 @@ export default function HeroProduct() {
                             </>
                         )}
 
-                        {errorMessage && <div className="text-red-600">{errorMessage}</div>}
-                        {successMessage && <div className="text-green-600">{successMessage}</div>}
-
-                        <button type="submit" className="w-full bg-bfcblue text-white py-2 px-4 rounded-full hover:bg-green-700">
+                        <button
+                            type="submit"
+                            disabled={isSubmitting}
+                            className="w-full bg-bfcblue text-white py-2 px-4 rounded-full hover:bg-green-700"
+                        >
                             {isSubmitting ? 'Processando...' : 'Realizar Pagamento'}
                         </button>
                     </form>
+
+                    {successMessage && (
+                        <div className="mt-4 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">
+                            <span className="block sm:inline">{successMessage}</span>
+                        </div>
+                    )}
+                    {errorMessage && (
+                        <div className="mt-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+                            <span className="block sm:inline">{errorMessage}</span>
+                        </div>
+                    )}
+
+                    {/* Exibição do QR Code do Pix */}
+                    {paymentData.type == '1' && pixData && (
+                        <div className="mt-8">
+                            <h3 className="text-lg font-medium text-gray-900">QR Code Pix</h3>
+                            <img src={`${pixData.qrcode}`} alt="QR Code Pix" />
+                            <p className="mt-2">Copie o código abaixo para pagamento:</p>
+                            <textarea
+                                className="mt-2 p-2 w-full border border-gray-300 rounded-md"
+                                readOnly
+                                value={pixData.qrcode_text}
+                            />
+                        </div>
+                    )}
                 </div>
                 <div className="bg-gray-100 lg:pr-72 pt-5  lg:pl-10 px-5">
                     <div className="flex justify-between items-center">
