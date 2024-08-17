@@ -10,6 +10,7 @@ export default function HeroProduct() {
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
     const [cartItems, setCartItems] = useState([]);
+    const [showDates, setShowDates] = useState(false); // Estado para controlar a visibilidade das datas
 
     useEffect(() => {
         const fetchProduct = async () => {
@@ -40,7 +41,7 @@ export default function HeroProduct() {
                     quantity: 1,
                 });
                 Swal.fire('Sucesso', addItemResponse.data.message, 'success');
-                window.location.reload(); 
+                window.location.reload();
             } else {
                 // Se não estiver vazio, verifica se o produto já está no carrinho
                 const productInCart = cartItems.find(item => item.product_id == id);
@@ -83,11 +84,46 @@ export default function HeroProduct() {
                                         <h1 className="text-3xl font-bold mb-4">{product.name}</h1>
                                         <p className="text-2xl font-bold mb-4 text-bfcblue">R$ {product.value}</p>
                                         <p className="mb-4 text-[#787878] text-[15px]">{product.description}</p>
+                                        
+                                        {/* Condicionalmente renderize o botão e a tabela de datas se o produto for do tipo 1 */}
+                                        {product.type == 1 && (
+                                            <>
+                                                <button
+                                                    onClick={() => setShowDates(!showDates)}
+                                                    className="bg-bfcblue transition-[.2s] text-white mt-[10px] py-[10px] px-[20px] font-semibold rounded-full hover:bg-[#35bbed] mr-2"
+                                                >
+                                                    {showDates ? 'Ocultar Datas Disponíveis' : 'Visualizar Datas Disponíveis'}
+                                                </button>
+                                                
+                                                {showDates && (
+                                                    <div className="mt-4">
+                                                        <h2 className="text-xl font-bold mb-2">Datas Disponíveis</h2>
+                                                        <table className="min-w-full divide-y divide-gray-200">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th className="px-6 py-3 bg-gray-100 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Data</th>
+                                                                    <th className="px-6 py-3 bg-gray-100 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Vagas Disponíveis</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody className="bg-white divide-y divide-gray-200">
+                                                                {product.reservas_disponiveis.map((reserva, index) => (
+                                                                    <tr key={index}>
+                                                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{reserva.date}</td>
+                                                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{reserva.total_vacancies}</td>
+                                                                    </tr>
+                                                                ))}
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                )}
+                                            </>
+                                        )}
+
                                         <button
                                             onClick={addToCart}
                                             className="bg-bfcblue transition-[.2s] text-white mt-[10px] py-[10px] px-[20px] font-semibold rounded-full hover:bg-[#35bbed] mr-2"
                                         >
-                                            +  Adicionar ao Carrinho
+                                            + Adicionar ao Carrinho
                                         </button>
                                     </div>
                                 </div>

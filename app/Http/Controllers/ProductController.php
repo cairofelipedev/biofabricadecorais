@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Product;
+use App\Models\ScheduleProduct;
+use Illuminate\Support\Carbon;
 use Inertia\Inertia;
 
 class ProductController extends Controller
@@ -32,7 +33,24 @@ class ProductController extends Controller
 
     public function getProdutoById($id)
     {
-        return $this->model->find($id);
+        $produto = $this->model->find($id);
+
+        if ($produto && $produto->type == 1) {
+            $reservas = ScheduleProduct::where('product_id', $id)
+                ->where('total_vacancies', '>', 0)
+                ->get(['date', 'total_vacancies']);
+
+            $reservasFormatadas = $reservas->map(function ($reserva) {
+                return [
+                    'date' => Carbon::parse($reserva->date)->format('d/m/Y H:i:s'),
+                    'total_vacancies' => $reserva->total_vacancies,
+                ];
+            });
+
+            $produto->reservas_disponiveis = $reservasFormatadas;
+        }
+
+        return $produto;
     }
 
     public function getProduct($id)

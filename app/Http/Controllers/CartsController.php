@@ -27,7 +27,7 @@ class CartsController extends Controller
             'quantity' => $request->quantity,
         ]);
         
-        return response()->json(['message' => 'Item added to cart', 'item' => $cartItem]);
+        return response()->json(['message' => 'Item adicionado ao carrinho', 'item' => $cartItem]);
     }
     
     public function removeItem(Request $request)

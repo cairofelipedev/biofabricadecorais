@@ -98,7 +98,7 @@ class BookingController extends Controller
             'address.number' => ['required', 'string', 'max:255'],
             'address.city' => ['required', 'string', 'max:255'],
             'address.state' => ['required', 'string', 'max:2'], 
-            'address.cep' => ['required', 'string', 'max:10'],
+            'address.cep' => ['required', 'string', 'max:8'],
         ]);
         if ($validator->fails()) {
             return response()->json([

@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { usePage } from '@inertiajs/react';
+import ReCAPTCHA from 'react-google-recaptcha';
 import axios from 'axios';
 import Swal from 'sweetalert2';
+
+const RECAPTCHA_SITE_KEY = '6Le8EikqAAAAAPIrcDvSBfSid_5E9GQWbPJyFXt9'; // Substitua pela sua chave do site
 
 export default function HeroProduct() {
     const [cartItems, setCartItems] = useState([]);
@@ -29,7 +31,8 @@ export default function HeroProduct() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [successMessage, setSuccessMessage] = useState('');
     const [errorMessage, setErrorMessage] = useState('');
-    const [pixData, setPixData] = useState(null);  // Estado para armazenar os dados do Pix
+    const [pixData, setPixData] = useState(null);
+    const [recaptchaValue, setRecaptchaValue] = useState(null);
 
     const fetchCartItems = async () => {
         try {
@@ -69,16 +72,30 @@ export default function HeroProduct() {
         }
     };
 
+    const handleRecaptchaChange = (value) => {
+        setRecaptchaValue(value);
+    };
+
     const handlePaymentSubmit = async (e) => {
         e.preventDefault();
         setIsSubmitting(true);
+
+        if (!recaptchaValue) {
+            Swal.fire('Erro', 'Por favor, complete o reCAPTCHA.', 'error');
+            setIsSubmitting(false);
+            return;
+        }
+
         try {
-            const response = await axios.post('/api/bookings/pagar', paymentData);
+            const response = await axios.post('/api/bookings/pagar', {
+                ...paymentData,
+                recaptcha: recaptchaValue
+            });
             if (response.status === 200) {
-                if (response.data.type_payment === "1") {
-                    setPixData(response.data);  // Armazena os dados do Pix
-                    console.log(response.data);
-                }
+                // if (response.data.type_payment === "1") {
+                //     setPixData(response.data);
+                // }
+                setPixData(response.data);
                 setSuccessMessage('Pagamento realizado com sucesso!');
                 setErrorMessage('');
                 Swal.fire('Sucesso', 'Pagamento realizado com sucesso!', 'success');
@@ -172,6 +189,12 @@ export default function HeroProduct() {
                                         className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bfcblue focus:border-bfcblue sm:text-sm"
                                         value={paymentData.address[field]}
                                         onChange={handlePaymentChange}
+                                        inputMode={field === 'cep' ? 'numeric' : 'text'}
+                                        onKeyPress={field === 'cep' ? (e) => {
+                                            if (!/[0-9]/.test(e.key)) {
+                                                e.preventDefault();
+                                            }
+                                        } : null}
                                     />
                                     {errors[`address.${field}`] && <div className="text-red-600">{errors[`address.${field}`]}</div>}
                                 </div>
@@ -192,28 +215,31 @@ export default function HeroProduct() {
                                     />
                                     {errors.number && <div className="text-red-600">{errors.number}</div>}
                                 </div>
+
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700">Mês de Expiração</label>
-                                    <input
-                                        type="text"
-                                        name="exp_month"
-                                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bfcblue focus:border-bfcblue sm:text-sm"
-                                        value={paymentData.exp_month}
-                                        onChange={handlePaymentChange}
-                                    />
+                                    <label className="block text-sm font-medium text-gray-700">Data de Expiração</label>
+                                    <div className="flex space-x-4">
+                                        <input
+                                            type="text"
+                                            name="exp_month"
+                                            className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bfcblue focus:border-bfcblue sm:text-sm"
+                                            value={paymentData.exp_month}
+                                            onChange={handlePaymentChange}
+                                            placeholder="MM"
+                                        />
+                                        <input
+                                            type="text"
+                                            name="exp_year"
+                                            className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bfcblue focus:border-bfcblue sm:text-sm"
+                                            value={paymentData.exp_year}
+                                            onChange={handlePaymentChange}
+                                            placeholder="YY"
+                                        />
+                                    </div>
                                     {errors.exp_month && <div className="text-red-600">{errors.exp_month}</div>}
-                                </div>
-                                <div>
-                                    <label className="block text-sm font-medium text-gray-700">Ano de Expiração</label>
-                                    <input
-                                        type="text"
-                                        name="exp_year"
-                                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bfcblue focus:border-bfcblue sm:text-sm"
-                                        value={paymentData.exp_year}
-                                        onChange={handlePaymentChange}
-                                    />
                                     {errors.exp_year && <div className="text-red-600">{errors.exp_year}</div>}
                                 </div>
+
                                 <div>
                                     <label className="block text-sm font-medium text-gray-700">Código de Segurança</label>
                                     <input
@@ -228,26 +254,23 @@ export default function HeroProduct() {
                             </>
                         )}
 
+                        <div className="mt-4">
+                            <ReCAPTCHA
+                                sitekey={RECAPTCHA_SITE_KEY}
+                                onChange={handleRecaptchaChange}
+                            />
+                        </div>
+
                         <button
                             type="submit"
+                            className={`mt-4 w-full bg-bfcblue text-white py-2 px-4 rounded-md ${isSubmitting ? 'opacity-50 cursor-not-allowed' : ''}`}
                             disabled={isSubmitting}
-                            className="w-full bg-bfcblue text-white py-2 px-4 rounded-full hover:bg-green-700"
                         >
-                            {isSubmitting ? 'Processando...' : 'Realizar Pagamento'}
+                            {isSubmitting ? 'Processando...' : 'Finalizar Pagamento'}
                         </button>
+                        {errorMessage && <div className="text-red-600">{errorMessage}</div>}
+                        {successMessage && <div className="text-green-600">{successMessage}</div>}
                     </form>
-
-                    {successMessage && (
-                        <div className="mt-4 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">
-                            <span className="block sm:inline">{successMessage}</span>
-                        </div>
-                    )}
-                    {errorMessage && (
-                        <div className="mt-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
-                            <span className="block sm:inline">{errorMessage}</span>
-                        </div>
-                    )}
-
                     {/* Exibição do QR Code do Pix */}
                     {paymentData.type == '1' && pixData && (
                         <div className="mt-8">
@@ -258,6 +281,19 @@ export default function HeroProduct() {
                                 className="mt-2 p-2 w-full border border-gray-300 rounded-md"
                                 readOnly
                                 value={pixData.qrcode_text}
+                            />
+                        </div>
+                    )}
+
+                    {paymentData.type == '2' && pixData && (
+                        <div className="mt-8">
+                            <h3 className="text-lg font-medium text-gray-900">Pague o Boleto</h3>
+                            <img src={`${pixData.boleto_png}`} alt="QR Code Pix" />
+                            <p className="mt-2">Copie o código abaixo para pagamento:</p>
+                            <textarea
+                                className="mt-2 p-2 w-full border border-gray-300 rounded-md"
+                                readOnly
+                                value={pixData.barcode}
                             />
                         </div>
                     )}

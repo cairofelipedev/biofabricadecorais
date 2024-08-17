@@ -33,27 +33,27 @@ class ScheduleProductController extends AdminController
         $grid->column('id', __('ID'))
             ->sortable()
             ->expand(function ($model) {
-            
-            $bookings = $model->getBookingsProduct($model->id)->get()->map(function ($booking) {
-                return $booking->only(['id', 'name', 'email', 'phone', 'user_id', 'created_at']);
+
+                $bookings = $model->getBookingsProduct($model->id)->get()->map(function ($booking) {
+                    return $booking->only(['id', 'name', 'email', 'phone', 'user_id', 'created_at']);
+                });
+
+                return new Table(['ID', 'Name', 'E-mail', 'Telefone', 'Usuário', 'Data de criação'], $bookings->toArray());
             });
-        
-            return new Table(['ID', 'Name', 'E-mail', 'Telefone', 'Usuário', 'Data de criação'], $bookings->toArray());
-        });
-        
+
         $grid->column('date', 'Data')->display(function ($value) {
-            return \Carbon\Carbon::parse($value)->format('d/m/Y');
+            return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
         });
-        $grid->column('product_id', 'Produto')->display(function($value){
-            $options = ["" => "Selecione um item", 1 => 'Reserva', 2 => 'Loja', 3 => 'Adoção'];
-            return $options[$value];
+        $grid->column('product_id', 'Produto')->display(function ($value) {
+            $product = \App\Models\Product::find($value);
+            return $product ? $product->name : 'Produto não encontrado';
         });
-        $grid->column('total_vagas', 'Total de vagas')->display(function($value){
+        $grid->column('total_vagas', 'Total de vagas')->display(function ($value) {
             $id = $this->getKey();
             $scheduleProduct = ScheduleProduct::find($id);
             return $scheduleProduct->total_vacancies;
         });
-        $grid->column('total_vacancies', 'Total de vagas disponíveis')->display(function($value){
+        $grid->column('total_vacancies', 'Total de vagas disponíveis')->display(function ($value) {
             $id = $this->getKey();
             $scheduleProduct = ScheduleProduct::find($id);
             if ($scheduleProduct) {
@@ -61,10 +61,10 @@ class ScheduleProductController extends AdminController
             }
             return $value;
         });
-        $grid->column('created_at', __('Created at'))->display(function($value){
+        $grid->column('created_at', __('Created at'))->display(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
         });
-        $grid->column('updated_at', __('Updated at'))->display(function($value){
+        $grid->column('updated_at', __('Updated at'))->display(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
         });
 
@@ -102,9 +102,9 @@ class ScheduleProductController extends AdminController
         $form = new Form(new ScheduleProduct);
 
         $form->display('id', __('ID'));
-        $form->date('date', 'Data da viagem')
-            ->placeholder(('Selecione uma data'))
-            ->rules('required');
+        $form->datetime('date', 'Data e horário da viagem')
+            ->placeholder('Selecione a data e o horário')
+            ->rules('required|date_format:Y-m-d H:i:s');
         $form->number("total_vacancies", "Total de vagas disponíveis")
             ->rules('required|min:1');
         $form->select('product_id', 'Produto')
@@ -118,7 +118,7 @@ class ScheduleProductController extends AdminController
             // Validação manual
             $validator = Validator::make(
                 ['date' => $inputDate],
-                ['date' => 'after_or_equal:'.$currentDate->toDateString()],
+                ['date' => 'after_or_equal:' . $currentDate->toDateString()],
                 [
                     'after_or_equal' => 'A data não pode ser menor que a data atual.',
                 ]

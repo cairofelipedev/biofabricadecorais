@@ -55,10 +55,13 @@ Route::get('/turismoregenerativo', function () {
     return Inertia::render('Experiences/Experiences');
 });
 
+Route::get('/quem-somos', function () {
+    return Inertia::render('About/Index');
+});
+
 Route::get('/obrigado', function () {
     return Inertia::render('Obrigado');
 });
-
 
 Route::get('/Partnerships', function () {
     return Inertia::render('Partnerships/Partnerships');
