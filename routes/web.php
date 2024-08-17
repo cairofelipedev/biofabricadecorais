@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
@@ -47,9 +48,7 @@ Route::get('/loja', function () {
 Route::get('/loja/produto/{id}', [ProductController::class, 'getProduct']);
 
 
-Route::get('/pagamento', function () {
-    return Inertia::render('Payment/Payment');
-});
+Route::get('/pagamento', [BookingController::class, 'payment']);
 
 Route::get('/turismoregenerativo', function () {
     return Inertia::render('Experiences/Experiences');

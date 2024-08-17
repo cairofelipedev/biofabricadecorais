@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use DateTime;
 use Illuminate\Http\Request;
 use App\Models\Booking;
@@ -11,7 +12,7 @@ use App\Services\PagSeguroService;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Session;
 use App\Services\CarrinhoService;
-
+use Inertia\Inertia;
 
 class BookingController extends Controller
 {
@@ -33,10 +34,7 @@ class BookingController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
-    {
-        
-    }
+    public function create() {}
 
     /**
      * Store a newly created resource in storage.
@@ -44,7 +42,7 @@ class BookingController extends Controller
     public function store(Request $request)
     {
         $booking = new Booking();
-        
+
         $booking->schedule_product_id = $request->schedule_product_id;
         $booking->save();
         return $booking;
@@ -82,9 +80,10 @@ class BookingController extends Controller
         //
     }
 
-    public function pagar(Request $request){
+    public function pagar(Request $request)
+    {
         $forma_pagamento = $request->type;
-        if (!in_array($forma_pagamento, array('1', '2', '3'))){
+        if (!in_array($forma_pagamento, array('1', '2', '3'))) {
             abort(response(["detail" => "Forma de pagamento inválida"], status: 400));
         }
         $validator = Validator::make($request->all(), [
@@ -97,7 +96,7 @@ class BookingController extends Controller
             'address.complement' => ['string', 'max:255'],
             'address.number' => ['required', 'string', 'max:255'],
             'address.city' => ['required', 'string', 'max:255'],
-            'address.state' => ['required', 'string', 'max:2'], 
+            'address.state' => ['required', 'string', 'max:2'],
             'address.cep' => ['required', 'string', 'max:8'],
         ]);
         if ($validator->fails()) {
@@ -108,16 +107,16 @@ class BookingController extends Controller
             ], 422);
         }
         $session_id = Session::getId();
-        $cart_id = $this->getCart($request);//Carts::where('session_id', $session_id)->firstOrFail();
+        $cart_id = $this->getCart($request); //Carts::where('session_id', $session_id)->firstOrFail();
         $products = CartsItems::join('carts', 'carts_items.cart_id', '=', 'carts.id')
             ->join('product', 'carts_items.product_id', '=', 'product.id')
             ->where('carts.session_id', $session_id)
             ->select('product.name', 'carts_items.quantity', 'product.value')
             ->get();
-        
+
         $total = 0;
         $array_products = array();
-        foreach($products as $product){
+        foreach ($products as $product) {
             $objeto = (object) [
                 "name" => $product->name,
                 "quantity" => $product->quantity ?? 1,
@@ -129,8 +128,8 @@ class BookingController extends Controller
         $base = $this->getBasePayload($request, $array_products);
 
         $status = 'PE';
-        
-        if ($forma_pagamento == '1'){
+
+        if ($forma_pagamento == '1') {
             $data = [
                 "qr_codes" => [
                     (object) [
@@ -142,10 +141,10 @@ class BookingController extends Controller
                 ],
             ];
             $merged = array_merge_recursive($base, $data);
-        }else if ($forma_pagamento == '2'){
+        } else if ($forma_pagamento == '2') {
             $data = $this->getBodyBoleto($request, $total);
             $merged = array_merge_recursive($base, $data);
-        }else if ($forma_pagamento == '3'){
+        } else if ($forma_pagamento == '3') {
             $validator = Validator::make($request->all(), [
                 "number" => ['required', 'string', 'max:16'],
                 "exp_month" => ['required', 'string', 'max:2'],
@@ -165,16 +164,17 @@ class BookingController extends Controller
         }
         $data = $merged;
         $pagseguro = new PagSeguroService();
-        try{
+        try {
             $response = $pagseguro->criarPedido($data);
             $payment = $this->criarPaymentInstance($response, $request, $status, $cart_id, $total);
             return response()->json($payment);
-        } catch(\Exception $e){
+        } catch (\Exception $e) {
             return response()->json(json_decode($e->getMessage()), 200);
         }
     }
 
-    private function getBasePayload(Request $request, array $array_products): array{
+    private function getBasePayload(Request $request, array $array_products): array
+    {
         $base = [
             "reference_id" => "ex-00001",
             "customer" => [
@@ -209,8 +209,9 @@ class BookingController extends Controller
         ];
         return $base;
     }
-    
-    private function getBodyBoleto(Request $request, int $total): array{
+
+    private function getBodyBoleto(Request $request, int $total): array
+    {
         $data = [
             "charges" => [
                 (object) [
@@ -252,7 +253,8 @@ class BookingController extends Controller
         return $data;
     }
 
-    private function getBodyCreditCard(Request $request, int $total): array {
+    private function getBodyCreditCard(Request $request, int $total): array
+    {
         $data = [
             "charges" => [
                 (object) [
@@ -284,7 +286,8 @@ class BookingController extends Controller
         return $data;
     }
 
-    private function criarPaymentInstance(object $response, Request $request, string $status, Carts $cart_id, int $total): Payment{
+    private function criarPaymentInstance(object $response, Request $request, string $status, Carts $cart_id, int $total): Payment
+    {
         $payment = new Payment();
         $payment->order_id = $response->id;
         $payment->type_payment = $request->type;
@@ -301,14 +304,13 @@ class BookingController extends Controller
         $payment->barcode = $response->charges[0]->payment_method->boleto->barcode ?? null;
         $payment->barcode_formatado = $response->charges[0]->payment_method->boleto->formatted_barcode ?? null;
         $payment->boleto_id = $response->charges[0]->payment_method->boleto->barcode ?? null;
-        
+
         $payment->data_vencimento_boleto = $response->charges[0]->payment_method->boleto->due_date ?? null;
         $payment->reference_code_credit_card = $response->charges[0]->payment_response->reference ?? null;
         $payment->credit_card_id = $response->charges[0]->id ?? null;
-        try{
+        try {
             $data = new DateTime($response->charges[0]->paid_at);
             $payment->data_pagamento = $data->format('Y-m-d H:i:s') ?? null;
-
         } catch (\Exception $e) {
             $payment->data_pagamento = $response->charges[0]->paid_at ?? null;
         }
@@ -321,5 +323,12 @@ class BookingController extends Controller
     private function getCart(Request $request)
     {
         return $this->carrinhoService->getCart($request);
+    }
+
+    public function payment()
+    {
+        return Inertia::render('Payment/Payment', [
+            'recaptchaSiteKey' => env('REACT_APP_RECAPTCHA_SITE_KEY'),
+        ]);
     }
 }

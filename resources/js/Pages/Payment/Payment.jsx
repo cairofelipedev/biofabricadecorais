@@ -2,10 +2,15 @@ import React, { useEffect, useState } from 'react';
 import ReCAPTCHA from 'react-google-recaptcha';
 import axios from 'axios';
 import Swal from 'sweetalert2';
+import { usePage } from '@inertiajs/react';
 
-const RECAPTCHA_SITE_KEY = '6Le8EikqAAAAAPIrcDvSBfSid_5E9GQWbPJyFXt9'; // Substitua pela sua chave do site
 
 export default function HeroProduct() {
+    const { props } = usePage();
+    const { recaptchaSiteKey } = props;
+    
+    const RECAPTCHA_SITE_KEY = recaptchaSiteKey;
+
     const [cartItems, setCartItems] = useState([]);
     const [paymentData, setPaymentData] = useState({
         type: '',
