@@ -39,7 +39,7 @@ export default function Inner({children, blueBackgorund, Component, router}) {
         exit: {
             opacity: 1,
             transition: {
-                duration: 1
+                duration: 2
             }
         }
     }
@@ -54,8 +54,8 @@ export default function Inner({children, blueBackgorund, Component, router}) {
         exit: {
             top: "0",
             transition: {
-                duration: 2,
-                ease: [0.76, 0, 0.24, 1]
+                duration: 4,
+                // ease: [0.76, 0, 0.24, 1]
             }
         }
     }
@@ -83,14 +83,14 @@ export default function Inner({children, blueBackgorund, Component, router}) {
 
 
     return (
-        <AnimatePresence>
             <div key={url} className={style.mainContainer}>
                 <motion.div {...anim(slide)} className={style.slide}></motion.div>
                 <motion.div  className={`${style.inner} ${blueClass}`}>
                     {children}
                 </motion.div>
             </div>
-        </AnimatePresence>
+        // <AnimatePresence>
+        // </AnimatePresence>
 
     )
 }

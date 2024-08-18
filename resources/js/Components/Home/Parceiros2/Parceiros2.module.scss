@@ -1,0 +1,72 @@
+.conteiner {
+    display: flex;
+    gap: 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+// Image Area
+.imageArea {
+    position: relative;
+    width: 50%;
+
+    img {
+        height: 500px;
+        width: 100%;
+        object-fit: cover;
+        border-radius: 20px;
+    }
+
+    .decorator {
+        position: absolute;
+        bottom: -20px;
+        left: -20px;
+        width: 200px;
+        height: 200px;
+        z-index: -1;
+        border-radius: 10px;
+        background-color: #0049C4;
+    }
+}
+
+// Text Area
+.textArea {
+    width: 50%;
+    // Counter
+    .counter {
+        font-size: 100px;
+        font-weight: 300;
+        font-style: italic;
+        color: #ECECEC;
+    }
+
+    .titleSection {
+        font-size: 32px;
+    }
+
+    .description {
+        font-weight: 500;
+        font-size: 15px;
+        color: #787878;
+        margin-top: 10px;
+    }
+
+    .callToAction {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #0049C4;
+        font-weight: 500;
+        margin-top: 20px;
+
+        .iconArea {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 60px;
+            height: 60px;
+            background-color: #0049C4;
+            border-radius: 50%;
+        }
+    }
+}

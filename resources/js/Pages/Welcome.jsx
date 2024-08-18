@@ -11,6 +11,7 @@ import AreaProducts from "@/Components/Home/AreaProducts/AreaProducts";
 import TextParallax from "@/Components/Home/TextParallax/TextParallax";
 import NavBar from "@/Components/NavBar/NavBar";
 import Inner from "@/Components/Inner/Inner";
+import Parceiros2 from "@/Components/Home/Parceiros2/Parceiros2";
 
 export default function Home() {
     return (
@@ -24,7 +25,8 @@ export default function Home() {
             <Products />
             <Cases />
             <TextParallax />
-            <Parceiros />
+            {/* <Parceiros /> */}
+            <Parceiros2 />
             <Footer />
         </Inner>
     );
