@@ -12,6 +12,7 @@ import TextParallax from "@/Components/Home/TextParallax/TextParallax";
 import NavBar from "@/Components/NavBar/NavBar";
 import Inner from "@/Components/Inner/Inner";
 import Parceiros2 from "@/Components/Home/Parceiros2/Parceiros2";
+import Comunication from "@/Components/Home/Comunication/Comunication";
 
 export default function Home() {
     return (
@@ -27,6 +28,7 @@ export default function Home() {
             <TextParallax />
             {/* <Parceiros /> */}
             <Parceiros2 />
+            <Comunication />
             <Footer />
         </Inner>
     );

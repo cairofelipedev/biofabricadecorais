@@ -1,0 +1,82 @@
+.outContainer {
+    position: relative;
+    width: 100%;
+    margin-top: 120px;
+}
+
+.container {
+    position: relative;
+    max-width: 1300px;
+    margin: 0 auto;
+    margin-bottom: 40px;
+}
+
+/* Text Area */
+.textArea {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 40px 20px;
+    gap: 20px;
+    max-width: 560px;
+    text-align: center;
+    margin: 0 auto;
+
+    // Counter
+    .counter {
+        font-size: 100px;
+        font-weight: 300;
+        font-style: italic;
+        color: #ECECEC;
+    }
+
+    .title {
+        font-size: 32px;
+    }
+
+    .description {
+        font-weight: 500;
+        font-size: 15px;
+        color: #324668;
+        color: #787878;
+    }
+
+    .plusButton {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background-color: #2B4CC5;
+    }
+}
+
+//  Line
+.containerLine {
+    position: absolute;
+    top: 0vh;
+    left: -600px;
+    width: 100%;
+    z-index: -1;
+}
+
+.line {
+    width: 100vw;
+    color: #DDE4EF;
+
+    path {
+        stroke-dasharray: 2700;
+        stroke-dashoffset: 2700;
+        animation: paintLine linear both;
+        animation-timeline: view();
+        animation-range-end: 95%;
+    }
+}
+
+@keyframes paintLine {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
