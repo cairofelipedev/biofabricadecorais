@@ -14,6 +14,7 @@ import Inner from "@/Components/Inner/Inner";
 import Parceiros2 from "@/Components/Home/Parceiros2/Parceiros2";
 import Comunication from "@/Components/Home/Comunication/Comunication";
 import Premios from "@/Components/Home/Premios/Premios";
+import Instagram from "@/Components/Home/Instagram/Instagram";
 
 export default function Home() {
     return (
@@ -31,6 +32,7 @@ export default function Home() {
             <Parceiros2 />
             <Comunication />
             <Premios />
+            <Instagram />
             <Footer />
         </Inner>
     );
