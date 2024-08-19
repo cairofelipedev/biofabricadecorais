@@ -1,40 +1,164 @@
-import React from 'react';
-import { FaDivide } from 'react-icons/fa';
+import React, { useState, useEffect } from 'react';
 import Slider from 'react-slick';
+import style from './TimeLine.module.css';
+import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 
-const Swiper = () => {
+export function CardCarrosel({ cidade, localização, img, alt }) {
+    return (
+        <article className={`${style.card} bg-white mx-5`}>
+            <img src={img} alt={alt} />
+            <div className={style.areaInformation}>
+                <div className="w-20">
+                    <h1 className='font-versus-semibold border-b-4 border-blue-800 text-3xl z-10'>2017</h1>
+                </div>
+                <h1 className='font-versus-semibold'>{cidade}</h1>
+                <div className={style.areaSpans}>
+                    <span>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clipPath="url(#clip0_404_103)">
+                                <path d="M4 8V6C4 5.46957 4.21071 4.96086 4.58579 4.58579C4.96086 4.21071 5.46957 4 6 4H8" stroke="#008bfd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M4 16V18C4 18.5304 4.21071 19.0391 4.58579 19.4142C4.96086 19.7893 5.46957 20 6 20H8" stroke="#008bfd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M16 4H18C18.5304 4 19.0391 4.21071 19.4142 4.58579C19.7893 4.96086 20 5.46957 20 6V8" stroke="#008bfd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M16 20H18C18.5304 20 19.0391 19.7893 19.4142 19.4142C19.7893 19.0391 20 18.5304 20 18V16" stroke="#008bfd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M12 11V11.01" stroke="#008bfd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M12 18L8.5 13C8.16307 12.391 7.99085 11.7047 8.00037 11.0088C8.00989 10.3129 8.20082 9.63149 8.55428 9.03197C8.90774 8.43245 9.41151 7.93552 10.0158 7.59029C10.6201 7.24506 11.304 7.06348 12 7.06348C12.696 7.06348 13.3799 7.24506 13.9842 7.59029C14.5885 7.93552 15.0923 8.43245 15.4457 9.03197C15.7992 9.63149 15.9901 10.3129 15.9996 11.0088C16.0091 11.7047 15.8369 12.391 15.5 13L12 18Z" stroke="#008bfd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </g>
+                            <defs>
+                                <clipPath id="clip0_404_103">
+                                    <rect width="24" height="24" fill="white" />
+                                </clipPath>
+                            </defs>
+                        </svg>
+
+                        {localização}
+                    </span>
+                </div>
+            </div>
+        </article>
+    );
+}
+
+export default function CarroselDepoimentos() {
+    const [isMobile, setIsMobile] = useState(false);
+
+    useEffect(() => {
+        const handleResize = () => {
+            setIsMobile(window.innerWidth <= 767);
+        };
+
+        handleResize();
+
+        window.addEventListener("resize", handleResize);
+
+        return () => {
+            window.removeEventListener("resize", handleResize);
+        };
+    }, []);
+
+    // Componente para a seta esquerda
+    const CustomPrevArrow = ({ onClick }) => (
+        <div
+            onClick={onClick}
+            style={{
+                ...arrowStyle,
+                left: isMobile ? "10px" : "-40px",
+                top: isMobile ? "70%" : "50%",
+                width: isMobile ? "30px" : "50px",
+                height: isMobile ? "30px" : "50px"
+            }}
+        >
+            <IoIosArrowBack color={isMobile ? `#fff` : `#1e3a8a`} size={16} />
+        </div>
+    );
+
+    // Componente para a seta direita
+    const CustomNextArrow = ({ onClick }) => (
+        <div
+            onClick={onClick}
+            style={{
+                ...arrowStyle,
+                right: isMobile ? "10px" : "-40px",
+                top: isMobile ? "70%" : "50%",
+                width: isMobile ? "30px" : "50px",
+                height: isMobile ? "30px" : "50px"
+            }}
+        >
+            <IoIosArrowForward color={isMobile ? `#fff` : `#1e3a8a`} size={16} />
+        </div>
+    );
+
+    // Estilos das setas
+    const arrowStyle = {
+        background: isMobile ? "#1e3a8a" : "#fff",
+        borderRadius: "50%",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        position: "absolute",
+        transform: "translateY(-50%)",
+        cursor: "pointer",
+        zIndex: "1"
+    };
+
     const settings = {
         dots: true,
         infinite: true,
         speed: 500,
-        slidesToShow: 4,
-        slidesToScroll: 1
+        slidesToShow: isMobile ? 1 : 3,
+        slidesToScroll: 1,
+        prevArrow: <CustomPrevArrow />,
+        nextArrow: <CustomNextArrow />
     };
 
 
-    return (
-        <div className="bg-bfcblue">
-            <Slider {...settings}>
-                <div>
-                    <div>
-                        <h1>Teste</h1>
-                    </div>
-                </div>
-                <div>
-                    <img src="https://biofabricadecorais.com/wp-content/webp-express/webp-images/uploads/2022/04/Biofabrica-na-imprensa-11-300x167.jpg.webp" />
-                </div>
-                <div>
-                    <img src="https://biofabricadecorais.com/wp-content/webp-express/webp-images/uploads/2022/04/Biofabrica-na-imprensa-11-300x167.jpg.webp" />
-                </div>
-                <div>
-                    <img src="https://biofabricadecorais.com/wp-content/webp-express/webp-images/uploads/2022/04/Biofabrica-na-imprensa-11-300x167.jpg.webp" />
-                </div>
-                <div>
-                    <img src="https://biofabricadecorais.com/wp-content/webp-express/webp-images/uploads/2022/04/Biofabrica-na-imprensa-11-300x167.jpg.webp" />
-                </div>
-            </Slider>
-        </div>
-    );
-};
 
-export default Swiper;
+    return (
+        <section className="bg-bfcblue py-10">
+            <h1 className="text-center text-white text-2xl py-5">Linha Do Tempo</h1>
+            <div className="mx-auto max-w-screen-xl">
+                <Slider {...settings}>
+                    <div>
+                        <CardCarrosel
+                            cidade={'Juazeiro'}
+                            localização={'R. Sete de Setembro - Vermelha'}
+                            img={'./foto01.png'}
+                            alt={'Imagem'}
+                        />
+                    </div>
+                    <div>
+                        <CardCarrosel
+                            cidade={'Juazeiro'}
+                            localização={'R. Sete de Setembro - Vermelha'}
+                            img={'./foto01.png'}
+                            alt={'Imagem'}
+                        />
+                    </div>
+                    <div>
+                        <CardCarrosel
+                            cidade={'Juazeiro'}
+                            localização={'R. Sete de Setembro - Vermelha'}
+                            img={'./foto01.png'}
+                            alt={'Imagem'}
+                        />
+                    </div>
+                    <div>
+                        <CardCarrosel
+                            cidade={'Juazeiro'}
+                            localização={'R. Sete de Setembro - Vermelha'}
+                            img={'./foto01.png'}
+                            alt={'Imagem'}
+                        />
+                    </div>
+                    <div>
+                        <CardCarrosel
+                            cidade={'Juazeiro'}
+                            localização={'R. Sete de Setembro - Vermelha'}
+                            img={'./foto01.png'}
+                            alt={'Imagem'}
+                        />
+                    </div>
+                </Slider>
+            </div>
+        </section>
+    );
+}

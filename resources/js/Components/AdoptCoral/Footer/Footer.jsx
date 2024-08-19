@@ -59,21 +59,6 @@ export default function Footer() {
                 </ul>
 
                 {/* Floating Images */}
-                <img 
-                    className={`${style.floatingImage} ${style.first}`}
-                    src="./floatingImage1.png" 
-                    alt="Imagem FLutuante" 
-                />
-                <img 
-                    className={`${style.floatingImage} ${style.second}`}
-                    src="./floatingImage2.png" 
-                    alt="Imagem FLutuante" 
-                />
-                <img 
-                    className={`${style.floatingImage} ${style.third}`}
-                    src="./floatingImage3.png" 
-                    alt="Imagem FLutuante" 
-                />
             </section>
             
 

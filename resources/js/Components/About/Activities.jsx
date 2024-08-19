@@ -1,4 +1,3 @@
-import { BsArrowRightShort } from "react-icons/bs";
 import style from './CarroselAtividade.module.css'
 
 export function CardCarrosel({ cidade, localização, img, alt }) {
@@ -38,7 +37,7 @@ export default function CarroselDepoimentos() {
         <section>
             <div>
                 {/* Slide Container */}
-                <div className="flex">
+                <div className="lg:flex">
                     <CardCarrosel
                         cidade={'Juazeiro'}
                         localização={'R. Sete de Setembro - Vermelha'}
