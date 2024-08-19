@@ -40,8 +40,8 @@ export default function HeroExperiences() {
 
                 {/* Hero Text */}
                 <div className={style.heroTextArea}>
-                    <h1>Turismo Regenerativo</h1>
-                    <p>Experiências para você atuar diretamente na recuperação <br /> do ambiente natural local.</p>
+                    <h1>Biofábrica de Corais</h1>
+                    <p>Uma startup de restauração de ecossistemas recifais. <br/>Atuamos com o foco em gerar bens, produtos, processos e serviços que contribuam para a reconstituição recifal.</p>
                 </div>
 
             </article>
