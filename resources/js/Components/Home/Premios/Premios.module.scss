@@ -1,0 +1,81 @@
+.containerGeneral {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 40px;
+}
+
+.containerTextArea {
+    position: sticky;
+    top: 80px;
+    max-width: 600px;
+}
+
+.container {
+    position: relative;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.containerPremios {
+    max-width: 450px;
+}
+
+/* Text Area */
+.textArea {
+    display: flex;
+    justify-content: start;
+    align-items: start;
+    flex-direction: column;
+    padding: 40px 20px;
+    gap: 20px;
+    // text-align: center;
+    margin: 0 auto;
+
+    .title {
+        font-size: 28px;
+        color: #000000;
+    }
+
+    .description {
+        font-size: 15px;
+        color: rgb(120, 120, 120);
+    }
+
+    .plusButton {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background-color: transparent;
+        background-color: #000000;
+    }
+
+    .plusButton::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: -100px;
+        height: 100px;
+        width: 1px;
+        background-color: #fff;
+    }
+}
+
+// Counter
+.counter {
+    font-size: 80px;
+    font-weight: 900;
+    color: #000000;
+}
+
+.counter.second {
+    font-size: 100px;
+    font-weight: 300;
+    font-style: italic;
+    color: #ECECEC;
+}
