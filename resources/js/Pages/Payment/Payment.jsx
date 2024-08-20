@@ -39,7 +39,7 @@ export default function HeroProduct() {
     const [errorMessage, setErrorMessage] = useState('');
     const [pixData, setPixData] = useState(null);
     const [recaptchaValue, setRecaptchaValue] = useState(null);
-
+    const [encrypted, setEncrypted] = useState(null);
     const fetchCartItems = async () => {
         try {
             const response = await axios.get('/api/cart');
@@ -111,12 +111,20 @@ export default function HeroProduct() {
             const encryptedCard = card.encryptedCard;
 
             console.log(encryptedCard)
-            
+
+            setEncrypted(encryptedCard);
+
+            setPaymentData(prevData => ({
+                ...prevData,
+                encrypted: encryptedCard
+            }));
+
             const response = await axios.post('/api/bookings/pagar', {
                 ...paymentData,
                 encrypted: encryptedCard,
                 recaptcha: recaptchaValue
             });
+
             if (response.status === 200) {
                 // if (response.data.type_payment === "1") {
                 //     setPixData(response.data);
