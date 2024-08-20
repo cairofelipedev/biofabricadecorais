@@ -9,8 +9,6 @@ export default function Comunication() {
                 </svg>
             </div>
             <section className={style.container}>
-
-
                 {/* Text Area */}
                 <div className={style.textArea}>
                 <div className={`${style.counter} ${style.second}`}>05</div>

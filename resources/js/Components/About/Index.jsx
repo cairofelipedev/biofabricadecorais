@@ -3,6 +3,8 @@ import style from '@/Components/About/About.module.scss'
 import { motion, useScroll, useTransform } from 'framer-motion';
 import Activites from './Activities';
 import TimeLine from './TimeLine';
+import Process from './Process';
+import Depoiment from './Depoiment';
 
 export default function About() {
     // Container 1
@@ -72,6 +74,8 @@ export default function About() {
                 </div>
             </section>
             <TimeLine />
+            <Process />
+            <Depoiment />
         </>
     );
 }
