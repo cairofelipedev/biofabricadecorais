@@ -145,19 +145,19 @@ class BookingController extends Controller
             $data = $this->getBodyBoleto($request, $total);
             $merged = array_merge_recursive($base, $data);
         } else if ($forma_pagamento == '3') {
-            $validator = Validator::make($request->all(), [
-                "number" => ['required', 'string', 'max:16'],
-                "exp_month" => ['required', 'string', 'max:2'],
-                "exp_year" => ['required', 'string', 'max:4'],
-                "security_code" => ['required', 'string', 'max:3'],
-            ]);
-            if ($validator->fails()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Validation errors',
-                    'errors' => $validator->errors(),
-                ], 422);
-            }
+            // $validator = Validator::make($request->all(), [
+            //     "number" => ['required', 'string', 'max:16'],
+            //     "exp_month" => ['required', 'string', 'max:2'],
+            //     "exp_year" => ['required', 'string', 'max:4'],
+            //     "security_code" => ['required', 'string', 'max:3'],
+            // ]);
+            // if ($validator->fails()) {
+            //     return response()->json([
+            //         'success' => false,
+            //         'message' => 'Validation errors',
+            //         'errors' => $validator->errors(),
+            //     ], 422);
+            // }
             $data = $this->getBodyCreditCard($request, $total);
             $status = 'PA';
             $merged = array_merge_recursive($base, $data);
@@ -269,16 +269,19 @@ class BookingController extends Controller
                         "installments" => 1,
                         "capture" => true,
                         "card" => (object) [
-                            "number" => $request->number,
-                            "exp_month" => $request->exp_month,
-                            "exp_year" => $request->exp_year,
-                            "security_code" => $request->security_code,
-                            "holder" => (object) [
-                                "name" => $request->name,
-                                "tax_id" => $request->cpf_cnpj
-                            ],
+                            "encrypted" =>"WU1qsAm8cbCNrzBoGmY0LXojL4a9nrbtOOX5FvYLHNO8u59Y9o3L2e8X7lG5B+Xlm5m3gMEz073LW9S2o509kQ8d8S8zPDXlW1jyU0daa1/l5SWDna/FVvia7Y4HAp07Re0MJf+YIdiRvWzqHHL1DHDKqdLC8aWMwPyAbxKrOIj39xPnDyDtUUqxxjCPynvD6BhGePbNEuGsTrGNQjwF2WH+QKRKSokyAPG4yajqf46aiYamXuJNhiLrb1m35qDG2N9nZVbQfOA0O2ayrTpoXdcoMOcVInrB2oy0RPSah6QBxuEdozP0eZsDzthiRrRmrvqDP+bafCcGcGHb7BGupA==",
+
+                            // "number" => $request->number,
+                            // "exp_month" => $request->exp_month,
+                            // "exp_year" => $request->exp_year,
+                            // "security_code" => $request->security_code,
+
                             "store" => false
-                        ]
+                        ],
+                        "holder" => (object) [
+                            "name" => $request->name,
+                            "tax_id" => $request->cpf_cnpj
+                        ],
                     ]
                 ]
             ]

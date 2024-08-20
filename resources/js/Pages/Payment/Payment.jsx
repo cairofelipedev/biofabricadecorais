@@ -3,12 +3,13 @@ import ReCAPTCHA from 'react-google-recaptcha';
 import axios from 'axios';
 import Swal from 'sweetalert2';
 import { usePage } from '@inertiajs/react';
+import PagSeguroScript from '@/Components/PagSeguroScript';
 
 
 export default function HeroProduct() {
     const { props } = usePage();
     const { recaptchaSiteKey } = props;
-    
+
     const RECAPTCHA_SITE_KEY = recaptchaSiteKey;
 
     const [cartItems, setCartItems] = useState([]);
@@ -92,6 +93,25 @@ export default function HeroProduct() {
         }
 
         try {
+
+            // Criptografa os dados do cartão
+            const card = PagSeguro.encryptCard({
+                publicKey: "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAr+ZqgD892U9/HXsa7XqBZUayPquAfh9xx4iwUbTSUAvTlmiXFQNTp0Bvt/5vK2FhMj39qSv1zi2OuBjvW38q1E374nzx6NNBL5JosV0+SDINTlCG0cmigHuBOyWzYmjgca+mtQu4WczCaApNaSuVqgb8u7Bd9GCOL4YJotvV5+81frlSwQXralhwRzGhj/A57CGPgGKiuPT+AOGmykIGEZsSD9RKkyoKIoc0OS8CPIzdBOtTQCIwrLn2FxI83Clcg55W8gkFSOS6rWNbG5qFZWMll6yl02HtunalHmUlRUL66YeGXdMDC2PuRcmZbGO5a/2tbVppW6mfSWG3NPRpgwIDAQAB",
+                holder: paymentData.name,
+                number: paymentData.number,
+                expMonth: paymentData.exp_month,
+                expYear: paymentData.exp_year,
+                securityCode: paymentData.security_code
+            });
+
+            if (card.hasErrors) {
+                throw new Error('Erro na criptografia do cartão');
+            }
+
+            const encryptedCard = card.encryptedCard;
+
+            console.log(encryptedCard)
+            
             const response = await axios.post('/api/bookings/pagar', {
                 ...paymentData,
                 recaptcha: recaptchaValue
@@ -120,6 +140,7 @@ export default function HeroProduct() {
 
     return (
         <>
+            <PagSeguroScript />
             <section className="lg:grid lg:grid-cols-2 mx-auto lg:gap-10 lg:h-screen">
                 <div className="lg:pl-72 pt-5 px-4">
                     <div className="flex justify-between items-center">
