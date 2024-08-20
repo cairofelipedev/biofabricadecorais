@@ -269,7 +269,7 @@ class BookingController extends Controller
                         "installments" => 1,
                         "capture" => true,
                         "card" => (object) [
-                            "encrypted" =>"WU1qsAm8cbCNrzBoGmY0LXojL4a9nrbtOOX5FvYLHNO8u59Y9o3L2e8X7lG5B+Xlm5m3gMEz073LW9S2o509kQ8d8S8zPDXlW1jyU0daa1/l5SWDna/FVvia7Y4HAp07Re0MJf+YIdiRvWzqHHL1DHDKqdLC8aWMwPyAbxKrOIj39xPnDyDtUUqxxjCPynvD6BhGePbNEuGsTrGNQjwF2WH+QKRKSokyAPG4yajqf46aiYamXuJNhiLrb1m35qDG2N9nZVbQfOA0O2ayrTpoXdcoMOcVInrB2oy0RPSah6QBxuEdozP0eZsDzthiRrRmrvqDP+bafCcGcGHb7BGupA==",
+                            "encrypted" => $request->encrypted,
 
                             // "number" => $request->number,
                             // "exp_month" => $request->exp_month,

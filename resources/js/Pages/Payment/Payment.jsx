@@ -114,6 +114,7 @@ export default function HeroProduct() {
             
             const response = await axios.post('/api/bookings/pagar', {
                 ...paymentData,
+                encrypted: encryptedCard,
                 recaptcha: recaptchaValue
             });
             if (response.status === 200) {
