@@ -35,127 +35,129 @@ export default function Comunication() {
                     <div className={style.SlideContainer}>
                         {/* Card */}
                         <article className={style.card}>
-                            <img src="https://f.i.uol.com.br/fotografia/2023/08/25/169299396464e909ac19018_1692993964_3x2_md.jpg" alt="" />
+                            <img src="/noticia1.jpg" alt="" />
 
                             <div className={style.areaInformation}>
-                                <h1>Jessíca Donato</h1>
+                                <h1>How a town tethered to coral learned to save its reef — and itself</h1>
                                 <div className={style.areaSpans}>
-                                    <span>Medica</span>
-                                    <span>47 anos</span>
+                                    <span className={style.name}>Grist</span>
+                                    <span>13/04/2022</span>
                                 </div>
                             </div>
                         </article>
                         {/* Card */}
                         <article className={style.card}>
-                            <img src="https://www.cartacapital.com.br/wp-content/uploads/2019/11/cancerdemama-mulheres.jpg" alt="" />
+                            <img src="/noticia2.jpg" alt="" />
 
                             <div className={style.areaInformation}>
-                                <h1>Dora Medeiros</h1>
+                                <h1>GoPro: Os Corais de Porto de Galinhas + Dicas de GoPro</h1>
                                 <div className={style.areaSpans}>
-                                    <span>Professora</span>
-                                    <span>47 anos</span>
+                                    <span className={style.name}>GoPro</span>
+                                    <span>18/01/2022</span>
                                 </div>
                             </div>
                         </article>
                         {/* Card */}
                         <article className={style.card}>
-                            <img src="https://assets-blog.pagseguro.uol.com.br/wp-content/2022/08/Auxilio-Taxista.jpg" alt="" />
+                            <img src="/noticia3.jpg" alt="" />
 
                             <div className={style.areaInformation}>
-                                <h1>Jorge Medeiros</h1>
+                                <h1>Repórter Eco | 24/10/2021</h1>
                                 <div className={style.areaSpans}>
-                                    <span>Mecanico</span>
-                                    <span>25 anos</span>
+                                    <span className={style.name}>Repórter Eco - TV Cultura</span>
+                                    <span>24/10/2021</span>
                                 </div>
                             </div>
                         </article>
                         {/* Card */}
                         <article className={style.card}>
-                            <img src="https://static.ndmais.com.br/2023/11/pedreiro-brincalhao-600x800.png" alt="" />
+                            <img src="/noticia4.jpg" alt="" />
 
                             <div className={style.areaInformation}>
-                                <h1>Dona Maria do Socorro</h1>
+                                <h1>海水温上昇によるサンゴ消失を、３Dプリンタが救う？！</h1>
                                 <div className={style.areaSpans}>
-                                    <span>Designer</span>
-                                    <span>47 anos</span>
+                                    <span className={style.name}>Pen Online Japão</span>
+                                    <span>12/10/2021</span>
                                 </div>
                             </div>
                         </article>
                         
                         {/* Card */}
                         <article className={style.card}>
-                            <img src="https://www.camara.leg.br/midias/image/2023/10/img20231026113029739-768x473.jpg" alt="" />
+                            <img src="/noticia5.jpg" alt="" />
 
                             <div className={style.areaInformation}>
-                                <h1>Dona Maria do Socorro</h1>
+                                <h1>Pesquisadores utilizam impressoras 3D para auxiliar no processo de recuperação de corais em Porto de Galinhas</h1>
                                 <div className={style.areaSpans}>
-                                    <span>Designer</span>
-                                    <span>47 anos</span>
+                                    <span className={style.name}>G1 - TV Globo</span>
+                                    <span>07/09/2021</span>
                                 </div>
                             </div>
                         </article>
 
+
                         {/* Card */}
                         <article className={style.card}>
-                            <img src="https://f.i.uol.com.br/fotografia/2023/08/25/169299396464e909ac19018_1692993964_3x2_md.jpg" alt="" />
+                            <img src="/noticia1.jpg" alt="" />
 
                             <div className={style.areaInformation}>
-                                <h1>Jessíca Donato</h1>
+                                <h1>How a town tethered to coral learned to save its reef — and itself</h1>
                                 <div className={style.areaSpans}>
-                                    <span>Medica</span>
-                                    <span>47 anos</span>
-                                </div>
-                            </div>
-                        </article>
-                        {/* Card */}
-                        <article className={style.card}>
-                            <img src="https://www.cartacapital.com.br/wp-content/uploads/2019/11/cancerdemama-mulheres.jpg" alt="" />
-
-                            <div className={style.areaInformation}>
-                                <h1>Dora Medeiros</h1>
-                                <div className={style.areaSpans}>
-                                    <span>Professora</span>
-                                    <span>47 anos</span>
+                                    <span className={style.name}>Grist</span>
+                                    <span>13/04/2022</span>
                                 </div>
                             </div>
                         </article>
                         {/* Card */}
                         <article className={style.card}>
-                            <img src="https://assets-blog.pagseguro.uol.com.br/wp-content/2022/08/Auxilio-Taxista.jpg" alt="" />
+                            <img src="/noticia2.jpg" alt="" />
 
                             <div className={style.areaInformation}>
-                                <h1>Jorge Medeiros</h1>
+                                <h1>GoPro: Os Corais de Porto de Galinhas + Dicas de GoPro</h1>
                                 <div className={style.areaSpans}>
-                                    <span>Mecanico</span>
-                                    <span>25 anos</span>
+                                    <span className={style.name}>GoPro</span>
+                                    <span>18/01/2022</span>
                                 </div>
                             </div>
                         </article>
                         {/* Card */}
                         <article className={style.card}>
-                            <img src="https://static.ndmais.com.br/2023/11/pedreiro-brincalhao-600x800.png" alt="" />
+                            <img src="/noticia3.jpg" alt="" />
 
                             <div className={style.areaInformation}>
-                                <h1>Dona Maria do Socorro</h1>
+                                <h1>Repórter Eco | 24/10/2021</h1>
                                 <div className={style.areaSpans}>
-                                    <span>Designer</span>
-                                    <span>47 anos</span>
+                                    <span className={style.name}>Repórter Eco - TV Cultura</span>
+                                    <span>24/10/2021</span>
                                 </div>
                             </div>
                         </article>
                         {/* Card */}
                         <article className={style.card}>
-                            <img src="https://www.camara.leg.br/midias/image/2023/10/img20231026113029739-768x473.jpg" alt="" />
+                            <img src="/noticia4.jpg" alt="" />
 
                             <div className={style.areaInformation}>
-                                <h1>Dona Maria do Socorro</h1>
+                                <h1>海水温上昇によるサンゴ消失を、３Dプリンタが救う？！</h1>
                                 <div className={style.areaSpans}>
-                                    <span>Designer</span>
-                                    <span>47 anos</span>
+                                    <span className={style.name}>Pen Online Japão</span>
+                                    <span>12/10/2021</span>
                                 </div>
                             </div>
                         </article>
+                        
+                        {/* Card */}
+                        <article className={style.card}>
+                            <img src="/noticia5.jpg" alt="" />
 
+                            <div className={style.areaInformation}>
+                                <h1>Pesquisadores utilizam impressoras 3D para auxiliar no processo de recuperação de corais em Porto de Galinhas</h1>
+                                <div className={style.areaSpans}>
+                                    <span className={style.name}>G1 - TV Globo</span>
+                                    <span>07/09/2021</span>
+                                </div>
+                            </div>
+                        </article>
+                        
                     </div>
                 </div>
             </section>

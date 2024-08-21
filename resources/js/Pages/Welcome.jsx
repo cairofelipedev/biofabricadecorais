@@ -30,7 +30,7 @@ export default function Home() {
             <Cases />
             <TextParallax />
             {/* <Parceiros /> */}
-            <Parceiros2 />
+            {/* <Parceiros2 /> */}
             <Comunication />
             <Premios />
             <Instagram />

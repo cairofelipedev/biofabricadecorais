@@ -128,6 +128,7 @@
     display: flex;
     width: calc(350px * 10);
     animation: scroll 20s linear infinite;
+    margin-top: 20px;
 }
 
 .rollContainer.roll2 .SlideContainer {
@@ -158,6 +159,7 @@
     width: 350px;
     height: 300px;
     padding-right: 20px;
+    transition: .3s;
 }
 
 .card::after {
@@ -167,8 +169,19 @@
     left: 0px;
     width: calc(100% - 20px);
     height: 80%;
-    background: linear-gradient(#0044aa00,#ff910052 );
+    background: linear-gradient(#0044aa00,#007bff52 );
     border-radius: 0px 0px 20px 20px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-20px);
+}
+
+.card:hover::after {
+    height: 100%;
+    border-radius: 20px;
+    background:#002e5f50;
 }
 
 .card img {
@@ -190,6 +203,7 @@
     font-size: 18px;
     font-weight: 500;
     margin-bottom: 10px;
+    width: 90%;
 }
 
 .areaSpans {
@@ -200,13 +214,27 @@
 .areaInformation span {
     display: block;
     padding: 10px;
-    border-radius: 10px;
+    border-radius: 40px;
     font-size: 13px;
     font-weight: 600;
     background-color: #ffffff29;
+    background-color: #000;
     backdrop-filter: blur(2px);
     color: #fff;
     width: fit-content;
+    transition: .3s;
+}
+.areaInformation span.name {
+    padding: 10px 20px;
+}
+
+.card:hover .areaInformation span {
+    background-color: #2b4cc5;
+}
+
+.card:hover .areaInformation span.name {
+    background-color: #35bbed;
+    color: #000;
 }
 
 @media (max-width: 900px) {
