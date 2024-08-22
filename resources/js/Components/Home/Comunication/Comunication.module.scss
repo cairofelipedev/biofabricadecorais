@@ -129,6 +129,11 @@
     width: calc(350px * 10);
     animation: scroll 20s linear infinite;
     margin-top: 20px;
+    transition: .3s;
+}
+
+.SlideContainer:hover {
+    animation-play-state: paused;
 }
 
 .rollContainer.roll2 .SlideContainer {
@@ -181,7 +186,7 @@
 .card:hover::after {
     height: 100%;
     border-radius: 20px;
-    background:#002e5f50;
+    background:#0000007f;
 }
 
 .card img {
@@ -204,6 +209,13 @@
     font-weight: 500;
     margin-bottom: 10px;
     width: 90%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    line-height: 24px;     /* fallback */
+    max-height: 48px;      /* fallback */
+    -webkit-line-clamp: 2; /* number of lines to show */
+    -webkit-box-orient: vertical
 }
 
 .areaSpans {
@@ -229,12 +241,47 @@
 }
 
 .card:hover .areaInformation span {
-    background-color: #2b4cc5;
+    background-color: #fff;
+    color: #000;
 }
 
 .card:hover .areaInformation span.name {
     background-color: #35bbed;
     color: #000;
+}
+
+.linkButton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 10px;
+    left: calc(50% - 25px);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #35bbed;
+    z-index: 99;
+    transform: translateY(40px);
+    opacity: 0;
+    transition: .3s;
+}
+
+.linkButton:hover {
+    background-color: #000;
+}
+
+.linkButton svg {
+    transform: rotate(-45deg);
+}
+
+.linkButton svg path {
+    fill: #fff;
+}
+
+.card:hover .linkButton {
+    transform: translateY(0px);
+    opacity: 1;
 }
 
 @media (max-width: 900px) {
