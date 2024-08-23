@@ -27,6 +27,199 @@ export default function Comunication() {
                         </svg>
                     </a>
                 </div>
+
+
+                {/* Roll Container */}
+                <div className={style.rollContainer}>
+                    {/* Slide Container */}
+                    <div className={style.SlideContainer}>
+                        {/* Card */}
+                        <article className={style.card}>
+                            <img src="/noticia1.jpg" alt="" />
+
+                            <div className={style.areaInformation}>
+                                <h1>How a town tethered to coral learned to save its reef — and itself</h1>
+                                <div className={style.areaSpans}>
+                                    <span className={style.name}>Grist</span>
+                                    <span>13/04/2022</span>
+                                </div>
+                            </div>
+
+                            <a href="" className={style.linkButton}>
+                                <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
+                                </svg>
+                            </a>
+                        </article>
+                        {/* Card */}
+                        <article className={style.card}>
+                            <img src="/noticia2.jpg" alt="" />
+
+                            <div className={style.areaInformation}>
+                                <h1>GoPro: Os Corais de Porto de Galinhas + Dicas de GoPro</h1>
+                                <div className={style.areaSpans}>
+                                    <span className={style.name}>GoPro</span>
+                                    <span>18/01/2022</span>
+                                </div>
+                            </div>
+
+                            <a href="" className={style.linkButton}>
+                                <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
+                                </svg>
+                            </a>
+                        </article>
+                        {/* Card */}
+                        <article className={style.card}>
+                            <img src="/noticia3.jpg" alt="" />
+
+                            <div className={style.areaInformation}>
+                                <h1>Repórter Eco | 24/10/2021</h1>
+                                <div className={style.areaSpans}>
+                                    <span className={style.name}>Repórter Eco - TV Cultura</span>
+                                    <span>24/10/2021</span>
+                                </div>
+                            </div>
+
+                            <a href="" className={style.linkButton}>
+                                <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
+                                </svg>
+                            </a>
+                        </article>
+                        {/* Card */}
+                        <article className={style.card}>
+                            <img src="/noticia4.jpg" alt="" />
+
+                            <div className={style.areaInformation}>
+                                <h1>海水温上昇によるサンゴ消失を、３Dプリンタが救う？！</h1>
+                                <div className={style.areaSpans}>
+                                    <span className={style.name}>Pen Online Japão</span>
+                                    <span>12/10/2021</span>
+                                </div>
+                            </div>
+
+                            <a href="" className={style.linkButton}>
+                                <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
+                                </svg>
+                            </a>
+                        </article>
+                        
+                        {/* Card */}
+                        <article className={style.card}>
+                            <img src="/noticia5.jpg" alt="" />
+
+                            <div className={style.areaInformation}>
+                                <h1>Pesquisadores utilizam impressoras 3D para auxiliar no processo de recuperação de corais em Porto de Galinhas</h1>
+                                <div className={style.areaSpans}>
+                                    <span className={style.name}>G1 - TV Globo</span>
+                                    <span>07/09/2021</span>
+                                </div>
+                            </div>
+
+                            <a href="" className={style.linkButton}>
+                                <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
+                                </svg>
+                            </a>
+                        </article>
+
+
+                        {/* Card */}
+                        <article className={style.card}>
+                            <img src="/noticia1.jpg" alt="" />
+
+                            <div className={style.areaInformation}>
+                                <h1>How a town tethered to coral learned to save its reef — and itself</h1>
+                                <div className={style.areaSpans}>
+                                    <span className={style.name}>Grist</span>
+                                    <span>13/04/2022</span>
+                                </div>
+                            </div>
+
+                            <a href="" className={style.linkButton}>
+                                <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
+                                </svg>
+                            </a>
+                        </article>
+                        {/* Card */}
+                        <article className={style.card}>
+                            <img src="/noticia2.jpg" alt="" />
+
+                            <div className={style.areaInformation}>
+                                <h1>GoPro: Os Corais de Porto de Galinhas + Dicas de GoPro</h1>
+                                <div className={style.areaSpans}>
+                                    <span className={style.name}>GoPro</span>
+                                    <span>18/01/2022</span>
+                                </div>
+                            </div>
+
+                            <a href="" className={style.linkButton}>
+                                <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
+                                </svg>
+                            </a>
+                        </article>
+                        {/* Card */}
+                        <article className={style.card}>
+                            <img src="/noticia3.jpg" alt="" />
+
+                            <div className={style.areaInformation}>
+                                <h1>Repórter Eco | 24/10/2021</h1>
+                                <div className={style.areaSpans}>
+                                    <span className={style.name}>Repórter Eco - TV Cultura</span>
+                                    <span>24/10/2021</span>
+                                </div>
+                            </div>
+
+                            <a href="" className={style.linkButton}>
+                                <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
+                                </svg>
+                            </a>
+                        </article>
+                        {/* Card */}
+                        <article className={style.card}>
+                            <img src="/noticia4.jpg" alt="" />
+
+                            <div className={style.areaInformation}>
+                                <h1>海水温上昇によるサンゴ消失を、３Dプリンタが救う？！</h1>
+                                <div className={style.areaSpans}>
+                                    <span className={style.name}>Pen Online Japão</span>
+                                    <span>12/10/2021</span>
+                                </div>
+                            </div>
+
+                            <a href="" className={style.linkButton}>
+                                <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
+                                </svg>
+                            </a>
+                        </article>
+                        
+                        {/* Card */}
+                        <article className={style.card}>
+                            <img src="/noticia5.jpg" alt="" />
+
+                            <div className={style.areaInformation}>
+                                <h1>Pesquisadores utilizam impressoras 3D para auxiliar no processo de recuperação de corais em Porto de Galinhas</h1>
+                                <div className={style.areaSpans}>
+                                    <span className={style.name}>G1 - TV Globo</span>
+                                    <span>07/09/2021</span>
+                                </div>
+                            </div>
+
+                            <a href="" className={style.linkButton}>
+                                <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
+                                </svg>
+                            </a>
+                        </article>
+                        
+                    </div>
+                </div>
             </section>
         </div>
     )
