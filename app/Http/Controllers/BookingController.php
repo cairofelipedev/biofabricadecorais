@@ -334,4 +334,15 @@ class BookingController extends Controller
             'recaptchaSiteKey' => env('REACT_APP_RECAPTCHA_SITE_KEY'),
         ]);
     }
+
+    public function gerarChavePublica()
+    {
+        $pagseguro = new PagSeguroService();
+        try {
+            $chave = $pagseguro->gerarChavePublica();
+            return response()->json(['chave_publica' => $chave], 200);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
 }

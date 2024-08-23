@@ -96,7 +96,7 @@ export default function HeroProduct() {
 
             // Criptografa os dados do cartão
             const card = PagSeguro.encryptCard({
-                publicKey: "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAr+ZqgD892U9/HXsa7XqBZUayPquAfh9xx4iwUbTSUAvTlmiXFQNTp0Bvt/5vK2FhMj39qSv1zi2OuBjvW38q1E374nzx6NNBL5JosV0+SDINTlCG0cmigHuBOyWzYmjgca+mtQu4WczCaApNaSuVqgb8u7Bd9GCOL4YJotvV5+81frlSwQXralhwRzGhj/A57CGPgGKiuPT+AOGmykIGEZsSD9RKkyoKIoc0OS8CPIzdBOtTQCIwrLn2FxI83Clcg55W8gkFSOS6rWNbG5qFZWMll6yl02HtunalHmUlRUL66YeGXdMDC2PuRcmZbGO5a/2tbVppW6mfSWG3NPRpgwIDAQAB",
+                publicKey: "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA+xCDWNsuCx37jA2LI6ElxXzLw9KLK2KDPmX9LpnEsS09FNMu2jcoudPw2fDc5sv8Z7rzhQgtGCn2M+wFGHTpaHzK6suUuvC/DM2bkkMPf01tR2njp5P0IguGy0eSawcY1AN+ciP4jmWGH2K6d6/x3MkeI6pUTZ2x3aislO9f6IUf2c9drjuNhH68Y93EMrN9qGwV+TewLr4W2xckXkO0JMiAySV00bVAiRoRJgL/Et07M6uefrYAj2FgwlYTrwc6daQu/SbbzOLGxWB3n8DPGlG7rniWsDb13z1TsBfukBlgP+xfMcmsoLI9AU1zg0cVaJbDzaYlJzlbjabl20gKLwIDAQAB",
                 holder: paymentData.name,
                 number: paymentData.number,
                 expMonth: paymentData.exp_month,
