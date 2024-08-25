@@ -8,9 +8,11 @@ import PagSeguroScript from '@/Components/PagSeguroScript';
 
 export default function HeroProduct() {
     const { props } = usePage();
-    const { recaptchaSiteKey } = props;
+    const { recaptchaSiteKey, publiKey } = props;
 
     const RECAPTCHA_SITE_KEY = recaptchaSiteKey;
+    const PUBLIC_KEY_PAGSEGURO = publiKey;
+    console.log(PUBLIC_KEY_PAGSEGURO);
 
     const [cartItems, setCartItems] = useState([]);
     const [paymentData, setPaymentData] = useState({
@@ -94,34 +96,38 @@ export default function HeroProduct() {
 
         try {
 
-            // Criptografa os dados do cartão
-            const card = PagSeguro.encryptCard({
-                publicKey: "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA+xCDWNsuCx37jA2LI6ElxXzLw9KLK2KDPmX9LpnEsS09FNMu2jcoudPw2fDc5sv8Z7rzhQgtGCn2M+wFGHTpaHzK6suUuvC/DM2bkkMPf01tR2njp5P0IguGy0eSawcY1AN+ciP4jmWGH2K6d6/x3MkeI6pUTZ2x3aislO9f6IUf2c9drjuNhH68Y93EMrN9qGwV+TewLr4W2xckXkO0JMiAySV00bVAiRoRJgL/Et07M6uefrYAj2FgwlYTrwc6daQu/SbbzOLGxWB3n8DPGlG7rniWsDb13z1TsBfukBlgP+xfMcmsoLI9AU1zg0cVaJbDzaYlJzlbjabl20gKLwIDAQAB",
-                holder: paymentData.name,
-                number: paymentData.number,
-                expMonth: paymentData.exp_month,
-                expYear: paymentData.exp_year,
-                securityCode: paymentData.security_code
-            });
+            let encryptedCard = null;
 
-            if (card.hasErrors) {
-                throw new Error('Erro na criptografia do cartão');
+            // Verifique se o tipo de pagamento é igual a 3 (por exemplo, cartão de crédito)
+            if (paymentData.type === '3') {
+                // Criptografa os dados do cartão
+                const card = PagSeguro.encryptCard({
+                    publicKey: `${PUBLIC_KEY_PAGSEGURO}`,
+                    holder: paymentData.name,
+                    number: paymentData.number,
+                    expMonth: paymentData.exp_month,
+                    expYear: paymentData.exp_year,
+                    securityCode: paymentData.security_code
+                });
+
+                if (card.hasErrors) {
+                    throw new Error('Erro na criptografia do cartão');
+                }
+
+                encryptedCard = card.encryptedCard;
+
+                console.log(encryptedCard);
+
+                setEncrypted(encryptedCard);
+
+                setPaymentData(prevData => ({
+                    ...prevData,
+                    encrypted: encryptedCard
+                }));
             }
-
-            const encryptedCard = card.encryptedCard;
-
-            console.log(encryptedCard)
-
-            setEncrypted(encryptedCard);
-
-            setPaymentData(prevData => ({
-                ...prevData,
-                encrypted: encryptedCard
-            }));
-
             const response = await axios.post('/api/bookings/pagar', {
                 ...paymentData,
-                encrypted: encryptedCard,
+                ...(encryptedCard && { encrypted: encryptedCard }),
                 recaptcha: recaptchaValue
             });
 

@@ -332,6 +332,7 @@ class BookingController extends Controller
     {
         return Inertia::render('Payment/Payment', [
             'recaptchaSiteKey' => env('REACT_APP_RECAPTCHA_SITE_KEY'),
+            'publiKey' => env('PUBLIC_KEY_PAGSEGURO'),
         ]);
     }
 
