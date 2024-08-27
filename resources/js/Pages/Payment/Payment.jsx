@@ -95,14 +95,12 @@ export default function HeroProduct() {
         }
 
         try {
+            let dataToSend = { ...paymentData };
 
-            let encryptedCard = null;
-
-            // Verifique se o tipo de pagamento é igual a 3 (por exemplo, cartão de crédito)
             if (paymentData.type === '3') {
                 // Criptografa os dados do cartão
                 const card = PagSeguro.encryptCard({
-                    publicKey: `${PUBLIC_KEY_PAGSEGURO}`,
+                    publicKey: PUBLIC_KEY_PAGSEGURO,
                     holder: paymentData.name,
                     number: paymentData.number,
                     expMonth: paymentData.exp_month,
@@ -114,27 +112,33 @@ export default function HeroProduct() {
                     throw new Error('Erro na criptografia do cartão');
                 }
 
-                encryptedCard = card.encryptedCard;
-
-                console.log(encryptedCard);
-
+                const encryptedCard = card.encryptedCard;
                 setEncrypted(encryptedCard);
 
-                setPaymentData(prevData => ({
-                    ...prevData,
-                    encrypted: encryptedCard
-                }));
+                // Adiciona os dados criptografados ao payload
+                dataToSend = {
+                    type: paymentData.type,
+                    encrypted: encryptedCard,
+                    address: paymentData.address,
+                    cart_id: paymentData.cart_id,
+                    cpf_cnpj: paymentData.cpf_cnpj,
+                    email: paymentData.email,
+                };
+            } else {
+                // Remove as informações desnecessárias para tipos 1 e 2
+                delete dataToSend.number;
+                delete dataToSend.exp_month;
+                delete dataToSend.exp_year;
+                delete dataToSend.security_code;
             }
+
+            // Envia o dataToSend (securePaymentData se type for 3, ou paymentData padrão)
             const response = await axios.post('/api/bookings/pagar', {
-                ...paymentData,
-                ...(encryptedCard && { encrypted: encryptedCard }),
+                ...dataToSend,
                 recaptcha: recaptchaValue
             });
 
             if (response.status === 200) {
-                // if (response.data.type_payment === "1") {
-                //     setPixData(response.data);
-                // }
                 setPixData(response.data);
                 setSuccessMessage('Pagamento realizado com sucesso!');
                 setErrorMessage('');
