@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react';
 import ReCAPTCHA from 'react-google-recaptcha';
 import axios from 'axios';
 import Swal from 'sweetalert2';
-import { usePage } from '@inertiajs/react';
+import { Head, usePage } from '@inertiajs/react';
 import PagSeguroScript from '@/Components/PagSeguroScript';
-
+import Modal from 'react-modal';
 
 export default function HeroProduct() {
     const { props } = usePage();
@@ -42,6 +42,9 @@ export default function HeroProduct() {
     const [pixData, setPixData] = useState(null);
     const [recaptchaValue, setRecaptchaValue] = useState(null);
     const [encrypted, setEncrypted] = useState(null);
+
+    const [modalIsOpen, setModalIsOpen] = useState(false);
+
     const fetchCartItems = async () => {
         try {
             const response = await axios.get('/api/cart');
@@ -140,9 +143,20 @@ export default function HeroProduct() {
 
             if (response.status === 200) {
                 setPixData(response.data);
-                setSuccessMessage('Pagamento realizado com sucesso!');
+
+                if (paymentData.type === '1') {
+                    setSuccessMessage('Efetue o pagamento do PIX abaixo');
+                }
+
+                if (paymentData.type === '2') {
+                    setSuccessMessage('Efetue o pagamento do Boleto abaixo');
+                }
+                if (paymentData.type === '3') {
+                    setSuccessMessage('Pagamento realizado com sucesso!');
+                }
+                
                 setErrorMessage('');
-                Swal.fire('Sucesso', 'Pagamento realizado com sucesso!', 'success');
+                setModalIsOpen(true);
             } else {
                 throw new Error('Erro no pagamento');
             }
@@ -157,8 +171,13 @@ export default function HeroProduct() {
         }
     };
 
+    const closeModal = () => {
+        setModalIsOpen(false);
+    };
+
     return (
         <>
+            <Head title="Pagamento" />
             <PagSeguroScript />
             <section className="lg:grid lg:grid-cols-2 mx-auto lg:gap-10 lg:h-screen">
                 <div className="lg:pl-72 pt-5 px-4">
@@ -225,25 +244,66 @@ export default function HeroProduct() {
                         {/* Campos de Endereço */}
                         <h3 className="text-lg font-medium text-gray-900">Endereço</h3>
                         <div className="grid grid-cols-2 gap-5">
-                            {['street', 'bairro', 'complement', 'number', 'city', 'state', 'cep'].map((field) => (
-                                <div key={field}>
-                                    <label className="block text-sm font-medium text-gray-700">{field}</label>
-                                    <input
-                                        type="text"
-                                        name={`address.${field}`}
-                                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bfcblue focus:border-bfcblue sm:text-sm"
-                                        value={paymentData.address[field]}
-                                        onChange={handlePaymentChange}
-                                        inputMode={field === 'cep' ? 'numeric' : 'text'}
-                                        onKeyPress={field === 'cep' ? (e) => {
-                                            if (!/[0-9]/.test(e.key)) {
-                                                e.preventDefault();
-                                            }
-                                        } : null}
-                                    />
-                                    {errors[`address.${field}`] && <div className="text-red-600">{errors[`address.${field}`]}</div>}
-                                </div>
-                            ))}
+                            {['street', 'bairro', 'complement', 'number', 'city', 'state', 'cep'].map((field) => {
+                                const labels = {
+                                    street: 'Rua',
+                                    bairro: 'Bairro',
+                                    complement: 'Complemento',
+                                    number: 'Número',
+                                    city: 'Cidade',
+                                    state: 'Estado',
+                                    cep: 'CEP'
+                                };
+
+                                const estadosBrasil = [
+                                    'AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA',
+                                    'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'
+                                ];
+
+                                return (
+                                    <div key={field}>
+                                        <label className="block text-sm font-medium text-gray-700">
+                                            {labels[field]} {/* Exibir o label em português */}
+                                        </label>
+
+                                        {field === 'state' ? ( // Se o campo for "state", renderiza um select
+                                            <select
+                                                name={`address.${field}`}
+                                                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bfcblue focus:border-bfcblue sm:text-sm"
+                                                value={paymentData.address[field]}
+                                                onChange={handlePaymentChange}
+                                            >
+                                                <option value="">Selecione um estado</option> {/* Opção padrão vazia */}
+                                                {estadosBrasil.map((estado) => (
+                                                    <option key={estado} value={estado}>
+                                                        {estado}
+                                                    </option>
+                                                ))}
+                                            </select>
+                                        ) : (
+                                            <input
+                                                type="text"
+                                                name={`address.${field}`}
+                                                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bfcblue focus:border-bfcblue sm:text-sm"
+                                                value={paymentData.address[field]}
+                                                onChange={handlePaymentChange}
+                                                inputMode={field === 'cep' ? 'numeric' : 'text'}
+                                                onKeyPress={field === 'cep' ? (e) => {
+                                                    if (!/[0-9]/.test(e.key)) {
+                                                        e.preventDefault();
+                                                    }
+                                                } : null}
+                                            />
+                                        )}
+
+                                        {errors[`address.${field}`] && (
+                                            <div className="text-red-600">
+                                                {errors[`address.${field}`]}
+                                            </div>
+                                        )}
+                                    </div>
+                                );
+                            })}
                         </div>
 
                         {/* Campos de Cartão de Crédito */}
@@ -314,10 +374,10 @@ export default function HeroProduct() {
                             {isSubmitting ? 'Processando...' : 'Finalizar Pagamento'}
                         </button>
                         {errorMessage && <div className="text-red-600">{errorMessage}</div>}
-                        {successMessage && <div className="text-green-600">{successMessage}</div>}
+                        {/* {successMessage && <div className="text-green-600">{successMessage}</div>} */}
                     </form>
                     {/* Exibição do QR Code do Pix */}
-                    {paymentData.type == '1' && pixData && (
+                    {/* {paymentData.type == '1' && pixData && (
                         <div className="mt-8">
                             <h3 className="text-lg font-medium text-gray-900">QR Code Pix</h3>
                             <img src={`${pixData.qrcode}`} alt="QR Code Pix" />
@@ -341,7 +401,7 @@ export default function HeroProduct() {
                                 value={pixData.barcode}
                             />
                         </div>
-                    )}
+                    )} */}
                 </div>
                 <div className="bg-gray-100 lg:pr-72 pt-5  lg:pl-10 px-5">
                     <div className="flex justify-between items-center">
@@ -364,6 +424,40 @@ export default function HeroProduct() {
                     )}
                 </div>
             </section>
+            <Modal
+                isOpen={modalIsOpen}
+                onRequestClose={closeModal}
+            >
+                <button onClick={closeModal} className="close-button">Fechar</button>
+
+                {successMessage && <div className="text-green-600">{successMessage}</div>}
+
+                {paymentData.type == '1' && pixData && (
+                    <div className="mt-8">
+                        <h3 className="text-lg font-medium text-gray-900">QR Code Pix</h3>
+                        <img src={`${pixData.qrcode}`} alt="QR Code Pix" />
+                        <p className="mt-2">Copie o código abaixo para pagamento:</p>
+                        <textarea
+                            className="mt-2 p-2 w-full border border-gray-300 rounded-md"
+                            readOnly
+                            value={pixData.qrcode_text}
+                        />
+                    </div>
+                )}
+
+                {paymentData.type == '2' && pixData && (
+                    <div className="mt-8">
+                        <h3 className="text-lg font-medium text-gray-900">Pague o Boleto</h3>
+                        <img src={`${pixData.boleto_png}`} alt="Boleto" />
+                        <p className="mt-2">Copie o código abaixo para pagamento:</p>
+                        <textarea
+                            className="mt-2 p-2 w-full border border-gray-300 rounded-md"
+                            readOnly
+                            value={pixData.barcode}
+                        />
+                    </div>
+                )}
+            </Modal>
         </>
     );
 }
