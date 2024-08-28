@@ -14,7 +14,7 @@ const CartModal = () => {
     const openModal = async () => {
         try {
             const response = await axios.get('/api/cart');
-            setCartItems(response.data);
+            setCartItems(response.data.items);
             setModalIsOpen(true);
         } catch (error) {
             console.error('Erro ao buscar itens do carrinho:', error);
@@ -42,8 +42,8 @@ const CartModal = () => {
     const fetchCartItems = async () => {
         try {
             const response = await axios.get('/api/cart');
-            setCartItems(response.data);
-            setHasItems(response.data.length > 0);
+            setCartItems(response.data.items);
+            setHasItems(response.data.items.length > 0);
         } catch (error) {
             console.error('Erro ao buscar itens do carrinho:', error);
         }

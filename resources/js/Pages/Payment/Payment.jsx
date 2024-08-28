@@ -48,11 +48,11 @@ export default function HeroProduct() {
     const fetchCartItems = async () => {
         try {
             const response = await axios.get('/api/cart');
-            setCartItems(response.data);
-            if (response.data.length > 0) {
+            setCartItems(response.data.items);
+            if (response.data.items.length > 0) {
                 setPaymentData(prevData => ({
                     ...prevData,
-                    cart_id: response.data[0].id
+                    cart_id: response.data.items[0].id
                 }));
             }
         } catch (error) {

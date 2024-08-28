@@ -31,31 +31,37 @@ export default function HeroProduct() {
     const addToCart = async () => {
         try {
             const response = await axios.get('/api/cart');
-            const cartItems = response.data;
+            // const cartItems = response.data.items;
 
+            const addItemResponse = await axios.post('/api/cart/add', {
+                product_id: id,
+                quantity: 1,
+            });
+            Swal.fire('Sucesso', addItemResponse.data.message, 'success');
+            window.location.reload();
             // Verifica se o carrinho está vazio
-            if (cartItems.length === 0) {
+            // if (cartItems.length === 0) {
                 // Se estiver vazio, adiciona o produto
-                const addItemResponse = await axios.post('/api/cart/add', {
-                    product_id: id,
-                    quantity: 1,
-                });
-                Swal.fire('Sucesso', addItemResponse.data.message, 'success');
-                window.location.reload();
-            } else {
+                // const addItemResponse = await axios.post('/api/cart/add', {
+                //     product_id: id,
+                //     quantity: 1,
+                // });
+                // Swal.fire('Sucesso', addItemResponse.data.message, 'success');
+                // window.location.reload();
+            // } else {
                 // Se não estiver vazio, verifica se o produto já está no carrinho
-                const productInCart = cartItems.find(item => item.product_id == id);
-                if (productInCart) {
-                    Swal.fire('Info', 'Produto já está no carrinho', 'info');
-                } else {
+                // const productInCart = cartItems.find(item => item.product_id == id);
+                // if (productInCart) {
+                //     Swal.fire('Info', 'Produto já está no carrinho', 'info');
+                // } else {
                     // Adiciona o produto ao carrinho
-                    const addItemResponse = await axios.post('/api/cart/add', {
-                        product_id: id,
-                        quantity: 1,
-                    });
-                    Swal.fire('Sucesso', addItemResponse.data.message, 'success');
-                }
-            }
+            //         const addItemResponse = await axios.post('/api/cart/add', {
+            //             product_id: id,
+            //             quantity: 1,
+            //         });
+            //         Swal.fire('Sucesso', addItemResponse.data.message, 'success');
+            //     }
+            // }
         } catch (error) {
             console.error('Erro ao verificar ou adicionar ao carrinho:', error);
             Swal.fire('Erro', 'Não foi possível verificar ou adicionar ao carrinho', 'error');
