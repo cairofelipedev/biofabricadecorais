@@ -27,7 +27,7 @@ export default function Hero() {
                 >
                     {/* Background Video */}
                     <motion.video className={style.videoBackground}
-                        src="./video/novovideo2.mp4"
+                        src="./video/videobfc2.mp4"
                         autoPlay
                         loop
                         muted

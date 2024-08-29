@@ -51,6 +51,20 @@ const CartModal = () => {
         }
     };
 
+    const addItemToCart = async (productId) => {
+        try {
+            await axios.post('/api/cart/add', {
+                cart_id: cartId, // Enviar cart_id
+                product_id: productId,
+                quantity: 1 // Adiciona uma unidade ao carrinho
+            });
+            fetchCartItems(); // Recarregar itens do carrinho
+        } catch (error) {
+            console.error('Erro ao adicionar item ao carrinho:', error);
+            Swal.fire('Erro', 'Não foi possível adicionar o item ao carrinho', 'error');
+        }
+    };
+
     const fetchCartItems = async () => {
         try {
             const response = await axios.get('/api/cart');
@@ -120,24 +134,42 @@ const CartModal = () => {
                 ) : (
                     <div>
                         {cartItems.map((item) => (
-                            <div key={item.id} className="border-b py-2">
+                            <div key={item.id} className="border-b py-2 flex items-center justify-between">
                                 <div className="flex gap-[20px]">
-                                    <img className="rounded-xl w-[100px] h-[100px] object-cover" src={`/uploads/${item.img}`} />
-                                    <div className="flex flex-col justify-between gap-[10px]">
-                                        <div>{item.name}</div>
-                                        <button
-                                            onClick={() => removeItemFromCart(item.product_id)}
-                                            className="flex items-center text-[15px] gap-2 text-red-500"
-                                        >
-                                            <RiDeleteBin6Line className="text-[20px]" />
-                                            Remover
-                                        </button>
+                                    <img className="w-[100px] h-[100px] object-cover object-center" src={`/uploads/${item.img}`} alt={item.name} />
+                                    <div className="flex flex-col justify-between">
+                                        <h3 className="text-lg font-bold">{item.name}</h3>
+                                        <p className="text-sm text-gray-500">Valor: R$ {item.value}</p>
+                                        <p className="text-sm text-gray-500">Quantidade: {item.quantity}</p>
+                                        <div className="flex items-center">
+                                            <button
+                                                className="text-blue-500 mr-2"
+                                                onClick={() => addItemToCart(item.product_id)}
+                                            >
+                                                + Adicionar mais
+                                            </button>
+                                            <button
+                                                className="text-red-500"
+                                                onClick={() => removeItemFromCart(item.product_id)}
+                                            >
+                                                <RiDeleteBin6Line className="text-[20px]" />
+                                            </button>
+                                        </div>
                                     </div>
-                                    <div className="text-bfcblue font-bold">R$ {item.value}</div>
                                 </div>
                             </div>
                         ))}
-                        <div className="text-right font-bold mt-4">Total: R$ {totalValue}</div>
+                    </div>
+                )}
+                {cartItems.length > 0 && (
+                    <div className="mt-4">
+                        <div className="flex justify-between items-center">
+                            <h2 className="text-lg font-bold">Total</h2>
+                            <p className="text-lg font-bold">R$ {totalValue.toFixed(2)}</p>
+                        </div>
+                        <Link href="/pagamento" className="bg-bfcblue block mt-4 py-2 text-center text-white font-bold rounded-full">
+                            Finalizar Compra
+                        </Link>
                     </div>
                 )}
             </animated.div>
