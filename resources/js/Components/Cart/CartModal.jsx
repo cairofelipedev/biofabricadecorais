@@ -62,33 +62,13 @@ const CartModal = () => {
         <>
             <div className="flex justify-center items-center gap-10 relative">
                 <button onClick={openModal} className="bg-white h-12 w-12 flex justify-center items-center rounded-full relative">
-                    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <g clipPath="url(#clip0_164_273)">
-                            <path d="M8.75 12.5L15 5L21.25 12.5" stroke="#35BBED" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                            <path d="M26.25 12.5L23.75 22.5C23.6331 23.2165 23.3189 23.8591 22.8621 24.3159C22.4053 24.7726 21.8349 25.0147 21.25 25H8.75C8.16513 25.0147 7.59465 24.7726 7.13786 24.3159C6.68106 23.8591 6.36688 23.2165 6.25 22.5L3.75 12.5H26.25Z" stroke="#35BBED" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                            <path d="M15 21.25C16.3807 21.25 17.5 20.1307 17.5 18.75C17.5 17.3693 16.3807 16.25 15 16.25C13.6193 16.25 12.5 17.3693 12.5 18.75C12.5 20.1307 13.6193 21.25 15 21.25Z" stroke="#35BBED" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                        </g>
-                        <defs>
-                            <clipPath id="clip0_164_273">
-                                <rect width="30" height="30" fill="white" />
-                            </clipPath>
-                        </defs>
-                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M0 24C0 10.7 10.7 0 24 0L69.5 0c22 0 41.5 12.8 50.6 32l411 0c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3l-288.5 0 5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5L488 336c13.3 0 24 10.7 24 24s-10.7 24-24 24l-288.3 0c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5L24 48C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg>
                     {hasItems && (
                         <div className="absolute top-0 right-0 bg-red-500 text-white text-xs w-4 h-4 flex justify-center items-center rounded-full">
                             +
                         </div>
                     )}
                 </button>
-
-                <Link href="/adote" className="lg:block hidden bg-[#35BBED] px-10 py-3 rounded-full">
-                    <div className="flex justify-center items-center gap-3">
-                        Adote um coral
-                        <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black" />
-                        </svg>
-                    </div>
-                </Link>
             </div>
 
             <animated.div isOpen={modalIsOpen}

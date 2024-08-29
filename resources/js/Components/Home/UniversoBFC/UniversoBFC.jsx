@@ -69,7 +69,7 @@ export function Gridspot({image, alt, classe, text}) {
 
         className={`${style.gridSpot} ${classe}`}
         >
-            <p>{text}</p>
+            <h2>{text}</h2>
             <img src={image} alt={alt} />
         </a>
     )

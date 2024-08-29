@@ -27,10 +27,6 @@
     transition: .3s;
 }
 
-.callToAction:hover {
-    color: #4c1967;
-}
-
 .areaIcon {
     display: flex;
     justify-content: center;

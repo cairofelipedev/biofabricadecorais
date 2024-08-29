@@ -14,10 +14,37 @@
     height: fit-content;
 }
 
+.areaImage {
+    position: relative;
+    width: 0%;
+    height: 200px;
+    overflow: hidden;
+    animation: 5s ease-in;
+}
+
+.areaImage img {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    height: 100%;
+    object-fit: cover;
+}
+
 .container {
     position: relative;
     max-width: 1300px;
     margin: 0 auto;
+}
+
+.container::after {
+    content: '';
+    position: absolute;
+    left: -80px;
+    top:90px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #35bbed;
 }
 
 .containerPremios {
@@ -32,7 +59,6 @@
     flex-direction: column;
     padding: 40px 20px;
     gap: 20px;
-    // text-align: center;
     margin: 0 auto;
 
     .title {
@@ -57,6 +83,10 @@
         background-color: #000000;
     }
 
+    .plusButton svg {
+        height: 18px;
+    }
+
     .plusButton::after {
         content: '';
         position: absolute;
@@ -73,6 +103,7 @@
     font-size: 80px;
     font-weight: 900;
     color: #000000;
+    font-weight: 400;
 }
 
 .counter.second {
@@ -80,4 +111,18 @@
     font-weight: 300;
     font-style: italic;
     color: #ECECEC;
+}
+
+@media only screen and (max-width: 1000px) {
+    .containerTextArea {
+        position: inherit;
+        top: 40px;
+        max-width: 500px;
+        height: fit-content;
+    }
+
+    .containerGeneral {
+        flex-direction: column;
+        align-items: center;
+    }
 }

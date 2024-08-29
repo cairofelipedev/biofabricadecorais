@@ -1,0 +1,83 @@
+// NavBar
+.navBar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    max-width: 1360px;
+    margin: 0 auto;
+    z-index: 9;
+
+    .areaLinks {
+        display: flex;
+        gap: 40px;
+        color: #fff;
+    }
+
+    .buttonsArea {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        color: #fff;
+
+        .shopButton {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 50px;
+            height: 50px;
+            background-color: #fff;
+            border-radius: 50%;
+
+            svg {
+                height: 18px;
+                fill: #0049c4;
+            }
+        }
+
+        .callToAction {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            background-color: #0049C4;
+            padding: 14px 20px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+    }
+
+    // Button
+    .buttonMobile {
+        display: none;
+        justify-content: center;
+        align-items: center;
+        width: 48px;
+        height: 48px;
+        background-color: #fff;
+        border-radius: 50%;
+    }
+
+    .buttonMobile svg {
+        height: 18px;
+    }
+}
+
+@media only screen and (max-width: 1000px) {
+    .navBar {
+        justify-content: space-between;
+    }
+
+    .buttonMobile {
+        display: flex !important;
+    }
+
+    // Disable
+    .areaLinks {
+        display: none !important;
+    }
+
+    .buttonsArea {
+        display: none !important;
+    }
+}

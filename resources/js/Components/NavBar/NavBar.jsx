@@ -58,9 +58,6 @@ export default function NavBar({ scrollEffect = false }) {
                         <Link href="/educabio" className="text-white">
                             Educa Bio
                         </Link>
-                        <Link href="/" className="text-white">
-                            Contato
-                        </Link>
                     </div>
 
                     {/* Call To Action */}

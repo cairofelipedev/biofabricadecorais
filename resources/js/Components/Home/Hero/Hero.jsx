@@ -3,6 +3,7 @@ import style from './Hero.module.scss'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import Lenis from 'lenis'
 import { useRef, useEffect } from 'react'
+import NavBar2 from '../NavBar2/NavBar2'
 
 export default function Hero() {
 
@@ -35,6 +36,44 @@ export default function Hero() {
                         style={{ borderRadius }}
                     />
 
+                    <NavBar2 />
+                    {/* <nav className={style.navBar}>
+                        
+                        <img className={style.logo} src="./logoWhite.png" alt="logo" />
+
+                        
+                        <div className={style.areaLinks}>
+                            <a href='#'>Parceiras</a>
+                            <a href='#'>Experiências</a>
+                            <a href='#'>Adoção</a>
+                            <a href='#'>Impacto</a>
+                        </div>
+
+                        
+                        <div className={style.buttonsArea}>
+                            <button className={style.shopButton}>
+                                <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <g clip-path="url(#clip0_164_273)">
+                                    <path d="M8.75 12.5L15 5L21.25 12.5" stroke="#35BBED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M26.25 12.5L23.75 22.5C23.6331 23.2165 23.3189 23.8591 22.8621 24.3159C22.4053 24.7726 21.8349 25.0147 21.25 25H8.75C8.16513 25.0147 7.59465 24.7726 7.13786 24.3159C6.68106 23.8591 6.36688 23.2165 6.25 22.5L3.75 12.5H26.25Z" stroke="#35BBED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M15 21.25C16.3807 21.25 17.5 20.1307 17.5 18.75C17.5 17.3693 16.3807 16.25 15 16.25C13.6193 16.25 12.5 17.3693 12.5 18.75C12.5 20.1307 13.6193 21.25 15 21.25Z" stroke="#35BBED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </g>
+                                    <defs>
+                                    <clipPath id="clip0_164_273">
+                                    <rect width="30" height="30" fill="white"/>
+                                    </clipPath>
+                                    </defs>
+                                </svg>
+                            </button>
+
+                            <a className={style.callToAction}>
+                                Adote um coral
+                                <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </nav> */}
 
                     {/* Hero Text */}
                     <div className={style.heroTextArea}>
@@ -68,19 +107,6 @@ export default function Hero() {
                                 <a href="">
                                     <svg width="21" height="24" viewBox="0 0 21 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M4.70156 21H0.346875V6.97969H4.70156V21ZM2.52187 5.06719C1.12969 5.06719 0 3.91406 0 2.52187C0 1.85303 0.265697 1.21158 0.73864 0.73864C1.21158 0.265697 1.85303 0 2.52187 0C3.19072 0 3.83217 0.265697 4.30511 0.73864C4.77805 1.21158 5.04375 1.85303 5.04375 2.52187C5.04375 3.91406 3.91406 5.06719 2.52187 5.06719ZM20.9953 21H16.65V14.175C16.65 12.5484 16.6172 10.4625 14.3859 10.4625C12.1219 10.4625 11.775 12.2297 11.775 14.0578V21H7.425V6.97969H11.6016V8.89219H11.6625C12.2438 7.79062 13.6641 6.62812 15.7828 6.62812C20.1891 6.62812 21 9.52969 21 13.2984V21H20.9953Z" fill="#0049C4" />
-                                    </svg>
-                                </a>
-                                {/* Tik Tok */}
-                                <a href="">
-                                    <svg width="21" height="24" viewBox="0 0 21 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <g clip-path="url(#clip0_165_310)">
-                                            <path d="M21 9.83906C18.9356 9.84348 16.922 9.19907 15.2438 7.99688V16.3781C15.2433 17.9304 14.7689 19.4455 13.884 20.7208C12.9991 21.9961 11.7459 22.9708 10.292 23.5146C8.83813 24.0584 7.25287 24.1453 5.74825 23.7638C4.24364 23.3822 2.89139 22.5503 1.87237 21.3794C0.853351 20.2084 0.216138 18.7543 0.0459537 17.2114C-0.12423 15.6685 0.180728 14.1104 0.920044 12.7456C1.65936 11.3807 2.79778 10.2741 4.18306 9.57374C5.56834 8.8734 7.13443 8.61272 8.67188 8.82656V13.0406C7.96888 12.8193 7.21393 12.8258 6.51483 13.0591C5.81573 13.2925 5.20822 13.7407 4.77905 14.3399C4.34988 14.939 4.12099 15.6585 4.12506 16.3955C4.12913 17.1325 4.36596 17.8493 4.80173 18.4437C5.2375 19.0381 5.84993 19.4796 6.55157 19.7052C7.25321 19.9308 8.00818 19.9289 8.70869 19.6998C9.4092 19.4708 10.0194 19.0262 10.4523 18.4297C10.8851 17.8332 11.1183 17.1151 11.1188 16.3781V0H15.2438C15.2414 0.348874 15.2712 0.69722 15.3328 1.04063C15.4763 1.80609 15.7743 2.53427 16.2087 3.18065C16.6431 3.82703 17.2048 4.37804 17.8594 4.8C18.7911 5.41539 19.8834 5.74306 21 5.74219V9.83906Z" fill="#0049C4" />
-                                        </g>
-                                        <defs>
-                                            <clipPath id="clip0_165_310">
-                                                <rect width="21" height="24" fill="white" />
-                                            </clipPath>
-                                        </defs>
                                     </svg>
                                 </a>
                                 {/* Tik Tok */}

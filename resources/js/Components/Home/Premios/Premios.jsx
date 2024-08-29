@@ -1,8 +1,20 @@
 import style from './Premios.module.scss'
 
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { useRef } from 'react'
+
 export default function Premios() {
+
+    const container = useRef()
+    const { scrollYProgress } = useScroll ({
+        target: container,
+        offset: ['start start', 'end start']
+    })
+    
+    const width = useTransform(scrollYProgress, [0, 1], [0, 1000])
+
     return (
-        <section className={style.containerGeneral}>
+        <section ref={container} className={style.containerGeneral}>
 
             <article className={style.containerTextArea}>
                 {/* Text Area */}
@@ -14,6 +26,16 @@ export default function Premios() {
                     <p className={style.description}>
                         Somos uma startup de biotecnologia e restauração de ecossistemas recifais que atua com o foco em gerar produtos, processos e serviços que contribuam para a restauração e resiliência de corais.
                     </p>
+                    <motion.div 
+                        className={style.areaImage}
+                        scrollYProgress={scrollYProgress}
+                        style={{width}}
+                    >
+                        <img 
+                            src="https://coralgardeners.org/cdn/shop/files/image_80a0fb51-93de-40e8-abfb-9f4f5c47caa8.png?v=1696496551&width=1200" 
+                            alt="" 
+                        />
+                    </motion.div>
                 </div>
             </article>
 
