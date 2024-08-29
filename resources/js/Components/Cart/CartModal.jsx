@@ -9,12 +9,16 @@ import { RiDeleteBin6Line } from "react-icons/ri";
 const CartModal = () => {
     const [modalIsOpen, setModalIsOpen] = useState(false);
     const [cartItems, setCartItems] = useState([]);
+    const [cartId, setCartId] = useState(null);
     const [hasItems, setHasItems] = useState(false);
+    const [totalValue, setTotalValue] = useState(0);
 
     const openModal = async () => {
         try {
             const response = await axios.get('/api/cart');
-            setCartItems(response.data);
+            setCartItems(response.data.items);
+            setCartId(response.data.cart_id); // Armazenar o cart_id
+            setTotalValue(response.data.total_value); // Armazenar o valor total do carrinho
             setModalIsOpen(true);
         } catch (error) {
             console.error('Erro ao buscar itens do carrinho:', error);
@@ -28,22 +32,46 @@ const CartModal = () => {
 
     const removeItemFromCart = async (productId) => {
         try {
-            await axios.post('/api/cart/remove', { product_id: productId });
+            await axios.post('/api/cart/remove', {
+                cart_id: cartId, // Enviar cart_id
+                product_id: productId
+            });
             const updatedCartItems = cartItems.filter(item => item.product_id !== productId);
             setCartItems(updatedCartItems);
             setHasItems(updatedCartItems.length > 0);
+            setTotalValue(updatedCartItems.reduce((acc, item) => acc + parseFloat(item.value), 0)); // Atualizar o valor total
+
             Swal.fire('Sucesso', 'Item removido do carrinho', 'success');
+            
+            // Recarregar a página
+            window.location.reload();
         } catch (error) {
             console.error('Erro ao remover item do carrinho:', error);
             Swal.fire('Erro', 'Não foi possível remover o item do carrinho', 'error');
         }
     };
 
+    const addItemToCart = async (productId) => {
+        try {
+            await axios.post('/api/cart/add', {
+                cart_id: cartId, // Enviar cart_id
+                product_id: productId,
+                quantity: 1 // Adiciona uma unidade ao carrinho
+            });
+            fetchCartItems(); // Recarregar itens do carrinho
+        } catch (error) {
+            console.error('Erro ao adicionar item ao carrinho:', error);
+            Swal.fire('Erro', 'Não foi possível adicionar o item ao carrinho', 'error');
+        }
+    };
+
     const fetchCartItems = async () => {
         try {
             const response = await axios.get('/api/cart');
-            setCartItems(response.data);
-            setHasItems(response.data.length > 0);
+            setCartItems(response.data.items);
+            setCartId(response.data.cart_id);
+            setTotalValue(response.data.total_value);
+            setHasItems(response.data.items.length > 0);
         } catch (error) {
             console.error('Erro ao buscar itens do carrinho:', error);
         }
@@ -71,14 +99,10 @@ const CartModal = () => {
                 </button>
             </div>
 
-            <animated.div isOpen={modalIsOpen}
-                onRequestClose={closeModal} style={modalAnimation} className="z-10 fixed right-0 top-0 lg:w-1/4 w-full h-full bg-white shadow-lg p-4 overflow-y-auto">
+            <animated.div style={modalAnimation} className="z-10 fixed right-0 top-0 lg:w-1/4 w-full h-full bg-white shadow-lg p-4 overflow-y-auto">
                 <div className="flex justify-between mb-[20px]">
                     <h2 className="text-[20px] font-bold">Carrinho</h2>
-
-                    <button
-                        onClick={closeModal}
-                    >
+                    <button onClick={closeModal}>
                         <IoIosCloseCircle className="text-bfcblue text-[34px] hover:text-red-500 transition-[.2s]" />
                     </button>
                 </div>
@@ -87,36 +111,47 @@ const CartModal = () => {
                         <p>Seu carrinho está vazio.</p>
                         <Link href="/loja" className="text-bfcblue">Visite a loja para adicionar um produto.</Link>
                     </>
-
                 ) : (
                     <div>
                         {cartItems.map((item) => (
-                            <div key={item.id} className="border-b py-2">
+                            <div key={item.id} className="border-b py-2 flex items-center justify-between">
                                 <div className="flex gap-[20px]">
-                                    <img className="rounded-xl w-[100px] h-[100px] object-cover" src={`/uploads/${item.img}`} />
-                                    <div className="flex flex-col justify-between gap-[10px]">
-                                        {item.name}
-                                        <button
-                                            onClick={() => removeItemFromCart(item.product_id)}
-                                            className="flex rounded-full items-center gap-2  py-1 px-2 rounded bg-red-500 text-[#fff]"
-                                        >
-                                            <RiDeleteBin6Line />
-                                            Remover
-                                        </button>
+                                    <img className="w-[100px] h-[100px] object-cover object-center" src={`/uploads/${item.img}`} alt={item.name} />
+                                    <div className="flex flex-col justify-between">
+                                        <h3 className="text-lg font-bold">{item.name}</h3>
+                                        <p className="text-sm text-gray-500">Valor: R$ {item.value}</p>
+                                        <p className="text-sm text-gray-500">Quantidade: {item.quantity}</p>
+                                        <div className="flex items-center">
+                                            <button
+                                                className="text-blue-500 mr-2"
+                                                onClick={() => addItemToCart(item.product_id)}
+                                            >
+                                                + Adicionar mais
+                                            </button>
+                                            <button
+                                                className="text-red-500"
+                                                onClick={() => removeItemFromCart(item.product_id)}
+                                            >
+                                                <RiDeleteBin6Line className="text-[20px]" />
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         ))}
-                        <Link href="/pagamento">
-                            <button
-                                className="w-[100%] font-semibold mt-4 transition-[.2s] bg-[#35bbed] text-white py-[14px] px-4 rounded-full hover:bg-[#1e3a8a]"
-                            >
-                                Ir para Pagamento
-                            </button>
+                    </div>
+                )}
+                {cartItems.length > 0 && (
+                    <div className="mt-4">
+                        <div className="flex justify-between items-center">
+                            <h2 className="text-lg font-bold">Total</h2>
+                            <p className="text-lg font-bold">R$ {totalValue.toFixed(2)}</p>
+                        </div>
+                        <Link href="/pagamento" className="bg-bfcblue block mt-4 py-2 text-center text-white font-bold rounded-full">
+                            Finalizar Compra
                         </Link>
                     </div>
                 )}
-
             </animated.div>
         </>
     );

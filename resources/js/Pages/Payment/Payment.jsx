@@ -2,15 +2,17 @@ import React, { useEffect, useState } from 'react';
 import ReCAPTCHA from 'react-google-recaptcha';
 import axios from 'axios';
 import Swal from 'sweetalert2';
-import { usePage } from '@inertiajs/react';
+import { Head, usePage } from '@inertiajs/react';
 import PagSeguroScript from '@/Components/PagSeguroScript';
-
+import Modal from 'react-modal';
 
 export default function HeroProduct() {
     const { props } = usePage();
-    const { recaptchaSiteKey } = props;
+    const { recaptchaSiteKey, publiKey } = props;
 
     const RECAPTCHA_SITE_KEY = recaptchaSiteKey;
+    const PUBLIC_KEY_PAGSEGURO = publiKey;
+    console.log(PUBLIC_KEY_PAGSEGURO);
 
     const [cartItems, setCartItems] = useState([]);
     const [paymentData, setPaymentData] = useState({
@@ -40,14 +42,17 @@ export default function HeroProduct() {
     const [pixData, setPixData] = useState(null);
     const [recaptchaValue, setRecaptchaValue] = useState(null);
     const [encrypted, setEncrypted] = useState(null);
+
+    const [modalIsOpen, setModalIsOpen] = useState(false);
+
     const fetchCartItems = async () => {
         try {
             const response = await axios.get('/api/cart');
-            setCartItems(response.data);
-            if (response.data.length > 0) {
+            setCartItems(response.data.items);
+            if (response.data.items.length > 0) {
                 setPaymentData(prevData => ({
                     ...prevData,
-                    cart_id: response.data[0].id
+                    cart_id: response.data.items[0].id
                 }));
             }
         } catch (error) {
@@ -93,46 +98,65 @@ export default function HeroProduct() {
         }
 
         try {
+            let dataToSend = { ...paymentData };
 
-            // Criptografa os dados do cartão
-            const card = PagSeguro.encryptCard({
-                publicKey: "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAr+ZqgD892U9/HXsa7XqBZUayPquAfh9xx4iwUbTSUAvTlmiXFQNTp0Bvt/5vK2FhMj39qSv1zi2OuBjvW38q1E374nzx6NNBL5JosV0+SDINTlCG0cmigHuBOyWzYmjgca+mtQu4WczCaApNaSuVqgb8u7Bd9GCOL4YJotvV5+81frlSwQXralhwRzGhj/A57CGPgGKiuPT+AOGmykIGEZsSD9RKkyoKIoc0OS8CPIzdBOtTQCIwrLn2FxI83Clcg55W8gkFSOS6rWNbG5qFZWMll6yl02HtunalHmUlRUL66YeGXdMDC2PuRcmZbGO5a/2tbVppW6mfSWG3NPRpgwIDAQAB",
-                holder: paymentData.name,
-                number: paymentData.number,
-                expMonth: paymentData.exp_month,
-                expYear: paymentData.exp_year,
-                securityCode: paymentData.security_code
-            });
+            if (paymentData.type === '3') {
+                // Criptografa os dados do cartão
+                const card = PagSeguro.encryptCard({
+                    publicKey: PUBLIC_KEY_PAGSEGURO,
+                    holder: paymentData.name,
+                    number: paymentData.number,
+                    expMonth: paymentData.exp_month,
+                    expYear: paymentData.exp_year,
+                    securityCode: paymentData.security_code
+                });
 
-            if (card.hasErrors) {
-                throw new Error('Erro na criptografia do cartão');
+                if (card.hasErrors) {
+                    throw new Error('Erro na criptografia do cartão');
+                }
+
+                const encryptedCard = card.encryptedCard;
+                setEncrypted(encryptedCard);
+
+                // Adiciona os dados criptografados ao payload
+                dataToSend = {
+                    type: paymentData.type,
+                    encrypted: encryptedCard,
+                    address: paymentData.address,
+                    cart_id: paymentData.cart_id,
+                    cpf_cnpj: paymentData.cpf_cnpj,
+                    email: paymentData.email,
+                };
+            } else {
+                // Remove as informações desnecessárias para tipos 1 e 2
+                delete dataToSend.number;
+                delete dataToSend.exp_month;
+                delete dataToSend.exp_year;
+                delete dataToSend.security_code;
             }
 
-            const encryptedCard = card.encryptedCard;
-
-            console.log(encryptedCard)
-
-            setEncrypted(encryptedCard);
-
-            setPaymentData(prevData => ({
-                ...prevData,
-                encrypted: encryptedCard
-            }));
-
+            // Envia o dataToSend (securePaymentData se type for 3, ou paymentData padrão)
             const response = await axios.post('/api/bookings/pagar', {
-                ...paymentData,
-                encrypted: encryptedCard,
+                ...dataToSend,
                 recaptcha: recaptchaValue
             });
 
             if (response.status === 200) {
-                // if (response.data.type_payment === "1") {
-                //     setPixData(response.data);
-                // }
                 setPixData(response.data);
-                setSuccessMessage('Pagamento realizado com sucesso!');
+
+                if (paymentData.type === '1') {
+                    setSuccessMessage('Efetue o pagamento do PIX abaixo');
+                }
+
+                if (paymentData.type === '2') {
+                    setSuccessMessage('Efetue o pagamento do Boleto abaixo');
+                }
+                if (paymentData.type === '3') {
+                    setSuccessMessage('Pagamento realizado com sucesso!');
+                }
+                
                 setErrorMessage('');
-                Swal.fire('Sucesso', 'Pagamento realizado com sucesso!', 'success');
+                setModalIsOpen(true);
             } else {
                 throw new Error('Erro no pagamento');
             }
@@ -147,8 +171,13 @@ export default function HeroProduct() {
         }
     };
 
+    const closeModal = () => {
+        setModalIsOpen(false);
+    };
+
     return (
         <>
+            <Head title="Pagamento" />
             <PagSeguroScript />
             <section className="lg:grid lg:grid-cols-2 mx-auto lg:gap-10 lg:h-screen">
                 <div className="lg:pl-72 pt-5 px-4">
@@ -215,25 +244,66 @@ export default function HeroProduct() {
                         {/* Campos de Endereço */}
                         <h3 className="text-lg font-medium text-gray-900">Endereço</h3>
                         <div className="grid grid-cols-2 gap-5">
-                            {['street', 'bairro', 'complement', 'number', 'city', 'state', 'cep'].map((field) => (
-                                <div key={field}>
-                                    <label className="block text-sm font-medium text-gray-700">{field}</label>
-                                    <input
-                                        type="text"
-                                        name={`address.${field}`}
-                                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bfcblue focus:border-bfcblue sm:text-sm"
-                                        value={paymentData.address[field]}
-                                        onChange={handlePaymentChange}
-                                        inputMode={field === 'cep' ? 'numeric' : 'text'}
-                                        onKeyPress={field === 'cep' ? (e) => {
-                                            if (!/[0-9]/.test(e.key)) {
-                                                e.preventDefault();
-                                            }
-                                        } : null}
-                                    />
-                                    {errors[`address.${field}`] && <div className="text-red-600">{errors[`address.${field}`]}</div>}
-                                </div>
-                            ))}
+                            {['street', 'bairro', 'complement', 'number', 'city', 'state', 'cep'].map((field) => {
+                                const labels = {
+                                    street: 'Rua',
+                                    bairro: 'Bairro',
+                                    complement: 'Complemento',
+                                    number: 'Número',
+                                    city: 'Cidade',
+                                    state: 'Estado',
+                                    cep: 'CEP'
+                                };
+
+                                const estadosBrasil = [
+                                    'AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA',
+                                    'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'
+                                ];
+
+                                return (
+                                    <div key={field}>
+                                        <label className="block text-sm font-medium text-gray-700">
+                                            {labels[field]} {/* Exibir o label em português */}
+                                        </label>
+
+                                        {field === 'state' ? ( // Se o campo for "state", renderiza um select
+                                            <select
+                                                name={`address.${field}`}
+                                                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bfcblue focus:border-bfcblue sm:text-sm"
+                                                value={paymentData.address[field]}
+                                                onChange={handlePaymentChange}
+                                            >
+                                                <option value="">Selecione um estado</option> {/* Opção padrão vazia */}
+                                                {estadosBrasil.map((estado) => (
+                                                    <option key={estado} value={estado}>
+                                                        {estado}
+                                                    </option>
+                                                ))}
+                                            </select>
+                                        ) : (
+                                            <input
+                                                type="text"
+                                                name={`address.${field}`}
+                                                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bfcblue focus:border-bfcblue sm:text-sm"
+                                                value={paymentData.address[field]}
+                                                onChange={handlePaymentChange}
+                                                inputMode={field === 'cep' ? 'numeric' : 'text'}
+                                                onKeyPress={field === 'cep' ? (e) => {
+                                                    if (!/[0-9]/.test(e.key)) {
+                                                        e.preventDefault();
+                                                    }
+                                                } : null}
+                                            />
+                                        )}
+
+                                        {errors[`address.${field}`] && (
+                                            <div className="text-red-600">
+                                                {errors[`address.${field}`]}
+                                            </div>
+                                        )}
+                                    </div>
+                                );
+                            })}
                         </div>
 
                         {/* Campos de Cartão de Crédito */}
@@ -304,10 +374,10 @@ export default function HeroProduct() {
                             {isSubmitting ? 'Processando...' : 'Finalizar Pagamento'}
                         </button>
                         {errorMessage && <div className="text-red-600">{errorMessage}</div>}
-                        {successMessage && <div className="text-green-600">{successMessage}</div>}
+                        {/* {successMessage && <div className="text-green-600">{successMessage}</div>} */}
                     </form>
                     {/* Exibição do QR Code do Pix */}
-                    {paymentData.type == '1' && pixData && (
+                    {/* {paymentData.type == '1' && pixData && (
                         <div className="mt-8">
                             <h3 className="text-lg font-medium text-gray-900">QR Code Pix</h3>
                             <img src={`${pixData.qrcode}`} alt="QR Code Pix" />
@@ -331,7 +401,7 @@ export default function HeroProduct() {
                                 value={pixData.barcode}
                             />
                         </div>
-                    )}
+                    )} */}
                 </div>
                 <div className="bg-gray-100 lg:pr-72 pt-5  lg:pl-10 px-5">
                     <div className="flex justify-between items-center">
@@ -354,6 +424,40 @@ export default function HeroProduct() {
                     )}
                 </div>
             </section>
+            <Modal
+                isOpen={modalIsOpen}
+                onRequestClose={closeModal}
+            >
+                <button onClick={closeModal} className="close-button">Fechar</button>
+
+                {successMessage && <div className="text-green-600">{successMessage}</div>}
+
+                {paymentData.type == '1' && pixData && (
+                    <div className="mt-8">
+                        <h3 className="text-lg font-medium text-gray-900">QR Code Pix</h3>
+                        <img src={`${pixData.qrcode}`} alt="QR Code Pix" />
+                        <p className="mt-2">Copie o código abaixo para pagamento:</p>
+                        <textarea
+                            className="mt-2 p-2 w-full border border-gray-300 rounded-md"
+                            readOnly
+                            value={pixData.qrcode_text}
+                        />
+                    </div>
+                )}
+
+                {paymentData.type == '2' && pixData && (
+                    <div className="mt-8">
+                        <h3 className="text-lg font-medium text-gray-900">Pague o Boleto</h3>
+                        <img src={`${pixData.boleto_png}`} alt="Boleto" />
+                        <p className="mt-2">Copie o código abaixo para pagamento:</p>
+                        <textarea
+                            className="mt-2 p-2 w-full border border-gray-300 rounded-md"
+                            readOnly
+                            value={pixData.barcode}
+                        />
+                    </div>
+                )}
+            </Modal>
         </>
     );
 }

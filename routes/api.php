@@ -27,6 +27,7 @@ Route::post('/bookings/pagar/', [BookingController::class, 'pagar']);
 Route::post('/cart/add', [CartsController::class, 'addItem']);
 Route::get('/cart', [CartsController::class, 'consultarCart']);
 Route::post('/cart/remove', [CartsController::class, 'removeItem']);
+Route::post('/public-keys', [BookingController::class, 'gerarChavePublica']);
 
 Route::controller(ProductController::class)->prefix('produtos')->group(function () {
     Route::get('/', 'getAllProducts');
