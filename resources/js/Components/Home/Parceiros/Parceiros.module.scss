@@ -2,7 +2,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-bottom: 240px;
+    margin-bottom: 160px;
 }
 
 .titleSection {
@@ -17,11 +17,18 @@
     grid-template-rows: 340px 270px;
     width: 100%;
     margin-top: 40px;
-    gap: 20px;
+    gap: 10px;
 
     .principalCard {
         position: relative;
-        grid-column: 1/span 3;
+        grid-column: 1/span 2;
+
+        .imageFlutuante {
+            position: absolute;
+            top: 0px;
+            left: 0px;
+            z-index: 999;
+        }
     }
 
     .minorCard {
@@ -29,7 +36,7 @@
         justify-content: center;
         align-items: center;
         position: relative;
-        background-color: #F1F1F1;
+        background-color: #f6f6f6;
         border-radius: 20px;
 
         img {
@@ -53,6 +60,13 @@
         border-radius: 20px;
     }
 
+    video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 20px;
+    }
+
     .areaText {
         position: absolute;
         left: 0px;
@@ -60,7 +74,7 @@
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
-        padding: 20px 40px;
+        padding: 40px 40px;
         height: 100%;
         width: 50%;
         background: linear-gradient(90deg, rgba(0,0,0,0.5998774509803921) 0%, rgba(0,0,0,0.1) 90%, rgba(0,0,0,0) 100%);
@@ -68,8 +82,8 @@
         color: #fff;
 
         img {
-            width: 90px;
-            margin-bottom: 20px;
+            width: 60px;
+            margin-bottom: 0px;
         }
 
         h1 {
@@ -84,18 +98,23 @@
 
     .numberCard {
         position: absolute;
-        bottom: -12px;
-        right: -12px;
+        bottom: 10px;
+        right: 10px;
         display: flex;
         justify-content: center;
         align-items: center;
-        width: 80px;
-        height: 80px;
-        font-size: 32px;
+        width: 50px;
+        height: 50px;
+        font-size: 16px;
         border-radius: 50%;
         font-weight: 500;
         color: #0049C4;
         background-color: #fff;
+
+        svg {
+            height: 16px;
+            fill: #0049C4;
+        }
     }
 }
 
@@ -119,24 +138,31 @@
     .callToActionPrincipal {
         display: flex;
         align-items: center;
-        gap: 10px;
         padding: 14px 24px 14px 24px;
         border-radius: 40px;
         font-weight: 500;
-        background-color: #35BBED;
-        color: #fff;
+        font-size: 14px;
+        text-transform: uppercase;
+        transition: .3s;
+        color: #35bbed;
+        letter-spacing: 2px;
 
         svg {
-            height: 15px;
-            fill: #fff;
+            height: 14px;
+            fill: #35bbed;
+            margin-left: 10px;
+            transition: .3s;
         }
     }
 
-    .callToActionSecondary {
-        padding: 14px 24px;
-        border-radius: 40px;
-        color: #233145;
-        border: 1px solid #233145;
+    .callToActionPrincipal:hover {
+        letter-spacing: 1.6px;
+        color: #000000;
+
+        svg {
+            fill: #000000;
+            margin-left: 8px;
+        }
     }
 }
 
