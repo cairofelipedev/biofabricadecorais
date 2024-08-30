@@ -1,5 +1,5 @@
 import { BsArrowRightShort } from "react-icons/bs";
-import style from './CarroselDepoimentos.module.css'
+import style from './CarroselDepoimentos.module.scss'
 
 export function CardCarrosel({ cidade, localização, img, alt }) {
     return (
