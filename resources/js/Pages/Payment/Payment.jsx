@@ -2,9 +2,11 @@ import React, { useEffect, useState } from 'react';
 import ReCAPTCHA from 'react-google-recaptcha';
 import axios from 'axios';
 import Swal from 'sweetalert2';
-import { Head, usePage } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import PagSeguroScript from '@/Components/PagSeguroScript';
 import Modal from 'react-modal';
+import { IoIosCloseCircle } from "react-icons/io";
+import { FaDownload } from 'react-icons/fa';
 
 export default function HeroProduct() {
     const { props } = usePage();
@@ -13,7 +15,7 @@ export default function HeroProduct() {
     const RECAPTCHA_SITE_KEY = recaptchaSiteKey;
     const PUBLIC_KEY_PAGSEGURO = publiKey;
     console.log(PUBLIC_KEY_PAGSEGURO);
-
+    const [totalValue, setTotalValue] = useState(0);
     const [cartItems, setCartItems] = useState([]);
     const [paymentData, setPaymentData] = useState({
         type: '',
@@ -54,6 +56,7 @@ export default function HeroProduct() {
                     ...prevData,
                     cart_id: response.data.items[0].id
                 }));
+                setTotalValue(response.data.total_value); // Armazenar o valor total do carrinho
             }
         } catch (error) {
             console.error('Erro ao buscar itens do carrinho:', error);
@@ -154,7 +157,7 @@ export default function HeroProduct() {
                 if (paymentData.type === '3') {
                     setSuccessMessage('Pagamento realizado com sucesso!');
                 }
-                
+
                 setErrorMessage('');
                 setModalIsOpen(true);
             } else {
@@ -175,12 +178,25 @@ export default function HeroProduct() {
         setModalIsOpen(false);
     };
 
+    // const openModal = () => {
+    //     setModalIsOpen(true);
+    // };
+
+    const [copied, setCopied] = useState(false);
+
+    const handleCopyToClipboard = () => {
+        navigator.clipboard.writeText(pixData.qrcode_text)
+            .then(() => setCopied(true))
+            .catch(err => console.error('Failed to copy: ', err));
+    };
+
+
     return (
         <>
             <Head title="Pagamento" />
             <PagSeguroScript />
             <section className="lg:grid lg:grid-cols-2 mx-auto lg:gap-10 lg:h-screen">
-                <div className="lg:pl-72 pt-5 px-4">
+                <div className="lg:pl-72 pt-5 px-4 pb-10">
                     <div className="flex justify-between items-center">
                         <img src="/logo.png" alt="Logo" />
                         <h2 className="text-2xl font-bold text-bfcblue">Pagamento</h2>
@@ -373,6 +389,9 @@ export default function HeroProduct() {
                         >
                             {isSubmitting ? 'Processando...' : 'Finalizar Pagamento'}
                         </button>
+                        {/* <button className="mt-4 w-full bg-bfcblue text-white py-2 px-4 rounded-md" onClick={openModal}>
+                            Volte para o pagamento
+                        </button> */}
                         {errorMessage && <div className="text-red-600">{errorMessage}</div>}
                         {/* {successMessage && <div className="text-green-600">{successMessage}</div>} */}
                     </form>
@@ -404,7 +423,7 @@ export default function HeroProduct() {
                     )} */}
                 </div>
                 <div className="bg-gray-100 lg:pr-72 pt-5  lg:pl-10 px-5">
-                    <div className="flex justify-between items-center">
+                    <div className="lg:flex justify-between items-center">
                         <img src="/pagseguro-logo.png" alt="Logo" className={`w-40`} />
                         <h2 className="lg:text-2xl text-lg font-bold text-bfcblue">Compra 100% Segura</h2>
                     </div>
@@ -413,10 +432,16 @@ export default function HeroProduct() {
                     ) : (
                         <ul>
                             {cartItems.map((item) => (
-                                <div key={item.id} className="border-b py-2 pt-20">
-                                    <div className="flex justify-between items-center">
-                                        <img className="rounded-xl w-40 object-cover" src={`/uploads/${item.img}`} />
-                                        <h1 className="text-xl">{item.name} - 1x</h1>
+                                <div key={item.id} className="border-b py-2 flex items-center justify-between">
+                                    <div className="flex gap-[20px]">
+                                        <img className="w-[100px] h-[100px] object-cover object-center" src={`/uploads/${item.img}`} alt={item.name} />
+                                        <div className="flex flex-col justify-between">
+                                            <h3 className="text-lg font-bold">{item.name}</h3>
+                                            <p className="text-sm text-gray-500">Valor: R$ {item.value}</p>
+                                            <p className="text-sm text-gray-500">Quantidade: {item.quantity}</p>
+                                            <p className="text-lg text-gray-900 font-bold"> R$ Total {totalValue.toFixed(2)}</p>
+
+                                        </div>
                                     </div>
                                 </div>
                             ))}
@@ -427,36 +452,82 @@ export default function HeroProduct() {
             <Modal
                 isOpen={modalIsOpen}
                 onRequestClose={closeModal}
+                style={{
+                    content: {
+                        maxWidth: '600px', // Define uma largura máxima para o modal
+                        maxHeight: '80%', // Define uma altura máxima para o modal
+                        margin: 'auto', // Centraliza o modal na tela
+                    },
+                }}
             >
-                <button onClick={closeModal} className="close-button">Fechar</button>
-
-                {successMessage && <div className="text-green-600">{successMessage}</div>}
-
-                {paymentData.type == '1' && pixData && (
-                    <div className="mt-8">
-                        <h3 className="text-lg font-medium text-gray-900">QR Code Pix</h3>
-                        <img src={`${pixData.qrcode}`} alt="QR Code Pix" />
-                        <p className="mt-2">Copie o código abaixo para pagamento:</p>
-                        <textarea
-                            className="mt-2 p-2 w-full border border-gray-300 rounded-md"
-                            readOnly
-                            value={pixData.qrcode_text}
-                        />
+                <div className="flex justify-between mb-[20px]">
+                    <div className="lg:flex justify-between items-center gap-5">
+                        <img src="/pagseguro-logo.png" alt="Logo" className={`w-40`} />
+                        <h2 className="lg:text-2xl text-lg font-bold text-bfcblue">Compra 100% Segura</h2>
                     </div>
-                )}
+                    {/* <button onClick={closeModal}>
+                        <IoIosCloseCircle className="text-bfcblue text-[34px] hover:text-red-500 transition-[.2s]" />
+                    </button> */}
+                </div>
+                <div className="flex justify-center text-center">
+                    {paymentData.type == '1' && pixData && (
+                        <div className="mt-8">
+                            <h2 className="lg:text-xl text-lg font-bold text-bfcblue">{successMessage}</h2>
+                            <h3 className="text-sm py-2 font-medium text-gray-900">Escaneie o QR Code Pix em seu aplicativo</h3>
+                            <img src={`${pixData.qrcode}`} alt="QR Code Pix" />
+                            <p className="text-sm py-2 font-medium text-gray-900">ou copie o código abaixo e cole em seu aplicativo</p>
+                            <textarea
+                                className="mt-2 p-2 w-full border border-gray-300 rounded-md"
+                                readOnly
+                                value={pixData.qrcode_text}
+                            />
+                            <button
+                                onClick={handleCopyToClipboard}
+                                className="px-4 py-2 bg-bfcblue text-white rounded-md w-full hover:bg-blue-600 transition"
+                            >
+                                {copied ? 'Código Copiado!' : 'Copiar Código PIX'}
+                            </button>
+                            {/* <Link href="/">
+                                <button className="mt-10 px-4 py-2 bg-bfcblue text-white rounded-md w-full hover:bg-blue-600 transition" >
+                                    Voltar para Home
+                                </button>
+                            </Link> */}
+                        </div>
+                    )}
 
-                {paymentData.type == '2' && pixData && (
-                    <div className="mt-8">
-                        <h3 className="text-lg font-medium text-gray-900">Pague o Boleto</h3>
-                        <img src={`${pixData.boleto_png}`} alt="Boleto" />
-                        <p className="mt-2">Copie o código abaixo para pagamento:</p>
-                        <textarea
-                            className="mt-2 p-2 w-full border border-gray-300 rounded-md"
-                            readOnly
-                            value={pixData.barcode}
-                        />
-                    </div>
-                )}
+                    {paymentData.type == '2' && pixData && (
+                        <div className="mt-8">
+                            <h3 className="text-lg font-medium text-gray-900">Pague o Boleto</h3>
+
+                            {/* Frase orientando o download do boleto */}
+                            <p className="mt-2">Baixe o boleto abaixo:</p>
+
+                            {/* Botão para baixar o boleto com ícone de download */}
+                            <a
+                                href={`${pixData.boleto_png}`}
+                                target="_blank"
+                                download
+                                className="flex items-center justify-center mt-2 px-4 py-2 bg-bfcblue text-white rounded-md w-full hover:bg-blue-600 transition"
+                            >
+                                <FaDownload className="mr-2" /> {/* Ícone de download */}
+                                Baixar Boleto
+                            </a>
+
+                            <p className="mt-4">Ou Copie o código abaixo para pagamento:</p>
+                            <textarea
+                                className="mt-2 p-2 w-full border border-gray-300 rounded-md"
+                                readOnly
+                                value={pixData.barcode}
+                            />
+                            <button
+                                onClick={handleCopyToClipboard}
+                                className="px-4 py-2 bg-bfcblue text-white rounded-md w-full hover:bg-blue-600 transition"
+                            >
+                                {copied ? 'Código Copiado!' : 'Copiar código do boleto'}
+                            </button>
+                        </div>
+                    )}
+                </div>
             </Modal>
         </>
     );
