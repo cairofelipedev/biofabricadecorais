@@ -5,44 +5,19 @@ import style from './Banners.module.css';
 
 export default function SimpleSlider() {
     const [isMobile, setIsMobile] = useState(false);
-    // const [banners, setBanners] = useState([]);
-    // const [loading, setLoading] = useState(true);
 
-    // Verifica o tamanho da tela e define isMobile conforme necessário
     useEffect(() => {
         const handleResize = () => {
             setIsMobile(window.innerWidth <= 767);
         };
 
-        // Define o estado inicial ao montar o componente
         handleResize();
-
-        // Adiciona um listener para mudanças de tamanho de janela
         window.addEventListener("resize", handleResize);
-
-        // Remove o listener ao desmontar o componente
         return () => {
             window.removeEventListener("resize", handleResize);
         };
     }, []);
 
-    // Busca os banners da API
-    // useEffect(() => {
-    //     const fetchBanners = async () => {
-    //         try {
-    //             const response = await axios.get('/api/banners');
-    //             setBanners(response.data);
-    //             setLoading(false);
-    //         } catch (error) {
-    //             console.error('Erro ao buscar banners:', error);
-    //             setLoading(false);
-    //         }
-    //     };
-
-    //     fetchBanners();
-    // }, []);
-
-    // Componente para a seta esquerda
     const CustomPrevArrow = ({ onClick }) => (
         <div
             onClick={onClick}
@@ -58,7 +33,6 @@ export default function SimpleSlider() {
         </div>
     );
 
-    // Componente para a seta direita
     const CustomNextArrow = ({ onClick }) => (
         <div
             onClick={onClick}
@@ -74,7 +48,6 @@ export default function SimpleSlider() {
         </div>
     );
 
-    // Estilos das setas
     const arrowStyle = {
         background: "#fff",
         borderRadius: "50%",
@@ -87,7 +60,6 @@ export default function SimpleSlider() {
         zIndex: "1"
     };
 
-    // Configuração do slider
     const settings = {
         dots: false,
         infinite: true,
@@ -98,54 +70,53 @@ export default function SimpleSlider() {
         nextArrow: <CustomNextArrow />
     };
 
-    // if (loading) {
-    //     return <div>Carregando...</div>;
-    // }
-
     return (
-        <section className={style.container}>
-            {/* <Slider {...settings} className="lg:mb-20 mb-5">
-                {banners.map((banner) => (
-                    <div key={banner.id}>
-                        {isMobile ? (
-                            <img src={`/storage/${banner.img_mobile}`} className="w-full" alt={banner.name} />
-                        ) : (
-                            <img src={`/storage/${banner.img}`} className="w-full" alt={banner.name} />
-                        )}
-                    </div>
-                ))}
-                    
-            </Slider> */}
+        <div className={style.internalContainer}>
             <Slider {...settings} className="lg:mb-20 mb-5">
-                <div>
-                    {isMobile ? (
-                        <img src={`/case.png`} className="w-full z-0" alt="" />
-                    ) : (
-                        <img src={`/case.png`} className="w-full" alt="" />
-                    )}
-
-                    <div className="relative bottom-[500px] z-10 flex items-center justify-center">
-                        <div>
-                            <h1>Loja</h1>
-                            <p>Você pode ajudar a Salvar os oceano junto conosco <br /> nesse jornada agora mesmo!</p>
+                <div className={`${style.internalBanner} relative h-[50vh]`}>
+                    <img
+                        src={`/banners/banner1.jpg`}
+                        className="w-full h-full object-cover"
+                        alt=""
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center text-white z-10">
+                        <div className="text-center">
+                            <h1 className="text-4xl font-bold">Loja</h1>
+                            <p className="mt-4 text-lg">
+                                Você pode ajudar a Salvar os oceanos junto conosco
+                                <br />
+                                nessa jornada agora mesmo!
+                            </p>
                         </div>
                     </div>
                 </div>
-                <div>
-                    {isMobile ? (
-                        <img src={`/case.png`} className="w-full" alt="" />
-                    ) : (
-                        <img src={`/case.png`} className="w-full" alt="" />
-                    )}
+                <div className={`${style.internalBanner} relative h-[50vh]`}>
+                    <img
+                        src={`/banners/banner2.jpg`}
+                        className="w-full h-full object-cover"
+                        alt=""
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center text-white z-10">
+                        <div className="text-center">
+                            <h1 className="text-4xl font-bold">Banner 2</h1>
+                            <p className="mt-4 text-lg">Texto descritivo para o banner 2.</p>
+                        </div>
+                    </div>
                 </div>
-                <div>
-                    {isMobile ? (
-                        <img src={`/case.png`} className="w-full" alt="" />
-                    ) : (
-                        <img src={`/case.png`} className="w-full" alt="" />
-                    )}
+                <div className={`${style.internalBanner} relative h-[50vh]`}>
+                    <img
+                        src={`/banners/banner3.jpg`}
+                        className="w-full h-full object-cover"
+                        alt=""
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center text-white z-10">
+                        <div className="text-center">
+                            <h1 className="text-4xl font-bold">Banner 3</h1>
+                            <p className="mt-4 text-lg">Texto descritivo para o banner 3.</p>
+                        </div>
+                    </div>
                 </div>
             </Slider>
-        </section>
+        </div>
     );
 }

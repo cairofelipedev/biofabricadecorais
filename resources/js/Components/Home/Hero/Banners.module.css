@@ -1,6 +1,19 @@
-.container {
+.internalContainer {
     position: relative;
+    overflow: hidden;
 }
+
+.internalBanner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: black;
+    opacity: 0.5; /* Define a opacidade do fundo preto */
+    z-index: 1; /* Coloca a camada antes do conteúdo do banner */
+  }
 
 /* Scroll Animation */
 .scrollAnimation {
