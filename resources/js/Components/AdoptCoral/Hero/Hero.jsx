@@ -1,11 +1,14 @@
+import NavBar2 from '@/Components/Home/NavBar2/NavBar2'
 import style from './Hero.module.scss'
 import { Link } from '@inertiajs/react'
 
 export default function HeroLoja() {
     return (
         <section className={style.container}>
+
             {/* Internal Conteiner */}
             <article className={style.internalContainer}>
+                <NavBar2 />
 
                 {/* Background Video */}
                 <video className={style.videoBackground} 

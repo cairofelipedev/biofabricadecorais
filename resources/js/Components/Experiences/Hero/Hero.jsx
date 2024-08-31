@@ -1,3 +1,4 @@
+import NavBar2 from '@/Components/Home/NavBar2/NavBar2'
 import style from './Hero.module.scss'
 import { Link } from '@inertiajs/react'
 import Lenis from 'lenis'
@@ -28,7 +29,8 @@ export default function HeroExperiences() {
         <section className={style.container}>
             {/* Internal Conteiner */}
             <article className={style.internalContainer}>
-
+                <NavBar2 />
+                
                 {/* Background Video */}
                 <video className={style.videoBackground} 
                     src="./video/video2.mp4"
