@@ -43,9 +43,6 @@ export default function NavBar({ scrollEffect = false }) {
 
                     {/* Desktop Menu */}
                     <div className={`lg:flex text-black space-x-10 font-versus-medium hidden`}>
-                        <Link href="/" className="text-white">
-                            Home
-                        </Link>
                         <Link href="/adote" className="text-white">
                             Adoção
                         </Link>
@@ -71,10 +68,6 @@ export default function NavBar({ scrollEffect = false }) {
                 <div className={`lg:hidden lg:flex text-black space-x-10 font-versus-medium ${isMenuOpen ? 'block' : 'hidden'} bg-bfcblue`}>
                     <div className="justify-center flex text-white">
                         <div className="">
-                            <Link href="/">
-                                <h1 className="text-2xl mb-2"> Home</h1>
-                                {/* <FiExternalLink className="lg:ml-2" /> */}
-                            </Link>
                             <Link href="/seja-um-franqueado">
                                 <h1 className="text-2xl mb-2"> Parceiras</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}

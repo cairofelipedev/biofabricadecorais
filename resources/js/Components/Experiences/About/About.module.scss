@@ -116,16 +116,36 @@
 
 // call To Action
 .callToAction {
+    position: relative;
     display: flex;
     align-items: center;
-    padding: 20px 40px;
+    text-transform: uppercase;
+    padding: 16px 20px;
+    border: 1px solid #fff;
     gap: 10px;
-    font-weight: 600;
-    font-size: 18px;
+    font-weight: 400;
+    font-size: 16px;
     border-radius: 80px;
-    color: #2B4CC5;
+    transition: .3s;
+    font-size: 14px;
+    letter-spacing: 1.2px;
+    color: #2b4cc5;
     background-color: #fff;
 
+    svg path {
+        fill: #2b4cc5;
+        transition: .3s;
+    }
+}
+
+.callToAction:hover {
+    background-color: #35bbed;
+    border: 1px solid #35bbed;
+    color: #ffffff;
+
+    svg path {
+        fill: #ffffff;
+    }
 }
 
 @media only screen and (max-width: 1400px) {
