@@ -5,85 +5,37 @@
     margin-bottom: 40px;
 }
 
-/* Text Area */
-.textArea {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    padding: 40px 20px;
-    gap: 20px;
-    max-width: 560px;
-    text-align: center;
-    margin: 0 auto;
-
+// text container
+.textContainer {
+    margin-top: 40px;
     .title {
-        font-size: 32px;
+        text-transform: uppercase;
+        font-weight: 600;
     }
 
-    .description {
-        font-weight: 500;
-        font-size: 15px;
-        color: #324668;
-        color: #787878;
+    .divisor {
+        width: 100%;
+        height: 1px;
+        background-color: rgb(224, 224, 224);
+        margin-top: 20px;
+        margin-bottom: 20px;
     }
 
-    .plusButton {
+    .textArea {
         display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 54px;
-        height: 54px;
-        border-radius: 50%;
-        background-color: #2B4CC5;
+        justify-content: space-between;
+
+        .subTitle {
+            font-size: 30px;
+            max-width: 400px;
+        }
+
+        p {
+            max-width: 700px;
+        }
     }
 }
 
-// Floating Image
-.floatingImage {
-    position: absolute;
-}
-
-.floatingImage.first {
-    top: 50px;
-    right: -80px;
-
-    img {
-        width: 350px;
-        // height: 360px;
-        border-radius: 20px;
-    }
-}
-
-.floatingImage.second {
-    top: 50px;
-    left: -80px;
-
-    img {
-        height: 440px;
-        width: 380px;
-        object-fit: cover;
-        border-radius: 20px;
-    }
-}
-
-// Counter
-.counter {
-    position: absolute;
-    font-size: 120px;
-    font-weight: 300;
-    font-style: italic;
-    color: #ECECEC;
-}
-
-.counter.first {
-    top: calc(50% - 80px);
-    left: 160px;
-}
-.counter.second {
-    top: calc(50% - 80px);
-    right: 160px;
-}
 
 @media only screen and (max-width: 1400px) {
     .container {
@@ -98,44 +50,11 @@
         flex-direction: column-reverse;
         align-items: center;
     }
-
-    .floatingImage {
-        position: static;
-    }
-
-    .floatingImage.first {
-        img {
-            height: 300px;
-        }
-    }
-    .floatingImage.second {
-        img {
-            height: 300px;
-        }
-    }
-
-    .counter.first {
-        font-size: 24px;
-        top: 10px;
-        left: calc(50% - 12px);
-    }
-    .counter.second {
-        font-size: 24px;
-        top: 10px;
-        left: calc(50% - 12px);
-    }
 }
 
 @media only screen and (max-width: 1000px) {
     .container {
         padding: 40px 20px 0px 20px;
-    }
-
-    .counter.first {
-        top: 40px;
-    }
-    .counter.second {
-        top: 40px;
     }
 }
 
