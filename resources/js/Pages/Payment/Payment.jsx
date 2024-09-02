@@ -527,6 +527,18 @@ export default function HeroProduct() {
                             </button>
                         </div>
                     )}
+
+                    {paymentData.type == '3' && pixData && (
+                        <div className="mt-8">
+                            <h3 className="text-lg font-medium text-gray-900">Obrigado! Seu pedido foi concluído</h3>
+
+                            <button className="mt-10 px-4 py-2 bg-bfcblue text-white rounded-md w-full hover:bg-blue-600 transition" >
+                                Voltar para Home
+                            </button>
+
+                            <p className="mt-2">Baixe o boleto abaixo:</p>
+                        </div>
+                    )}
                 </div>
             </Modal>
         </>
