@@ -172,6 +172,18 @@ class BookingController extends Controller
             return response()->json(json_decode($e->getMessage()), 200);
         }
     }
+    
+    public function confirmarPagamento(Request $request){
+        $pagamento = Payment::where('order_id', $request->id)->firstOrFail();
+        if ($request['charges'][0]['status'] == 'PAID'){
+            $date = new DateTime($request['charges'][0]['paid_at']);
+            $formattedDate = $date->format('Y-m-d H:i:s');
+            $pagamento->data_pagamento = $formattedDate;
+            $pagamento->status = 'PA';
+            $pagamento->update();
+        }
+        return response()->json([]);
+    }
 
     private function getBasePayload(Request $request, array $array_products): array
     {
@@ -204,7 +216,7 @@ class BookingController extends Controller
                 ]
             ],
             "notification_urls" => [
-                "https://meusite.com/notificacoes"
+                "https://sitenovo.biofabricadecorais.com/bookings/confirmar-pagamento"
             ]
         ];
         return $base;
