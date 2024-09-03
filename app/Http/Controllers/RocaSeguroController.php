@@ -9,35 +9,37 @@ class RocaSeguroController extends Controller
 {
     public function criarEvento(Request $request)
     {
-        // Validação dos dados recebidos (pode ser ajustada conforme necessário)
-        $dadosEvento = $request->validate([
-            'nomeEvento' => 'required|string',
-            'dataInicio' => 'required|date',
-            'horaInicio' => 'required|string',
-            'dataFinal' => 'required|date',
-            'localEvento' => 'required|string',
-            'descricao' => 'required|string',
-        ]);
-
-        $participantes = $request->validate([
-            'participantes' => 'required|array',
-            'participantes.*.dados.numeroInscricao' => 'required|string',
-            'participantes.*.dados.nome' => 'required|string',
-            'participantes.*.dados.cpf' => 'required|string',
-            'participantes.*.dados.dataNascimento' => 'required|date',
-            'participantes.*.dados.email' => 'required|email',
-            'participantes.*.dados.telefone' => 'required|string',
-            'participantes.*.dados.estrangeiro' => 'required|string',
-            'participantes.*.dados.numeroPassaporte' => 'nullable|string',
-            'participantes.*.dados.nacionalidade' => 'nullable|string',
-        ]);
+        // Estrutura os dados conforme o formato necessário
+        $dadosEvento = [
+            'dados' => [
+                'nomeEvento' => $request->input('nomeEvento'),
+                'dataInicio' => $request->input('dataInicio'),
+                'horaInicio' => $request->input('horaInicio'),
+                'dataFinal' => $request->input('dataFinal'),
+                'localEvento' => $request->input('localEvento'),
+                'descricao' => $request->input('descricao'),
+            ],
+            'participantes' => array_map(function($participante) {
+                return [
+                    'dados' => [
+                        'numeroInscricao' => $participante['dados']['numeroInscricao'],
+                        'nome' => $participante['dados']['nome'],
+                        'cpf' => $participante['dados']['cpf'],
+                        'dataNascimento' => $participante['dados']['dataNascimento'],
+                        'email' => $participante['dados']['email'],
+                        'telefone' => $participante['dados']['telefone'],
+                        'estrangeiro' => $participante['dados']['estrangeiro'],
+                        'numeroPassaporte' => $participante['dados']['numeroPassaporte'] ?? null,
+                        'nacionalidade' => $participante['dados']['nacionalidade'] ?? null,
+                    ]
+                ];
+            }, $request->input('participantes', []))
+        ];
 
         try {
-            // Instancia o serviço RocaSeguroService
             $rocaSeguroService = new RocaSeguroService();
 
-            // Chama o método criarEvento passando os dados do evento e dos participantes
-            $response = $rocaSeguroService->criarEvento($dadosEvento, $participantes);
+            $response = $rocaSeguroService->criarEvento($dadosEvento);
 
             return response()->json($response, 200);
         } catch (\Exception $e) {
