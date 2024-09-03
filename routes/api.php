@@ -6,6 +6,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CartsController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\RocaSeguroController;
 
 /*
 |--------------------------------------------------------------------------
@@ -24,10 +25,13 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::resource('/users', UserController::class)->middleware('auth.basic');
 Route::resource('/bookings', BookingController::class);
 Route::post('/bookings/pagar/', [BookingController::class, 'pagar']);
+Route::post('/bookings/confirmar-pagamento/', [BookingController::class, 'confirmarPagamento']);
 Route::post('/cart/add', [CartsController::class, 'addItem']);
 Route::get('/cart', [CartsController::class, 'consultarCart']);
 Route::post('/cart/remove', [CartsController::class, 'removeItem']);
 Route::post('/public-keys', [BookingController::class, 'gerarChavePublica']);
+
+Route::post('/criar-evento', [RocaSeguroController::class, 'criarEvento']);
 
 Route::controller(ProductController::class)->prefix('produtos')->group(function () {
     Route::get('/', 'getAllProducts');
