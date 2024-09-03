@@ -23,6 +23,7 @@
 
     .textArea {
         display: flex;
+        gap: 40px;
         justify-content: space-between;
 
         .subTitle {
@@ -44,11 +45,14 @@
 }
 
 @media only screen and (max-width: 1200px) {
-
     .container {
         display: flex;
         flex-direction: column-reverse;
         align-items: center;
+    }
+
+    .textArea {
+        flex-direction: column;
     }
 }
 
@@ -59,10 +63,18 @@
 }
 
 @media only screen and (max-width: 600px) {
-    .textArea {
-        .title {
-            font-size: 24px;
-        }
+    .textContainer {
+
+            .textArea {
+                gap: 20px;
+                .subTitle {
+                    font-size: 24px;
+                }
+
+                p {
+                    font-size: 14px;
+                }
+            }
     }
 }
 
