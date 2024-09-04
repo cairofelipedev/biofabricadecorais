@@ -7,6 +7,7 @@ import Process from './Process';
 import Depoiment from './Depoiment';
 import AreaProducts from '../Home/AreaProducts/AreaProducts';
 import Parceiros from './Parceiros/Parceiros';
+import SectionServicos from './SectionServicos/SectionServicos';
 
 export default function About() {
 
@@ -44,9 +45,10 @@ export default function About() {
                 </div>
             </section>
 
-            <AreaProducts />
+            {/* <AreaProducts /> */}
             <TimeLine />
-            <Parceiros />
+            {/* <Parceiros /> */}
+            <SectionServicos />
             {/* <Depoiment /> */}
         </>
     );

@@ -1,0 +1,233 @@
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    scroll-behavior: smooth;
+}
+
+/* Modal */
+.contentModal {
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+}
+
+.imageArea {
+    margin-bottom: 20px;
+    height: 60px;
+
+}
+
+.imageArea img {
+    height: 100%;
+    border-radius: 20px;
+}
+
+.areaInfo {
+    width: 100%;
+}
+
+.areaInfo h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #28B061;
+    margin-bottom: 20px;
+}
+
+.areaInfo p {
+    font-size: 14px;
+    color: #4F6056;
+    line-height: 160%;
+    margin-bottom: 20px;
+}
+
+.areaInfo .buttonContact {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    margin-top: 20px;
+    /* background-color: #28B061; */
+    color: #0049c4;
+    border: 1px solid #f3f7fe;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 10px 20px;
+    border-radius: 40px;
+    transition: .3s;
+}
+
+.areaInfo .buttonContact svg path{
+    fill: #0049c4;
+    transition: .3s;
+}
+
+.areaInfo .buttonContact:hover {
+    background-color: #35bbed;
+    color: #000;
+}
+
+.areaInfo .buttonContact:hover svg path{
+    fill: #000;
+}
+
+/* Filters */
+
+.areasFilters {
+    max-width: fit-content;
+    margin: 0 auto;
+}
+
+.filterServices {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+.filterServices a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #28B061;
+    padding: 10px 10px 10px 20px;
+    font-size: 14px;
+    border-radius: 30px;
+    font-weight: 400;
+    font-weight: 500;
+    color: #28B061;
+    color: #fff;
+    transition: .3s;
+    max-width: fit-content;
+}
+
+.filterServices a:hover {
+    background-color: #000;
+    color: #fff;
+}
+
+.filterServices a .capsuleIcon{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 30px;
+    width: 30px;
+    background-color: #fff;
+    border-radius: 50%;
+    margin-left: 10px;
+}
+
+.filterServices a .capsuleIcon svg {
+    height: 14px;
+}
+
+.filterServices a .capsuleIcon svg path {
+    fill: #28B061;
+}
+
+/* .filterServices a:not(:last-child) {
+    margin-right: 20px;
+} */
+
+.titleAreaSection {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    margin-bottom: 40px;
+    z-index: 999;
+    margin-top: 80px;
+    scroll-margin-top: 80px;
+}
+
+
+
+.sectionTitle {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    font-size: 24px;
+    text-align: center;
+    font-weight: 600;
+    color: #28B061;
+    margin-bottom: 40px;
+}
+
+.sectionTitle::before {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 2px;
+    background-color: #28B061;
+    bottom: -10px;
+}
+
+.sectionSubtitle {
+    line-height: 160%;
+    margin-top: 20px;
+    font-weight: 500;
+    text-align: center;
+    color: #959595;
+}
+
+.gridCardsProjects {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 20px;
+    row-gap: 40px;
+}
+
+.gridCardsProjects.first {
+    margin-bottom: 60px;
+}
+
+/* Graph Area */
+.graphArea {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    margin-bottom: 40px;
+}
+
+.graphArea img {
+    max-width: 600px;
+    width: 100%;
+}
+
+@media (max-width: 1400px) {
+    .gridCardsProjects {
+        padding: 0px 40px;
+    }
+}
+
+
+@media (max-width: 1200px) { 
+    .gridCardsProjects {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 800px) {
+    .gridCardsProjects {
+        padding: 0px 20px;
+    }
+
+    /* .imageArea {
+        display: none;
+    } */
+
+    .areaInfo {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) { 
+    .gridCardsProjects {
+        grid-template-columns: 1fr;
+    }
+
+    .filterServices {
+        align-items: center;
+        flex-direction: column;
+    }
+}
