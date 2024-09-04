@@ -1,4 +1,7 @@
 .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     max-width: 1300px;
     margin: 0 auto;
     scroll-behavior: smooth;
@@ -70,6 +73,14 @@
     fill: #000;
 }
 
+/* Section Title */
+.sectionTitle {
+    font-size: 96px;
+    font-weight: 800;
+    color: #ebebeb;
+    transform: translateY(45px);
+}
+
 /* Filters */
 
 .areasFilters {
@@ -139,35 +150,6 @@
 }
 
 
-
-.sectionTitle {
-    display: flex;
-    justify-content: center;
-    position: relative;
-    font-size: 24px;
-    text-align: center;
-    font-weight: 600;
-    color: #28B061;
-    margin-bottom: 40px;
-}
-
-.sectionTitle::before {
-    content: '';
-    position: absolute;
-    width: 30px;
-    height: 2px;
-    background-color: #28B061;
-    bottom: -10px;
-}
-
-.sectionSubtitle {
-    line-height: 160%;
-    margin-top: 20px;
-    font-weight: 500;
-    text-align: center;
-    color: #959595;
-}
-
 .gridCardsProjects {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1fr;
@@ -218,6 +200,11 @@
 
     .areaInfo {
         width: 100%;
+    }
+
+    .sectionTitle {
+        font-size: 80px;
+        transform: translateY(40px);
     }
 }
 

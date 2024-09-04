@@ -55,8 +55,8 @@ export default function SectionServicos() {
                     </div>
                 </div>
             </ModalInformation>
-
-            <h1>Projetos</h1>
+            
+            <h1 className={style.sectionTitle}>Projetos</h1>
             <section className={`${style.gridCardsProjects} ${style.first}`}>
                 
                 <ServiceCard 

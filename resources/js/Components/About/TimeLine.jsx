@@ -92,7 +92,7 @@ export default function CarroselDepoimentos() {
 
     return (
         <section className={style.macroContainer}>
-            <h1 className={style.titleSection}>Linha Do Tempo</h1>
+            <h1 className={style.sectionTitle}>Timeline</h1>
             <div className="mx-auto max-w-screen-xl">
                 <Slider {...settings}>
                     <div>
