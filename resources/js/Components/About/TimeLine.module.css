@@ -133,6 +133,14 @@
     }
 }
 
+@media (max-width: 800px) {
+
+    .sectionTitle {
+        font-size: 72px;
+        transform: translateY(40px);
+    }
+}
+
 @media (max-width: 700px) {
     .title {
         font-size: 28px;

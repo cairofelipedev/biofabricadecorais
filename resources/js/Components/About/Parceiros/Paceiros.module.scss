@@ -1,23 +1,51 @@
+.macroContainer {
+    margin-bottom: 160px;
+}
+
 .container {
     max-width: 1300px;
     margin: 0 auto;
 }
 
 .container:not(:first-child) {
-    margin-top: 80px;
+    margin-top: 120px;
+}
+
+/* Section Title */
+.sectionTitle {
+    width: fit-content;
+    font-size: 96px;
+    font-weight: 800;
+    color: #ebebeb;
+    transform: translateY(45px);
+    margin: 0 auto;
+}
+
+.iconArea {
+    width: fit-content;
+    margin: 0 auto;
+    margin-bottom: 4px;
+
+    img {
+        height: 60px;
+    }
 }
 
 .titleSection {
     font-size: 18px;
+    font-weight: 600;
     color: #0049c4;
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 20px;
 }
 
 .areaLogos {
     display: flex;
-    justify-content: space-around;
+    justify-content: center;
     align-items: center;
+    flex-wrap: wrap;
+    flex-direction: row;
+    row-gap: 40px;
 
     .areaImage {
         display: flex;
@@ -40,5 +68,15 @@
 .areaLogos.grid {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    justify-content: center;
     row-gap: 40px;
+}
+
+@media (max-width: 800px) {
+
+    .sectionTitle {
+        font-size: 72px;
+        transform: translateY(40px);
+    }
 }

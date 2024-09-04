@@ -3,11 +3,16 @@ import style from './Paceiros.module.scss'
 
 export default function Parceiros() {
     return (
-        <>
+        <div className={style.macroContainer}>
+            <h1 className={style.sectionTitle}>Parceiros</h1>
+
             <section className={style.container}>
+                <div className={style.iconArea}>
+                    <img src="https://biofabricadecorais.com/wp-content/uploads/2022/03/coral-reef-2.svg" alt="" />
+                </div>
                 <h1 className={style.titleSection}>Instituições Incubadoras</h1>
 
-                <div className={style.areaLogos}>
+                <div className={`${style.areaLogos}`}>
                     <div className={style.areaImage}>
                         <img src="https://biofabricadecorais.com/wp-content/webp-express/webp-images/uploads/2022/02/Fundacao-Grupo-Boticario-e1645048706421-768x184.png.webp" alt="Funda;'ao Grupo Boticario" />
                     </div>
@@ -21,6 +26,9 @@ export default function Parceiros() {
             </section>
 
             <section className={`${style.container} ${style}`}>
+                <div className={style.iconArea}>
+                    <img src="https://biofabricadecorais.com/wp-content/uploads/2022/03/medalhas-01.svg" alt="" />
+                </div>
                 <h1 className={style.titleSection}>Patrocinadores Colônia de Coral</h1>
 
                 <div className={style.areaLogos}>
@@ -31,6 +39,9 @@ export default function Parceiros() {
             </section>
 
             <section className={`${style.container} ${style}`}>
+                <div className={style.iconArea}>
+                    <img src="https://biofabricadecorais.com/wp-content/uploads/2022/03/medalhas-02.svg" alt="" />
+                </div>
                 <h1 className={style.titleSection}>Patrocinadores Plânula de Coral</h1>
 
                 <div className={style.areaLogos}>
@@ -47,6 +58,9 @@ export default function Parceiros() {
             </section>
 
             <section className={`${style.container} ${style}`}>
+                <div className={style.iconArea}>
+                    <img src="https://biofabricadecorais.com/wp-content/uploads/2022/03/medalhas-03.svg" alt="" />
+                </div>
                 <h1 className={style.titleSection}>Parceiros Institucionais</h1>
 
                 <div className={style.areaLogos}>
@@ -76,9 +90,9 @@ export default function Parceiros() {
             </section>
 
             <section className={`${style.container} ${style}`}>
-                <h1 className={style.titleSection}>Anuência e Apoio</h1>
+                <h1 className={style.titleSection}>Parceiros Técnicos e Operacionais</h1>
 
-                <div className={`${style.areaLogos} ${style.grid}`}>
+                <div className={`${style.areaLogos}`}>
                     <div className={style.areaImage}>
                         <img className={style.retrato} src="https://biofabricadecorais.com/wp-content/uploads/2022/02/marca-ajpg.webp" alt="Funda;'ao Grupo Boticario" />
                     </div>
@@ -109,6 +123,16 @@ export default function Parceiros() {
                 </div>
             </section>
 
-        </>
+            <section className={`${style.container} ${style}`}>
+                <h1 className={style.titleSection}>Empreendimentos tutores</h1>
+
+                <div className={style.areaLogos}>
+                    <div className={style.areaImage}>
+                        <img className={style.retrato} src="https://biofabricadecorais.com/wp-content/uploads/2022/10/5a3bf4ae48694dbb9835e377307ce7d6.png" alt="Funda;'ao Grupo Boticario" />
+                    </div>
+                </div>
+            </section>
+
+        </div>
     )
 }

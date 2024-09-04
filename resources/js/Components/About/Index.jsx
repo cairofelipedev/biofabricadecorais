@@ -45,10 +45,10 @@ export default function About() {
                 </div>
             </section>
 
-            {/* <AreaProducts /> */}
+            <AreaProducts />
             <TimeLine />
-            {/* <Parceiros /> */}
             <SectionServicos />
+            <Parceiros />
             {/* <Depoiment /> */}
         </>
     );
