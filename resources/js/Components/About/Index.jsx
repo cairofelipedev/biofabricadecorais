@@ -6,6 +6,7 @@ import TimeLine from './TimeLine';
 import Process from './Process';
 import Depoiment from './Depoiment';
 import AreaProducts from '../Home/AreaProducts/AreaProducts';
+import Parceiros from './Parceiros/Parceiros';
 
 export default function About() {
 
@@ -45,6 +46,7 @@ export default function About() {
 
             <AreaProducts />
             <TimeLine />
+            <Parceiros />
             {/* <Depoiment /> */}
         </>
     );
