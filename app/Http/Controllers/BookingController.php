@@ -216,7 +216,7 @@ class BookingController extends Controller
                 ]
             ],
             "notification_urls" => [
-                "https://sitenovo.biofabricadecorais.com/bookings/confirmar-pagamento"
+                "https://sitenovo.biofabricadecorais.com/api/bookings/confirmar-pagamento"
             ]
         ];
         return $base;
