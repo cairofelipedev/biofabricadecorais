@@ -57,6 +57,7 @@ export default function HeroProduct() {
                     cart_id: response.data.items[0].id
                 }));
                 setTotalValue(response.data.total_value); // Armazenar o valor total do carrinho
+                console.log(response.data.items)
             }
         } catch (error) {
             console.error('Erro ao buscar itens do carrinho:', error);
@@ -190,6 +191,72 @@ export default function HeroProduct() {
             .catch(err => console.error('Failed to copy: ', err));
     };
 
+    const [formData, setFormData] = useState({
+        nomeEvento: '',
+        dataInicio: '',
+        horaInicio: '',
+        dataFinal: '',
+        localEvento: 'Pernambuco',
+        descricao: '',
+        participantes: []
+    });
+
+    const handleInputChange = (e) => {
+        const { name, value } = e.target;
+        setFormData({ ...formData, [name]: value });
+    };
+
+    // Função para atualizar os campos dos participantes
+    const handleParticipantChange = (index, field, value) => {
+        const newParticipants = [...formData.participantes];
+        newParticipants[index] = {
+            ...newParticipants[index],
+            dados: {
+                ...newParticipants[index]?.dados,
+                [field]: value
+            }
+        };
+        setFormData({ ...formData, participantes: newParticipants });
+    };
+
+    // Função para submeter o formulário
+    const handleSubmit = (e) => {
+        e.preventDefault();
+
+        // Monta o JSON final com os dados
+        const finalData = {
+            nomeEvento: formData.nomeEvento,
+            dataInicio: formData.dataInicio,
+            horaInicio: formData.horaInicio,
+            dataFinal: formData.dataInicio, // Mantém a data final igual à data inicial para este exemplo
+            localEvento: formData.localEvento,
+            descricao: formData.descricao,
+            participantes: formData.participantes.map((participant, index) => ({
+                dados: {
+                    numeroInscricao: String(index + 1).padStart(3, '0'),
+                    nome: participant?.dados?.nome || '',
+                    cpf: participant?.dados?.cpf || '',
+                    dataNascimento: participant?.dados?.dataNascimento || '',
+                    email: participant?.dados?.email || '',
+                    telefone: participant?.dados?.telefone || '',
+                    estrangeiro: 'N',
+                    numeroPassaporte: '',
+                    nacionalidade: ''
+                }
+            }))
+        };
+
+        console.log(finalData); // Para debug, veja o formato do JSON
+
+        // Faz a requisição POST com os dados
+        axios.post('api/criar-evento', finalData)
+            .then(response => {
+                console.log('Evento criado com sucesso:', response.data);
+            })
+            .catch(error => {
+                console.error('Erro ao criar evento:', error);
+            });
+    };
 
     return (
         <>
@@ -395,32 +462,6 @@ export default function HeroProduct() {
                         {errorMessage && <div className="text-red-600">{errorMessage}</div>}
                         {/* {successMessage && <div className="text-green-600">{successMessage}</div>} */}
                     </form>
-                    {/* Exibição do QR Code do Pix */}
-                    {/* {paymentData.type == '1' && pixData && (
-                        <div className="mt-8">
-                            <h3 className="text-lg font-medium text-gray-900">QR Code Pix</h3>
-                            <img src={`${pixData.qrcode}`} alt="QR Code Pix" />
-                            <p className="mt-2">Copie o código abaixo para pagamento:</p>
-                            <textarea
-                                className="mt-2 p-2 w-full border border-gray-300 rounded-md"
-                                readOnly
-                                value={pixData.qrcode_text}
-                            />
-                        </div>
-                    )}
-
-                    {paymentData.type == '2' && pixData && (
-                        <div className="mt-8">
-                            <h3 className="text-lg font-medium text-gray-900">Pague o Boleto</h3>
-                            <img src={`${pixData.boleto_png}`} alt="QR Code Pix" />
-                            <p className="mt-2">Copie o código abaixo para pagamento:</p>
-                            <textarea
-                                className="mt-2 p-2 w-full border border-gray-300 rounded-md"
-                                readOnly
-                                value={pixData.barcode}
-                            />
-                        </div>
-                    )} */}
                 </div>
                 <div className="bg-gray-100 lg:pr-72 pt-5  lg:pl-10 px-5">
                     <div className="lg:flex justify-between items-center">
@@ -432,17 +473,111 @@ export default function HeroProduct() {
                     ) : (
                         <ul>
                             {cartItems.map((item) => (
-                                <div key={item.id} className="border-b py-2 flex items-center justify-between">
+                                <div key={item.id} className="border-b py-2">
                                     <div className="flex gap-[20px]">
                                         <img className="w-[100px] h-[100px] object-cover object-center" src={`/uploads/${item.img}`} alt={item.name} />
                                         <div className="flex flex-col justify-between">
                                             <h3 className="text-lg font-bold">{item.name}</h3>
                                             <p className="text-sm text-gray-500">Valor: R$ {item.value}</p>
                                             <p className="text-sm text-gray-500">Quantidade: {item.quantity}</p>
-                                            <p className="text-lg text-gray-900 font-bold"> R$ Total {totalValue.toFixed(2)}</p>
-
                                         </div>
                                     </div>
+
+                                    {item.type == 1 && (
+                                        <div className="mt-4">
+                                            <form onSubmit={handleSubmit}>
+                                                {/* Nome do evento (nome do produto) */}
+                                                <input type="hidden" name="nomeEvento" value={item.name} />
+                                                <input type="hidden" name="descricao" value={item.description} />
+
+                                                {/* Data e Hora do Evento */}
+                                                <div>
+                                                    <label htmlFor="dataInicio" className="block text-sm font-medium text-gray-700">Data Início</label>
+                                                    <input
+                                                        type="date"
+                                                        name="dataInicio"
+                                                        id="dataInicio"
+                                                        value={formData.dataInicio}
+                                                        onChange={handleInputChange}
+                                                        className="mt-1 block w-full border border-gray-300 rounded-md py-2 px-3"
+                                                        required
+                                                    />
+                                                </div>
+                                                <div>
+                                                    <label htmlFor="horaInicio" className="block text-sm font-medium text-gray-700">Hora Início</label>
+                                                    <input
+                                                        type="time"
+                                                        name="horaInicio"
+                                                        id="horaInicio"
+                                                        value={formData.horaInicio}
+                                                        onChange={handleInputChange}
+                                                        className="mt-1 block w-full border border-gray-300 rounded-md py-2 px-3"
+                                                        required
+                                                    />
+                                                </div>
+
+                                                {/* Participantes */}
+                                                <h4 className="text-lg font-bold mt-4">Participantes</h4>
+                                                {[...Array(item.quantity)].map((_, index) => (
+                                                    <div key={index} className="mb-4">
+                                                        <h5>Participante {index + 1}</h5>
+                                                        <div>
+                                                            <label className="block text-sm font-medium text-gray-700">Nome</label>
+                                                            <input
+                                                                type="text"
+                                                                value={formData.participantes[index]?.dados?.nome || ''}
+                                                                onChange={(e) => handleParticipantChange(index, 'nome', e.target.value)}
+                                                                className="mt-1 block w-full border border-gray-300 rounded-md py-2 px-3"
+                                                                required
+                                                            />
+                                                        </div>
+                                                        <div>
+                                                            <label className="block text-sm font-medium text-gray-700">CPF</label>
+                                                            <input
+                                                                type="text"
+                                                                value={formData.participantes[index]?.dados?.cpf || ''}
+                                                                onChange={(e) => handleParticipantChange(index, 'cpf', e.target.value)}
+                                                                className="mt-1 block w-full border border-gray-300 rounded-md py-2 px-3"
+                                                                required
+                                                            />
+                                                        </div>
+                                                        <div>
+                                                            <label className="block text-sm font-medium text-gray-700">Data de Nascimento</label>
+                                                            <input
+                                                                type="date"
+                                                                value={formData.participantes[index]?.dados?.dataNascimento || ''}
+                                                                onChange={(e) => handleParticipantChange(index, 'dataNascimento', e.target.value)}
+                                                                className="mt-1 block w-full border border-gray-300 rounded-md py-2 px-3"
+                                                                required
+                                                            />
+                                                        </div>
+                                                        <div>
+                                                            <label className="block text-sm font-medium text-gray-700">E-mail</label>
+                                                            <input
+                                                                type="email"
+                                                                value={formData.participantes[index]?.dados?.email || ''}
+                                                                onChange={(e) => handleParticipantChange(index, 'email', e.target.value)}
+                                                                className="mt-1 block w-full border border-gray-300 rounded-md py-2 px-3"
+                                                                required
+                                                            />
+                                                        </div>
+                                                        <div>
+                                                            <label className="block text-sm font-medium text-gray-700">Telefone</label>
+                                                            <input
+                                                                type="text"
+                                                                value={formData.participantes[index]?.dados?.telefone || ''}
+                                                                onChange={(e) => handleParticipantChange(index, 'telefone', e.target.value)}
+                                                                className="mt-1 block w-full border border-gray-300 rounded-md py-2 px-3"
+                                                                required
+                                                            />
+                                                        </div>
+                                                    </div>
+                                                ))}
+
+                                                <button type="submit" className="bg-blue-500 text-white px-4 py-2 rounded-md mt-4">Criar Evento</button>
+                                            </form>
+                                        </div>
+                                    )}
                                 </div>
                             ))}
                         </ul>
