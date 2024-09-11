@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CartsController;
+use App\Http\Controllers\PdfController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\RocaSeguroController;
 
@@ -40,3 +41,7 @@ Route::controller(ProductController::class)->prefix('produtos')->group(function 
     Route::get('/reserva', 'getProdutosReserva');
     Route::get('/loja/{id}', [ProductController::class, 'getProdutoById']);
 });
+
+Route::get('/gerar-pdf/{nome}', [PdfController::class, 'gerarPdf']);
+
+Route::get('/enviar-pdf/{nome}/{numeroWhatsapp}', [PdfController::class, 'enviarPdfViaWhatsApp']);
