@@ -31,7 +31,7 @@ class PdfController extends Controller
             'nome' => $nome,
             'dataAtual' => now()->format('d/m/Y') // Passa a data atual no formato desejado
         ];
-        
+
         $pdf = Pdf::loadView('meu_pdf', $data);
 
         // Salvar o PDF na pasta pública acessível
@@ -57,7 +57,7 @@ class PdfController extends Controller
 
         // Enviar mensagem com o link do PDF
         $twilio->messages->create(
-            "whatsapp:+558699598080", // O número de destino no formato E.164 com o prefixo "whatsapp:"
+            "whatsapp:+$numeroWhatsapp", // O número de destino no formato E.164 com o prefixo "whatsapp:"
             [
                 'from' => 'whatsapp:+14155238886',
                 // 'body' => "Aqui está seu certificado personalizado.",
