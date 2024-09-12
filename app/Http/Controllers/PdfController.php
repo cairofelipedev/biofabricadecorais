@@ -52,7 +52,7 @@ class PdfController extends Controller
             "whatsapp:$numeroWhatsapp", // O número de destino no formato E.164 com o prefixo "whatsapp:"
             [
                 'from' => env('TWILIO_WHATSAPP_FROM'),
-                'body' => "Aqui está seu certificado personalizado.",
+                // 'body' => "Aqui está seu certificado personalizado.",
                 'mediaUrl' => 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' // URL pública do PDF
             ]
         );
