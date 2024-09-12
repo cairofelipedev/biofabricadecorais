@@ -16,6 +16,7 @@ export default function NavBar2() {
                 <a href='/educabio'>Educa Bio</a>
                 <a href='/adote'>Adoção</a>
                 <a href='/loja'>Loja</a>
+                <a href='/quem-somos#projetos'>Projetos</a>
             </div>
 
             {/* Buttons Area */}
