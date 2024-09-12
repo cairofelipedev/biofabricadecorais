@@ -53,7 +53,7 @@ class PdfController extends Controller
             [
                 'from' => env('TWILIO_WHATSAPP_FROM'),
                 'body' => "Aqui está seu certificado personalizado.",
-                'mediaUrl' => [$pdfUrl] // URL pública do PDF
+                'mediaUrl' => 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' // URL pública do PDF
             ]
         );
     }
