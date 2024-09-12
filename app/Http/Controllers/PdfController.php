@@ -34,7 +34,7 @@ class PdfController extends Controller
         // Obter a URL pública do PDF
         $pdfUrl = url('storage/' . $pdfPath);
 
-        dd($pdfUrl);
+        // dd($pdfUrl);
         // Enviar PDF via WhatsApp usando Twilio
         $this->sendWhatsAppMessage($numeroWhatsapp, $pdfUrl);
 
@@ -50,7 +50,7 @@ class PdfController extends Controller
 
         // Enviar mensagem com o link do PDF
         $twilio->messages->create(
-            "whatsapp:$numeroWhatsapp", // O número de destino no formato E.164 com o prefixo "whatsapp:"
+            "whatsapp:+558699598080", // O número de destino no formato E.164 com o prefixo "whatsapp:"
             [
                 'from' => 'whatsapp:+14155238886',
                 // 'body' => "Aqui está seu certificado personalizado.",
