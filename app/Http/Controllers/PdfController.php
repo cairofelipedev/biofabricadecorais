@@ -12,10 +12,13 @@ class PdfController extends Controller
     public function gerarPdf($nome)
     {
         // Dados que serão passados para a view
-        $data = ['nome' => $nome];
+        $data = [
+            'nome' => $nome,
+            'dataAtual' => now()->format('d/m/Y') // Passa a data atual no formato desejado
+        ];
 
         // Renderiza a view e gera o PDF
-        $pdf = Pdf::loadView('meu_pdf', $data)->setPaper('a4', 'landscape');
+        $pdf = Pdf::loadView('meu_pdf', $data);
 
         // Retorna o PDF como download
         return $pdf->download('certificado.pdf');
@@ -24,7 +27,11 @@ class PdfController extends Controller
     public function enviarPdfViaWhatsApp($nome, $numeroWhatsapp)
     {
         // Gerar o PDF personalizado
-        $data = ['nome' => $nome];
+        $data = [
+            'nome' => $nome,
+            'dataAtual' => now()->format('d/m/Y') // Passa a data atual no formato desejado
+        ];
+        
         $pdf = Pdf::loadView('meu_pdf', $data);
 
         // Salvar o PDF na pasta pública acessível
@@ -54,7 +61,7 @@ class PdfController extends Controller
             [
                 'from' => 'whatsapp:+14155238886',
                 // 'body' => "Aqui está seu certificado personalizado.",
-                'mediaUrl' => [$pdfUrl] 
+                'mediaUrl' => [$pdfUrl]
             ]
         );
     }

@@ -6,37 +6,51 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Certificado</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playwrite+CU:wght@100..400&display=swap" rel="stylesheet">
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playwrite+CU:wght@100..400&display=swap');
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
             font-family: 'Arial', sans-serif;
             text-align: center;
             background-image: url('CertificadoA4.jpg');
-            background-size: 100% 100%;
+            background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
+            margin: 0;
+            padding: 0;
         }
 
-        h1 {
-            color: #4CAF50;
+        .container {
+            padding-top: 40%;
+            text-align: center;
+            color: white;
         }
 
-        p,
-        h2 {
-            background-color: rgba(255, 255, 255, 0.8);
-            display: inline-block;
-            padding: 10px;
+        .nome {
+            font-size: 30px;
         }
     </style>
 </head>
 
 <body>
-    <div class="bg">
-
+    <div class="container">
+        <div class="nome">
+            <h1>{{ $nome }}</h1>
+        </div>
+        <div class="data">
+            <h2>{{ $dataAtual }}</h2>
+        </div>
     </div>
-    <h1>Certificado de Conclusão</h1>
-    <p>Este certificado é concedido a</p>
-    <h2>{{ $nome }}</h2>
-    <p>em reconhecimento pela conclusão do curso.</p>
 </body>
 
 </html>
