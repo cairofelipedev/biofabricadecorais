@@ -45,7 +45,7 @@ class PdfController extends Controller
         // Configurações do Twilio
         $sid = env('TWILIO_SID');
         $token = env('TWILIO_AUTH_TOKEN');
-        $twilio = new Client('ACebf0e74116ba31e92351f24e8fc9cfb5', '34445f2d7296c000ad822eeac3cf9568');
+        $twilio = new Client('ACebf0e74116ba31e92351f24e8fc9cfb5', 'e6cb8bf7a7a6108202daeb76e3c726fb');
 
         // Enviar mensagem com o link do PDF
         $twilio->messages->create(
