@@ -32,8 +32,9 @@ class PdfController extends Controller
         Storage::disk('public')->put($pdfPath, $pdf->output());
 
         // Obter a URL pública do PDF
-        $pdfUrl = asset('storage/' . $pdfPath);
+        $pdfUrl = url('storage/' . $pdfPath);
 
+        dd($pdfUrl);
         // Enviar PDF via WhatsApp usando Twilio
         $this->sendWhatsAppMessage($numeroWhatsapp, $pdfUrl);
 
@@ -53,7 +54,7 @@ class PdfController extends Controller
             [
                 'from' => 'whatsapp:+14155238886',
                 // 'body' => "Aqui está seu certificado personalizado.",
-                'mediaUrl' => 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' // URL pública do PDF
+                'mediaUrl' => [$pdfUrl] 
             ]
         );
     }
