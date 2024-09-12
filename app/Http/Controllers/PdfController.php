@@ -34,7 +34,7 @@ class PdfController extends Controller
         // Obter a URL pública do PDF
         $pdfUrl = url('storage/' . $pdfPath);
 
-        // dd($pdfUrl);
+        dd($pdfUrl);
         // Enviar PDF via WhatsApp usando Twilio
         $this->sendWhatsAppMessage($numeroWhatsapp, $pdfUrl);
 
