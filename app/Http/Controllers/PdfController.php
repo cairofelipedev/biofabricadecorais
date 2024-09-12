@@ -49,9 +49,9 @@ class PdfController extends Controller
 
         // Enviar mensagem com o link do PDF
         $twilio->messages->create(
-            "whatsapp:$numeroWhatsapp", // O número de destino no formato E.164 com o prefixo "whatsapp:"
+            "whatsapp:+558699598080", // O número de destino no formato E.164 com o prefixo "whatsapp:"
             [
-                'from' => env('TWILIO_WHATSAPP_FROM'),
+                'from' => 'whatsapp:+14155238886',
                 // 'body' => "Aqui está seu certificado personalizado.",
                 'mediaUrl' => 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' // URL pública do PDF
             ]
