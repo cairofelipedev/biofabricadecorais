@@ -43,10 +43,10 @@ class PdfController extends Controller
 
         // dd($pdfUrl);
 
-        $this->sendWhatsAppMessage($numeroWhatsapp);
+        // $this->sendWhatsAppMessage($numeroWhatsapp);
 
-        sleep(2); 
-        
+        // sleep(2); 
+
         $this->sendWhatsAppMedia($numeroWhatsapp, $pdfUrl);
 
         return response()->json(['message' => 'PDF enviado via WhatsApp com sucesso!']);
