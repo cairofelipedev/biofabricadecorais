@@ -68,8 +68,7 @@ class PdfController extends Controller
             "whatsapp:+$numeroWhatsapp", // O número de destino no formato E.164 com o prefixo "whatsapp:"
             [
                 'from' => 'whatsapp:+14155238886',
-                'body' => "*Parabéns! Você adotou um coral. O nosso muito obrigado!* 
-                Oi, Tudo bem? Obrigado por adotar uma das nossas Milleporas. Seu gesto é muito importante para nos ajudar a salvar espécies de corais ameaçadas e impactadas pelos últimos eventos de branqueamento. Estamos enviando os seus certificados de adoção automaticamente aqui no WhatsApp!"
+                'body' => "*Parabéns! Você adotou um coral. O nosso muito obrigado!* Oi, Tudo bem? Obrigado por adotar uma das nossas Milleporas. Seu gesto é muito importante para nos ajudar a salvar espécies de corais ameaçadas e impactadas pelos últimos eventos de branqueamento. Estamos enviando os seus certificados de adoção automaticamente aqui no WhatsApp!"
             ]
         );
     }
@@ -104,8 +103,7 @@ class PdfController extends Controller
             "whatsapp:+$numeroWhatsapp", // O número de destino no formato E.164 com o prefixo "whatsapp:"
             [
                 'from' => 'whatsapp:+14155238886',
-                'body' => "É uma grande felicidade poder compartilhar o início da sua trajetória com o seu coral adotado. Nos comprometemos a cuidar muito bem dele durante esta jornada! Em 1 semana, te enviaremos mais atualizações deste trabalho.
-                Atenciosamente, *Equipe Biofábrica de Corais* - Mensagem enviada automaticamente pela Plataforma BFC"
+                'body' => "É uma grande felicidade poder compartilhar o início da sua trajetória com o seu coral adotado. Nos comprometemos a cuidar muito bem dele durante esta jornada! Em 1 semana, te enviaremos mais atualizações deste trabalho. Atenciosamente, *Equipe Biofábrica de Corais* - Mensagem enviada automaticamente pela Plataforma BFC"
             ]
         );
     }
