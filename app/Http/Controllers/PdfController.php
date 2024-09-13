@@ -42,34 +42,13 @@ class PdfController extends Controller
         $pdfUrl = url('storage/' . $pdfPath);
 
         // dd($pdfUrl);
-
-        // $this->sendWhatsAppMessage($numeroWhatsapp);
-
-        // sleep(2); 
-
-        $this->sendWhatsAppMedia($numeroWhatsapp, $pdfUrl);
+        // Enviar PDF via WhatsApp usando Twilio
+        $this->sendWhatsAppMessage($numeroWhatsapp, $pdfUrl);
 
         return response()->json(['message' => 'PDF enviado via WhatsApp com sucesso!']);
     }
 
-    private function sendWhatsAppMessage($numeroWhatsapp)
-    {
-        // Configurações do Twilio
-        $sid = env('TWILIO_SID');
-        $token = env('TWILIO_AUTH_TOKEN');
-        $twilio = new Client('ACebf0e74116ba31e92351f24e8fc9cfb5', 'e6cb8bf7a7a6108202daeb76e3c726fb');
-
-        // Enviar mensagem com o link do PDF
-        $twilio->messages->create(
-            "whatsapp:+$numeroWhatsapp", // O número de destino no formato E.164 com o prefixo "whatsapp:"
-            [
-                'from' => 'whatsapp:+14155238886',
-                'body' => "Aqui está seu certificado personalizado."
-            ]
-        );
-    }
-
-    private function sendWhatsAppMedia($numeroWhatsapp, $pdfUrl)
+    private function sendWhatsAppMessage($numeroWhatsapp, $pdfUrl)
     {
         // Configurações do Twilio
         $sid = env('TWILIO_SID');
