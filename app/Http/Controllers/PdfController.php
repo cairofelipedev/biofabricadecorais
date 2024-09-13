@@ -45,7 +45,8 @@ class PdfController extends Controller
 
         $this->sendWhatsAppMessage($numeroWhatsapp);
 
-        // Enviar PDF via WhatsApp usando Twilio
+        sleep(2); 
+        
         $this->sendWhatsAppMedia($numeroWhatsapp, $pdfUrl);
 
         return response()->json(['message' => 'PDF enviado via WhatsApp com sucesso!']);
