@@ -10,11 +10,11 @@ import { FaDownload } from 'react-icons/fa';
 
 export default function HeroProduct() {
     const { props } = usePage();
-    const { recaptchaSiteKey, publiKey } = props;
-
-    const RECAPTCHA_SITE_KEY = recaptchaSiteKey;
+    // const { recaptchaSiteKey, publiKey } = props;
+    const { publiKey } = props;
+    // const RECAPTCHA_SITE_KEY = recaptchaSiteKey;
     const PUBLIC_KEY_PAGSEGURO = publiKey;
-    console.log(PUBLIC_KEY_PAGSEGURO);
+    // console.log(RECAPTCHA_SITE_KEY);
     const [totalValue, setTotalValue] = useState(0);
     const [cartItems, setCartItems] = useState([]);
     const [paymentData, setPaymentData] = useState({
@@ -42,7 +42,7 @@ export default function HeroProduct() {
     const [successMessage, setSuccessMessage] = useState('');
     const [errorMessage, setErrorMessage] = useState('');
     const [pixData, setPixData] = useState(null);
-    const [recaptchaValue, setRecaptchaValue] = useState(null);
+    // const [recaptchaValue, setRecaptchaValue] = useState(null);
     const [encrypted, setEncrypted] = useState(null);
 
     const [modalIsOpen, setModalIsOpen] = useState(false);
@@ -87,19 +87,19 @@ export default function HeroProduct() {
         }
     };
 
-    const handleRecaptchaChange = (value) => {
-        setRecaptchaValue(value);
-    };
+    // const handleRecaptchaChange = (value) => {
+    //     setRecaptchaValue(value);
+    // };
 
     const handlePaymentSubmit = async (e) => {
         e.preventDefault();
         setIsSubmitting(true);
 
-        if (!recaptchaValue) {
-            Swal.fire('Erro', 'Por favor, complete o reCAPTCHA.', 'error');
-            setIsSubmitting(false);
-            return;
-        }
+        // if (!recaptchaValue) {
+        //     Swal.fire('Erro', 'Por favor, complete o reCAPTCHA.', 'error');
+        //     setIsSubmitting(false);
+        //     return;
+        // }
 
         try {
             let dataToSend = { ...paymentData };
@@ -140,10 +140,15 @@ export default function HeroProduct() {
             }
 
             // Envia o dataToSend (securePaymentData se type for 3, ou paymentData padrão)
+            // const response = await axios.post('/api/bookings/pagar', {
+            //     ...dataToSend,
+            //     recaptcha: recaptchaValue
+            // });
+
             const response = await axios.post('/api/bookings/pagar', {
-                ...dataToSend,
-                recaptcha: recaptchaValue
+                ...dataToSend
             });
+
 
             if (response.status === 200) {
                 setPixData(response.data);
@@ -442,12 +447,12 @@ export default function HeroProduct() {
                             </>
                         )}
 
-                        <div className="mt-4">
+                        {/* <div className="mt-4">
                             <ReCAPTCHA
                                 sitekey={RECAPTCHA_SITE_KEY}
                                 onChange={handleRecaptchaChange}
                             />
-                        </div>
+                        </div> */}
 
                         <button
                             type="submit"
