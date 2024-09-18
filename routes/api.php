@@ -35,6 +35,8 @@ Route::post('/public-keys', [BookingController::class, 'gerarChavePublica']);
 
 Route::post('/criar-evento', [RocaSeguroController::class, 'criarEvento']);
 
+Route::get('/consultar-pagamento/{chargeId}', [BookingController::class, 'consultarPagamento']);
+
 Route::controller(ProductController::class)->prefix('produtos')->group(function () {
     Route::get('/', 'getAllProducts');
     Route::get('/loja', 'getProdutosLoja');

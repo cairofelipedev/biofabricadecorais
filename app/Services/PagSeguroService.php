@@ -68,4 +68,19 @@ class PagSeguroService
             'content-type' => 'application/json'
         ];
     }
+
+    public function consultarPagamento($chargeId)
+    {
+        try {
+            $client = self::getClient();
+            $response = $client->request('GET', $this->url . 'charges/' . $chargeId, [
+                'headers' => $this->getHeaders()
+            ]);
+            return json_decode($response->getBody(), true);
+        } catch (ClientException | ServerException | ConnectException | RequestException $e) {
+            $response = $e->getResponse();
+            $errorMessage = $response ? $response->getBody()->getContents() : $e->getMessage();
+            throw new Exception($errorMessage);
+        }
+    }
 }

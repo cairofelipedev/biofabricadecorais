@@ -204,8 +204,8 @@ class BookingController extends Controller
                 ]
             ],
             "notification_urls" => [
-                env('APP_URL') . '/api/payment/confirmed'
-                // "https://sitenovo.biofabricadecorais.com/api/bookings/confirmar-pagamento"
+                // env('APP_URL') . '/api/payment/confirmed'
+                "https://sitenovo.biofabricadecorais.com/api/payment/confirmed"
             ]
         ];
         return $base;
@@ -345,6 +345,20 @@ class BookingController extends Controller
             return response()->json(['chave_publica' => $chave], 200);
         } catch (\Exception $e) {
             return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
+
+    public function consultarPagamento($chargeId)
+    {
+        $pagseguro = new PagSeguroService();
+        try {
+            // Corrigir removendo o $ extra antes de $pagseguro
+            $resultado = $pagseguro->consultarPagamento($chargeId);
+            return response()->json($resultado);
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => $e->getMessage()
+            ], 500);
         }
     }
 }
