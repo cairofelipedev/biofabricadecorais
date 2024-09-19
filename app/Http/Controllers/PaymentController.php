@@ -9,19 +9,33 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
 class PaymentController extends Controller
-{   
+{
     public function confirmarPagamento(Request $request)
     {
-        Log::info('Webhook recebido: ', $request->all()); 
-        
-        $pagamento = Payment::where('order_id', $request->id)->firstOrFail();
-        if ($request['charges'][0]['status'] == 'PAID') {
-            $date = new DateTime($request['charges'][0]['paid_at']);
-            $formattedDate = $date->format('Y-m-d H:i:s');
-            $pagamento->data_pagamento = $formattedDate;
-            $pagamento->status = 'PA';
-            $pagamento->update();
+        Log::info('Webhook recebido: ', $request->all());
+
+        // Obtém o ID da ordem e o status do webhook
+        $webhookData = $request->all();
+        $orderId = $webhookData['id'];
+        $webhookStatus = $webhookData['charges'][0]['status'];
+
+        // Busca o Payment com o order_id igual ao id do webhook
+        $payment = Payment::where('order_id', $orderId)->first();
+
+        if ($payment) {
+            // Atualiza o status do Payment com o status recebido no webhook
+            $payment->status = $webhookStatus;
+            $payment->save();
+
+            // Log do status atualizado
+            Log::info('Status do Payment atualizado com sucesso', [
+                'order_id' => $orderId,
+                'novo_status' => $webhookStatus
+            ]);
+        } else {
+            Log::info('Payment não encontrado', ['order_id' => $orderId]);
         }
-        return response()->json([]);
+
+        return response()->json(['status' => 'success'], 200);
     }
 }

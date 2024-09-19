@@ -130,16 +130,17 @@ class BookingController extends Controller
         $status = 'PE';
 
         if ($forma_pagamento == '1') {
-            $data = [
-                "qr_codes" => [
-                    (object) [
-                        "amount" => [
-                            "value" => $total
-                        ],
-                        "expiration_date" => "2024-10-10T20:15:59-03:00"
-                    ]
-                ],
-            ];
+            // $data = [
+            // "qr_codes" => [
+            //     (object) [
+            //         "amount" => [
+            //             "value" => $total
+            //         ],
+            //         "expiration_date" => "2024-10-10T20:15:59-03:00"
+            //     ]
+            // ],
+            // ];
+            $data = $this->getBodyPix($request, $total);
             $merged = array_merge_recursive($base, $data);
         } else if ($forma_pagamento == '2') {
             $data = $this->getBodyBoleto($request, $total);
@@ -204,8 +205,9 @@ class BookingController extends Controller
                 ]
             ],
             "notification_urls" => [
-                // env('APP_URL') . '/api/payment/confirmed'
-                "https://sitenovo.biofabricadecorais.com/api/payment/confirmed"
+                // env('APP_URL') . '/api/confirmar-pagamento'
+                // 'https://ddaa-2804-25ac-40-1163-ec76-7a42-ca2e-4f8e.ngrok-free.app/api/confirmar-pagamento'
+                "https://sitenovo.biofabricadecorais.com/api/confirmar-pagamento"
             ]
         ];
         return $base;
@@ -284,6 +286,21 @@ class BookingController extends Controller
                             "tax_id" => $request->cpf_cnpj
                         ],
                     ]
+                ]
+            ]
+        ];
+        return $data;
+    }
+
+    private function getBodyPix(Request $request, int $total): array
+    {
+        $data = [
+            "qr_codes" => [
+                (object) [
+                    "amount" => [
+                        "value" => $total
+                    ],
+                    "expiration_date" => "2024-10-10T20:15:59-03:00"
                 ]
             ]
         ];
