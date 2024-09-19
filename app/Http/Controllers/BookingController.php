@@ -160,7 +160,7 @@ class BookingController extends Controller
             //     ], 422);
             // }
             $data = $this->getBodyCreditCard($request, $total);
-            $status = 'PA';
+            $status = 'PAID';
             $merged = array_merge_recursive($base, $data);
         }
         $data = $merged;

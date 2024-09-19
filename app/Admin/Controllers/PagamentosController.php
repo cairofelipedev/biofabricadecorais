@@ -53,7 +53,7 @@ class PagamentosController extends AdminController
             })
             ->sortable();
         $grid->column('status', 'Status')->display(function($value){
-            $options = ['PE' => 'PENDENTE', 'PA' => 'PAGO'];
+            $options = ['PE' => 'PENDENTE', 'PAID' => 'PAGO'];
             return $options[$value];
         });
         $grid->column('type_payment', 'Forma de pagamento')->display(function($value){
@@ -85,7 +85,7 @@ class PagamentosController extends AdminController
 
         $show->field('id', __('ID'));
         $show->field('status', 'Status')->display(function($value){
-            $options = ['PE' => 'PENDENTE', 'PA' => 'PAGO'];
+            $options = ['PE' => 'PENDENTE', 'PAID' => 'PAGO'];
             return $options[$value];
         });
         $show->field('type_payment', 'Forma de pagamento')->display(function($value){
