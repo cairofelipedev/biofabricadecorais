@@ -19,7 +19,7 @@ class ScheduleProductController extends AdminController
      *
      * @var string
      */
-    protected $title = 'Reserva de produtos';
+    protected $title = 'Calendário de Reservas - Tábua de Maré';
 
     /**
      * Make a grid builder.
