@@ -26,8 +26,9 @@ class User extends Authenticatable implements Auditable
         'name',
         'email',
         'password',
+        'role',
     ];
-
+    
     /**
      * The attributes that should be hidden for serialization.
      *
@@ -55,7 +56,7 @@ class User extends Authenticatable implements Auditable
     public static function getUsers(User $currentUser)
     {
         $query = self::getQuery();
-        if (!$currentUser->is_superuser){
+        if (!$currentUser->is_superuser) {
             $query = self::getQuery()->where('id', $currentUser->id);
         }
         return $query;

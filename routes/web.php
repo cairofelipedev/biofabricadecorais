@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ClientController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
@@ -68,6 +69,10 @@ Route::get('/Partnerships', function () {
 
 Route::get('/BlogPage', function () {
     return Inertia::render('Blog/BlogPage');
+});
+
+Route::middleware(['auth', 'check.role:parceiro'])->group(function () {
+    Route::get('/clientes', [ClientController::class, 'index'])->name('clientes');
 });
 
 require __DIR__ . '/auth.php';
