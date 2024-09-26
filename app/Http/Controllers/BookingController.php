@@ -111,14 +111,14 @@ class BookingController extends Controller
         $products = CartsItems::join('carts', 'carts_items.cart_id', '=', 'carts.id')
             ->join('product', 'carts_items.product_id', '=', 'product.id')
             ->where('carts.session_id', $session_id)
-            ->select('product.name', 'carts_items.quantity', 'product.value')
+            ->select('product.name', 'carts_items.quantity', 'product.value', 'product.type') // Inclui o type
             ->get();
 
         $total = 0;
         $array_products = array();
         foreach ($products as $product) {
             $objeto = (object) [
-                "name" => $product->name,
+                "name" => $product->name . ' - ' . $product->type,
                 "quantity" => $product->quantity ?? 1,
                 "unit_amount" => $product->value * 100
             ];
@@ -177,7 +177,7 @@ class BookingController extends Controller
     private function getBasePayload(Request $request, array $array_products): array
     {
         $base = [
-            "reference_id" => "ex-00001",
+            "reference_id" => "00001",
             "customer" => [
                 "name" => $request->name,
                 "email" => $request->email,
@@ -206,8 +206,8 @@ class BookingController extends Controller
             ],
             "notification_urls" => [
                 // env('APP_URL') . '/api/confirmar-pagamento'
-                // 'https://ddaa-2804-25ac-40-1163-ec76-7a42-ca2e-4f8e.ngrok-free.app/api/confirmar-pagamento'
-                "https://sitenovo.biofabricadecorais.com/api/confirmar-pagamento"
+                'https://d252-2804-25ac-40-1163-6d22-3933-533c-cb35.ngrok-free.app/api/confirmar-pagamento'
+                // "https://sitenovo.biofabricadecorais.com/api/confirmar-pagamento"
             ]
         ];
         return $base;
