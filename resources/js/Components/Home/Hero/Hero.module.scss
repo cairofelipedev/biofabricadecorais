@@ -80,13 +80,77 @@
     }
 }
 
+.textArea {
+
+
+    h2 {
+        color: #a6b5ed;
+        text-transform: uppercase;
+        font-size: 18px;
+        letter-spacing: 1.4px;
+    }
+
+    p {
+        color: #fff;
+        margin-top: 10px;
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 160%;
+    }
+
+    /* Scroll Animation */
+    .scrollAnimation {
+        display: flex;
+        align-items: center;
+        color: #c4cef3;
+        margin-top: 20px;
+    }
+
+    .iconScroll {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-left: 10px;
+        background-color: #35BBED;
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        overflow: hidden;
+    }
+
+    .iconScroll svg {
+        position: absolute;
+        animation: balllRoll 1.8s infinite cubic-bezier(0.645, 0.045, 0.355, 1);
+        
+        path {
+            fill: white;
+        }
+    }
+
+    @keyframes balllRoll {
+        0% {
+            top: -10px;
+        }
+        70% {
+            opacity: 1;
+            top: 40%;
+        }
+        100% {
+            opacity: 0;
+            top: 100%;
+        }
+
+    }
+}
+
 // Hero Text
 .heroTextArea {
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-top: 20vh;
+    // margin-top: 20vh;
     gap: 10px;
     color: #fff;
     z-index: 9;
@@ -103,6 +167,7 @@
         font-weight: 400;
         margin-top: 20px;
         margin-bottom: 10px;
+        font-size: 18px;
     }
 
     .callToAction {

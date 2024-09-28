@@ -23,7 +23,7 @@ export default function Home() {
             <Head title="Página Inicial" />
             {/* <NavBar scrollEffect="true" /> */}
             <Hero />
-            <About />
+            {/* <About /> */}
             {/* <ProductCards /> */}
             <AreaProducts />
             <Products />
