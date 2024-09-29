@@ -206,3 +206,40 @@
         grid-column: 1/4;
     }
 }
+
+.contentArea {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    // Counter
+    .counter {
+        position: absolute;
+        font-size: 100px;
+        top: -140px;
+        font-weight: 300;
+        font-style: italic;
+        color: #ECECEC;
+    }
+
+    .sectionTitle {
+        text-align: center;
+        font-size: 32px;
+        // font-weight: 500;
+        margin-top: 20px;
+        // font-family: 'Montserrat Alternates';
+    }
+
+    .subTitle {
+        margin-top: 20px;
+        text-align: center;
+        color: #787878;
+
+        span {
+            font-weight: 700;
+            color: #2b4cc5;
+        }
+    }
+}

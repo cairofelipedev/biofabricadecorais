@@ -1,9 +1,7 @@
-import NavBar from '@/Components/NavBar/NavBar'
+import { useState, useEffect } from 'react';
 import style from './Hero.module.scss'
 import { motion, useScroll, useTransform } from 'framer-motion';
-import Lenis from 'lenis'
 import { useRef } from 'react'
-import NavBar2 from '../NavBar2/NavBar2'
 import style2 from '../About/About.module.scss'
 // Importando o Slider do react-slick
 import Slider from "react-slick";
@@ -54,6 +52,24 @@ export default function Hero() {
         }
     };
 
+    // Títulos para o carrossel
+    const titles = [
+        "Você pode ajudar a salvar os oceanos",
+        "Você conhece o turismo regenerativo?",
+        "Seja um apoiador"
+    ];
+    const [currentTitle, setCurrentTitle] = useState(0);
+
+    useEffect(() => {
+        // Temporizador para mudar o título a cada 3 segundos
+        const intervalId = setInterval(() => {
+            setCurrentTitle((prevIndex) => (prevIndex + 1) % titles.length);
+        }, 3000); // 3 segundos
+
+        // Limpar o intervalo ao desmontar o componente
+        return () => clearInterval(intervalId);
+    }, [titles.length]);
+
     return (
         <>
             <section className={`${style.offContainer} z-0`} ref={container}>
@@ -78,7 +94,7 @@ export default function Hero() {
 
                         {/* Hero Text - Slider */}
                         <div className="pt-40 space-y-10">
-                            <Slider {...settings}>
+                            {/* <Slider {...settings}>
                                 <div className="text-white text-4xl lg:text-5xl text-center py-10">
                                     <h1>Você pode ajudar a salvar os oceanos</h1>
                                 </div>
@@ -88,8 +104,20 @@ export default function Hero() {
                                 <div className="text-white text-4xl lg:text-5xl text-center py-10">
                                     <h1>Seja um apoiador</h1>
                                 </div>
-                            </Slider>
+                            </Slider> */}
                             <div className={style.heroTextArea}>
+                                {/* Transição de Títulos */}
+                                <motion.div
+                                    key={currentTitle}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -20 }}
+                                    transition={{ duration: 0.5 }}
+                                    className="text-white text-4xl lg:text-5xl text-center py-10"
+                                >
+                                    <h1>{titles[currentTitle]}</h1>
+                                </motion.div>
+
                                 <p>Conheça a Biofábrica de Corais</p>
                                 {/* <motion.a href='#' className={style.callToAction}>
                                 <FaArrowRight size={11} color="#fff" />
@@ -166,7 +194,7 @@ export default function Hero() {
 
             <section className={style2.container} ref={container1}>
 
-   
+
                 {/* Text Area */}
                 <div className={style2.textArea}>
                     {/* Title */}
@@ -191,7 +219,7 @@ export default function Hero() {
                     scrollYProgress={scrollYProgress}
                     style={{ top: topFloatingSm }}
                 >
-                    <img src="./gifs/giphy3.gif" alt="foto01.png" />
+                    <img src="./BANNER-07.jpg" alt="foto01.png" />
                 </motion.div>
 
                 {/* Counter */}
@@ -228,7 +256,7 @@ export default function Hero() {
                     scrollYProgress={scrollYProgress}
                     style2={{ top: topFloatingLg }}
                 >
-                    <img src="./gifs/giphy4.gif" alt="foto01.png" />
+                    <img src="./BANNER-06.jpg" alt="foto01.png" />
                 </motion.div>
 
                 {/* Counter */}
