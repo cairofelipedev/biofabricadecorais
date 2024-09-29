@@ -74,18 +74,18 @@ export default function Hero() {
                             style={{ borderRadius }}
                         />
 
-                        <NavBar2 />
+                        {/* <NavBar2 /> */}
 
                         {/* Hero Text - Slider */}
                         <div className="pt-40 space-y-10">
                             <Slider {...settings}>
-                                <div className="text-white text-5xl text-center">
+                                <div className="text-white text-4xl lg:text-5xl text-center py-10">
                                     <h1>Você pode ajudar a salvar os oceanos</h1>
                                 </div>
-                                <div className="text-white text-5xl text-center">
-                                    <h1>Você conhece o turismo regenrativo?</h1>
+                                <div className="text-white text-4xl lg:text-5xl text-center py-10">
+                                    <h1>Você conhece o turismo regenerativo?</h1>
                                 </div>
-                                <div className="text-white text-5xl text-center">
+                                <div className="text-white text-4xl lg:text-5xl text-center py-10">
                                     <h1>Seja um apoiador</h1>
                                 </div>
                             </Slider>
@@ -140,17 +140,19 @@ export default function Hero() {
                         </div>
 
                         {/* Dot */}
-                        <div className={style.dotDecorator}></div>
+                        {/* <div className={style.dotDecorator}></div> */}
 
                         {/* Scroll Animation */}
-                        <span className={style.scrollAnimationArea}>
+                        {/* <span className={style.scrollAnimationArea}>
                             <div className={style.mouseBody}>
                                 <div className={style.dot}></div>
                             </div>
-                        </span>
+                        </span> */}
                     </motion.article>
                 </div>
             </section>
+            <div ref={nextSectionRef}></div>
+
             <div className={style2.containerLine}>
                 <svg className={style2.line} width="1920" height="1111" viewBox="0 0 1920 1111" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M1923 1C1818.5 11.6667 1620.8 93 1666 333C1711.2 573 1594.5 666 1530.5 682.5C1294.5 712.833 829.9 822.2 859.5 1017C889.1 1211.8 298.167 1056.5 -1 954.5" stroke="#35bbed" />
@@ -164,8 +166,7 @@ export default function Hero() {
 
             <section className={style2.container} ref={container1}>
 
-            <div ref={nextSectionRef}></div>
-
+   
                 {/* Text Area */}
                 <div className={style2.textArea}>
                     {/* Title */}

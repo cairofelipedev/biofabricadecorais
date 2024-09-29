@@ -5,6 +5,7 @@ import { FaTimesCircle } from "react-icons/fa";
 
 import style from './NavBar.module.css';
 import CartModal from '../Cart/CartModal';
+import { FaArrowRightLong } from "react-icons/fa6";
 
 export default function NavBar({ scrollEffect = false }) {
     const [isScrolled, setIsScrolled] = useState(false);
@@ -31,13 +32,13 @@ export default function NavBar({ scrollEffect = false }) {
     return (
         <>
             <nav className={`absolute w-full transition-colors duration-300 ${isMenuOpen ? 'bg-bfcblue' : scrollEffect ? (isScrolled ? 'bg-bfcblue' : 'bg-transparent') : 'bg-bfcblue'} z-20`}>
-                <div className="max-w-7xl mx-auto flex justify-between items-center px-4 lg:px-0">
-                    <Link href="/" >
-                        <img src="/logoWhite.png" alt="Logo" className={`lg:hidden lg:absolute lg:left-[50%] p-5 rounded-full`} />
+                <div className="py-3 max-w-7xl mx-auto flex justify-between items-center px-4 lg:px-0">
+                    <Link href="/" className="lg:hidden">
+                        <img src="/logoWhite.png" alt="Logo" className={`lg:absolute rounded-full`} />
                     </Link>
 
                     {/* Logo */}
-                    <Link href="/" className={`hidden lg:block lg:left-[50%] p-5 rounded-full`}>
+                    <Link href="/" className={`hidden lg:block rounded-full`}>
                         <img src="/logoWhite.png" alt="Logo" />
                     </Link>
 
@@ -49,6 +50,9 @@ export default function NavBar({ scrollEffect = false }) {
                         <Link href="/turismoregenerativo" className="text-white">
                             Turismo Regenerativo
                         </Link>
+                        <Link href="/quem-somos#projetos" className="text-white">
+                            Projetos
+                        </Link>
                         <Link href="/loja" className="text-white">
                             Loja
                         </Link>
@@ -58,11 +62,17 @@ export default function NavBar({ scrollEffect = false }) {
                     </div>
 
                     {/* Call To Action */}
-                    <div className="flex gap-2">
+                    <div className="flex gap-4">
                         <CartModal />
                         <button className="lg:hidden" onClick={toggleMenu}>
                             {isMenuOpen ? <FaTimesCircle className="text-white text-2xl" /> : <FiMenu className="text-white text-2xl" />}
                         </button>
+                        <div className="hidden lg:flex items-center bg-bfcblue gap-2 px-8 text-white rounded-full text-sm">
+                            <a href='/adote' className="flex justify-center items-center">
+                                Adote um coral
+                            </a>
+                            <FaArrowRightLong className="text-white text-md" />
+                        </div>
                     </div>
                 </div>
                 <div className={`lg:hidden lg:flex text-black space-x-10 font-versus-medium ${isMenuOpen ? 'block' : 'hidden'} bg-bfcblue`}>

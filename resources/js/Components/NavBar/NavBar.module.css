@@ -15,16 +15,17 @@
 }
 
 /* Call To Action */
+
 .callToAction {
     display: flex;
+    gap: 10px;
     align-items: center;
-    background-color: #fff;
-    padding: 8px 8px 8px 20px;
+    background-color: #0049C4;
+    padding: 14px 20px;
     border-radius: 40px;
-    color: #000;
-    gap: 14px;
+    font-weight: 500;
     font-size: 14px;
-    transition: .3s;
+    color:white;
 }
 
 .areaIcon {

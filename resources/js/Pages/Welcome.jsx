@@ -21,7 +21,7 @@ export default function Home() {
     return (
         <Inner key={'home'}>
             <Head title="Página Inicial" />
-            {/* <NavBar scrollEffect="true" /> */}
+            <NavBar scrollEffect="true" />
             <Hero />
             {/* <About /> */}
             {/* <ProductCards /> */}
