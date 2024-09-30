@@ -50,7 +50,8 @@
 
     img {
         width: 350px;
-        // height: 360px;
+        height: 360px;
+        object-fit: cover;
         border-radius: 20px;
     }
 }
