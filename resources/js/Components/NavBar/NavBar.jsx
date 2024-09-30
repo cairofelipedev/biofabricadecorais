@@ -3,7 +3,6 @@ import { Link } from '@inertiajs/react';
 import { FiMenu, FiExternalLink } from 'react-icons/fi';
 import { FaTimesCircle } from "react-icons/fa";
 
-import style from './NavBar.module.css';
 import CartModal from '../Cart/CartModal';
 import { FaArrowRightLong } from "react-icons/fa6";
 
@@ -44,6 +43,9 @@ export default function NavBar({ scrollEffect = false }) {
 
                     {/* Desktop Menu */}
                     <div className={`lg:flex text-black space-x-10 font-versus-medium hidden`}>
+                        <Link href="/" className="text-white">
+                            Home
+                        </Link>
                         <Link href="/adote" className="text-white">
                             Adoção
                         </Link>
@@ -56,9 +58,9 @@ export default function NavBar({ scrollEffect = false }) {
                         <Link href="/loja" className="text-white">
                             Loja
                         </Link>
-                        <Link href="/educabio" className="text-white">
+                        {/* <Link href="/educabio" className="text-white">
                             Educa Bio
-                        </Link>
+                        </Link> */}
                     </div>
 
                     {/* Call To Action */}
@@ -78,20 +80,24 @@ export default function NavBar({ scrollEffect = false }) {
                 <div className={`lg:hidden lg:flex text-black space-x-10 font-versus-medium ${isMenuOpen ? 'block' : 'hidden'} bg-bfcblue`}>
                     <div className="justify-center flex text-white">
                         <div className="">
-                            <Link href="/seja-um-franqueado">
-                                <h1 className="text-2xl mb-2"> Parceiras</h1>
-                                {/* <FiExternalLink className="lg:ml-2" /> */}
-                            </Link>
-                            <Link href="/produto/creme-de-ninho">
-                                <h1 className="text-2xl mb-2">Experiências</h1>
+                            <Link href="/">
+                                <h1 className="text-2xl mb-2">Home</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
                             <Link href="/adote">
                                 <h1 className="text-2xl mb-2">Adoção</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
+                            <Link href="/turismoregenerativo">
+                                <h1 className="text-2xl mb-2">Turismo</h1>
+                                {/* <FiExternalLink className="lg:ml-2" /> */}
+                            </Link>
                             <Link href="/loja">
                                 <h1 className="text-2xl mb-2">Loja</h1>
+                                {/* <FiExternalLink className="lg:ml-2" /> */}
+                            </Link>
+                            <Link href="/quem-somos#projetos">
+                                <h1 className="text-2xl mb-2"> Projetos</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
                             <Link href="/adote">
@@ -104,7 +110,6 @@ export default function NavBar({ scrollEffect = false }) {
                             </Link>
                         </div>
                     </div>
-
                 </div>
             </nav>
         </>

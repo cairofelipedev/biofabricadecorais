@@ -5,51 +5,57 @@ export default function UniversoBFC() {
 
     return (
         <section className={style.container}>
-            <Gridspot 
+            <Gridspot
                 classe={style.first}
                 text={'Quem Somos'}
                 image={'./capa-1-1-1-1.jpg'}
                 alt={'Image Spot'}
+                href={'/quem-somos'} // Adicionando o link
             />
-            <Gridspot 
+            <Gridspot
                 classe={style.second}
                 text={'Projetos'}
                 image={'./20210614-Coralizar-Project-Pernambuco-Copyright-Luiza-Sampaio-WWF-Brazil-29-scaled-e1644364789695.jpg'}
                 alt={'Image Spot'}
+                href={'/quem-somos#projetos'} // Adicionando o link
             />
-            <Gridspot 
+            <Gridspot
                 classe={style.third}
                 text={'Linha do Tempo'}
                 image={'./Imagem-reserva-caso-precise-2-scaled.jpg'}
                 alt={'Image Spot'}
+                href={'/quem-somos#linhadotempo'} // Adicionando o link
             />
-            <Gridspot 
+            <Gridspot
                 classe={style.four}
                 text={'Turismo'}
                 image={'./Scuba_05-e1654288117450.jpg'}
                 alt={'Image Spot'}
+                href={'/turismoregenerativo'} // Adicionando o link
             />
-            <Gridspot 
+            <Gridspot
                 classe={style.five}
                 text={'Adoção'}
                 image={'./BANNER-03.jpg'}
                 alt={'Image Spot'}
+                href={'/adote'} // Adicionando o link
             />
             {/* <Gridspot 
                 classe={style.six}
                 text={'Historia'}
                 image={'https://coralgardeners.org/cdn/shop/files/10.jpg?v=1717768695&width=1000'}
                 alt={'Image Spot'}
+                href={'/historia'} // Adicionando o link
             /> */}
         </section>
     )
 }
 
-export function Gridspot({image, alt, classe, text}) {
+export function Gridspot({ image, alt, classe, text, href }) {
     const boundingRef = useRef(null)
 
-    return(
-        <a href='#' 
+    return (
+        <a href={href}
             onMouseLeave={() => (boundingRef.current = null)}
             onMouseEnter={(ev) => {
                 boundingRef.current = ev.currentTarget.getBoundingClientRect();
@@ -66,15 +72,13 @@ export function Gridspot({image, alt, classe, text}) {
                 ev.currentTarget.style.setProperty("--x-rotation", `${yRotation}deg`);
                 ev.currentTarget.style.setProperty("--y-rotation", `${xRotation}deg`);
             }}
-
-        className={`${style.gridSpot} ${classe}`}
+            className={`${style.gridSpot} ${classe}`}
         >
             <h2>{text}</h2>
             <img src={image} alt={alt} />
-
-            <a className={style.callToAction} href="">
+            <a className={style.callToAction} href={href}>
                 <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
+                    <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black" />
                 </svg>
             </a>
         </a>

@@ -93,7 +93,7 @@ export default function Hero() {
                         {/* <NavBar2 /> */}
 
                         {/* Hero Text - Slider */}
-                        <div className="pt-40 space-y-10">
+                        <div className="">
                             {/* <Slider {...settings}>
                                 <div className="text-white text-4xl lg:text-5xl text-center py-10">
                                     <h1>Você pode ajudar a salvar os oceanos</h1>
@@ -180,7 +180,6 @@ export default function Hero() {
                 </div>
             </section>
             <div ref={nextSectionRef}></div>
-
         </>
     )
 }
