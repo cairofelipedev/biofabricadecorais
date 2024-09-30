@@ -33,7 +33,7 @@ export default function Home() {
             {/* <Parceiros2 /> */}
             <Comunication />
             <Premios />
-            <Instagram />
+            {/* <Instagram /> */}
             <UniversoBFC />
             <Footer />
         </Inner>

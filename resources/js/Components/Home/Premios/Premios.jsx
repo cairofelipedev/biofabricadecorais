@@ -32,7 +32,7 @@ export default function Premios() {
                         style={{width}}
                     >
                         <img 
-                            src="https://coralgardeners.org/cdn/shop/files/image_80a0fb51-93de-40e8-abfb-9f4f5c47caa8.png?v=1696496551&width=1200" 
+                            src="./Snorkel_04-e1654281855121.jpg" 
                             alt="" 
                         />
                     </motion.div>

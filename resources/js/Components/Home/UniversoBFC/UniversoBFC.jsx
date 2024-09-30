@@ -7,40 +7,40 @@ export default function UniversoBFC() {
         <section className={style.container}>
             <Gridspot 
                 classe={style.first}
-                text={'Observatorio'}
-                image={'https://coralgardeners.org/cdn/shop/files/4_612c940f-7cb7-4ca5-8a02-7549314c7703.jpg?v=1717768456&width=1000'}
+                text={'Quem Somos'}
+                image={'./capa-1-1-1-1.jpg'}
                 alt={'Image Spot'}
             />
             <Gridspot 
                 classe={style.second}
-                text={'Mar de historia'}
-                image={'https://coralgardeners.org/cdn/shop/files/5.jpg?v=1717768455&width=1000'}
+                text={'Projetos'}
+                image={'./20210614-Coralizar-Project-Pernambuco-Copyright-Luiza-Sampaio-WWF-Brazil-29-scaled-e1644364789695.jpg'}
                 alt={'Image Spot'}
             />
             <Gridspot 
                 classe={style.third}
-                text={'Galeria'}
-                image={'https://coralgardeners.org/cdn/shop/files/6.jpg?v=1717768456&width=1000'}
+                text={'Linha do Tempo'}
+                image={'./Imagem-reserva-caso-precise-2-scaled.jpg'}
                 alt={'Image Spot'}
             />
             <Gridspot 
                 classe={style.four}
-                text={'Territorios'}
-                image={'https://coralgardeners.org/cdn/shop/files/7.jpg?v=1717768456&width=1000'}
+                text={'Turismo'}
+                image={'./Scuba_05-e1654288117450.jpg'}
                 alt={'Image Spot'}
             />
             <Gridspot 
                 classe={style.five}
-                text={'Blog'}
-                image={'https://coralgardeners.org/cdn/shop/files/Coral_Gardeners.png?v=1717768592&width=1440'}
+                text={'Adoção'}
+                image={'./BANNER-03.jpg'}
                 alt={'Image Spot'}
             />
-            <Gridspot 
+            {/* <Gridspot 
                 classe={style.six}
                 text={'Historia'}
                 image={'https://coralgardeners.org/cdn/shop/files/10.jpg?v=1717768695&width=1000'}
                 alt={'Image Spot'}
-            />
+            /> */}
         </section>
     )
 }
