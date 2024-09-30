@@ -68,7 +68,7 @@ export default function AreaProducts() {
                 {/* Image Area */}
                 <div className={style.imageArea}>
                     <div className={style.gradient}></div>
-                    <img  src="./bfcevoce.png" alt="" />
+                    <img  src="./bfcstore.jpg" alt="" />
                 </div>
             </article>
 

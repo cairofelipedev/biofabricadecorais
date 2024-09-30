@@ -150,7 +150,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-top: 20vh;
+    margin-top: 30vh;
     gap: 10px;
     color: #fff;
     z-index: 9;
@@ -345,12 +345,5 @@
 
     .containerBottomArea {
         display: none;
-    }
-}
-
-
-@media only screen and (max-height: 850px) {
-    .heroTextArea {
-        margin-top: 60px;
     }
 }

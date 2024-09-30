@@ -94,17 +94,6 @@ export default function Hero() {
 
                         {/* Hero Text - Slider */}
                         <div className="">
-                            {/* <Slider {...settings}>
-                                <div className="text-white text-4xl lg:text-5xl text-center py-10">
-                                    <h1>Você pode ajudar a salvar os oceanos</h1>
-                                </div>
-                                <div className="text-white text-4xl lg:text-5xl text-center py-10">
-                                    <h1>Você conhece o turismo regenerativo?</h1>
-                                </div>
-                                <div className="text-white text-4xl lg:text-5xl text-center py-10">
-                                    <h1>Seja um apoiador</h1>
-                                </div>
-                            </Slider> */}
                             <div className={style.heroTextArea}>
                                 {/* Transição de Títulos */}
                                 <motion.div
@@ -119,9 +108,6 @@ export default function Hero() {
                                 </motion.div>
 
                                 <p>Conheça o projeto</p>
-                                {/* <motion.a href='#' className={style.callToAction}>
-                                <FaArrowRight size={11} color="#fff" />
-                            </motion.a> */}
                                 <div className={`${style.textArea} cursor-pointer`} onClick={scrollToNextSection}>
                                     <div className={`${style.callToAction}`}>
                                         <span className={style.iconScroll}>
