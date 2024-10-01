@@ -1,0 +1,149 @@
+.Formulario {
+    display: flex;
+    align-items: center;
+    min-height: 80vh;
+    margin: 0 auto;
+    padding: 10px 0px;
+}
+
+.Formulario.Telalogin {
+    width: 1200px;
+}
+
+.Formarea2 {
+    position: relative;
+    width: 47.5%;
+}
+
+.Formarea2 img{
+    object-fit: cover;
+    width: 100%;
+    height: auto;
+    border-radius: 40px;
+}
+
+.TextoFlutuanteLogin {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    color: #fff;
+    font-family: 'Urbanist';
+    z-index: 999;
+}
+
+.TextoFlutuanteLogin h2 {
+    font-size: 36px;
+    line-height: 140%;
+}
+
+.AreaContainerLogin {
+    display: flex;
+    flex-direction: column;
+    width: 47.5%;
+    padding: 0px 5%;
+}
+
+.AreaTextoSupeiorLogin {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: 'Urbanist';
+    margin-bottom: 40px;
+}
+
+.AreaTextoSupeiorLogin h1 {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.AreaTextoSupeiorLogin p {
+    font-weight: 500;
+    color: #525252;
+}
+
+.Formlabel {
+    color: #3B4044;
+    font-family: 'Urbanist', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    margin-top: 20px;
+}
+
+.Formlabel i{
+    margin-right: 6px;
+    color: #00a550;
+    transition: .2s;
+}
+
+.Formlabel.loginlabel {
+    margin-top: 10px;
+}
+
+.Formlabel.loginlabel.Esqueceusenha {
+    color: #00A550;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.Frominput {
+    font-family: 'Urbanist', sans-serif;
+    border: none;
+    background-color: #f5f5f5;
+    min-height: 50px;
+    width: 100%;
+    border-radius: 10px;
+    padding: 10px;
+    font-weight: 500;
+    color: #4b4b4b;
+    max-height: auto;
+    border: 1px solid #d2d2d2;
+}
+
+.Frominput::placeholder {
+    color: #ababab;
+}
+
+.Areamanterconectadoeesqueceusenha {
+    display: flex;
+    justify-content: space-between;
+}
+
+.Areainputradio,
+.Manterconctado {
+    display: flex;
+    align-items: center;
+}
+
+.Formbutton,
+.Formsecodarybutton {
+    font-family: 'Urbanist', sans-serif;
+    background-color: #00A550;
+    font-size: 16px;
+    padding: 10px;
+    font-weight: 700;
+    height: 50px;
+    color: #fff;
+    border: none;
+    border-radius: 40px;
+    margin-top: 30px;
+    transition: .2s;
+}
+
+.Formsecodarybutton:hover {
+    background-color: #00A550;
+    color: #ffffff;
+}
+.Formsecodarybutton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+    text-decoration: none;
+    border: 1px solid #e6e6e6;
+    font-weight: 600;
+    color: #00A550;
+    background-color: transparent;
+}

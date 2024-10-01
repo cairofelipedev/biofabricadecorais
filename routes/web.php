@@ -46,6 +46,10 @@ Route::get('/loja', function () {
     return Inertia::render('Shop');
 });
 
+Route::get('/contato', function () {
+    return Inertia::render('Contact');
+});
+
 Route::get('/loja/produto/{id}', [ProductController::class, 'getProduct']);
 
 

@@ -28,7 +28,7 @@ export default function Home() {
             <AreaProducts />
             <Products />
             <Cases />
-            <TextParallax />
+            {/* <TextParallax /> */}
             {/* <Parceiros /> */}
             {/* <Parceiros2 /> */}
             <Comunication />
