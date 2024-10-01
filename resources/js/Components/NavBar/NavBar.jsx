@@ -52,6 +52,9 @@ export default function NavBar({ scrollEffect = false }) {
                         <Link href="/turismoregenerativo" className="text-white">
                             Turismo Regenerativo
                         </Link>
+                        <Link href="/quem-somos" className="text-white">
+                            Quem Somos
+                        </Link>
                         <Link href="/quem-somos#projetos" className="text-white">
                             Projetos
                         </Link>
@@ -89,6 +92,10 @@ export default function NavBar({ scrollEffect = false }) {
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
                             <Link href="/turismoregenerativo">
+                                <h1 className="text-2xl mb-2">Turismo</h1>
+                                {/* <FiExternalLink className="lg:ml-2" /> */}
+                            </Link>
+                            <Link href="/quem-somos">
                                 <h1 className="text-2xl mb-2">Turismo</h1>
                                 {/* <FiExternalLink className="lg:ml-2" /> */}
                             </Link>
