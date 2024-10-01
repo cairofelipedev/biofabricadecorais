@@ -81,7 +81,7 @@ export default function SimpleSlider() {
                     />
                     <div className="absolute inset-0 flex items-center justify-center text-white z-10">
                         <div className="text-center">
-                            <h1 className="text-4xl font-bold">Loja</h1>
+                            <h1 className="text-4xl font-bold">Loja BFC</h1>
                             <p className="mt-4 text-lg">
                                 Você pode ajudar a Salvar os oceanos junto conosco
                                 <br />
@@ -98,8 +98,8 @@ export default function SimpleSlider() {
                     />
                     <div className="absolute inset-0 flex items-center justify-center text-white z-10">
                         <div className="text-center">
-                            <h1 className="text-4xl font-bold">Banner 2</h1>
-                            <p className="mt-4 text-lg">Texto descritivo para o banner 2.</p>
+                            <h1 className="text-4xl font-bold">Turismo Regenrativo</h1>
+                            {/* <p className="mt-4 text-lg">Texto descritivo para o banner 2.</p> */}
                         </div>
                     </div>
                 </div>
@@ -111,8 +111,8 @@ export default function SimpleSlider() {
                     />
                     <div className="absolute inset-0 flex items-center justify-center text-white z-10">
                         <div className="text-center">
-                            <h1 className="text-4xl font-bold">Banner 3</h1>
-                            <p className="mt-4 text-lg">Texto descritivo para o banner 3.</p>
+                            <h1 className="text-4xl font-bold">Produtos</h1>
+                            {/* <p className="mt-4 text-lg">Texto descritivo para o banner 3.</p> */}
                         </div>
                     </div>
                 </div>

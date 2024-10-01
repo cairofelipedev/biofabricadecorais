@@ -12,7 +12,7 @@ export default function ProductCards() {
     return (
         <main className="blueBackground">
             <Head title="Turismo Regenerativo" />
-            {/* <NavBar scrollEffect="true" /> */}
+            <NavBar scrollEffect="true" />
             <HeroExperiences />
 
             <WhatIs 
