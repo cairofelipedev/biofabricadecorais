@@ -18,18 +18,20 @@
 
     .number {
         font-size: 140px;
-        font-family: "MonteCarlo", cursive;        
+        font-weight: 300;
+        opacity: .3;       
     }
     
     .text {
         max-width: 70%;
         h1 {
             // font-family: "Montserrat Alternates", sans-serif;
-            font-size: 38px;
+            font-size: 32px;
             color: #fff;
         }
 
         p {
+            font-size: 15px;
             font-weight: 500;
             margin-bottom: 20px;
             margin-top: 20px;
@@ -40,6 +42,11 @@
             align-items: center;
             gap: 10px;
             color: #fff;
+
+            svg path{
+                fill: #35bbed;
+            }
+
         }
 
     }
@@ -65,29 +72,12 @@
 
 // Variants
 .sectionProduct.first {
-    background-color: #000;
+    background-color: #2b4cc5;
+
     top: 0px;
     .textArea {
         .number {
-            color: #62d0fa;
-        }
-        p {
-            color: #AAAAAA;
-        }
-    }
-
-    .imageArea {
-        .gradient {
-            background: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 22%, rgba(0,0,0,0) 100%);
-        }
-    }
-}
-.sectionProduct.second {
-    background-color: #04103b;
-    top: 40px;
-    .textArea {
-        .number {
-            color: #62D0FA;
+            color: #ffffff;
         }
         p {
             color: #C4CDDB;
@@ -96,25 +86,37 @@
 
     .imageArea {
         .gradient {
-            background: linear-gradient(90deg, rgba(4, 16, 59,1) 0%, rgba(4, 16, 59,1) 22%, rgba(4, 16, 59,0) 100%);
+            background: linear-gradient(90deg, rgba(23, 146, 177, 0.807) 0%, rgba(23, 146, 177, 0.67) 22%, rgba(4, 16, 59,0) 100%);
         }
     }
 }
-.sectionProduct.three {
-    background-color: #043547;
-    top: 80px;
+.sectionProduct.second {
+    background-color: #1c3bad;
+    top: 40px;
     .textArea {
         .number {
-            color: #62D0FA;
+            color: #ffffff;
         }
         p {
-            color: #E1F7FF;
+            color: #C4CDDB;
         }
     }
 
     .imageArea {
         .gradient {
-            background: linear-gradient(90deg, rgba(4, 53, 71, 1) 0%, rgba(4, 53, 71, 1) 22%, rgba(4, 53, 71, 0) 100%);
+            background: linear-gradient(90deg, rgba(23, 146, 177, 0.807) 0%, rgba(23, 146, 177, 0.67) 22%, rgba(4, 16, 59,0) 100%);
+        }
+    }
+}
+.sectionProduct.three {
+    background-color: #122f97;
+    top: 80px;
+    .textArea {
+        .number {
+            color: #ffffff;
+        }
+        p {
+            color: #C4CDDB;
         }
     }
 }
