@@ -4,7 +4,7 @@
     align-items: center;
     width: 100%;
     height: auto;
-    padding: 20px;
+    // padding: 20px;
 }
 
 .internalContainer {
@@ -13,8 +13,8 @@
     width: 100vw;
     min-height: calc(100vh - 40px);
     height: auto;
-    border-radius: 40px;
-    padding: 20px;
+    // border-radius: 40px;
+    // padding: 20px;
     z-index: 10;
 
     .videoBackground {
@@ -26,7 +26,7 @@
         height: 100%;
         object-fit: cover;
         z-index: 1;
-        border-radius: 40px;
+        // border-radius: 40px;
     }
 }
 
