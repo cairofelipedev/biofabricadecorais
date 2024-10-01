@@ -4,6 +4,7 @@
     min-height: 80vh;
     margin: 0 auto;
     padding: 10px 0px;
+    padding-top: 120px;
 }
 
 .Formulario.Telalogin {
@@ -13,12 +14,13 @@
 .Formarea2 {
     position: relative;
     width: 47.5%;
+    height: 100%;
 }
 
 .Formarea2 img{
     object-fit: cover;
     width: 100%;
-    height: auto;
+    height: 700px;
     border-radius: 40px;
 }
 
@@ -27,7 +29,6 @@
     bottom: 40px;
     left: 40px;
     color: #fff;
-    font-family: 'Urbanist';
     z-index: 999;
 }
 
@@ -43,12 +44,23 @@
     padding: 0px 5%;
 }
 
+.Imagemlogoformularios {
+    width: 200px;
+    margin-top: 20px;
+}
+
+.Imagemlogoformularios.loginlogo {
+    margin: 0 auto;
+    width: 150px;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
 .AreaTextoSupeiorLogin {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    font-family: 'Urbanist';
     margin-bottom: 40px;
 }
 
@@ -60,11 +72,11 @@
 .AreaTextoSupeiorLogin p {
     font-weight: 500;
     color: #525252;
+    text-align: center;
 }
 
 .Formlabel {
     color: #3B4044;
-    font-family: 'Urbanist', sans-serif;
     font-size: 16px;
     font-weight: 700;
     margin-bottom: 10px;
@@ -73,7 +85,7 @@
 
 .Formlabel i{
     margin-right: 6px;
-    color: #00a550;
+    color: #1e3a8a;
     transition: .2s;
 }
 
@@ -82,14 +94,13 @@
 }
 
 .Formlabel.loginlabel.Esqueceusenha {
-    color: #00A550;
+    color: #1e3a8a;
     text-decoration: none;
     font-weight: 600;
     margin-bottom: 0;
 }
 
 .Frominput {
-    font-family: 'Urbanist', sans-serif;
     border: none;
     background-color: #f5f5f5;
     min-height: 50px;
@@ -119,8 +130,7 @@
 
 .Formbutton,
 .Formsecodarybutton {
-    font-family: 'Urbanist', sans-serif;
-    background-color: #00A550;
+    background-color: #1e3a8a;
     font-size: 16px;
     padding: 10px;
     font-weight: 700;
@@ -133,7 +143,7 @@
 }
 
 .Formsecodarybutton:hover {
-    background-color: #00A550;
+    background-color: #1e3a8a;
     color: #ffffff;
 }
 .Formsecodarybutton {
@@ -144,6 +154,65 @@
     text-decoration: none;
     border: 1px solid #e6e6e6;
     font-weight: 600;
-    color: #00A550;
+    color: #1e3a8a;
     background-color: transparent;
+}
+
+@media screen and (max-width: 1240px) {
+    .Formulario.Telalogin {
+        width: 98%;
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    /*Login page*/
+    .Imagemformulariologin {
+        display: none;
+    }
+    .Imagemlogoformularios.loginlogo {
+        margin-bottom: 10px;
+    }
+
+    .Colunaformulario.Coluna1 {
+        margin-right: 0;
+    }
+
+    .ContainerColunas {
+        display: block;
+    }
+
+    .Colunaformulario {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 800px) {
+    /* Tela de Login */
+    .Formarea2 {
+       display: none;
+    }
+    .AreaContainerLogin {
+       width: 100%;
+    }
+
+    .Formlabel {
+        width: 100%;
+        font-size: 14px;
+    }
+    .Frominput {
+        width: 100%;
+        font-size: 16px;
+    }
+
+    .Formbutton {
+        width: 100%;
+    }
+
+    .Formsecodarybutton {
+        width: 100%;
+    }
+
+    .Imagemlogoformularios.loginlogo {
+        width: 120px;
+    }
 }
