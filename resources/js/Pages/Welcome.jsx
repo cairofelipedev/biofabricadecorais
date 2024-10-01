@@ -29,7 +29,7 @@ export default function Home() {
             <Products />
             <Cases />
             {/* <TextParallax /> */}
-            {/* <Parceiros /> */}
+            <Parceiros />
             {/* <Parceiros2 /> */}
             <Comunication />
             <Premios />
