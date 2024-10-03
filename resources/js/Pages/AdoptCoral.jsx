@@ -14,7 +14,7 @@ export default function AdoptCoral() {
     return (
         <Inner key={'AdoptCoral'} blueBackgorund={true}>
             <Head title="Adote Um Coral" />
-            {/* <NavBar scrollEffect="true" /> */}
+            <NavBar scrollEffect="true" />
 
             <Hero />
 

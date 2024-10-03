@@ -29,7 +29,7 @@ export default function HeroExperiences() {
         <section className={style.container}>
             {/* Internal Conteiner */}
             <article className={style.internalContainer}>
-                <NavBar2 />
+                {/* <NavBar2 /> */}
                 
                 {/* Background Video */}
                 <video className={style.videoBackground} 

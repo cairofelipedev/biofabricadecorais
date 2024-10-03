@@ -8,11 +8,11 @@ export default function HeroLoja() {
 
             {/* Internal Conteiner */}
             <article className={style.internalContainer}>
-                <NavBar2 />
+                {/* <NavBar2 /> */}
 
                 {/* Background Video */}
                 <video className={style.videoBackground} 
-                    src="./video/video3.mp4"
+                    src="./video/corais.mp4"
                     autoPlay='true'
                     loop='true'
                     muted='true'
