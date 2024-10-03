@@ -19,6 +19,18 @@ class PaymentController extends Controller
         $orderId = $webhookData['id'];
         $webhookStatus = $webhookData['charges'][0]['status'];
 
+        // Verifica e registra os números no final do nome dos itens
+        $items = $webhookData['items'] ?? [];
+
+        foreach ($items as $item) {
+            if (preg_match('/\d+$/', $item['name'], $matches)) {
+                $numeroExtraido = $matches[0]; // Captura o número final
+                Log::info('Número extraído do item: ' . $numeroExtraido);
+            } else {
+                Log::info('Nenhum número encontrado no nome do item: ' . $item['name']);
+            }
+        }
+
         // Busca o Payment com o order_id igual ao id do webhook
         $payment = Payment::where('order_id', $orderId)->first();
 

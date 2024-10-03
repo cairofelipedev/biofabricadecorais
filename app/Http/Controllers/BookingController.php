@@ -206,7 +206,7 @@ class BookingController extends Controller
             ],
             "notification_urls" => [
                 // env('APP_URL') . '/api/confirmar-pagamento'
-                'https://d252-2804-25ac-40-1163-6d22-3933-533c-cb35.ngrok-free.app/api/confirmar-pagamento'
+                'https://0f02-2804-25ac-40-1163-2077-b037-ac93-5263.ngrok-free.app/api/confirmar-pagamento'
                 // "https://sitenovo.biofabricadecorais.com/api/confirmar-pagamento"
             ]
         ];
