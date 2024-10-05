@@ -35,7 +35,7 @@ export default function Comunication() {
             <section className={style.container}>
                 {/* Text Area */}
                 <div className={style.textArea}>
-                <div className={`${style.counter} ${style.second}`}>05</div>
+                {/* <div className={`${style.counter} ${style.second}`}>05</div> */}
                     {/* Title */}
                     <h1 className={style.title}>Comunicação</h1>
                     {/* Description */}

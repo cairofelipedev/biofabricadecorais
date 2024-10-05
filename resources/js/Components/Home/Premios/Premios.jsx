@@ -19,14 +19,14 @@ export default function Premios() {
             <article className={style.containerTextArea}>
                 {/* Text Area */}
                 <div className={style.textArea}>
-                <div className={`${style.counter} ${style.second}`}>06</div>
+
                     {/* Title */}
                     <h1 className={style.title}>Prêmios</h1>
                     {/* Description */}
                     <p className={style.description}>
                         Somos uma startup de biotecnologia e restauração de ecossistemas recifais que atua com o foco em gerar produtos, processos e serviços que contribuam para a restauração e resiliência de corais.
                     </p>
-                    {/* <motion.div 
+                    <motion.div 
                         className={style.areaImage}
                         scrollYProgress={scrollYProgress}
                         style={{width}}
@@ -35,7 +35,7 @@ export default function Premios() {
                             src="./Snorkel_04-e1654281855121.jpg" 
                             alt="" 
                         />
-                    </motion.div> */}
+                    </motion.div>
                 </div>
             </article>
 

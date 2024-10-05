@@ -6,9 +6,9 @@ export default function Parceiros() {
             <div className={style.contentArea}>
 
                 {/* Counter */}
-                <div className={`${style.counter} ${style.second}`}>
+                {/* <div className={`${style.counter} ${style.second}`}>
                     04
-                </div>
+                </div> */}
                 <h2 className={style.sectionTitle}>Parceiros BFC</h2>
                 <p className={style.subTitle}>Com mais de <span>20 parceiros</span>. A Biofábrica de Corais firma compromisso <br />  com todos em entregar os melhores trabalhos de restauração dos recifes brasileiros</p>
             </div>

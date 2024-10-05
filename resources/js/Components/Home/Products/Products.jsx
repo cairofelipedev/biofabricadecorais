@@ -37,9 +37,9 @@ export default function Products() {
                 <div className={style.contentArea}>
 
                     {/* Counter */}
-                    <div className={`${style.counter} ${style.second}`}>
+                    {/* <div className={`${style.counter} ${style.second}`}>
                         03
-                    </div>
+                    </div> */}
 
                     {/* Section Title */}
                     <h2 className={style.sectionTitle}>Nossa missão é salvar os <br /> corais brasileiros</h2>

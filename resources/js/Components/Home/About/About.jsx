@@ -65,9 +65,9 @@ export default function About() {
                 </motion.div>
 
                 {/* Counter */}
-                <div className={`${style.counter} ${style.first}`}>
+                {/* <div className={`${style.counter} ${style.first}`}>
                     01
-                </div>
+                </div> */}
             
             </section>
 
@@ -102,9 +102,9 @@ export default function About() {
                 </motion.div>
 
                 {/* Counter */}
-                <div className={`${style.counter} ${style.second}`}>
+                {/* <div className={`${style.counter} ${style.second}`}>
                     02
-                </div>
+                </div> */}
             
             </section>
         
