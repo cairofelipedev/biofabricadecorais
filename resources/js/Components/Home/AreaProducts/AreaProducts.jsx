@@ -5,6 +5,21 @@ export default function AreaProducts() {
     return (
         <section className={style.container}>
             {/* Section */}
+            <div className={style.textArea2}>
+                {/* Title */}
+                <h1 className={style.title}>Manejar ambientes recifais exige uma atuação multidisciplinar.
+                </h1>
+                {/* Description */}
+                <p className={style.description}>
+                    Assim, executamos uma série de atividades que convergem para podermos aplicar nossa metodologia de restauração de ambientes recifais, considerando fatores ambientais, socioeconômicos e tecnológicos.
+                    <br /><br />
+                    Dentro desta perspectiva, buscamos conectar a restauração às demandas atuais da sociedade como uso de tecnologias, sistemas e afins e posicionar as atividades de restauração como algo que viabilize os negócios tradicionais e os ajudem a adotar novas práticas e perspectivas.
+                </p>
+                {/* Plus Button */}
+                <h1 className="text-xl">Conheça nossos produtos
+                </h1>
+            </div>
+
             <article className={`${style.sectionProduct} ${style.first}`}>
                 {/* Text Area */}
                 <div className={`${style.textArea}`}>
@@ -72,7 +87,7 @@ export default function AreaProducts() {
                 </div>
             </article>
             <article className={`${style.sectionProduct} ${style.six}`}>
-                
+
             </article>
         </section>
     )

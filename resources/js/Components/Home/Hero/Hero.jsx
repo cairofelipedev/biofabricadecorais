@@ -130,10 +130,10 @@ export default function Hero() {
                         <div className={style.containerBottomArea}>
                             <div className={style.bottomArea}>
                                 {/* Icon Area */}
-                                <div className={style.iconArea}>
+                                {/* <div className={style.iconArea}>
                                     <img src="./coralIcon.png" alt="" />
                                     <p>Você pode ajudar a Salvar os oceanos junto conosco nessa jornada agora mesmo!</p>
-                                </div>
+                                </div> */}
 
                                 {/* Social Icons */}
                                 <div className={style.socialIcons}>
