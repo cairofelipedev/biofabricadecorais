@@ -11,7 +11,7 @@ import AreaProducts from "@/Components/Home/AreaProducts/AreaProducts";
 import TextParallax from "@/Components/Home/TextParallax/TextParallax";
 import NavBar from "@/Components/NavBar/NavBar";
 import Inner from "@/Components/Inner/Inner";
-import Parceiros2 from "@/Components/Home/Parceiros2/Parceiros2";
+import Importantion from "@/Components/Home/Importantion/Importantion";
 import Comunication from "@/Components/Home/Comunication/Comunication";
 import Premios from "@/Components/Home/Premios/Premios";
 import Instagram from "@/Components/Home/Instagram/Instagram";
@@ -24,6 +24,7 @@ export default function Home() {
             <NavBar scrollEffect="true" />
             <Hero />
             <About />
+            <Importantion />
             {/* <ProductCards /> */}
             <AreaProducts />
             <Products />

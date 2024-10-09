@@ -67,13 +67,27 @@ Route::get('/obrigado', function () {
     return Inertia::render('Obrigado');
 });
 
-Route::get('/Partnerships', function () {
+Route::get('/obrigado', function () {
+    return Inertia::render('Obrigado');
+});
+
+
+Route::get('/parceiros', function () {
     return Inertia::render('Partnerships/Partnerships');
+});
+
+Route::get('/projetos', function () {
+    return Inertia::render('Projetos');
+});
+
+Route::get('/premios', function () {
+    return Inertia::render('Premios');
 });
 
 Route::get('/BlogPage', function () {
     return Inertia::render('Blog/BlogPage');
 });
+
 
 Route::middleware(['auth', 'check.role:parceiro'])->group(function () {
     Route::get('/clientes', [ClientController::class, 'index'])->name('clientes');
