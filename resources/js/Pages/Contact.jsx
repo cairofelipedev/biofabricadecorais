@@ -8,7 +8,7 @@ import FormArea from "@/Components/Contact/formArea/FormArea";
 export default function Contact() {
     return (
         <Inner key={'home'}>
-            <Head title="Página Inicial" />
+            <Head title="Contato" />
             <NavBar />
             <FormArea />
             <Footer />

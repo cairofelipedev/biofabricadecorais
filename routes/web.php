@@ -67,11 +67,6 @@ Route::get('/obrigado', function () {
     return Inertia::render('Obrigado');
 });
 
-Route::get('/obrigado', function () {
-    return Inertia::render('Obrigado');
-});
-
-
 Route::get('/parceiros', function () {
     return Inertia::render('Partnerships/Partnerships');
 });
