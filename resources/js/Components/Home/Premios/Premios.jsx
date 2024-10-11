@@ -3,7 +3,7 @@ import style from './Premios.module.scss'
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react'
 
-export default function Premios() {
+export default function Premios({onePage}) {
 
     const container = useRef()
     const { scrollYProgress } = useScroll ({
@@ -13,8 +13,13 @@ export default function Premios() {
     
     const width = useTransform(scrollYProgress, [0, 1], [0, 1000])
 
+    let onePageComponentStyle = ''
+    if(onePage) {
+        onePageComponentStyle = style.onepage
+    }
+
     return (
-        <section ref={container} className={style.containerGeneral}>
+        <section ref={container} className={`${style.containerGeneral} ${onePageComponentStyle}`}>
 
             <article className={style.containerTextArea}>
                 {/* Text Area */}

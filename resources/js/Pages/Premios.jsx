@@ -10,7 +10,7 @@ export default function Contact() {
         <Inner key={'home'}>
             <Head title="Projetos" />
             <NavBar />
-            <Premios />
+            <Premios onePage={true}/>
             <Footer />
         </Inner>
     );
