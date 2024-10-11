@@ -81,6 +81,12 @@
     transform: translateY(45px);
 }
 
+.sectionTitle.onepage {
+    padding-top: 80px;
+    transform: translateY(0px);
+    margin-bottom: 40px;
+}
+
 /* Filters */
 
 .areasFilters {
@@ -216,5 +222,9 @@
     .filterServices {
         align-items: center;
         flex-direction: column;
+    }
+
+    .sectionTitle {
+        font-size: 48px;
     }
 }

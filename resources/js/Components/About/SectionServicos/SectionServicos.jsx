@@ -3,7 +3,7 @@ import ServiceCard from '../Cards/SeviceCard'
 import style from './SectionServicos.module.css'
 import ModalInformation from '../ModalInformationComponent/ModalInformation'
 
-export default function SectionServicos() {
+export default function SectionServicos({onePage}) {
 
     const [modalIsOpen, setModalIsOpen] = useState(false)
 
@@ -29,6 +29,11 @@ export default function SectionServicos() {
             })
         })
     })
+
+    let onePageComponentStyle = ''
+    if(onePage) {
+        onePageComponentStyle = style.onepage
+    }
 
     return (
         <section className={`${style.container}
@@ -56,7 +61,7 @@ export default function SectionServicos() {
                 </div>
             </ModalInformation>
             
-            <h1 id='projetos' className={style.sectionTitle}>Projetos</h1>
+            <h1 id='projetos' className={`${style.sectionTitle} ${onePageComponentStyle}`}>Projetos</h1>
             <section className={`${style.gridCardsProjects} ${style.first}`}>
                 
                 <ServiceCard 
