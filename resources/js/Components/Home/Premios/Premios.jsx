@@ -89,10 +89,10 @@ export default function Premios({onePage}) {
                             02
                         </div>
                         {/* Title */}
-                        <h1 className={style.title}>Prêmio Braztoa de Sustentabilidade</h1>
+                        <h1 className={style.title}>Prêmio Pernambuco de Turismo</h1>
                         {/* Description */}
                         <p className={style.description}>
-                            Conquista do 1 lugar na categoria “Parceiros de Negócios” na 10 Edição do Prêmio
+                            Conquista do 1 lugar na categoria “Inovação e Sustentabilidade no Turismo” na 3 Edição do Prêmio
                         </p>
                         {/* Plus Button */}
                         <a href="" class={style.plusButton}>
@@ -122,10 +122,10 @@ export default function Premios({onePage}) {
                             03
                         </div>
                         {/* Title */}
-                        <h1 className={style.title}>Prêmio Braztoa de Sustentabilidade</h1>
+                        <h1 className={style.title}>X Edição dos Prêmios Verdes</h1>
                         {/* Description */}
                         <p className={style.description}>
-                            Conquista do 1 lugar na categoria “Parceiros de Negócios” na 10 Edição do Prêmio
+                            Selecionado como um dos 200 melhores projetos imparáveis do prêmio na categoria "Conservação de Habitats e Ecossistemas".
                         </p>
                         {/* Plus Button */}
                         <a href="" class={style.plusButton}>
@@ -155,10 +155,10 @@ export default function Premios({onePage}) {
                             04
                         </div>
                         {/* Title */}
-                        <h1 className={style.title}>Prêmio Braztoa de Sustentabilidade</h1>
+                        <h1 className={style.title}>Prêmio Nacional do Turismo</h1>
                         {/* Description */}
                         <p className={style.description}>
-                            Conquista do 1 lugar na categoria “Parceiros de Negócios” na 10 Edição do Prêmio
+                            Conquista do 1 lugar na categoria “Turismo Sustentável e ações de Mitigação e Adaptação ás Mudanças Climáticas" na edição de 2023 do Prêmio.
                         </p>
                         {/* Plus Button */}
                         <a href="" class={style.plusButton}>
