@@ -69,6 +69,7 @@
             font-weight: 500;
             margin-bottom: 20px;
             margin-top: 20px;
+            padding-right: 40px;
         }
 
         a {
@@ -156,38 +157,38 @@
 }
 
 .sectionProduct.four {
-    background-color: #000000;
+    background-color: #0b247f;
     top: 120px;
     .textArea {
         .number {
-            color: #62D0FA;
+            color: #ffffff;
         }
         p {
-            color: #E1F7FF;
+            color: #C4CDDB;
         }
     }
 
     .imageArea {
         .gradient {
-            background: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 22%, rgba(0,0,0,0) 100%);
+            // background: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 22%, rgba(0,0,0,0) 100%);
         }
     }
 }
 .sectionProduct.five {
-    background-color: #13233c;
+    background-color: #051961;
     top: 160px;
     .textArea {
         .number {
-            color: #62D0FA;
+            color: #ffffff;
         }
         p {
-            color: #E1F7FF;
+            color: #C4CDDB;
         }
     }
 
     .imageArea {
         .gradient {
-            background: linear-gradient(90deg, rgba(19, 35, 60,1) 0%, rgba(19, 35, 60,1) 22%, rgba(19, 35, 60,0) 100%);
+            // background: linear-gradient(90deg, rgba(19, 35, 60,1) 0%, rgba(19, 35, 60,1) 22%, rgba(19, 35, 60,0) 100%);
         }
     }
 }
@@ -213,6 +214,10 @@
         .textArea {
             width: 100%;
             padding: 40px 20px;
+
+            p {
+                padding-right: 20px;
+            }
         }
 
         // Image Area

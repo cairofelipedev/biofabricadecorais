@@ -25,10 +25,10 @@ export default function AreaProducts() {
                 <div className={`${style.textArea}`}>
                     <div className={style.number}>01</div>
                     <div className={style.text}>
-                        <h1>Adote um coral</h1>
-                        <p>Atuar em prol dos recifes de corais é uma das ações mais urgentes e  emergentes deste início deste século.  Os recifes de corais são fundamentais para a manutenção da  biodiversidade.</p>
-                        <Link href="/adote">
-                            Adote agora
+                        <h1>Projetos</h1>
+                        <p>Frente de trabalho que foca na restauração de corais e sensibilização do público geral, via atividades de PDI, patrocínio e prestação de serviços.</p>
+                        <Link href="/projetos">
+                            Saiba mais
                             <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="#fff" />
                             </svg>
@@ -49,7 +49,7 @@ export default function AreaProducts() {
                     <div className={style.number}>02</div>
                     <div className={style.text}>
                         <h1>Turismo Regenerativo</h1>
-                        <p> Programa exclusivo no Brasil. Envolve a Biofábrica de Corais, a comunidade local e os turistas na restauração dos recifes de corais.</p>
+                        <p> Programa exclusivo no Brasil. Envolve a Biofábrica de Corais, a comunidade local e os turistas na restauração dos recifes de corais. Premiado no mercado do turismo, já contou com mais de 200 visitantes no cultivo de cerca de 2.000 corais em Porto de Galinhas (Ipojuca, PE) em uma jornada imersiva de sustentabilidade e impacto social. Possui, pelo menos 4 grupos de produtos turísticos, sendo a principal os produtos premium (imersivos), onde os turistas tornam-se cientistas por um dia.</p>
                         <Link href="/turismoregenerativo">
                             Conheça agora
                             <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -70,8 +70,30 @@ export default function AreaProducts() {
                 <div className={`${style.textArea}`}>
                     <div className={style.number}>03</div>
                     <div className={style.text}>
+                        <h1>Adoção de corais</h1>
+                        <p>A adoção de corais possui como premissa acelerar o programa de transplantação de corais BFC. E promove a conexão e o engajamento de pessoas de qualquer lugar do planeta com os recifes brasileiros. Conta com a tutela de pessoas físicas e jurídicas e a jornada de adoção pode ser personalizada de acordo com os objetivos de um dado parceiro.</p>
+                        <Link href="/adote">
+                            Adote agora
+                            <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="#fff" />
+                            </svg>
+                        </Link>
+                    </div>
+                </div>
+                {/* Image Area */}
+                <div className={style.imageArea}>
+                    <div className={style.gradient}></div>
+                    <img src="./BANNER-03.jpg" alt="" />
+                </div>
+            </article>
+            {/* Section */}
+            <article className={`${style.sectionProduct} ${style.four}`}>
+                {/* Text Area */}
+                <div className={`${style.textArea}`}>
+                    <div className={style.number}>04</div>
+                    <div className={style.text}>
                         <h1>BFC e Você</h1>
-                        <p>Linha de produtos destinada a aproximar a Biofábrica de Corais de entusiastas da startup e do seu propósito. </p>
+                        <p>Aproxima-se da Biofábrica de Corais e do seu propósito. Envolva-se nesta jornada onde a criatividade se transforma em um poderoso instrumento para apoiar e proteger os corais.</p>
                         <Link href="/loja">
                             Ver produtos
                             <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -84,6 +106,28 @@ export default function AreaProducts() {
                 <div className={style.imageArea}>
                     <div className={style.gradient}></div>
                     <img src="./bfcevoce.png" alt="" />
+                </div>
+            </article>
+            {/* Section */}
+            <article className={`${style.sectionProduct} ${style.five}`}>
+                {/* Text Area */}
+                <div className={`${style.textArea}`}>
+                    <div className={style.number}>04</div>
+                    <div className={style.text}>
+                        <h1>Educa bio</h1>
+                        <p>Participe deste programa destinado a difundir a cultura oceânica, emergência climática e a biodiversidade recifal.Atende diversos públicos e seu principal foco passa por oferecer ao  público a compreensão da cultura oceânica, dos ecossistemas recifais e do trabalho da BFC, por meio de oficinas, palestras, cursos, eventos e afins. </p>
+                        <Link href="/">
+                            Saiba mais
+                            <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="#fff" />
+                            </svg>
+                        </Link>
+                    </div>
+                </div>
+                {/* Image Area */}
+                <div className={style.imageArea}>
+                    <div className={style.gradient}></div>
+                    <img src="./20210614-Coralizar-Project-Pernambuco-Copyright-Luiza-Sampaio-WWF-Brazil-29-scaled-e1644364789695.jpg" alt="" />
                 </div>
             </article>
             <article className={`${style.sectionProduct} ${style.six}`}>
