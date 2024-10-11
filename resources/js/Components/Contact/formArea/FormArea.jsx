@@ -1,47 +1,94 @@
-import style from './FormArea.module.scss'
+import style from './FormArea.module.scss';
+import { useState, useEffect } from 'react';
+import axios from 'axios';
+import Swal from 'sweetalert2';
 
-export default function () {
+export default function ContactForm() {
+    const [contact, setContact] = useState({
+        name: '',
+        email: '',
+        whatsapp: '',
+        interest: '',
+        type: '',
+        link: ''
+    });
+
+    // Captura o valor após o #
+    useEffect(() => {
+        const hashValue = window.location.hash.replace('#', '');
+        setContact(prevContact => ({
+            ...prevContact,
+            type: hashValue || 'contato' // Define como 'contato' se não houver valor no hash
+        }));
+    }, []);
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setContact({
+            ...contact,
+            [name]: value
+        });
+    };
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        try {
+            // Faz a requisição POST com os dados do contato
+            await axios.post('/api/contacts', contact);
+            
+            Swal.fire({
+                icon: 'success',
+                title: 'Contato enviado!',
+                text: 'Seu contato foi enviado com sucesso.'
+            }).then(() => {
+                // Redireciona para a home após sucesso
+                window.location.href = '/';
+            });
+
+        } catch (error) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Erro ao enviar!',
+                text: 'Ocorreu um erro ao enviar seu contato. Tente novamente.'
+            });
+        }
+    };
+
     return (
         <section className={`${style.Formulario} ${style.Telalogin}`}>
-            
             <div className={style.Formarea2}>
                 <img src="./BANNER-05.jpg" alt="" />
-
-                <div className={style.TextoFlutuanteLogin}>
-                    <h2>Get<br/>Evrything<br/>You Want</h2>
-                    <p>You can get evreything you want if you work hard.<br/>trust the process, and stick to the plan</p>
-                </div>
             </div>
 
-            <form className={style.AreaContainerLogin} id="" method="post" action="">
-                <img className={`${style.Imagemlogoformularios} ${style.loginlogo}`} src="./logo.png" alt=""/>
-                
-                <div className={style.AreaTextoSupeiorLogin}>
-                    <h1>Bem vindo de volta</h1>
-                    <p>Insira seu email e senha para acessar sua conta</p>
-                </div>
-    
-                <label className={`${style.Formlabel} ${style.loginlabel}`} id="" for="">E-mail </label>
-                <input type="text" className={style.Frominput} id='' placeholder='Insira deu email'/>
-                
-                <label className={`${style.Formlabel} ${style.loginlabel}`} id="" for="">Senha </label>
-                <input type="text" className={style.Frominput} id='' placeholder='Insira sua senha'/>
-                
-                <label className={`${style.Formlabel} ${style.loginlabel}`} id="" for="">Senha </label>
-                <input type="text" className={style.Frominput} id='' placeholder='Insira sua senha'/>
-                
-                <label className={`${style.Formlabel} ${style.loginlabel}`} id="" for="">Senha </label>
-                <input type="text" className={style.Frominput} id='' placeholder='Insira sua senha'/>
+            <form className={style.AreaContainerLogin} onSubmit={handleSubmit}>
 
-                <div className={style.Areamanterconectadoeesqueceusenha}>
-                    
-                    <a className={`${style.Formlabel} ${style.loginlabel} ${style.Esqueceusenha}`} href="">Esqueceu a senha?</a>
+                <img className={`${style.Imagemlogoformularios} ${style.loginlogo}`} src="./logo.png" alt=""/>
+
+                <div className={style.AreaTextoSupeiorLogin}>
+                    <h1>Entre em contato com a gente</h1>
+                    <p>Fale Conosco, preencha o formulário abaixo</p>
                 </div>
-                
-                <button id="" className={style.Formbutton} type="submit">Entrar</button>
-                <a className={style.Formsecodarybutton} href="">Cadastre-se</a>
+
+                <label className={`${style.Formlabel} ${style.loginlabel}`} htmlFor="name">Nome</label>
+                <input type="text" className={style.Frominput} name="name" placeholder="Insira seu nome" onChange={handleChange} value={contact.name} />
+
+                <label className={`${style.Formlabel} ${style.loginlabel}`} htmlFor="email">E-mail</label>
+                <input type="email" className={style.Frominput} name="email" placeholder="Insira seu e-mail" onChange={handleChange} value={contact.email} />
+
+                <label className={`${style.Formlabel} ${style.loginlabel}`} htmlFor="whatsapp">WhatsApp</label>
+                <input type="text" className={style.Frominput} name="whatsapp" placeholder="Insira seu WhatsApp" onChange={handleChange} value={contact.whatsapp} />
+
+                <label className={`${style.Formlabel} ${style.loginlabel}`} htmlFor="interest">Interesse</label>
+                <input type="text" className={style.Frominput} name="interest" placeholder="Insira seu interesse" onChange={handleChange} value={contact.interest} />
+
+                {/* Campo "type" oculto */}
+                <input type="hidden" name="type" value={contact.type} />
+
+                <label className={`${style.Formlabel} ${style.loginlabel}`} htmlFor="link">Link</label>
+                <input type="text" className={style.Frominput} name="link" placeholder="Insira o link (opcional)" onChange={handleChange} value={contact.link} />
+
+                <button className={style.Formbutton} type="submit">Enviar</button>
             </form>
-            
         </section>
-    )
+    );
 }

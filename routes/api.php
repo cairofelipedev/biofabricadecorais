@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CartsController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PdfController;
 use App\Http\Controllers\ProductController;
@@ -48,3 +49,5 @@ Route::controller(ProductController::class)->prefix('produtos')->group(function 
 Route::get('/gerar-pdf/{nome}', [PdfController::class, 'gerarPdf']);
 
 Route::get('/enviar-pdf/{nome}/{numeroWhatsapp}', [PdfController::class, 'enviarPdfViaWhatsApp']);
+
+Route::resource('contacts', ContactController::class);
