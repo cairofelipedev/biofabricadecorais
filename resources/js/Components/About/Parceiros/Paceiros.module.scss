@@ -2,6 +2,10 @@
     margin-bottom: 160px;
 }
 
+.macroContainer.onepage {
+    padding-top: 80px;
+}
+
 .container {
     max-width: 1300px;
     margin: 0 auto;
@@ -80,3 +84,12 @@
         transform: translateY(40px);
     }
 }
+
+@media (max-width: 600px) {
+
+    .sectionTitle {
+        font-size: 48px;
+        transform: translateY(40px);
+    }
+}
+

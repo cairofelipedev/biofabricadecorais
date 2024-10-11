@@ -1,54 +1,54 @@
-    .container {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 20px;
-    }
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
 
-    .textArea {
-        text-align: center;
-        margin-bottom: 40px;
-    }
+.textArea {
+    text-align: center;
+    margin-bottom: 40px;
+}
 
-    .title {
-        font-size: 2em;
-        margin: 30px;
-        color: rgb(48, 48, 230);
-    }
+.title {
+    font-size: 2em;
+    margin: 30px;
+    color: rgb(48, 48, 230);
+}
 
-    .gridContainer {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-    }
-    .gridContainer2 {
-        display: grid;
-        grid-template-columns: repeat(1, 1fr);
-    }
+.gridContainer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+.gridContainer2 {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+}
 
-    .gridItem {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        margin: 1cap;
-    }
+.gridItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 1cap;
+}
 
-    .gridImage {
-        width: 44%;
-        height: 80%;
-    }
+.gridImage {
+    width: 44%;
+    height: 80%;
+}
 
-    .gridImage.fundacao {
-        width: 44%;
-        height: 80%;
-        align-items: center;
-        justify-content: center
-    }
+.gridImage.fundacao {
+    width: 44%;
+    height: 80%;
+    align-items: center;
+    justify-content: center
+}
 
-    .imgtittle {
-        width: 7cap;
-    }
+.imgtittle {
+    width: 7cap;
+}
 
-    .gridTitle {
-        font-size: 1.2em;
-        margin: 0;
-    }
+.gridTitle {
+    font-size: 1.2em;
+    margin: 0;
+}

@@ -6,7 +6,7 @@ export default function Partnerships() {
     return (
         <>
             <NavBar />
-            <Parceiros />
+            <Parceiros onePage={true}/>
             <Footer />
         </>
 

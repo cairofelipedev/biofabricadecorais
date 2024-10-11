@@ -1,12 +1,17 @@
 
 import style from './Paceiros.module.scss'
 
-export default function Parceiros() {
+export default function Parceiros({onePage}) {
+    let onePageComponentStyle = ''
+    if(onePage) {
+        onePageComponentStyle = style.onepage
+    }
+
     return (
-        <div className={style.macroContainer}>
+        <div className={`${style.macroContainer} ${onePageComponentStyle}`}>
             <h1 className={style.sectionTitle}>Parceiros</h1>
 
-            <section className={style.container}>
+            <section className={`${style.container}`}>
                 <div className={style.iconArea}>
                     <img src="https://biofabricadecorais.com/wp-content/uploads/2022/03/coral-reef-2.svg" alt="" />
                 </div>
