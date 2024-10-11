@@ -54,85 +54,85 @@ export default function Comunication() {
                     <div className={style.SlideContainer}>
 
                         <CardComunication
-                            image={'/noticia1.jpg'}
+                            image={'/importancia1.jpg'}
                             alt={'noticia 1'}
-                            title={'How a town tethered to coral learned to save its reef — and itself'}
-                            name={'Grist'}
-                            date={'13/04/2022'}
+                            title={'Os corais do mundo estão sofrendo branqueamento. Entenda por que e o que isso significa para o futuro do oceano.'}
+                            name={'ONU'}
+                            date={'06/06/2024'}
                         />
 
                         <CardComunication
-                            image={'/noticia2.jpg'}
+                            image={'/importancia2.jpg'}
                             alt={'noticia 2'}
-                            title={'GoPro: Os Corais de Porto de Galinhas + Dicas de GoPro'}
-                            name={'GoPro'}
-                            date={'18/01/2022'}
+                            title={'Brasil pode estar próximo de seu pior branqueamento de corais da história'}
+                            name={'Exame'}
+                            date={'24/04/2024'}
                         />
 
                         <CardComunication
-                            image={'/noticia3.jpg'}
+                            image={'/importancia3.jpg'}
                             alt={'noticia 3'}
-                            title={'Corais são replantados em Porto de Galinhas em luta contra branqueamento'}
-                            name={'Repórter Eco - TV Cultura'}
-                            date={'24/10/2021'}
+                            title={'Nova onda global de branqueamento de corais é sinal da morte dos oceanos?'}
+                            name={'BBC NEWS'}
+                            date={'17/04/2024'}
                         />
 
                         <CardComunication
-                            image={'/noticia4.jpg'}
+                            image={'/importancia4.jpg'}
                             alt={'noticia 4'}
-                            title={'海水温上昇によるサンゴ消失を、３Dプリンタが救う？！'}
-                            name={'Pen Online Japão'}
-                            date={'12/10/2021'}
+                            title={'O que é turismo regenerativo e quais são seus benefícios?'}
+                            name={'National Geographic'}
+                            date={'27/09/2022'}
                         />
                         
                         <CardComunication
-                            image={'/noticia5.jpg'}
+                            image={'/importancia5.jpg'}
                             alt={'noticia 5'}
-                            title={'Pesquisadores utilizam impressoras 3D para auxiliar no processo de recuperação de corais em Porto de Galinhas'}
-                            name={'G1 - TV Globo'}
-                            date={'07/09/2021'}
+                            title={'Nova epidemia de branqueamento já atinge corais no Brasil '}
+                            name={'Observatório do clima'}
+                            date={'25/03/2024'}
                         />
 
 
                         
                         <CardComunication
-                            image={'/noticia1.jpg'}
+                            image={'/importancia1.jpg'}
                             alt={'noticia 1'}
-                            title={'How a town tethered to coral learned to save its reef — and itself'}
-                            name={'Grist'}
-                            date={'13/04/2022'}
+                            title={'Os corais do mundo estão sofrendo branqueamento. Entenda por que e o que isso significa para o futuro do oceano.'}
+                            name={'ONU'}
+                            date={'06/06/2024'}
                         />
 
                         <CardComunication
-                            image={'/noticia2.jpg'}
+                            image={'/importancia2.jpg'}
                             alt={'noticia 2'}
-                            title={'GoPro: Os Corais de Porto de Galinhas + Dicas de GoPro'}
-                            name={'GoPro'}
-                            date={'18/01/2022'}
+                            title={'Brasil pode estar próximo de seu pior branqueamento de corais da história'}
+                            name={'Exame'}
+                            date={'24/04/2024'}
                         />
 
                         <CardComunication
-                            image={'/noticia3.jpg'}
+                            image={'/importancia3.jpg'}
                             alt={'noticia 3'}
-                            title={'Repórter Eco | 24/10/2021'}
-                            name={'Repórter Eco - TV Cultura'}
-                            date={'24/10/2021'}
+                            title={'Nova onda global de branqueamento de corais é sinal da morte dos oceanos?'}
+                            name={'BBC NEWS'}
+                            date={'17/04/2024'}
                         />
 
                         <CardComunication
-                            image={'/noticia4.jpg'}
+                            image={'/importancia4.jpg'}
                             alt={'noticia 4'}
-                            title={'海水温上昇によるサンゴ消失を、３Dプリンタが救う？！'}
-                            name={'Pen Online Japão'}
-                            date={'12/10/2021'}
+                            title={'O que é turismo regenerativo e quais são seus benefícios?'}
+                            name={'National Geographic'}
+                            date={'27/09/2022'}
                         />
                         
                         <CardComunication
-                            image={'/noticia5.jpg'}
+                            image={'/importancia5.jpg'}
                             alt={'noticia 5'}
-                            title={'Pesquisadores utilizam impressoras 3D para auxiliar no processo de recuperação de corais em Porto de Galinhas'}
-                            name={'G1 - TV Globo'}
-                            date={'07/09/2021'}
+                            title={'Nova epidemia de branqueamento já atinge corais no Brasil '}
+                            name={'Observatório do clima'}
+                            date={'25/03/2024'}
                         />
                     </div>
                 </div>
