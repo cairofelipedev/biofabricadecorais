@@ -7,7 +7,7 @@ import SectionServicos from '@/Components/About/SectionServicos/SectionServicos'
 
 export default function Contact() {
     return (
-        <Inner key={'home'}>
+        <Inner key={'Projetos'}>
             <Head title="Projetos" />
             <NavBar />
             <SectionServicos onePage={true}/>
