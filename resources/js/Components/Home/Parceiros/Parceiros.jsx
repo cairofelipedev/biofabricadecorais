@@ -1,3 +1,4 @@
+import { Link } from '@inertiajs/react'
 import style from './Parceiros.module.scss'
 
 export default function Parceiros() {
@@ -10,10 +11,12 @@ export default function Parceiros() {
                     04
                 </div> */}
                 <h2 className={style.sectionTitle}>Parceiros BFC</h2>
-                <p className={style.subTitle}>Com mais de <span>20 parceiros</span>. A Biofábrica de Corais firma compromisso <br />  com todos em entregar os melhores trabalhos de restauração dos recifes brasileiros</p>
+                <p className={style.subTitle}>Junte-se à
+                    <span> Biofábrica</span>. e nos ajude a salvar corais. <br />
+                    Conheça nossos parceiros e se inspire para sua iniciativa também fazer parte desta causa.</p>
             </div>
             {/* Gird Cards */}
-            <div className={style.gridCards}>
+            <Link href="/parceiros" className={style.gridCards}>
                 <article className={style.principalCard}>
                     <img className={style.imageFlutuante} src="./megulhador.png" alt="" />
                     <img className={style.backgroundImageCard} src="./desvendandooscorais.jpg" alt="Imagem Parceiro" />
@@ -41,15 +44,15 @@ export default function Parceiros() {
                     {/* <video autoPlay loop src="./video/videobfc2.mp4"></video> */}
                     {/* <div className={style.numberCard}>3</div> */}
                 </article>
-            </div>
+            </Link>
 
             {/* <p className={style.textDescription}><b>Retorno</b>  em mídia espontânea até <b>20 vezes<br /> maior</b> que o valor investido na parceria</p> */}
             <div className={style.buttonsArea}>
                 {/* call to action Principal */}
-                <a href="" className={style.callToActionPrincipal}>
+                <Link href="/projetos" className={style.callToActionPrincipal}>
                     Seja um parceiro
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z" /></svg>
-                </a>
+                </Link>
             </div>
         </section>
     )

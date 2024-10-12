@@ -79,6 +79,10 @@ Route::get('/premios', function () {
     return Inertia::render('Premios');
 });
 
+Route::get('/imprensa', function () {
+    return Inertia::render('Imprensa');
+});
+
 Route::get('/BlogPage', function () {
     return Inertia::render('Blog/BlogPage');
 });
