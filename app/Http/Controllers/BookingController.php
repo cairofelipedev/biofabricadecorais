@@ -206,7 +206,7 @@ class BookingController extends Controller
             ],
             "notification_urls" => [
                 // env('APP_URL') . '/api/confirmar-pagamento'
-                'https://0f02-2804-25ac-40-1163-2077-b037-ac93-5263.ngrok-free.app/api/confirmar-pagamento'
+                'https://9fbc-2804-25ac-40-1163-c85e-dccc-d274-3695.ngrok-free.app/api/confirmar-pagamento'
                 // "https://sitenovo.biofabricadecorais.com/api/confirmar-pagamento"
             ]
         ];
@@ -300,7 +300,7 @@ class BookingController extends Controller
                     "amount" => [
                         "value" => $total
                     ],
-                    "expiration_date" => "2024-10-10T20:15:59-03:00"
+                    "expiration_date" => "2024-10-20T20:15:59-03:00"
                 ]
             ]
         ];
