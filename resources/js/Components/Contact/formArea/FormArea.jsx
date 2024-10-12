@@ -13,6 +13,8 @@ export default function ContactForm() {
         link: ''
     });
 
+    const [showLinkInput, setShowLinkInput] = useState(false);
+
     // Captura o valor após o #
     useEffect(() => {
         const hashValue = window.location.hash.replace('#', '');
@@ -20,6 +22,13 @@ export default function ContactForm() {
             ...prevContact,
             type: hashValue || 'contato' // Define como 'contato' se não houver valor no hash
         }));
+
+        // Exibe o campo de link apenas se o hash for 'talentos'
+        if (hashValue == 'talentos') {
+            setShowLinkInput(true);
+        } else {
+            setShowLinkInput(false);
+        }
     }, []);
 
     const handleChange = (e) => {
@@ -35,7 +44,7 @@ export default function ContactForm() {
         try {
             // Faz a requisição POST com os dados do contato
             await axios.post('/api/contacts', contact);
-            
+
             Swal.fire({
                 icon: 'success',
                 title: 'Contato enviado!',
@@ -62,7 +71,7 @@ export default function ContactForm() {
 
             <form className={style.AreaContainerLogin} onSubmit={handleSubmit}>
 
-                <img className={`${style.Imagemlogoformularios} ${style.loginlogo}`} src="./logo.png" alt=""/>
+                <img className={`${style.Imagemlogoformularios} ${style.loginlogo}`} src="./logo.png" alt="" />
 
                 <div className={style.AreaTextoSupeiorLogin}>
                     <h1>Entre em contato com a gente</h1>
@@ -84,8 +93,13 @@ export default function ContactForm() {
                 {/* Campo "type" oculto */}
                 <input type="hidden" name="type" value={contact.type} />
 
-                <label className={`${style.Formlabel} ${style.loginlabel}`} htmlFor="link">Link</label>
-                <input type="text" className={style.Frominput} name="link" placeholder="Insira o link (opcional)" onChange={handleChange} value={contact.link} />
+                {/* Exibir o campo de link apenas se o hash for 'talentos' */}
+                {showLinkInput && (
+                    <>
+                        <label className={`${style.Formlabel} ${style.loginlabel}`} htmlFor="link">Link</label>
+                        <input type="text" className={style.Frominput} name="link" placeholder="Insira o link (opcional)" onChange={handleChange} value={contact.link} />
+                    </>
+                )}
 
                 <button className={style.Formbutton} type="submit">Enviar</button>
             </form>

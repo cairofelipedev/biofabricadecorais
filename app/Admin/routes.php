@@ -16,6 +16,7 @@ Route::group([
     $router->resource('calendario-reservas', 'ScheduleProductController');
     $router->resource('pagamentos', 'PagamentosController');
     $router->resource('clientes', 'ClientController');
+    $router->resource('leads', 'ContactController');
     // Route::controller(ProductController::class)->group(function () {
     //     Route::get('/produtos/{option}/setForm/', 'setForm');
     // });
