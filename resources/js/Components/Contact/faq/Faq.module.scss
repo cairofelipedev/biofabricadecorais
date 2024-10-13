@@ -1,0 +1,27 @@
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 80px;
+}
+
+.internalContainer {
+    width: 1200px;
+}
+
+.titleSection {
+    font-size: 36px;
+    text-align: center;
+    color: #1e3a8a;
+}
+.subTitleSection {
+    font-size: 16px;
+    text-align: center;
+    color: #464646;
+}
+
+@media screen and (max-width: 1240px) {
+    .internalContainer {
+        width: 98%;
+    }
+}
