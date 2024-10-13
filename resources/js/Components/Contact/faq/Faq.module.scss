@@ -20,8 +20,50 @@
     color: #464646;
 }
 
+.areaPerguntas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.cardPergunta {
+    display: flex;
+    gap: 10px;
+
+    .number {
+        font-size: 32px;
+    }
+
+    .textArea {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        h1 {
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        p {
+            font-size: 15px;
+            color: #464646;
+        }
+    }
+}
+
 @media screen and (max-width: 1240px) {
     .internalContainer {
         width: 98%;
+        padding: 0px 20px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .areaPerguntas {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 40px;
+        margin-top: 40px;
     }
 }
