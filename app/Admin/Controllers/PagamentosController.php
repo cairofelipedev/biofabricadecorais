@@ -61,7 +61,7 @@ class PagamentosController extends AdminController
             return $options[$value];
         });
         $grid->column('value', 'Valor')->display(function($value){
-            return "R$" . $value;
+            return 'R$' . number_format($value / 100, 2, ',', '.'); // Dividindo por 100 para converter centavos em reais
         });
         $grid->column('created_at', __('Criado em'))->display(function($value){
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');

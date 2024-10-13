@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Routing\Router;
+use Illuminate\Support\Facades\Route;
+use OpenAdmin\Admin\Facades\Admin;
 
 Admin::routes();
 
@@ -17,9 +19,5 @@ Route::group([
     $router->resource('pagamentos', 'PagamentosController');
     $router->resource('clientes', 'ClientController');
     $router->resource('leads', 'ContactController');
-    // Route::controller(ProductController::class)->group(function () {
-    //     Route::get('/produtos/{option}/setForm/', 'setForm');
-    // });
-    // $router->get('/produtos/{option}/setForm/', 'ProductController@setForm')->name('produtos-set-form');
-
+    $router->resource('faqs', 'FaqController');
 });
