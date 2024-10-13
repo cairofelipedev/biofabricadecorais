@@ -5,6 +5,11 @@
     margin-bottom: 200px;
 }
 
+.outContainer.onepage {
+    margin-top: 0px;
+    padding-top: 80px;
+}
+
 .container {
     position: relative;
     max-width: 1300px;
@@ -92,6 +97,12 @@
     place-items: center;
 }
 
+.rollContainer.onepage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .rollContainer::after,
 .rollContainer::before {
     content: '';
@@ -112,6 +123,11 @@
     transform: rotateZ(180deg);
 }
 
+.rollContainer.onepage::after,
+.rollContainer.onepage::before {
+    display: none;
+}
+
 .rollContainer.roll2 {
     margin-top: 20px;
 }
@@ -122,6 +138,15 @@
     animation: scroll 20s linear infinite;
     margin-top: 20px;
     transition: .3s;
+}
+
+.SlideContainer.onepage {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    width: fit-content;
+    animation: none;
 }
 
 .SlideContainer:hover {
@@ -159,8 +184,16 @@
     transition: .3s;
 }
 
+.card.onepage {
+    display: none;
+}
+
 .card:hover {
     transform: translateY(-20px);
+}
+
+.outContainer.onepage .card:hover {
+    transform: translateY(0px);
 }
 
 .card:hover::after {
@@ -235,7 +268,7 @@
     height: 40px;
     border-radius: 50%;
     background-color: #2B4CC5;
-    z-index: 99;
+    z-index: 2;
     transform: translateY(40px);
     // opacity: 0;
     transition: .3s;
@@ -256,5 +289,9 @@
 @media (max-width: 900px) {
     .card {
         height: 200px;
+    }
+
+    .outContainer.onepage .card {
+        height: auto;
     }
 }

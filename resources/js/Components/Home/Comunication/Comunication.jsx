@@ -1,9 +1,15 @@
 import { Link } from '@inertiajs/react'
 import style from './Comunication.module.scss'
 
-export function CardComunication({ title, name, date, image, alt }) {
+export function CardComunication({ title, name, date, image, alt, onePage }) {
+
+    let onePageCard = ''
+    if(onePage) {
+        onePageCard  = style.onepage
+    }
+
     return (
-        <article className={style.card}>
+        <article className={`${style.card} ${onePageCard}`}>
 
             <div className={style.areaImage}>
                 <img src={image} alt={alt} />
@@ -25,9 +31,15 @@ export function CardComunication({ title, name, date, image, alt }) {
     )
 }
 
-export default function Comunication() {
+export default function Comunication({onePage}) {
+
+    let onePageComponentStyle = ''
+    if(onePage) {
+        onePageComponentStyle = style.onepage
+    }
+
     return (
-        <div className={style.outContainer}>
+        <div className={`${style.outContainer} ${onePageComponentStyle}`}>
             <div className={style.containerLine}>
                 <svg className={style.line} width="706" height="506" viewBox="0 0 706 506" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M6 354C306 149 470.5 268.5 389.5 368.5C308.5 468.5 494 576 556 409C618 242 313 275.5 434.5 192C556 108.5 784.5 179.5 658.5 258.5C532.5 337.5 318 516 256 354C194 192 456.5 1.49977 513.5 10.9998" stroke="#2B4CC5" stroke-width="20" />
@@ -54,9 +66,9 @@ export default function Comunication() {
 
 
                 {/* Roll Container */}
-                <div className={style.rollContainer}>
+                <div className={`${style.rollContainer} ${onePageComponentStyle}`}>
                     {/* Slide Container */}
-                    <div className={style.SlideContainer}>
+                    <div className={`${style.SlideContainer} ${onePageComponentStyle}`}>
 
                         <CardComunication
                             image={'/noticia1.jpg'}
@@ -106,6 +118,7 @@ export default function Comunication() {
                             title={'How a town tethered to coral learned to save its reef — and itself'}
                             name={'Grist'}
                             date={'13/04/2022'}
+                            onePage={true}
                         />
 
                         <CardComunication
@@ -114,6 +127,7 @@ export default function Comunication() {
                             title={'GoPro: Os Corais de Porto de Galinhas + Dicas de GoPro'}
                             name={'GoPro'}
                             date={'18/01/2022'}
+                            onePage={true}
                         />
 
                         <CardComunication
@@ -122,6 +136,7 @@ export default function Comunication() {
                             title={'Repórter Eco | 24/10/2021'}
                             name={'Repórter Eco - TV Cultura'}
                             date={'24/10/2021'}
+                            onePage={true}
                         />
 
                         <CardComunication
@@ -130,6 +145,7 @@ export default function Comunication() {
                             title={'海水温上昇によるサンゴ消失を、３Dプリンタが救う？！'}
                             name={'Pen Online Japão'}
                             date={'12/10/2021'}
+                            onePage={true}
                         />
 
                         <CardComunication
@@ -138,6 +154,7 @@ export default function Comunication() {
                             title={'Pesquisadores utilizam impressoras 3D para auxiliar no processo de recuperação de corais em Porto de Galinhas'}
                             name={'G1 - TV Globo'}
                             date={'07/09/2021'}
+                            onePage={true}
                         />
                     </div>
                 </div>
