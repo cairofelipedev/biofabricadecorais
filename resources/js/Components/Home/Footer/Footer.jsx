@@ -1,7 +1,52 @@
 import style from './Footer.module.scss'
 import { Link } from '@inertiajs/react'
+import { useState, useEffect } from 'react';
+import axios from 'axios';
+import Swal from 'sweetalert2';
 
 export default function Footer() {
+
+    const [contact, setContact] = useState({
+        name: '',
+        email: '',
+        whatsapp: '',
+        interest: '',
+        type: '',
+        link: ''
+    });
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setContact({
+            ...contact,
+            [name]: value
+        });
+    };
+
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        try {
+            // Faz a requisição POST com os dados do contato
+            await axios.post('/api/contacts', contact);
+
+            Swal.fire({
+                icon: 'success',
+                title: 'Contato enviado!',
+                text: 'Seu contato foi enviado com sucesso.'
+            }).then(() => {
+                // Redireciona para a home após sucesso
+                window.location.href = '/';
+            });
+
+        } catch (error) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Erro ao enviar!',
+                text: 'Ocorreu um erro ao enviar seu contato. Tente novamente.'
+            });
+        }
+    };
     return (
         <>
             <section className={style.topFooter}>
@@ -85,17 +130,17 @@ export default function Footer() {
                         {/* logo */}
                         <img className={style.logo} src="./logoWhite.png" alt="logo" />
 
-                        {/* <h1>Newsletter</h1>
+                        <h1>Newsletter</h1>
                         <p>Você pode ajudar a Salvar os oceano junto conosco <br /> nesse jornada agora mesmo!</p>
-                        
-                        <form action="">
-                            <input type="text" placeholder='Digite seu e-mail' />
-                            <button>
+
+                        <form onSubmit={handleSubmit}>
+                            <input type="text" placeholder='Digite seu e-mail' name="email" onChange={handleChange} value={contact.email} />
+                            <button type="submit">
                                 <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
+                                    <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black" />
                                 </svg>
                             </button>
-                        </form> */}
+                        </form>
                     </div>
 
                     {/* Navbar */}
@@ -111,11 +156,17 @@ export default function Footer() {
                             <Link href="/turismoregenerativo" className="text-white">
                                 Turismo Regenerativo
                             </Link>
-                            <Link href="/quem-somos#projetos" className="text-white">
+                            <Link href="/projetos" className="text-white">
                                 Projetos
                             </Link>
                             <Link href="/loja" className="text-white">
                                 Loja
+                            </Link>
+                            <Link href="/politicas-de-privacidade" className="text-white">
+                                Políticas de Privacidade
+                            </Link>
+                            <Link href="/contato" className="text-white">
+                                Contato
                             </Link>
                         </nav>
 
