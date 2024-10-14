@@ -33,7 +33,7 @@
     }
 
     .title {
-        font-size: 32px;
+        font-size: 28px;
     }
 
     .description {
@@ -253,6 +253,13 @@
     fill: #ffffff;
 }
 
+@media (max-width: 1100px) {
+    .textArea {
+        .title {
+            font-size: 24px;
+        }
+    }
+}
 @media (max-width: 900px) {
     .card {
         height: 200px;
