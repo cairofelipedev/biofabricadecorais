@@ -83,8 +83,8 @@ Route::get('/imprensa', function () {
     return Inertia::render('Imprensa');
 });
 
-Route::get('/BlogPage', function () {
-    return Inertia::render('Blog/BlogPage');
+Route::get('/trabalhe-conosco', function () {
+    return Inertia::render('Trabalhe');
 });
 
 

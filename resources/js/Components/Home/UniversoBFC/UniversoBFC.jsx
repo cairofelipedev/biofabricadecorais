@@ -14,10 +14,10 @@ export default function UniversoBFC() {
             />
             <Gridspot
                 classe={style.second}
-                text={'Projetos'}
+                text={'Trabalhe conosco'}
                 image={'./20210614-Coralizar-Project-Pernambuco-Copyright-Luiza-Sampaio-WWF-Brazil-29-scaled-e1644364789695.jpg'}
                 alt={'Image Spot'}
-                href={'/quem-somos#projetos'} // Adicionando o link
+                href={'/trabalhe-conosco'} // Adicionando o link
             />
             <Gridspot
                 classe={style.third}
