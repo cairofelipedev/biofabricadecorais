@@ -42,8 +42,8 @@ export default function About() {
 
                     {/* Section Title */}
                     <h2 className={style.sectionTitle}>O que é a <br></br>Biofábrica de Corais?</h2>
-                    <p className={style.subTitle}> Somos uma <span>startup de biotecnologia e restauração de ecossistemas recifais </span> <br /> que atua com o foco em gerar produtos,  processos e serviços que contribuam para <br />a restauração e resiliência de corais.</p>
-                    <p className={style.subTitle}>A <span>Biofábrica de Corais</span> desenvolve uma série de atividades que envolvem <br /> a educação   ambiental e a utilização de ferramentas biotecnológicas para gerar  <br />processos e serviços que favoreçam a  <br /> restauração dos recifes, através do cultivo de corais.</p>
+                    <p className={style.subTitle}> Somos umastartup de biotecnologia e restauração de ecossistemas recifais <br /> que atua com o foco em gerar produtos,  processos e serviços que contribuam para <br />a restauração e resiliência de corais.</p>
+                    <p className={style.subTitle}>A Biofábrica de Corais desenvolve uma série de atividades que envolvem <br /> a educação   ambiental e a utilização de ferramentas biotecnológicas para gerar  <br />processos e serviços que favoreçam a  <br /> restauração dos recifes, através do cultivo de corais.</p>
                     <div className={style.buttonsArea}>
                         <a href="" className={style.callToActionPrincipal}>
                             <svg width="15" height="18" viewBox="0 0 15 18" fill="none" xmlns="http://www.w3.org/2000/svg">

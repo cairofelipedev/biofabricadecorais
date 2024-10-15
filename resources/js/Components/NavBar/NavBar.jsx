@@ -43,16 +43,67 @@ export default function NavBar({ scrollEffect = false }) {
                     </Link>
 
                     {/* Desktop Menu */}
-                    <div className={`lg:flex text-black space-x-10 font-versus-medium hidden`}>
+                    <div className={`gap-[60px] lg:flex text-black font-versus-medium hidden`}>
                         <Link href="/" className={style.linkNav}>
                             Home
                         </Link>
                         <Link href="/quem-somos" className={style.linkNav}>
                             Quem Somos
                         </Link>
-                        <Link href="/quem-somos" className={style.linkNav}>
-                            Produtos
-                        </Link>
+                        <div href="/quem-somos" className={`${style.linkNav} ${style.linkNavDropDown}`}>
+                            <p className={style.link}>Produtos</p>
+
+                            <div className={style.dropDown}>
+                                <a href='/projetos' className={style.columnDrop}>
+                                    <div className={style.iconArea}>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M0 80C0 53.5 21.5 32 48 32l96 0c26.5 0 48 21.5 48 48l0 16 192 0 0-16c0-26.5 21.5-48 48-48l96 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-96 0c-26.5 0-48-21.5-48-48l0-16-192 0 0 16c0 1.7-.1 3.4-.3 5L272 288l96 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-96 0c-26.5 0-48-21.5-48-48l0-96c0-1.7 .1-3.4 .3-5L144 224l-96 0c-26.5 0-48-21.5-48-48L0 80z"/></svg>
+                                    </div>
+                                    <div className={style.textArea}>
+                                        <h2>Projetos</h2>
+                                        <p>Apoie nossa causa</p>
+                                    </div>
+                                </a>
+
+                                <a href='/turismoregenerativo' className={style.columnDrop}>
+                                    <div className={style.iconArea}>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M309.5 178.4L447.9 297.1c-1.6 .9-3.2 2-4.8 3c-18 12.4-40.1 20.3-59.2 20.3c-19.6 0-40.8-7.7-59.2-20.3c-22.1-15.5-51.6-15.5-73.7 0c-17.1 11.8-38 20.3-59.2 20.3c-10.1 0-21.1-2.2-31.9-6.2C163.1 193.2 262.2 96 384 96l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-26.9 0-52.3 6.6-74.5 18.4zM160 160A64 64 0 1 1 32 160a64 64 0 1 1 128 0zM306.5 325.9C329 341.4 356.5 352 384 352c26.9 0 55.4-10.8 77.4-26.1c0 0 0 0 0 0c11.9-8.5 28.1-7.8 39.2 1.7c14.4 11.9 32.5 21 50.6 25.2c17.2 4 27.9 21.2 23.9 38.4s-21.2 27.9-38.4 23.9c-24.5-5.7-44.9-16.5-58.2-25C449.5 405.7 417 416 384 416c-31.9 0-60.6-9.9-80.4-18.9c-5.8-2.7-11.1-5.3-15.6-7.7c-4.5 2.4-9.7 5.1-15.6 7.7c-19.8 9-48.5 18.9-80.4 18.9c-33 0-65.5-10.3-94.5-25.8c-13.4 8.4-33.7 19.3-58.2 25c-17.2 4-34.4-6.7-38.4-23.9s6.7-34.4 23.9-38.4c18.1-4.2 36.2-13.3 50.6-25.2c11.1-9.4 27.3-10.1 39.2-1.7c0 0 0 0 0 0C136.7 341.2 165.1 352 192 352c27.5 0 55-10.6 77.5-26.1c11.1-7.9 25.9-7.9 37 0z"/></svg>
+                                    </div>
+                                    <div className={style.textArea}>
+                                        <h2>Turismos regenerativo</h2>
+                                        <p>Viva essa experiência</p>
+                                    </div>
+                                </a>
+
+                                <a href='/adote' className={style.columnDrop}>
+                                    <div className={style.iconArea}>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M269.4 2.9C265.2 1 260.7 0 256 0s-9.2 1-13.4 2.9L54.3 82.8c-22 9.3-38.4 31-38.3 57.2c.5 99.2 41.3 280.7 213.6 363.2c16.7 8 36.1 8 52.8 0C454.7 420.7 495.5 239.2 496 140c.1-26.2-16.3-47.9-38.3-57.2L269.4 2.9zM144 221.3c0-33.8 27.4-61.3 61.3-61.3c16.2 0 31.8 6.5 43.3 17.9l7.4 7.4 7.4-7.4c11.5-11.5 27.1-17.9 43.3-17.9c33.8 0 61.3 27.4 61.3 61.3c0 16.2-6.5 31.8-17.9 43.3l-82.7 82.7c-6.2 6.2-16.4 6.2-22.6 0l-82.7-82.7c-11.5-11.5-17.9-27.1-17.9-43.3z"/></svg>
+                                    </div>
+                                    <div className={style.textArea}>
+                                        <h2>Adoção de corais</h2>
+                                        <p>Ajude o planeta</p>
+                                    </div>
+                                </a>
+
+                                <a href='#' className={style.columnDrop}>
+                                    <div className={style.iconArea}>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M249.6 471.5c10.8 3.8 22.4-4.1 22.4-15.5l0-377.4c0-4.2-1.6-8.4-5-11C247.4 52 202.4 32 144 32C93.5 32 46.3 45.3 18.1 56.1C6.8 60.5 0 71.7 0 83.8L0 454.1c0 11.9 12.8 20.2 24.1 16.5C55.6 460.1 105.5 448 144 448c33.9 0 79 14 105.6 23.5zm76.8 0C353 462 398.1 448 432 448c38.5 0 88.4 12.1 119.9 22.6c11.3 3.8 24.1-4.6 24.1-16.5l0-370.3c0-12.1-6.8-23.3-18.1-27.6C529.7 45.3 482.5 32 432 32c-58.4 0-103.4 20-123 35.6c-3.3 2.6-5 6.8-5 11L304 456c0 11.4 11.7 19.3 22.4 15.5z"/></svg>
+                                    </div>
+                                    <div className={style.textArea}>
+                                        <h2>Educa BIO</h2>
+                                        <p>Adoção de corais</p>
+                                    </div>
+                                </a>
+                                <a href='/loja' className={style.columnDrop}>
+                                    <div className={style.iconArea}>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M160 112c0-35.3 28.7-64 64-64s64 28.7 64 64l0 48-128 0 0-48zm-48 48l-64 0c-26.5 0-48 21.5-48 48L0 416c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-208c0-26.5-21.5-48-48-48l-64 0 0-48C336 50.1 285.9 0 224 0S112 50.1 112 112l0 48zm24 48a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm152 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"/></svg>
+                                    </div>
+                                    <div className={style.textArea}>
+                                        <h2>BFC e Você</h2>
+                                        <p>Adoção de corais</p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
                         {/* <Link href="/quem-somos#projetos" className="text-white">
                             Projetos
                         </Link> */}
@@ -84,7 +135,7 @@ export default function NavBar({ scrollEffect = false }) {
                         </div>
                     </div>
                 </div>
-                <div className={`lg:hidden lg:flex text-black space-x-10 font-versus-medium ${isMenuOpen ? 'block' : 'hidden'} bg-bfcblue`}>
+                <div className={`${style.menuMobile} lg:hidden lg:flex text-black space-x-10 ${isMenuOpen ? 'block' : 'hidden'}`}>
                     <div className="justify-center flex text-white">
                         <div className="">
                             <Link href="/">
