@@ -34,17 +34,6 @@
                 fill: #0049c4;
             }
         }
-
-        .callToAction {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-            background-color: #0049C4;
-            padding: 14px 20px;
-            border-radius: 40px;
-            font-weight: 500;
-            font-size: 14px;
-        }
     }
 
     // Button
@@ -63,11 +52,41 @@
     }
 }
 
+.linkNav {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: .5px;
+}
+
+.callToAction {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background-color: #0049C4;
+    padding: 14px 20px;
+    border-radius: 40px;
+    font-weight: 500;
+    font-size: 14px;
+
+    svg {
+        height: 14px;
+        fill: #fff;
+        margin-right: 10px;
+    }
+}
+
 .cartSvg {
     height: 18px;
 
     path {
         fill: #0049C4;
+    }
+}
+
+@media only screen and (max-width: 1024px) {
+    .callToAction {
+        display: none;
     }
 }
 

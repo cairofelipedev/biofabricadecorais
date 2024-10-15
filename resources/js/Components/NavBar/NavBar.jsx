@@ -5,6 +5,7 @@ import { FaTimesCircle } from "react-icons/fa";
 
 import CartModal from '../Cart/CartModal';
 import { FaArrowRightLong } from "react-icons/fa6";
+import style from './NavBar.module.scss'
 
 export default function NavBar({ scrollEffect = false }) {
     const [isScrolled, setIsScrolled] = useState(false);
@@ -43,22 +44,25 @@ export default function NavBar({ scrollEffect = false }) {
 
                     {/* Desktop Menu */}
                     <div className={`lg:flex text-black space-x-10 font-versus-medium hidden`}>
-                        <Link href="/" className="text-white">
+                        <Link href="/" className={style.linkNav}>
                             Home
                         </Link>
-                        <Link href="/quem-somos" className="text-white">
+                        <Link href="/quem-somos" className={style.linkNav}>
                             Quem Somos
                         </Link>
-                        <Link href="/quem-somos#projetos" className="text-white">
+                        <Link href="/quem-somos" className={style.linkNav}>
+                            Produtos
+                        </Link>
+                        {/* <Link href="/quem-somos#projetos" className="text-white">
                             Projetos
-                        </Link>
-                        <Link href="/turismoregenerativo" className="text-white">
+                        </Link> */}
+                        {/* <Link href="/turismoregenerativo" className="text-white">
                             Turismo Regenerativo
-                        </Link>
-                        <Link href="/adote" className="text-white">
+                        </Link> */}
+                        {/* <Link href="/adote" className="text-white">
                             Adoção
-                        </Link>
-                        <Link href="/loja" className="text-white">
+                        </Link> */}
+                        <Link href="/loja" className={style.linkNav}>
                             Loja
                         </Link>
                         {/* <Link href="/educabio" className="text-white">
@@ -72,11 +76,11 @@ export default function NavBar({ scrollEffect = false }) {
                         <button className="lg:hidden" onClick={toggleMenu}>
                             {isMenuOpen ? <FaTimesCircle className="text-white text-2xl" /> : <FiMenu className="text-white text-2xl" />}
                         </button>
-                        <div className="hidden lg:flex items-center bg-bfcblue gap-2 px-8 text-white rounded-full text-sm">
-                            <a href='/adote' className="flex justify-center items-center">
-                                Adote um coral
+                        <div className={`${style.callToAction} hidden lg:flex items-center gap-2 px-8 text-white rounded-full text-sm`}>
+                            <a href='/contato' className="flex justify-center items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg>
+                                Fale conosco
                             </a>
-                            <FaArrowRightLong className="text-white text-md" />
                         </div>
                     </div>
                 </div>

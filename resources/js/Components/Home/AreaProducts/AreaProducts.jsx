@@ -16,14 +16,19 @@ export default function AreaProducts() {
                     Dentro desta perspectiva, buscamos conectar a restauração às demandas atuais da sociedade como uso de tecnologias, sistemas e afins e posicionar as atividades de restauração como algo que viabilize os negócios tradicionais e os ajudem a adotar novas práticas e perspectivas.
                 </p>
                 {/* Plus Button */}
-                <h1 className="text-xl">Conheça nossos produtos
-                </h1>
+                <div className={style.buttonsArea}>
+                    <a href="" className={style.callToActionPrincipal}>
+                        <svg width="15" height="18" viewBox="0 0 15 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8.57185 2.8125C8.57185 2.19023 8.09305 1.6875 7.50042 1.6875C6.90778 1.6875 6.42899 2.19023 6.42899 2.8125V7.875H1.60756C1.01493 7.875 0.536133 8.37773 0.536133 9C0.536133 9.62227 1.01493 10.125 1.60756 10.125H6.42899V15.1875C6.42899 15.8098 6.90778 16.3125 7.50042 16.3125C8.09305 16.3125 8.57185 15.8098 8.57185 15.1875V10.125H13.3933C13.9859 10.125 14.4647 9.62227 14.4647 9C14.4647 8.37773 13.9859 7.875 13.3933 7.875H8.57185V2.8125Z" fill="white"/>
+                        </svg>
+                    </a>
+                </div>
             </div>
 
             <article className={`${style.sectionProduct} ${style.first}`}>
                 {/* Text Area */}
                 <div className={`${style.textArea}`}>
-                    <div className={style.number}>01</div>
+                    <div className={style.number}></div>
                     <div className={style.text}>
                         <h1>Projetos</h1>
                         <p>Frente de trabalho que foca na restauração de corais e sensibilização do público geral, via atividades de PDI, patrocínio e prestação de serviços.</p>
@@ -46,7 +51,7 @@ export default function AreaProducts() {
             <article className={`${style.sectionProduct} ${style.second}`}>
                 {/* Text Area */}
                 <div className={`${style.textArea}`}>
-                    <div className={style.number}>02</div>
+                    <div className={style.number}></div>
                     <div className={style.text}>
                         <h1>Turismo Regenerativo</h1>
                         <p> Programa exclusivo no Brasil. Envolve a Biofábrica de Corais, a comunidade local e os turistas na restauração dos recifes de corais. Premiado no mercado do turismo, já contou com mais de 200 visitantes no cultivo de cerca de 2.000 corais em Porto de Galinhas (Ipojuca, PE) em uma jornada imersiva de sustentabilidade e impacto social. Possui, pelo menos 4 grupos de produtos turísticos, sendo a principal os produtos premium (imersivos), onde os turistas tornam-se cientistas por um dia.</p>
@@ -68,7 +73,7 @@ export default function AreaProducts() {
             <article className={`${style.sectionProduct} ${style.three}`}>
                 {/* Text Area */}
                 <div className={`${style.textArea}`}>
-                    <div className={style.number}>03</div>
+                    <div className={style.number}></div>
                     <div className={style.text}>
                         <h1>Adoção de corais</h1>
                         <p>A adoção de corais possui como premissa acelerar o programa de transplantação de corais BFC. E promove a conexão e o engajamento de pessoas de qualquer lugar do planeta com os recifes brasileiros. Conta com a tutela de pessoas físicas e jurídicas e a jornada de adoção pode ser personalizada de acordo com os objetivos de um dado parceiro.</p>
@@ -90,7 +95,7 @@ export default function AreaProducts() {
             <article className={`${style.sectionProduct} ${style.four}`}>
                 {/* Text Area */}
                 <div className={`${style.textArea}`}>
-                    <div className={style.number}>04</div>
+                    <div className={style.number}></div>
                     <div className={style.text}>
                         <h1>BFC e Você</h1>
                         <p>Aproxima-se da Biofábrica de Corais e do seu propósito. Envolva-se nesta jornada onde a criatividade se transforma em um poderoso instrumento para apoiar e proteger os corais.</p>
@@ -112,7 +117,7 @@ export default function AreaProducts() {
             <article className={`${style.sectionProduct} ${style.five}`}>
                 {/* Text Area */}
                 <div className={`${style.textArea}`}>
-                    <div className={style.number}>04</div>
+                    <div className={style.number}></div>
                     <div className={style.text}>
                         <h1>Educa bio</h1>
                         <p>Participe deste programa destinado a difundir a cultura oceânica, emergência climática e a biodiversidade recifal.Atende diversos públicos e seu principal foco passa por oferecer ao  público a compreensão da cultura oceânica, dos ecossistemas recifais e do trabalho da BFC, por meio de oficinas, palestras, cursos, eventos e afins. </p>
