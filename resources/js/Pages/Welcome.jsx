@@ -16,6 +16,7 @@ import Comunication from "@/Components/Home/Comunication/Comunication";
 import Premios from "@/Components/Home/Premios/Premios";
 import Instagram from "@/Components/Home/Instagram/Instagram";
 import UniversoBFC from "@/Components/Home/UniversoBFC/UniversoBFC";
+import InstagramFeed from "@/Components/Instagram";
 
 export default function Home() {
     return (
@@ -36,6 +37,7 @@ export default function Home() {
             <Premios />
             {/* <Instagram /> */}
             <UniversoBFC />
+            <InstagramFeed />
             <Footer />
         </Inner>
     );
