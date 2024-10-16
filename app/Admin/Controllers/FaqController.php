@@ -10,7 +10,18 @@ use OpenAdmin\Admin\Show;
 
 class FaqController extends AdminController
 {
-    // Função para renderizar a lista (Grid)
+    /**
+     * Title for current resource.
+     *
+     * @var string
+     */
+    protected $title = 'Perguntas e Respostas';
+
+    /**
+     * Make a grid builder.
+     *
+     * @return Grid
+     */
     protected function grid()
     {
         $grid = new Grid(new Faq());

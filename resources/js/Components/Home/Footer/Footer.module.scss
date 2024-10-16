@@ -238,8 +238,14 @@
     .topFooter {
         text-align: center;
         h1 {
-            font-size: 28px;
+            font-size: 24px;
             margin-bottom: 10px;
+            max-width: 300px;
+            margin-top: 80px;
+        }
+
+        p {
+            font-size: 14px;
         }
     }
     .navBar {

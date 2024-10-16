@@ -22,7 +22,7 @@
     margin: 0 auto;
 
     .title {
-        font-size: 32px;
+        font-size: 28px;
     }
 
     .description {
@@ -84,6 +84,34 @@
 
         }
 
+    }
+}
+
+.buttonsArea {
+    display: flex;
+    align-items: center;
+    margin-top: 0px;
+    gap: 10px;
+
+    .callToActionPrincipal {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 24px 14px 24px;
+        border-radius: 40px;
+        font-weight: 500;
+        background-color: #35BBED;
+        color: #fff;
+        transition: .3s;
+
+        svg {
+            height: 15px;
+            fill: #fff;
+        }
+    }
+
+    .callToActionPrincipal:hover {
+        background-color: #1e3a8a;
     }
 }
 
@@ -229,6 +257,12 @@
             }
         }
     }
+
+    .textArea2 {
+        .title {
+            font-size: 24px;
+        }
+    }
 }
 
 @media only screen and (max-width: 600px) {
@@ -288,4 +322,5 @@
             }
         }
     }
+
 }

@@ -1,9 +1,9 @@
 .container {
     max-width: 1360px;
     margin: 0 auto;
-    padding-top: 350px;
+    position: relative;
     margin-bottom: 40px;
-    transform: translateY(-200px);
+    padding: 180px 0px;
 }
 
 .contentArea {
@@ -119,11 +119,16 @@
         font-weight: 500;
         background-color: #35BBED;
         color: #fff;
+        transition: .3s;
 
         svg {
             height: 15px;
             fill: #fff;
         }
+    }
+
+    .callToActionPrincipal:hover {
+        background-color: #1e3a8a;
     }
 
     .callToActionSecondary {
@@ -223,4 +228,9 @@
     to {
         stroke-dashoffset: 0;
     }
+}
+
+
+@media only screen and (max-width: 1500px) {
+    
 }

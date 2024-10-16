@@ -17,6 +17,7 @@ import Premios from "@/Components/Home/Premios/Premios";
 import Instagram from "@/Components/Home/Instagram/Instagram";
 import UniversoBFC from "@/Components/Home/UniversoBFC/UniversoBFC";
 import InstagramFeed from "@/Components/Instagram";
+import Parceiros2 from "@/Components/Home/Parceiros2/Parceiros2";
 
 export default function Home() {
     return (
@@ -31,7 +32,7 @@ export default function Home() {
             <Products />
             <Cases />
             {/* <TextParallax /> */}
-            <Parceiros />
+            {/* <Parceiros /> */}
             {/* <Parceiros2 /> */}
             <Comunication />
             <Premios />

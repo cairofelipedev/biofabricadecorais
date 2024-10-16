@@ -87,6 +87,9 @@ Route::get('/trabalhe-conosco', function () {
     return Inertia::render('Trabalhe');
 });
 
+Route::get('/politicas-de-privacidade', function () {
+    return Inertia::render('Politicas');
+});
 
 Route::middleware(['auth', 'check.role:parceiro'])->group(function () {
     Route::get('/clientes', [ClientController::class, 'index'])->name('clientes');

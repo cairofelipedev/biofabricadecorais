@@ -1,3 +1,4 @@
+import { Link } from '@inertiajs/react';
 import React from 'react';
 
 const TrabalheConosco = () => {
@@ -15,9 +16,9 @@ const TrabalheConosco = () => {
                     <p className="mb-4">
                         Destinado a moradores das localidades onde trabalhamos. Venha fazer a diferença para os corais! Junte-se à BFC e seja um biovoluntário.
                     </p>
-                    <button className="bg-bfcblue hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full">
+                    <Link href="/contato#biovoluntario" className="bg-bfcblue hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full">
                         Seja um Biovoluntário
-                    </button>
+                    </Link>
                 </div>
 
                 {/* Cadastro de Talentos */}
@@ -26,31 +27,31 @@ const TrabalheConosco = () => {
                     <p className="mb-4">
                         Quer fazer parte do time BFC? Deixe a gente te conhecer melhor. Quem sabe este não é o começo de uma duradoura parceria.
                     </p>
-                    <button className="bg-bfcblue hover:bg-green-700 text-white font-bold py-2 px-4 rounded-full">
+                    <Link href="/contato#talentos" className="bg-bfcblue hover:bg-green-700 text-white font-bold py-2 px-4 rounded-full">
                         Cadastro de Talentos
-                    </button>
+                    </Link>
                 </div>
 
                 {/* Outras Parcerias PF */}
                 <div className="bg-white p-6 shadow-lg rounded-lg">
-                    <h2 className="text-2xl font-bold mb-4">Outras Parcerias PF</h2>
+                    <h2 className="text-2xl font-bold mb-4">Parceria Pessoa Física</h2>
                     <p className="mb-4">
                         Há várias formas de se engajar com nosso trabalho. Pode ser via a realização de pesquisas, sensibilização, ou apoio na comercialização dos nossos produtos. Nos mostre o que faz mais sentido para você.
                     </p>
-                    <button className="bg-bfcblue hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded-full">
-                        Outras Parcerias PF
-                    </button>
+                    <Link href="/contato#pf" className="bg-bfcblue hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded-full">
+                        Seja um parcerio
+                    </Link>
                 </div>
 
                 {/* Outras Parcerias PJ */}
                 <div className="bg-white p-6 shadow-lg rounded-lg">
-                    <h2 className="text-2xl font-bold mb-4">Outras Parcerias PJ</h2>
+                    <h2 className="text-2xl font-bold mb-4">Parceria Pessoa Jurídica PJ</h2>
                     <p className="mb-4">
                         Identificou uma sinergia entre nossas atividades? Fale conosco.
                     </p>
-                    <button className="bg-bfcblue hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-full">
-                        Outras Parcerias PJ
-                    </button>
+                    <Link href="/contato#pj" className="bg-bfcblue hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-full">
+                        Seja um parcerio
+                    </Link>
                 </div>
             </div>
         </div>

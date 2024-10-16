@@ -10,7 +10,18 @@ use OpenAdmin\Admin\Show;
 
 class ClientController extends AdminController
 {
-    // Função para renderizar a lista (Grid)
+    /**
+     * Title for current resource.
+     *
+     * @var string
+     */
+    protected $title = 'Clientes';
+
+    /**
+     * Make a grid builder.
+     *
+     * @return Grid
+     */
     protected function grid()
     {
         $grid = new Grid(new Client());
