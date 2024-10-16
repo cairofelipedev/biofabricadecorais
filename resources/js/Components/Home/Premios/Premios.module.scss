@@ -13,7 +13,7 @@
 
 .containerTextArea {
     position: sticky;
-    top: 40px;
+    top: 80px;
     max-width: 500px;
     height: fit-content;
 }
@@ -84,22 +84,23 @@
         height: 54px;
         border-radius: 50%;
         background-color: transparent;
-        background-color: #000000;
+        background-color: #ffbf36;
     }
 
     .plusButton svg {
         height: 18px;
+        fill: #fff;
     }
 
-    .plusButton::after {
-        content: '';
-        position: absolute;
-        left: 50%;
-        bottom: -100px;
-        height: 100px;
-        width: 1px;
-        background-color: #fff;
-    }
+    // .plusButton::after {
+    //     content: '';
+    //     position: absolute;
+    //     left: 50%;
+    //     bottom: -100px;
+    //     height: 100px;
+    //     width: 1px;
+    //     background-color: #fff;
+    // }
 }
 
 // Counter
@@ -108,6 +109,7 @@
     font-weight: 900;
     color: #000000;
     font-weight: 400;
+    display: none;
 }
 
 .counter.second {
