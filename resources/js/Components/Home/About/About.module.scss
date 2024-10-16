@@ -84,6 +84,23 @@
         bottom: -140px;
         left: 0px;
     }
+    .floatingImage.five {
+        width: 90px;
+        bottom: -140px;
+        left: -40px;
+    }
+    .floatingImage.six {
+        width: 100px;
+        bottom: -100px;
+        right: -80px;
+        z-index: 2;
+    }
+    .floatingImage.seven {
+        width: 90px;
+        bottom: -100px;
+        right: 0px;
+        z-index: 1;
+    }
 
     .numbers {
         display: flex;
@@ -191,12 +208,14 @@
     top: -25vh;
     width: 100%;
     left: -80px;
+    z-index: -1;
 }
 .containerLine2 {
     position: absolute;
     top: 0vh;
     width: 100%;
     left: -80px;
+    z-index: -1;
 }
 
 .line {

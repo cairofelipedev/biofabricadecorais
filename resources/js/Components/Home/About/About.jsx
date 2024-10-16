@@ -11,10 +11,13 @@ export default function About() {
 
 
 
-    const topFloatingSm = useTransform(scrollYProgress, [0, 1], [-200, -380])
+    const topFloatingSm = useTransform(scrollYProgress, [0, 1], [-200, 0])
     const topFloatingLg = useTransform(scrollYProgress, [0, 1], [-140, -300])
     const topFloatingX = useTransform(scrollYProgress, [0, 1], [200, -300])
-    const topFloatingXL = useTransform(scrollYProgress, [0, 1], [300, -300])
+    const topFloatingXL = useTransform(scrollYProgress, [0, 1], [200, -600])
+    const topFloatingFive = useTransform(scrollYProgress, [0, 1], [-300, -700])
+    const topFloatingSix = useTransform(scrollYProgress, [0, 1], [-500, -100])
+    const topFloatingSeven = useTransform(scrollYProgress, [0, 1], [-700, 100])
 
     return (
         <>
@@ -45,7 +48,7 @@ export default function About() {
                     <p className={style.subTitle}> Somos umastartup de biotecnologia e restauração de ecossistemas recifais <br /> que atua com o foco em gerar produtos,  processos e serviços que contribuam para <br />a restauração e resiliência de corais.</p>
                     <p className={style.subTitle}>A Biofábrica de Corais desenvolve uma série de atividades que envolvem <br /> a educação   ambiental e a utilização de ferramentas biotecnológicas para gerar  <br />processos e serviços que favoreçam a  <br /> restauração dos recifes, através do cultivo de corais.</p>
                     <div className={style.buttonsArea}>
-                        <a href="" className={style.callToActionPrincipal}>
+                        <a href="/quem-somos" className={style.callToActionPrincipal}>
                             <svg width="15" height="18" viewBox="0 0 15 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M8.57185 2.8125C8.57185 2.19023 8.09305 1.6875 7.50042 1.6875C6.90778 1.6875 6.42899 2.19023 6.42899 2.8125V7.875H1.60756C1.01493 7.875 0.536133 8.37773 0.536133 9C0.536133 9.62227 1.01493 10.125 1.60756 10.125H6.42899V15.1875C6.42899 15.8098 6.90778 16.3125 7.50042 16.3125C8.09305 16.3125 8.57185 15.8098 8.57185 15.1875V10.125H13.3933C13.9859 10.125 14.4647 9.62227 14.4647 9C14.4647 8.37773 13.9859 7.875 13.3933 7.875H8.57185V2.8125Z" fill="white"/>
                             </svg>
@@ -77,6 +80,36 @@ export default function About() {
                             src="./floatingImage7.png" alt="Image Floating"
                             scrollYProgress={scrollYProgress}
                             style={{ top: topFloatingXL }}
+                        />
+                        <motion.img
+                            className={`${style.floatingImage} ${style.third}`}
+                            src="./floatingImage6.png" alt="Image Floating"
+                            scrollYProgress={scrollYProgress}
+                            style={{ top: topFloatingX }}
+                        />
+                        <motion.img
+                            className={`${style.floatingImage} ${style.fouth}`}
+                            src="./floatingImage7.png" alt="Image Floating"
+                            scrollYProgress={scrollYProgress}
+                            style={{ top: topFloatingXL }}
+                        />
+                        <motion.img
+                            className={`${style.floatingImage} ${style.five}`}
+                            src="./floatingImage7.png" alt="Image Floating"
+                            scrollYProgress={scrollYProgress}
+                            style={{ top: topFloatingFive }}
+                        />
+                        <motion.img
+                            className={`${style.floatingImage} ${style.six}`}
+                            src="./floatingImage7.png" alt="Image Floating"
+                            scrollYProgress={scrollYProgress}
+                            style={{ top: topFloatingSix }}
+                        />
+                        <motion.img
+                            className={`${style.floatingImage} ${style.seven}`}
+                            src="./floatingImage7.png" alt="Image Floating"
+                            scrollYProgress={scrollYProgress}
+                            style={{ top: topFloatingSeven }}
                         />
                     </div>
                 </div>
