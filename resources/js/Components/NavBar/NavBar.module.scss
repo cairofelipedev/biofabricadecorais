@@ -6,7 +6,6 @@
     justify-content: space-around;
     max-width: 1360px;
     margin: 0 auto;
-    z-index: 9;
 
     .areaLinks {
         display: flex;
@@ -57,6 +56,7 @@
     font-size: 14px;
     font-weight: 500;
     letter-spacing: .2px;
+    z-index: 40;
 }
 
 .linkNavDropDown {
@@ -66,10 +66,13 @@
         cursor: pointer;
     }
 
-    .dropDown {
+    .capulseDrop {
         position: absolute;
-        top: calc(100% + 20px);
-        left: calc(25% - 125px);
+        top: 100%;
+        left: calc(1000vh);
+    }
+
+    .dropDown {
         display: grid;
         grid-template-columns: 1fr;
         column-gap: 20px;
@@ -80,8 +83,8 @@
         box-shadow: 0px 10px 40px #00000018;
         padding: 20px;
         opacity: 0;
-        z-index: -1;
         transition: .3s;
+        margin-top: 20px;
         // transition-delay: .3s;
         transform: translateY(-8px);
 
@@ -125,6 +128,13 @@
 }
 
 .linkNavDropDown:hover {
+    position: relative;
+    .capulseDrop {
+        z-index: 9;
+        top: 100%;
+        left: calc(25% - 125px);
+        transform: translateY(0);
+    }
     .dropDown {
         opacity: 1;
         z-index: 9;
