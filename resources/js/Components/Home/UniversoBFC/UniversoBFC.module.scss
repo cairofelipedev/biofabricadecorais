@@ -9,6 +9,7 @@
     margin-top: 120px;
     perspective: 800px;
     height: calc(100vh - 120px);
+    margin-bottom: 180px;
 }
 
 .gridSpot {
@@ -101,11 +102,13 @@ Five
 @media only screen and (max-width: 1200px) {
     .container {
         padding: 0px 20px;
+        margin-bottom: 120px;
     }
 }
 @media only screen and (max-width: 700px) {
     .container {
         height: auto;
+        margin-bottom: 40px;
     }
     .gridSpot {
         height: 150px;

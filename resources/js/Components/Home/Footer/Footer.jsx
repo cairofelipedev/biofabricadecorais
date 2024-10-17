@@ -147,26 +147,14 @@ export default function Footer() {
                     <div className={style.navBar}>
                         <h2>Explore</h2>
                         <nav>
-                            <Link href="/" className="text-white">
-                                Home
-                            </Link>
-                            <Link href="/adote" className="text-white">
-                                Adoção
-                            </Link>
-                            <Link href="/turismoregenerativo" className="text-white">
-                                Turismo Regenerativo
-                            </Link>
-                            <Link href="/projetos" className="text-white">
-                                Projetos
-                            </Link>
-                            <Link href="/loja" className="text-white">
-                                Loja
-                            </Link>
                             <Link href="/politicas-de-privacidade" className="text-white">
                                 Políticas de Privacidade
                             </Link>
                             <Link href="/contato" className="text-white">
                                 Contato
+                            </Link>
+                            <Link href="/contato" className="text-white">
+                                Newsletter
                             </Link>
                         </nav>
 
