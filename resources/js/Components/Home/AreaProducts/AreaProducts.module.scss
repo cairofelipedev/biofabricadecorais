@@ -11,35 +11,57 @@
 
 /* Text Area */
 .textArea2 {
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
     padding: 10px 10px 40px 20px;
     gap: 20px;
-    max-width: 560px;
     text-align: center;
     margin: 0 auto;
+    background-color: #05196186;
 
-    .title {
-        font-size: 28px;
+    video {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
     }
 
-    .description {
-        font-weight: 500;
-        font-size: 15px;
-        color: #324668;
-        color: #787878;
-    }
-
-    .plusButton {
+    .textCapsule {
         display: flex;
         justify-content: center;
         align-items: center;
-        width: 54px;
-        height: 54px;
-        border-radius: 50%;
-        background-color: #2B4CC5;
+        flex-direction: column;
+        padding-top: 40px;
+        gap: 20px;
+        max-width: 560px;
+
+        .title {
+            font-size: 28px;
+            color: #fff;
+        }
+    
+        .description {
+            font-weight: 500;
+            font-size: 15px;
+            color: #324668;
+            color: #dfdfdf;
+        }
+    
+        .plusButton {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background-color: #2B4CC5;
+        }
     }
 }
 
@@ -259,8 +281,10 @@
     }
 
     .textArea2 {
-        .title {
-            font-size: 24px;
+        .textCapsule {
+            .title {
+                font-size: 24px;
+            }
         }
     }
 }
@@ -300,6 +324,7 @@
             }
 
             p {
+                font-size: 13px;
                 margin-top: 10px;
             }
         }

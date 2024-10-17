@@ -75,7 +75,7 @@ export default function NavBar({ scrollEffect = false }) {
     return (
         <>
             <nav className={`fixed w-full transition-colors duration-300 ${isMenuOpen ? 'bg-bfcblue' : scrollEffect ? (isScrolled ? 'bg-bfcblue' : 'bg-transparent') : 'bg-bfcblue'} z-20 py-2`}>
-                <div className="py-3 max-w-7xl mx-auto flex justify-between items-center px-4 lg:px-0">
+                <div className=" max-w-7xl mx-auto flex justify-between items-center px-4 lg:px-0">
                     <Link href="/" className="lg:hidden">
                         <img src="/logoWhite.png" alt="Logo" className={`lg:absolute rounded-full`} />
                     </Link>
@@ -86,7 +86,7 @@ export default function NavBar({ scrollEffect = false }) {
                     </Link>
 
                     {/* Desktop Menu */}
-                    <div className={`gap-[60px] lg:flex text-black font-versus-medium hidden`}>
+                    <div className={`gap-[50px] lg:flex text-black font-versus-medium hidden`}>
                         <Link href="/" className={style.linkNav}>
                             Home
                         </Link>

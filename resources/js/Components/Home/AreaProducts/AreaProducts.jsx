@@ -6,22 +6,25 @@ export default function AreaProducts() {
         <section className={style.container}>
             {/* Section */}
             <div className={style.textArea2}>
-                {/* Title */}
-                <h1 className={style.title}>Manejar ambientes recifais exige uma atuação multidisciplinar.
-                </h1>
-                {/* Description */}
-                <p className={style.description}>
-                    Assim, executamos uma série de atividades que convergem para podermos aplicar nossa metodologia de restauração de ambientes recifais, considerando fatores ambientais, socioeconômicos e tecnológicos.
-                    <br /><br />
-                    Dentro desta perspectiva, buscamos conectar a restauração às demandas atuais da sociedade como uso de tecnologias, sistemas e afins e posicionar as atividades de restauração como algo que viabilize os negócios tradicionais e os ajudem a adotar novas práticas e perspectivas.
-                </p>
-                {/* Plus Button */}
-                <div className={style.buttonsArea}>
-                    <a href="" className={style.callToActionPrincipal}>
-                        <svg width="15" height="18" viewBox="0 0 15 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M8.57185 2.8125C8.57185 2.19023 8.09305 1.6875 7.50042 1.6875C6.90778 1.6875 6.42899 2.19023 6.42899 2.8125V7.875H1.60756C1.01493 7.875 0.536133 8.37773 0.536133 9C0.536133 9.62227 1.01493 10.125 1.60756 10.125H6.42899V15.1875C6.42899 15.8098 6.90778 16.3125 7.50042 16.3125C8.09305 16.3125 8.57185 15.8098 8.57185 15.1875V10.125H13.3933C13.9859 10.125 14.4647 9.62227 14.4647 9C14.4647 8.37773 13.9859 7.875 13.3933 7.875H8.57185V2.8125Z" fill="white"/>
-                        </svg>
-                    </a>
+                <video src="./video/video1.mp4" autoPlay loop muted></video>
+
+                <div className={style.textCapsule}>
+                    {/* Title */}
+                    <h1 className={style.title}>Manejar ambientes recifais exige uma atuação multidisciplinar.</h1>
+                    {/* Description */}
+                    <p className={style.description}>
+                        Assim, executamos uma série de atividades que convergem para podermos aplicar nossa metodologia de restauração de ambientes recifais, considerando fatores ambientais, socioeconômicos e tecnológicos.
+                        <br /><br />
+                        Dentro desta perspectiva, buscamos conectar a restauração às demandas atuais da sociedade como uso de tecnologias, sistemas e afins e posicionar as atividades de restauração como algo que viabilize os negócios tradicionais e os ajudem a adotar novas práticas e perspectivas.
+                    </p>
+                    {/* Plus Button */}
+                    <div className={style.buttonsArea}>
+                        <a href="" className={style.callToActionPrincipal}>
+                            <svg width="15" height="18" viewBox="0 0 15 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.57185 2.8125C8.57185 2.19023 8.09305 1.6875 7.50042 1.6875C6.90778 1.6875 6.42899 2.19023 6.42899 2.8125V7.875H1.60756C1.01493 7.875 0.536133 8.37773 0.536133 9C0.536133 9.62227 1.01493 10.125 1.60756 10.125H6.42899V15.1875C6.42899 15.8098 6.90778 16.3125 7.50042 16.3125C8.09305 16.3125 8.57185 15.8098 8.57185 15.1875V10.125H13.3933C13.9859 10.125 14.4647 9.62227 14.4647 9C14.4647 8.37773 13.9859 7.875 13.3933 7.875H8.57185V2.8125Z" fill="white"/>
+                            </svg>
+                        </a>
+                    </div>
                 </div>
             </div>
 
