@@ -10,14 +10,14 @@ export default function UniversoBFC() {
                 text={'Agendas de sustentabilidade aderentes ao nosso trabalho'}
                 image={'./capa-1-1-1-1.jpg'}
                 alt={'Image Spot'}
-                href={'/'} // Adicionando o link
+                href={'/agendas-emergentes-e-politicas-publicas'} // Adicionando o link
             />
             <Gridspot
                 classe={style.second}
                 text={'Faça parte'}
                 image={'./20210614-Coralizar-Project-Pernambuco-Copyright-Luiza-Sampaio-WWF-Brazil-29-scaled-e1644364789695.jpg'}
                 alt={'Image Spot'}
-                href={'/trabalhe-conosco'} // Adicionando o link
+                href={'/contato'} // Adicionando o link
             />
             <Gridspot
                 classe={style.third}
@@ -45,14 +45,14 @@ export default function UniversoBFC() {
                 text={'Perguntas Frequentes'}
                 image={'./Scuba_05-e1654288117450.jpg'}
                 alt={'Image Spot'}
-                href={'/turismoregenerativo'} // Adicionando o link
+                href={'/contato#faq'} // Adicionando o link
             />
             <Gridspot
                 classe={style.five}
-                text={'Perguntas Frequentes'}
+                text={'Produtos'}
                 image={'./BANNER-03.jpg'}
                 alt={'Image Spot'}
-                href={'/contato'} // Adicionando o link
+                href={'/produtos'} // Adicionando o link
             />
             <Gridspot
                 classe={style.five}
@@ -66,14 +66,14 @@ export default function UniversoBFC() {
                 text={'Galeria'}
                 image={'./BANNER-03.jpg'}
                 alt={'Image Spot'}
-                href={'/adote'} // Adicionando o link
+                href={'/'} // Adicionando o link
             />
             <Gridspot
                 classe={style.five}
                 text={'Imprensa'}
                 image={'./BANNER-03.jpg'}
                 alt={'Image Spot'}
-                href={'/adote'} // Adicionando o link
+                href={'/imprensa'} // Adicionando o link
             />
             <Gridspot
                 classe={style.five}

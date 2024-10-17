@@ -4,7 +4,7 @@ export default function Faq() {
     return (
         <section className={style.container}>
             <div className={style.internalContainer}>
-                <h2 className={style.titleSection}>FAQ</h2>
+                <h2 className={style.titleSection} id='faq'>FAQ</h2>
                 <p className={style.subTitleSection}>Perguntas mais frequentes</p>
 
                 <div className={style.areaPerguntas}>
