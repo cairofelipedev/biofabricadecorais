@@ -91,6 +91,15 @@ Route::get('/politicas-de-privacidade', function () {
     return Inertia::render('Politicas');
 });
 
+Route::get('/agendas-emergentes-e-politicas-publicas', function () {
+    return Inertia::render('Agendas');
+});
+
+Route::get('/produtos', function () {
+    return Inertia::render('Produtos');
+});
+
+
 Route::middleware(['auth', 'check.role:parceiro'])->group(function () {
     Route::get('/clientes', [ClientController::class, 'index'])->name('clientes');
 });
