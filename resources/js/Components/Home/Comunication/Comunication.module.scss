@@ -59,10 +59,38 @@
     }
 }
 
+.buttonsArea {
+    display: flex;
+    align-items: center;
+    margin-top: 0px;
+    gap: 10px;
+
+    .callToActionPrincipal {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 24px 14px 24px;
+        border-radius: 40px;
+        font-weight: 500;
+        background-color: #35BBED;
+        color: #fff;
+        transition: .3s;
+
+        svg {
+            height: 15px;
+            fill: #fff;
+        }
+    }
+
+    .callToActionPrincipal:hover {
+        background-color: #1e3a8a;
+    }
+}
+
 //  Line
 .containerLine {
     position: absolute;
-    top: 0vh;
+    top: -35vh;
     left: -700px;
     width: 100%;
     z-index: -1;

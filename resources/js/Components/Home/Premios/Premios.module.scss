@@ -24,6 +24,7 @@
     height: 200px;
     overflow: hidden;
     animation: 5s ease-in;
+    border-radius: 20px;
 }
 
 .areaImage img {
@@ -40,17 +41,6 @@
     margin: 0 auto;
 }
 
-.container::after {
-    content: '';
-    position: absolute;
-    left: -80px;
-    top:90px;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background-color: #35bbed;
-}
-
 .containerPremios {
     max-width: 450px;
 }
@@ -61,27 +51,40 @@
     justify-content: start;
     align-items: start;
     flex-direction: column;
-    padding: 40px 20px;
-    gap: 20px;
+    padding: 20px 20px;
+    gap: 10px;
     margin: 0 auto;
 
     .title {
-        font-size: 28px;
+        font-size: 20px;
         color: #000000;
     }
 
+    .title.titleSection {
+        font-size: 36px;
+        // font-weight: 900;
+        color: #35bbed;
+    }
+
     .description {
-        font-size: 15px;
+        font-size: 13px;
         color: rgb(120, 120, 120);
+    }
+    
+    .description.descriptionSection {
+        font-size: 14px;
+        color: #1e1e1e;
+        font-weight: 600;
     }
 
     .plusButton {
-        position: relative;
+        position: absolute;
+        left: -50px;
         display: flex;
         justify-content: center;
         align-items: center;
-        width: 54px;
-        height: 54px;
+        width: 40px;
+        height: 40px;
         border-radius: 50%;
         background-color: transparent;
         background-color: #ffbf36;
@@ -122,9 +125,13 @@
 @media (max-width: 1100px) {
     .textArea {
         .title {
-            font-size: 24px;
+            font-size: 18px;
+        }
+        .plusButton {
+            position: static;
         }
     }
+
 }
 
 @media only screen and (max-width: 1000px) {

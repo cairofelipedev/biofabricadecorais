@@ -30,9 +30,9 @@ export default function Home() {
             {/* <ProductCards /> */}
             <AreaProducts />
             <Products />
-            <Cases />
+            {/* <Cases /> */}
             {/* <TextParallax /> */}
-            <Parceiros />
+            {/* <Parceiros /> */}
             {/* <Parceiros2 /> */}
             <Comunication />
             <Premios />
