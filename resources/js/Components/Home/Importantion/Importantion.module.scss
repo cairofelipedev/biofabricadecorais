@@ -52,10 +52,46 @@
         border-radius: 50%;
         background-color: #2B4CC5;
     }
+
+    .buttonsArea {
+        display: flex;
+        align-items: center;
+        margin-top: 0px;
+        gap: 10px;
+    
+        .callToActionPrincipal {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 24px 14px 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            background-color: #35BBED;
+            color: #fff;
+            transition: .3s;
+    
+            svg {
+                height: 15px;
+                fill: #fff;
+            }
+        }
+    
+        .callToActionPrincipal:hover {
+            background-color: #1e3a8a;
+        }
+    
+        .callToActionSecondary {
+            padding: 14px 24px;
+            border-radius: 40px;
+            color: #233145;
+            border: 1px solid #233145;
+        }
+    }
 }
 
 //  Line
 .containerLine {
+    display: none;
     position: absolute;
     top: 0vh;
     left: -700px;
@@ -92,16 +128,16 @@
     place-items: center;
 }
 
-.rollContainer::after,
-.rollContainer::before {
-    content: '';
-    position: absolute;
-    height: 100%;
-    width: 15%;
-    z-index: 2;
-    background: linear-gradient(to right, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
-    backdrop-filter: blur(1px);
-}
+// .rollContainer::after,
+// .rollContainer::before {
+//     content: '';
+//     position: absolute;
+//     height: 100%;
+//     width: 15%;
+//     z-index: 2;
+//     background: linear-gradient(to right, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+//     backdrop-filter: blur(1px);
+// }
 
 .rollContainer::after {
     left: 0px;
@@ -118,7 +154,7 @@
 
 .SlideContainer {
     display: flex;
-    width: calc(350px * 10);
+    width: calc(300px * 10);
     animation: scroll 20s linear infinite;
     margin-top: 20px;
     transition: .3s;
@@ -137,13 +173,13 @@
         transform: translateX(0);
     }
     100% {
-        transform: translateX(calc(-350px * 5));
+        transform: translateX(calc(-300px * 5));
     }
 }
 
 @keyframes scroll2 {
     0% {
-        transform: translateX(calc(-350px * 5))
+        transform: translateX(calc(-300px * 5))
         
     }
     100% {
@@ -153,7 +189,7 @@
 
 .card {
     position: relative;
-    width: 350px;
+    width: 300px;
     // height: 300px;
     padding-right: 20px;
     transition: .3s;

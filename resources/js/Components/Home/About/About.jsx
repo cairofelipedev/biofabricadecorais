@@ -17,7 +17,7 @@ export default function About() {
     const topFloatingXL = useTransform(scrollYProgress, [0, 1], [200, -600])
     const topFloatingFive = useTransform(scrollYProgress, [0, 1], [-300, -700])
     const topFloatingSix = useTransform(scrollYProgress, [0, 1], [-500, -100])
-    const topFloatingSeven = useTransform(scrollYProgress, [0, 1], [-700, 100])
+    const topFloatingSeven = useTransform(scrollYProgress, [0, 1], [-600, 100])
 
     return (
         <>

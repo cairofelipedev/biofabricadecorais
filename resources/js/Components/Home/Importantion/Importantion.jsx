@@ -40,11 +40,17 @@ export default function Comunication() {
                     <h1 className={style.title}>Por que nosso trabalho é importante?</h1>
                     {/* Description */}
                     <p className={style.description}>
-                    Atuar em prol dos recifes de corais é uma das ações mais urgentes e  emergentes deste início deste século.  
+                        Atuar em prol dos recifes de corais é uma das ações mais urgentes e  emergentes deste início deste século.  
                         <br /><br />
-                        Os recifes de corais são fundamentais para a manutenção da  biodiversidade, a proteção da costa e a promoção da economia, enquanto esses ecossistemas estão seriamente ameaçados devido às  ações humanas e mudanças climáticas.                        <br /><br />
-                        Segundo o IPCC (2022), estima-se que até 2050, 90% dos corais podem  ser extintos, devido ao fenômeno de “branqueamento de corais”, que  pode provocar mortalidade nos corais e é causado sobretudo pelo  aquecimento global.
+                        Os recifes de corais são fundamentais para a manutenção da  biodiversidade, a proteção da costa e a promoção da economia, enquanto esses ecossistemas estão seriamente ameaçados devido às  ações humanas e mudanças climáticas.
                     </p>
+                    <div className={style.buttonsArea}>
+                        <a href="/quem-somos" className={style.callToActionPrincipal}>
+                            <svg width="15" height="18" viewBox="0 0 15 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.57185 2.8125C8.57185 2.19023 8.09305 1.6875 7.50042 1.6875C6.90778 1.6875 6.42899 2.19023 6.42899 2.8125V7.875H1.60756C1.01493 7.875 0.536133 8.37773 0.536133 9C0.536133 9.62227 1.01493 10.125 1.60756 10.125H6.42899V15.1875C6.42899 15.8098 6.90778 16.3125 7.50042 16.3125C8.09305 16.3125 8.57185 15.8098 8.57185 15.1875V10.125H13.3933C13.9859 10.125 14.4647 9.62227 14.4647 9C14.4647 8.37773 13.9859 7.875 13.3933 7.875H8.57185V2.8125Z" fill="white"/>
+                            </svg>
+                        </a>
+                    </div>
                 </div>
 
 

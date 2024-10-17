@@ -232,14 +232,14 @@ export default function NavBar({ scrollEffect = false }) {
                 className={`${style.iferiorLinks} ${isActive ? closeClass : ""}`}
                 variants={variants}
                 animate={isActive ? "open" : "closed"}
-                initial="open"
+                initial="closed"
             >
                 <motion.button 
                     className={style.buttonCloseOpen} 
                     onClick={() => {setActive(!isActive)}}
                     variants={variants2}
                     animate={isActive ? "open" : "closed"}
-                    initial="open"
+                    initial="closed"
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z"/></svg>
                 </motion.button>
@@ -247,7 +247,7 @@ export default function NavBar({ scrollEffect = false }) {
                 <motion.ul className={style.linkList}
                     variants={variants}
                     animate={isActive ? "open" : "closed"}
-                    initial="open"
+                    initial="closed"
                 >
                     <li>
                         <a href="">
