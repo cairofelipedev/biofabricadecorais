@@ -1,13 +1,14 @@
 .container {
     display: grid;
     grid-template-columns: 1fr 2fr 1.5fr;
-    grid-template-rows: 1fr 1fr 1fr;
-    gap: 10px;
+    grid-template-rows: 1fr 1fr 1fr .3fr;
+    gap: 5px;
     max-width: 1100px;
     width: 100%;
     margin: 0 auto;
     margin-top: 120px;
     perspective: 800px;
+    height: calc(100vh - 120px);
 }
 
 .gridSpot {
@@ -18,9 +19,9 @@
     font-size: 20px;
     font-weight: 500;
     background-color: #EEEEEE;
-    border-radius: 20px;
+    border-radius: 10px;
     width: 100%;
-    height: 250px;
+    // height: 250px;
     overflow: hidden;
 }
 
@@ -30,10 +31,12 @@
 
 .gridSpot h2 {
     position: relative;
-    font-size: 20px;
+    font-size: 18px;
     color: #fff;
     font-weight: 300;
     z-index: 99;
+    max-width: 300px;
+    text-align: center;
 }
 
 .gridSpot img {
@@ -44,6 +47,7 @@
     height: 100%;
     object-fit: cover;
     z-index: 1;
+    // display: none;
 }
 
 .gridSpot .callToAction {
