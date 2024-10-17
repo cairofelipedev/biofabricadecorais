@@ -3,6 +3,7 @@ import Slider from 'react-slick';
 import { IoIosArrowBack, IoIosArrowForward } from 'react-icons/io';
 import { FaCircle, FaRegCircle } from 'react-icons/fa'; // Ícones para os dots
 import axios from 'axios';
+import style from './Instagram.module.scss'
 
 const InstagramFeed = () => {
   const [posts, setPosts] = useState([]);
@@ -97,8 +98,8 @@ const InstagramFeed = () => {
   }
 
   return (
-    <div className="instagram-feed-container mx-auto max-w-7xl">
-      <h2 className="text-center text-2xl py-10">Últimas Postagens do Instagram</h2>
+    <div className={`${style.container} instagram-feed-container mx-auto max-w-7xl`}>
+      <h2 className="">Últimas Postagens do Instagram</h2>
       {posts.length > 0 ? (
         <Slider {...settings}>
           {posts.map((post, index) => (
