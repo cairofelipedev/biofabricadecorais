@@ -19,6 +19,13 @@
     z-index: 4;
 }
 
+.areaBanner img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
 .buttonsArea {
     display: flex;
     align-items: center;
