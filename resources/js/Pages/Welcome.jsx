@@ -21,7 +21,7 @@ import InstagramFeed from "@/Components/Instagram/Instagram";
 
 export default function Home() {
     return (
-        <Inner key={'home'}>
+        <>
             <Head title="Página Inicial" />
             <NavBar scrollEffect="true" />
             <Hero />
@@ -40,6 +40,6 @@ export default function Home() {
             <UniversoBFC />
             {/* <InstagramFeed /> */}
             <Footer />
-        </Inner>
+        </>
     );
 }

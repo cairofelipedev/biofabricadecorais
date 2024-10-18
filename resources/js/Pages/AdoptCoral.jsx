@@ -12,7 +12,7 @@ import { Head } from "@inertiajs/react";
 
 export default function AdoptCoral() {
     return (
-        <Inner key={'AdoptCoral'} blueBackgorund={true}>
+        <main className="blueBackground">
             <Head title="Adote Um Coral" />
             <NavBar scrollEffect="true" />
 
@@ -32,7 +32,7 @@ export default function AdoptCoral() {
             <AdoptProcess />
 
             <Footer />
-        </Inner>
+        </main>
 
 
     );

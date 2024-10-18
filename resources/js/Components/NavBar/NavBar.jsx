@@ -74,7 +74,7 @@ export default function NavBar({ scrollEffect = false }) {
 
     return (
         <>
-            <nav className={`fixed w-full transition-colors duration-300 ${isMenuOpen ? 'bg-bfcblue' : scrollEffect ? (isScrolled ? 'bg-bfcblue' : 'bg-transparent') : 'bg-bfcblue'} z-20 py-2`}>
+            <nav className={`fixed w-full transition-colors duration-300 ${isMenuOpen ? 'bg-bfcblue' : scrollEffect ? (isScrolled ? 'bg-bfcblue' : 'bg-transparent') : 'bg-bfcblue'} z-[1000] py-2`}>
                 <div className=" max-w-7xl mx-auto flex justify-between items-center px-4 lg:px-0">
                     <Link href="/" className="lg:hidden">
                         <img src="/logoWhite.png" alt="Logo" className={`lg:absolute rounded-full`} />
