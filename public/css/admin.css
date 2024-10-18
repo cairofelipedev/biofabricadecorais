@@ -1,5 +1,7 @@
 .sidebar {
-    background-position: center;
-    background-size: cover;
-    /* background-color: #1e3a8a!important; */
+    background-color: #1e3a8a !important;
+}
+
+.btn-secondary {
+    background-color: #1e3a8a !important;
 }
