@@ -59,55 +59,43 @@ export default function About() {
                         {/* Images Floating */}
                         <motion.img
                             className={`${style.floatingImage} ${style.first}`}
-                            src="./floatingImage4.png" alt="Image Floating"
+                            src="./bio5.png" alt="Image Floating"
                             scrollYProgress={scrollYProgress}
                             style={{ top: topFloatingSm }}
                         />
                         <motion.img
                             className={`${style.floatingImage} ${style.second}`}
-                            src="./floatingImage5.png" alt="Image Floating"
+                            src="./bio6.jpg" alt="Image Floating"
                             scrollYProgress={scrollYProgress}
                             style={{ top: topFloatingLg }}
                         />
                         <motion.img
                             className={`${style.floatingImage} ${style.third}`}
-                            src="./floatingImage6.png" alt="Image Floating"
+                            src="./bio4.png" alt="Image Floating"
                             scrollYProgress={scrollYProgress}
                             style={{ top: topFloatingX }}
                         />
                         <motion.img
                             className={`${style.floatingImage} ${style.fouth}`}
-                            src="./floatingImage7.png" alt="Image Floating"
-                            scrollYProgress={scrollYProgress}
-                            style={{ top: topFloatingXL }}
-                        />
-                        <motion.img
-                            className={`${style.floatingImage} ${style.third}`}
-                            src="./floatingImage6.png" alt="Image Floating"
-                            scrollYProgress={scrollYProgress}
-                            style={{ top: topFloatingX }}
-                        />
-                        <motion.img
-                            className={`${style.floatingImage} ${style.fouth}`}
-                            src="./floatingImage7.png" alt="Image Floating"
+                            src="./bio2.png" alt="Image Floating"
                             scrollYProgress={scrollYProgress}
                             style={{ top: topFloatingXL }}
                         />
                         <motion.img
                             className={`${style.floatingImage} ${style.five}`}
-                            src="./floatingImage7.png" alt="Image Floating"
+                            src="./bio7.jpg" alt="Image Floating"
                             scrollYProgress={scrollYProgress}
                             style={{ top: topFloatingFive }}
                         />
                         <motion.img
                             className={`${style.floatingImage} ${style.six}`}
-                            src="./floatingImage7.png" alt="Image Floating"
+                            src="./bio3.jpg" alt="Image Floating"
                             scrollYProgress={scrollYProgress}
                             style={{ top: topFloatingSix }}
                         />
                         <motion.img
                             className={`${style.floatingImage} ${style.seven}`}
-                            src="./floatingImage7.png" alt="Image Floating"
+                            src="./bio1.png" alt="Image Floating"
                             scrollYProgress={scrollYProgress}
                             style={{ top: topFloatingSeven }}
                         />
