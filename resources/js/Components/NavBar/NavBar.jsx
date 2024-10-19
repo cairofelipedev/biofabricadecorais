@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from '@inertiajs/react';
 import { FiMenu, FiExternalLink } from 'react-icons/fi';
 import { FaTimesCircle } from "react-icons/fa";
+import Lenis from 'lenis'
 
 import CartModal from '../Cart/CartModal';
 import { motion } from 'framer-motion';
@@ -24,6 +25,25 @@ export default function NavBar({ scrollEffect = false }) {
             };
         }
     }, [scrollEffect]);
+
+    const lenis = new Lenis()
+
+    useEffect(() => {
+        lenis.on('scroll', (e) => {
+            
+        })
+
+        function raf(time) {
+            lenis.raf(time)
+            requestAnimationFrame(raf)
+        }
+
+        requestAnimationFrame(raf)
+
+        return () => {
+            lenis.destroy()
+        }
+    }, [lenis])
 
     const toggleMenu = () => {
         setIsMenuOpen(!isMenuOpen);

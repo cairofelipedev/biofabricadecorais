@@ -5,46 +5,62 @@ import AreaProducts from '@/Components/Home/AreaProducts/AreaProducts';
 const AgendasPolices = () => {
     return (
         <>
-            <div className="container mx-auto p-6 lg:pt-40 pt-32">
+            <div className="container max-w-7xl mx-auto lg:px-24 px-10 py-[120px]">
                 {/* Seção Atividade aderente a vários setores */}
-                <h2 className="text-2xl font-bold mb-4">Atividade aderente a vários setores</h2>
+                <h2 className="text-[22px] font-medium mb-4">Atividade aderente a vários setores</h2>
                 <ul className="grid grid-cols-2 gap-4 mb-8">
                     <li className="flex items-center space-x-4">
-                        <FaLeaf className="text-3xl text-bfcblue" />
-                        <span className="text-lg">Compensação ambiental</span>
+                        <div className='flex items-center justify-center bg-[#0049c4] rounded-[50%] w-[44px] h-[44px]'>
+                            <FaLeaf className="text-[18px] text-[#fff]" />
+                        </div>
+                        <span className="text-[16px] font-medium text-[#727272]">Compensação ambiental</span>
                     </li>
                     <li className="flex items-center space-x-4">
-                        <FaPlane className="text-3xl text-bfcblue" />
-                        <span className="text-lg">Turístico</span>
+                        <div className='flex items-center justify-center bg-[#0049c4] rounded-[50%] w-[44px] h-[44px]'>
+                            <FaPlane className="text-[18px] text-[#fff]" />
+                        </div>
+                        <span className="text-[16px] font-medium text-[#727272]">Turístico</span>
                     </li>
                     <li className="flex items-center space-x-4">
-                        <FaFlask className="text-3xl text-bfcblue" />
-                        <span className="text-lg">Restauração ambiental</span>
+                        <div className='flex items-center justify-center bg-[#0049c4] rounded-[50%] w-[44px] h-[44px]'>
+                            <FaFlask className="text-[18px] text-[#fff]" />
+                        </div>
+                        <span className="text-[16px] font-medium text-[#727272]">Restauração ambiental</span>
                     </li>
                     <li className="flex items-center space-x-4">
-                        <FaIndustry className="text-3xl text-bfcblue" />
-                        <span className="text-lg">Farmacêutico</span>
+                        <div className='flex items-center justify-center bg-[#0049c4] rounded-[50%] w-[44px] h-[44px]'>
+                            <FaIndustry className="text-[18px] text-[#fff]" />
+                        </div>
+                        <span className="text-[16px] font-medium text-[#727272]">Farmacêutico</span>
                     </li>
                     <li className="flex items-center space-x-4">
-                        <FaIndustry className="text-3xl text-bfcblue" />
-                        <span className="text-lg">Indústria off-shore</span>
+                        <div className='flex items-center justify-center bg-[#0049c4] rounded-[50%] w-[44px] h-[44px]'>
+                            <FaIndustry className="text-[18px] text-[#fff]" />
+                        </div>
+                        <span className="text-[16px] font-medium text-[#727272]">Indústria off-shore</span>
                     </li>
                     <li className="flex items-center space-x-4">
-                        <FaCoins className="text-3xl text-bfcblue" />
-                        <span className="text-lg">Créditos ambientais</span>
+                        <div className='flex items-center justify-center bg-[#0049c4] rounded-[50%] w-[44px] h-[44px]'>
+                            <FaCoins className="text-[18px] text-[#fff]" />
+                        </div>
+                        <span className="text-[16px] font-medium text-[#727272]">Créditos ambientais</span>
                     </li>
                     <li className="flex items-center space-x-4">
-                        <FaBook className="text-3xl text-bfcblue" />
-                        <span className="text-lg">Pesquisa e educação</span>
+                        <div className='flex items-center justify-center bg-[#0049c4] rounded-[50%] w-[44px] h-[44px]'>
+                            <FaBook className="text-[18px] text-[#fff]" />
+                        </div>
+                        <span className="text-[16px] font-medium text-[#727272]">Pesquisa e educação</span>
                     </li>
                     <li className="flex items-center space-x-4">
-                        <FaFish className="text-3xl text-bfcblue" />
-                        <span className="text-lg">Aquariofilia e outros</span>
+                        <div className='flex items-center justify-center bg-[#0049c4] rounded-[50%] w-[44px] h-[44px]'>
+                            <FaFish className="text-[18px] text-[#fff]" />
+                        </div>
+                        <span className="text-[16px] font-medium text-[#727272]">Aquariofilia e outros</span>
                     </li>
                 </ul>
 
                 {/* Seção Aderente a agendas globais */}
-                <h2 className="text-2xl font-bold mb-4">Aderente a agendas globais</h2>
+                <h2 className="text-[22px] font-medium mb-4 pt-[20px]">Aderente a agendas globais</h2>
                 <div className="grid grid-cols-2 md:grid-cols-8 gap-4 mb-8">
                     <img src="/agenda1.png" alt="global agenda 1" className="w-full h-auto rounded-md shadow-md" />
                     <img src="/agenda2.png" alt="global agenda 2" className="w-full h-auto rounded-md shadow-md" />
@@ -57,27 +73,37 @@ const AgendasPolices = () => {
                 </div>
 
                 {/* Seção Pode se conectar com agendas socioambientais emergentes */}
-                <h2 className="text-2xl font-bold mb-4">Pode se conectar com agendas socioambientais emergentes como:</h2>
+                <h2 className="text-[22px] font-medium mb-4 pt-[20px] max-w-[500px]">Pode se conectar com agendas socioambientais emergentes como:</h2>
                 <ul className="grid grid-cols-2 gap-4 mb-8">
                     <li className="flex items-center space-x-4">
-                        <FaLeaf className="text-3xl text-bfcblue" />
-                        <span className="text-lg">ESG</span>
+                        <div className='flex items-center justify-center bg-[#0049c4] rounded-[50%] w-[44px] h-[44px]'>
+                            <FaLeaf className="text-[18px] text-[#fff]" />
+                        </div>
+                        <span className="text-[16px] font-medium text-[#727272]">ESG</span>
                     </li>
                     <li className="flex items-center space-x-4">
-                        <FaPlane className="text-3xl text-bfcblue" />
-                        <span className="text-lg">Economia Circular</span>
+                        <div className='flex items-center justify-center bg-[#0049c4] rounded-[50%] w-[44px] h-[44px]'>
+                            <FaPlane className="text-[18px] text-[#fff]" />
+                        </div>
+                        <span className="text-[16px] font-medium text-[#727272]">Economia Circular</span>
                     </li>
                     <li className="flex items-center space-x-4">
-                        <FaFlask className="text-3xl text-bfcblue" />
-                        <span className="text-lg">Créditos de carbono</span>
+                        <div className='flex items-center justify-center bg-[#0049c4] rounded-[50%] w-[44px] h-[44px]'>
+                            <FaFlask className="text-[18px] text-[#fff]" />
+                        </div>
+                        <span className="text-[16px] font-medium text-[#727272]">Créditos de carbono</span>
                     </li>
                     <li className="flex items-center space-x-4">
-                        <FaIndustry className="text-3xl text-bfcblue" />
-                        <span className="text-lg">Créditos de Biodiversidade</span>
+                        <div className='flex items-center justify-center bg-[#0049c4] rounded-[50%] w-[44px] h-[44px]'>
+                            <FaIndustry className="text-[18px] text-[#fff]" />
+                        </div>
+                        <span className="text-[16px] font-medium text-[#727272]">Créditos de Biodiversidade</span>
                     </li>
                     <li className="flex items-center space-x-4">
-                        <FaIndustry className="text-3xl text-bfcblue" />
-                        <span className="text-lg">Créditos de Reciclagem</span>
+                        <div className='flex items-center justify-center bg-[#0049c4] rounded-[50%] w-[44px] h-[44px]'>
+                            <FaIndustry className="text-[18px] text-[#fff]" />
+                        </div>
+                        <span className="text-[16px] font-medium text-[#727272]">Créditos de Reciclagem</span>
                     </li>
                 </ul>
             </div>
