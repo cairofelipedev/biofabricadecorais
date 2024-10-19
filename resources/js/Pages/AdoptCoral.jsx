@@ -21,8 +21,9 @@ export default function AdoptCoral() {
             <WhatIs 
                 image={'./BANNER-03.jpg'}
                 alt={'Imagem mesa de adoção de corais'}
-                title={'O que é a Adpção de Corais?'}
-                text={'É composta por um dos produtos de maior destaque da Biofábrica de Corais. A adoção de corais, que possui como premissa acelerar o programa de transplantação de corais BFC. E promove a conexão e o engajamento de pessoas de qualquer lugar do planeta com os recifes brasileiros. Até o momento, possui mais de 900 tutores de corais e empresas do setor turístico tem se destacado na promoção deste produto'}
+                title={'Adote Corais e se engaje nas atividades realizadas pela Biofábrica de Corais.'}
+                text={'Corresponde a um dos produtos de maior destaque da Biofábrica de Corais. E a adoção de corais, possui como premissa acelerar o programa de transplantação de corais BFC. '}
+                text2={'Promove a conexão e o engajamento de pessoas de qualquer lugar do planeta com os recifes que manejamos. Conta com a tutela de pessoas físicas e jurídicas e a jornada de adoção dos tutores pode ser personalizada de acordo com os objetivos de um dado parceiro.'}
             />
 
             <About />

@@ -42,8 +42,9 @@ export default function HeroExperiences() {
 
                 {/* Hero Text */}
                 <div className={style.heroTextArea}>
-                    <h1>Biofábrica de Corais</h1>
-                    <p>Uma startup de restauração de ecossistemas recifais. <br/>Atuamos com o foco em gerar bens, produtos, processos e serviços que contribuam para a reconstituição recifal.</p>
+                    <h1>Turismo regenerativo</h1>
+                    <p>Programa exclusivo no Brasil. Onde o Bioturista participa de atividades imersivas, inéditas e cheias de propósito.
+                    </p>
                 </div>
 
             </article>

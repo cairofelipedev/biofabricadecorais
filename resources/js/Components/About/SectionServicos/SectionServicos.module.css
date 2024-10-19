@@ -59,7 +59,7 @@
     transition: .3s;
 }
 
-.areaInfo .buttonContact svg path{
+.areaInfo .buttonContact svg path {
     fill: #0049c4;
     transition: .3s;
 }
@@ -69,7 +69,7 @@
     color: #000;
 }
 
-.areaInfo .buttonContact:hover svg path{
+.areaInfo .buttonContact:hover svg path {
     fill: #000;
 }
 
@@ -122,7 +122,7 @@
     color: #fff;
 }
 
-.filterServices a .capsuleIcon{
+.filterServices a .capsuleIcon {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -189,7 +189,7 @@
 }
 
 
-@media (max-width: 1200px) { 
+@media (max-width: 1200px) {
     .gridCardsProjects {
         grid-template-columns: 1fr 1fr;
     }
@@ -214,7 +214,7 @@
     }
 }
 
-@media (max-width: 600px) { 
+@media (max-width: 600px) {
     .gridCardsProjects {
         grid-template-columns: 1fr;
     }
@@ -227,4 +227,30 @@
     .sectionTitle {
         font-size: 48px;
     }
+}
+
+.heroTextArea {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10vh;
+    gap: 10px;
+    color: black;
+    z-index: 9;
+}
+
+.heroTextArea h1 {
+    text-align: center;
+    font-family: "Montserrat Alternates", sans-serif;
+    font-size: 44px;
+    font-weight: 400;
+    width: calc(85vw - 40px);
+}
+
+.heroTextArea p {
+    font-weight: 400;
+    margin-top: 0px;
+    margin-bottom: 20px;
+    text-align: center;
 }
