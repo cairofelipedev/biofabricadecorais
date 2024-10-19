@@ -45,10 +45,15 @@
         color: #35bbed;
         letter-spacing: 2px;
         border: 1px solid #35bbed;
+        background-color: #2b4cc5;
+        border: 1px solid #2b4cc5;
+        color: #fff;
+        letter-spacing: 1.6px;
 
         svg {
             height: 14px;
             fill: #35bbed;
+            fill: #fff;
             margin-left: 10px;
             transition: .3s;
         }
