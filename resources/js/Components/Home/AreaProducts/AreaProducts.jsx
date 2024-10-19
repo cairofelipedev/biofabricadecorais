@@ -135,7 +135,7 @@ export default function AreaProducts() {
                 {/* Image Area */}
                 <div className={style.imageArea}>
                     <div className={style.gradient}></div>
-                    <img src="./20210614-Coralizar-Project-Pernambuco-Copyright-Luiza-Sampaio-WWF-Brazil-29-scaled-e1644364789695.jpg" alt="" />
+                    <img src="./educabio.jpeg" alt="" />
                 </div>
             </article>
             <article className={`${style.sectionProduct} ${style.six}`}>

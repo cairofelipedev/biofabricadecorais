@@ -8,7 +8,7 @@ export default function UniversoBFC() {
             <Gridspot
                 classe={style.first}
                 text={'Agendas de sustentabilidade aderentes ao nosso trabalho'}
-                image={'./capa-1-1-1-1.jpg'}
+                image={'./universo2.jpg'}
                 alt={'Image Spot'}
                 href={'/agendas-emergentes-e-politicas-publicas'} // Adicionando o link
             />
@@ -22,35 +22,35 @@ export default function UniversoBFC() {
             <Gridspot
                 classe={style.third}
                 text={'Linha do Tempo'}
-                image={'./Imagem-reserva-caso-precise-2-scaled.jpg'}
+                image={'./parceiros1.png'}
                 alt={'Image Spot'}
                 href={'/quem-somos#linhadotempo'} // Adicionando o link
             />
             <Gridspot
                 classe={style.four}
                 text={'Contribuições tecnocientíficas'}
-                image={'./Scuba_05-e1654288117450.jpg'}
+                image={'./universo1.png'}
                 alt={'Image Spot'}
                 href={'/'} // Adicionando o link
             />
             <Gridspot
                 classe={style.five}
                 text={'Blog'}
-                image={'./BANNER-03.jpg'}
+                image={'./universo3.png'}
                 alt={'Image Spot'}
                 href={'/'} // Adicionando o link
             />
             <Gridspot
                 classe={style.four}
                 text={'Perguntas Frequentes'}
-                image={'./Scuba_05-e1654288117450.jpg'}
+                image={'./universo5.jpg'}
                 alt={'Image Spot'}
                 href={'/contato#faq'} // Adicionando o link
             />
             <Gridspot
                 classe={style.five}
                 text={'Produtos'}
-                image={'./BANNER-03.jpg'}
+                image={'./universo4.jpg'}
                 alt={'Image Spot'}
                 href={'/produtos'} // Adicionando o link
             />
@@ -64,21 +64,21 @@ export default function UniversoBFC() {
             <Gridspot
                 classe={style.five}
                 text={'Galeria'}
-                image={'./BANNER-03.jpg'}
+                image={'./universo6.png'}
                 alt={'Image Spot'}
                 href={'/'} // Adicionando o link
             />
             <Gridspot
                 classe={style.five}
                 text={'Imprensa'}
-                image={'./BANNER-03.jpg'}
+                image={'./universo6.png'}
                 alt={'Image Spot'}
                 href={'/imprensa'} // Adicionando o link
             />
             <Gridspot
                 classe={style.five}
                 text={'Quem Somos'}
-                image={'./BANNER-03.jpg'}
+                image={'./universo6.png'}
                 alt={'Image Spot'}
                 href={'/quem-somos'} // Adicionando o link
             />
