@@ -3,7 +3,7 @@ import style from './Bfcyou.module.css'
 export default function SectionServicos() {
     return (
         <>
-            <div className={style.heroTextArea}>
+            <div className={`${style.heroTextArea} mx-auto max-w-5xl`}>
                 <h1>BFC e Você</h1>
                 <p>
                     Linha de produtos destinada a aproximar a Biofábrica de Corais de entusiastas da startup e do seu propósito.
