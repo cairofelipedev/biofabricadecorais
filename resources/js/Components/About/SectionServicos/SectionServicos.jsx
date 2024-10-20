@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import ServiceCard from '../Cards/SeviceCard'
 import style from './SectionServicos.module.css'
 import ModalInformation from '../ModalInformationComponent/ModalInformation'
+import { Link } from '@inertiajs/react'
 
 export default function SectionServicos({ onePage }) {
 
@@ -47,7 +48,7 @@ export default function SectionServicos({ onePage }) {
 
                 <p> A adesão de uma dada instituição / empresa ao nosso programa de patrocínio institucional, onde essa associação a Biofábrica de Corais possibilita a obtenção de contrapartidas como a participação em nosso programa de turismo, divulgação de sua marca em nosso canais de comunicação, entre outros benefícios.  </p>
                 <p>
-                    E a prestação de serviços a partir da aplicação da Metodologia BFC (MBFC) de restauração recifal , executado a partir de um conjunto de ações desenhadas para implementar programas de restauração de corais em uma determinada região. Pode ser contratado por trades turísticos, prefeituras, órgãos públicos e afins. A aplicação da MBFC se dá a partir da elaboração de diagnósticos dos ambientes de trabalho e da implementação de programas como: o de transplantação de corais, recuperação de colônias enfermas e o de mapeamento e monitoramento de corais. 
+                    E a prestação de serviços a partir da aplicação da Metodologia BFC (MBFC) de restauração recifal , executado a partir de um conjunto de ações desenhadas para implementar programas de restauração de corais em uma determinada região. Pode ser contratado por trades turísticos, prefeituras, órgãos públicos e afins. A aplicação da MBFC se dá a partir da elaboração de diagnósticos dos ambientes de trabalho e da implementação de programas como: o de transplantação de corais, recuperação de colônias enfermas e o de mapeamento e monitoramento de corais.
                 </p>
             </div>
 
@@ -72,7 +73,7 @@ export default function SectionServicos({ onePage }) {
                 </div>
             </ModalInformation>
 
-            <h1 id='projetos' className={`${style.sectionTitle} ${onePageComponentStyle}`}>Projetos</h1>
+            {/* <h1 id='projetos' className={`${style.sectionTitle} ${onePageComponentStyle}`}>Projetos</h1> */}
             <section className={`${style.gridCardsProjects} ${style.first}`}>
 
                 <ServiceCard
@@ -156,7 +157,13 @@ export default function SectionServicos({ onePage }) {
                     text={'Ferramentas biotecnológicas integradas ao turismo azul para restauração e preservação de recifes de corais.'}
                 />
             </section>
-
+            <div className={style.heroTextArea}>
+                <h1>Gostou? Quer Saber Mais?</h1>
+            </div>
+            <Link href="/contato#projetos" className={style.callToActionPrincipal}>
+                Entre em contato conosco
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z" /></svg>
+            </Link>
         </section>
     )
 }
