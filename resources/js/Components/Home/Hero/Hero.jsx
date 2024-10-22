@@ -15,9 +15,9 @@ export default function Hero() {
         offset: ['start start', 'end end'],
     })
 
-    const width = useTransform(scrollYProgress, [0, 0.5], ["100vw", "85vw"])
-    const height = useTransform(scrollYProgress, [0, 0.5], ["100vh", "85vh"])
-    const borderRadius = useTransform(scrollYProgress, [0, 0.5], ["0px", "40px"])
+    const width = useTransform(scrollYProgress, [0, 0.5], ["100vw", "100vw"])
+    const height = useTransform(scrollYProgress, [0, 0.5], ["100vh", "100vh"])
+    const borderRadius = useTransform(scrollYProgress, [0, 0.5], ["0px", "0px"])
 
     // Configuração do Slider
     const settings = {
