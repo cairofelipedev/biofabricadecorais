@@ -22,3 +22,4 @@ use OpenAdmin\Admin\Admin;
 
 OpenAdmin\Admin\Form::forget(['editor']);
 Admin::css('/css/admin.css');
+Admin::favicon('/iconbfc.png');
