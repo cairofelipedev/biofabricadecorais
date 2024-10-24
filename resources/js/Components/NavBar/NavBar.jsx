@@ -72,8 +72,8 @@ export default function NavBar({ scrollEffect = false }) {
     const variants2 = {
         open: {
             top: '10px',
-            width: '36px',
-            height: '36px',
+            width: '40px',
+            height: '40px',
         },
         closed: {
             top: '-10px',
