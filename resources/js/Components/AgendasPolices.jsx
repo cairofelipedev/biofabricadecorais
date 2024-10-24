@@ -7,6 +7,9 @@ const AgendasPolices = () => {
         <>
             <div className="container max-w-7xl mx-auto lg:px-24 px-10 py-[120px]">
                 {/* Seção Atividade aderente a vários setores */}
+                <h2 className="text-[22px] font-medium mb-4">Nosso alinhamento</h2>
+                <p className='mb-[40px]'>Nossa iniciativa está fortemente alinhada com várias iniciativas globais, especialmente no contexto dos Objetivos de Desenvolvimento Sustentável (ODS) e das décadas temáticas da ONU. E também somos aderentes a várias agendas emergentes e políticas públicas, tratados relacionados aos corais.</p>
+                
                 <h2 className="text-[22px] font-medium mb-4">Atividade aderente a vários setores</h2>
                 <ul className="grid grid-cols-2 gap-4 mb-8">
                     <li className="flex items-center space-x-4">

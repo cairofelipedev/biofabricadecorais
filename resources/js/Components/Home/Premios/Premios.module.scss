@@ -104,6 +104,57 @@
     //     width: 1px;
     //     background-color: #fff;
     // }
+
+    img {
+        display: none;
+        height: 200px;
+        width: 100%;
+        object-fit: cover;
+    }
+}
+
+.containerGeneral.onepage .textArea img {
+    display: block;
+}
+
+.onepageDescriptiob {
+    display: none;
+}
+
+.containerGeneral.onepage .description {
+    display: none;
+}
+
+.containerGeneral.onepage .description.onepageDescriptiob {
+    display: block;
+}
+
+.buttonsArea {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+    gap: 10px;
+
+    .callToActionPrincipal {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 24px 14px 24px;
+        border-radius: 40px;
+        font-weight: 500;
+        background-color: #35BBED;
+        color: #fff;
+        transition: .3s;
+
+        svg {
+            height: 15px;
+            fill: #fff;
+        }
+    }
+
+    .callToActionPrincipal:hover {
+        background-color: #1e3a8a;
+    }
 }
 
 // Counter

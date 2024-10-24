@@ -41,10 +41,20 @@
         font-size: 32px;
     }
 
+    .titleOnePage {
+        display: none;
+        font-size: 32px;
+    }
+
     .description {
         font-weight: 500;
         font-size: 15px;
         color: #324668;
+        color: #787878;
+    }
+
+    .descriptionOnePage {
+        display: none;
         color: #787878;
     }
 
@@ -85,6 +95,62 @@
     .callToActionPrincipal:hover {
         background-color: #1e3a8a;
     }
+}
+
+.buttonsAreaOnePage {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 0px;
+    gap: 10px;
+
+    .callToActionPrincipal {
+        display: flex;
+        align-items: center;
+        width: fit-content;
+        gap: 10px;
+        padding: 14px 24px 14px 24px;
+        border-radius: 40px;
+        font-weight: 500;
+        background-color: #17d840;
+        color: #fff;
+        transition: .3s;
+
+        svg {
+            height: 15px;
+            fill: #fff;
+        }
+    }
+    .callToActionPrincipal.linkedin {
+        background-color: #1e3a8a;
+    }
+
+    .callToActionPrincipal:hover {
+        background-color: #1e3a8a;
+    }
+    .callToActionPrincipal:hover {
+        background-color: #35BBED;
+    }
+}
+
+.outContainer.onepage .title {
+    display: none;
+}
+.outContainer.onepage .titleOnePage {
+    display: block;
+}
+.outContainer.onepage .description {
+    display: none;
+}
+.outContainer.onepage .descriptionOnePage {
+    display: block;
+}
+.outContainer.onepage .buttonsAreaOnePage {
+    display: flex;
+}
+.outContainer.onepage .buttonsArea {
+    display: none;
 }
 
 //  Line
