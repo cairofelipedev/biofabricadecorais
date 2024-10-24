@@ -206,8 +206,8 @@ class BookingController extends Controller
             ],
             "notification_urls" => [
                 // env('APP_URL') . '/api/confirmar-pagamento'
-                'https://b730-2804-25ac-40-1163-b02a-6a8c-1bb4-e1e.ngrok-free.app/api/confirmar-pagamento'
-                // "https://sitenovo.biofabricadecorais.com/api/confirmar-pagamento"
+                //'https://b730-2804-25ac-40-1163-b02a-6a8c-1bb4-e1e.ngrok-free.app/api/confirmar-pagamento'
+                "https://sitenovo.biofabricadecorais.com/api/confirmar-pagamento"
             ]
         ];
         return $base;
@@ -227,7 +227,7 @@ class BookingController extends Controller
                     "payment_method" => (object) [
                         "type" => "BOLETO",
                         "boleto" => (object) [
-                            "due_date" => "2024-10-10",
+                            "due_date" => "2024-10-30",
                             "instruction_lines" => (object) [
                                 "line_1" => "Pagamento processado para DESC Fatura",
                                 "line_2" => "Via PagSeguro"
@@ -300,7 +300,7 @@ class BookingController extends Controller
                     "amount" => [
                         "value" => $total
                     ],
-                    "expiration_date" => "2024-10-20T20:15:59-03:00"
+                    "expiration_date" => "2024-10-30T20:15:59-03:00"
                 ]
             ]
         ];

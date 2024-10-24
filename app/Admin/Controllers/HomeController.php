@@ -24,25 +24,30 @@ class HomeController extends Controller
             ->title('Dashboard')
             ->description('Visão Geral')
 
+
             ->row(function (Row $row) {
 
                 // Primeira coluna com a tabela de Produtos
                 $row->column(3, function (Column $column) {
+                    $column->append('<h4>Produtos</h4>');
                     $column->append($this->renderProductGrid());
                 });
 
                 // Segunda coluna com a tabela de Clientes
                 $row->column(3, function (Column $column) {
+                    $column->append('<h4>Clientes</h4>');
                     $column->append($this->renderClientGrid());
                 });
 
                 // Terceira coluna com a tabela de Pagamentos
                 $row->column(3, function (Column $column) {
+                    $column->append('<h4>Pagamentos</h4>');
                     $column->append($this->renderPaymentGrid());
                 });
 
                 // Quarta coluna com a tabela de Contatos
                 $row->column(3, function (Column $column) {
+                    $column->append('<h4>Prospecção</h4>');
                     $column->append($this->renderContactGrid());
                 });
             });
@@ -56,7 +61,7 @@ class HomeController extends Controller
         $grid->column('id', 'ID')->sortable();
         $grid->column('name', 'Nome do Produto');
         $grid->column('value', 'Valor')->display(function ($value) {
-            return 'R$ '.$value; // Convertendo centavos para reais
+            return 'R$ ' . $value; // Convertendo centavos para reais
         });
         $grid->column('created_at', __('Criado em'))->display(function ($value) {
             return Carbon::parse($value)->format('d/m/Y H:i:s');

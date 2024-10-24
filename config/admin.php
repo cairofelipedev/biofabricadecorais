@@ -35,7 +35,7 @@ return [
     | '<img src="http://logo-url" alt="Admin logo">'.
     |
     */
-    'logo-mini' => '<img src="/iconbfc.png " alt="Logo" style="height: 40px;">',
+    'logo-mini' => '<img src="/iconbfc.png" alt="Logo" style="height: 40px;">',
 
     /*
     |--------------------------------------------------------------------------
