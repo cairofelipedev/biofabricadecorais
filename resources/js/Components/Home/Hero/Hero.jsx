@@ -15,9 +15,9 @@ export default function Hero() {
         offset: ['start start', 'end end'],
     })
 
-    const width = useTransform(scrollYProgress, [0, 0.5], ["100vw", "100vw"])
-    const height = useTransform(scrollYProgress, [0, 0.5], ["100vh", "100vh"])
-    const borderRadius = useTransform(scrollYProgress, [0, 0.5], ["0px", "0px"])
+    const width = useTransform(scrollYProgress, [0, 0.5], ["100vw", "85vw"])
+    const height = useTransform(scrollYProgress, [0, 0.5], ["100vh", "85vh"])
+    const borderRadius = useTransform(scrollYProgress, [0, 0.5], ["0px", "40px"])
 
     // Configuração do Slider
     const settings = {
@@ -72,7 +72,7 @@ export default function Hero() {
 
     return (
         <>
-            <section className={`${style.offContainer} z-0`} ref={container}>
+            <section className={`${style.offContainer}`} ref={container}>
                 <div className={style.container}>
                     {/* Internal Container */}
                     <motion.article

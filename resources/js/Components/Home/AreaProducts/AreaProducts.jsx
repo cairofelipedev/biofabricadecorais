@@ -13,7 +13,10 @@ export default function AreaProducts() {
                     <h1 className={style.title}>a Biofábrica de Corais possui 5 grandes categorias de produtos</h1>
                     {/* Description */}
                     <p className={style.description}>
-                    Cada categoria é composta por subprodutos, nem todas estão comercialização. Confira abaixo
+                        Manejar ambientes recifais exige uma atuação multidisciplinar.
+                        Assim, executamos uma série de atividades que convergem para podermos aplicar nossa metodologia de restauração de ambientes recifais, considerando fatores ambientais, socioeconômicos e tecnológicos.
+                        Dentro desta perspectiva, buscamos conectar a restauração às demandas atuais da sociedade como uso de tecnologias, sistemas e afins e posicionar as atividades de restauração como algo que viabilize os negócios tradicionais e os ajudem a adotar novas práticas e perspectivas.
+
                     </p>
                     {/* Plus Button */}
                     <div className={style.buttonsArea}>

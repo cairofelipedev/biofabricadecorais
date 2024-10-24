@@ -38,7 +38,7 @@
     @inertiaHead
 </head>
 
-<body class=" antialiased max-w-[100vw] overflow-x-hidden">
+<body class=" antialiased max-w-[100vw]">
     @inertia
 </body>
 

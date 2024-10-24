@@ -42,7 +42,7 @@ export default function Comunication() {
                     <p className={style.description}>
                         Atuar em prol dos recifes de corais é uma das ações mais urgentes e  emergentes deste início deste século.  
                         <br /><br />
-                        Os recifes de corais são fundamentais para a manutenção da  biodiversidade, a proteção da costa e a promoção da economia, enquanto esses ecossistemas estão seriamente ameaçados devido às  ações humanas e mudanças climáticas.
+                        Segundo o IPCC (2022), estima-se que até 2050, 90% dos corais podem ser extintos, devido ao fenômeno de “branqueamento de corais”, que pode provocar mortalidade nos corais e é causado sobretudo pelo aquecimento global.
                     </p>
                     <div className={style.buttonsArea}>
                         <a href="/agendas-emergentes-e-politicas-publicas" className={style.callToActionPrincipal}>
