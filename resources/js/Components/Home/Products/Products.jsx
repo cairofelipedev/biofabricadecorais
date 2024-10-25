@@ -40,7 +40,7 @@ export default function Products() {
 
                     {/* Section Title */}
                     <h2 className={style.sectionTitle}>Nossa missão é salvar<br /> os corais</h2>
-                    <p className={style.subTitle}>Já são <span>1.200 mudas</span>  em cultivo. Nossa meta é <br />chegar a <span>6.000</span> até o fim de 2023.</p>
+                    <p className={style.subTitle}>Conheça alguns de nosssos indicadores</p>
 
 
                     {/* Numbers Area */}
