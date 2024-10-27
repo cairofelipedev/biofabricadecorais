@@ -186,6 +186,10 @@
     .gridCardsProjects {
         padding: 0px 40px;
     }
+
+    .heroTextArea {
+        padding: 0px 40px;
+    }
 }
 
 
@@ -197,6 +201,10 @@
 
 @media (max-width: 800px) {
     .gridCardsProjects {
+        padding: 0px 20px;
+    }
+
+    .heroTextArea {
         padding: 0px 20px;
     }
 
@@ -238,6 +246,11 @@
     gap: 10px;
     color: black;
     z-index: 9;
+    max-width: 1300px;
+}
+
+.heroTextArea.bottom {
+    margin-top: 40px;
 }
 
 .heroTextArea h1 {
@@ -246,6 +259,17 @@
     font-size: 40px;
     font-weight: 400;
     width: calc(85vw - 40px);
+    color: #1e3a8a;
+}
+
+.heroTextArea .areaDownText {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.heroTextArea .areaText {
+    margin-top: 20px;
+    margin-bottom: 40px;
 }
 
 .heroTextArea p {
@@ -253,6 +277,7 @@
     margin-top: 0px;
     margin-bottom: 20px;
     text-align: justify;
+    color: #727272;
 }
 
 .callToActionPrincipal {
