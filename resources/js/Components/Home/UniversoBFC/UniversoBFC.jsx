@@ -82,13 +82,27 @@ export default function UniversoBFC() {
                 alt={'Image Spot'}
                 href={'/quem-somos'} // Adicionando o link
             />
-            {/* <Gridspot 
-                classe={style.six}
-                text={'Historia'}
-                image={'https://coralgardeners.org/cdn/shop/files/10.jpg?v=1717768695&width=1000'}
+            <Gridspot
+                classe={style.five}
+                text={'Um Mar de Histórias'}
+                image={'./universo6.png'}
                 alt={'Image Spot'}
-                href={'/historia'} // Adicionando o link
-            /> */}
+                href={'/'} // Adicionando o link
+            />
+            <Gridspot
+                classe={style.five}
+                text={'Observatório dos corais'}
+                image={'./universo6.png'}
+                alt={'Image Spot'}
+                href={'/'} // Adicionando o link
+            />
+            <Gridspot
+                classe={style.five}
+                text={'Observatório dos corais'}
+                image={'./universo6.png'}
+                alt={'Image Spot'}
+                href={'/'} // Adicionando o link
+            />
         </section>
     )
 }
