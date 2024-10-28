@@ -7,6 +7,7 @@ export default function AreaProducts() {
             {/* Section */}
             <div className={style.textArea2}>
                 <video src="./video/video1.mp4" autoPlay loop muted></video>
+                {/* <video src="https://static-media-cdn.xapobank.com/videos/homepage/homepage.webm?cache=1729783606613" autoPlay loop muted></video> */}
 
                 <div className={style.iconDeco}>
                     <div className={style.iconArea}>
