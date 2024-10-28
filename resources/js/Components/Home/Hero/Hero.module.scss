@@ -22,18 +22,49 @@
     height: 100vh;
 }
 
+.iconDecoration {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    left: 0px;
+    top: 0px;
+    height: 100%;
+    width: 40px;
+    background-color: #fff;
+}
+
 .internalContainer {
     position: relative;
-    background-color: #0d5c9e;
+    // background-color: #0049C4;
     width: 100vw;
     height: 100vh;
     border-radius: 0px;
     padding: 20px;
     z-index: -1;
 
+    .iconDecoInter {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        padding-right: 10px;
+        background-color: #fff;
+        width: 60px;
+        height: 60px;
+        position: absolute;
+        border-radius: 80px 0px 0px 80px;
+        right: 0px;
+        z-index: 99;
+        top: calc(50% - 30px);
+
+        svg path{
+            stroke: #35BBED;
+        }
+    }
+
     .videoBackground {
         position: absolute;
-        opacity: .7;
+        opacity: 1;
         left: 0px;
         top: 0px;
         width: 100%;
@@ -208,6 +239,59 @@
     }
 }
 
+.middleText {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 1300px;
+    margin: 0 auto;
+    height: 100vh;
+    // gap: 10px;
+    color: #fff;
+    z-index: 9;
+
+    h1 {
+        font-size: 48px;
+        max-width: 520px;
+        line-height: 120%;
+    }
+
+    .description {
+        max-width: 380px;
+        font-size: 14px;
+        margin-top: 20px;
+    }
+
+    a {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+        p {
+            font-size: 15px;
+            font-weight: 600;
+        }
+        .buttonArea {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 24px;
+            height: 24px;
+            border: 1px solid #fff;
+            border-radius: 50%;
+
+            svg {
+                transform: rotate(-45deg);
+                height: 10px;
+                width: auto;
+                path {
+                    fill: #fff;
+                }
+            }
+        }
+    }
+}
+
 // Bottom Area
 .containerBottomArea {
     position: absolute;
@@ -240,14 +324,24 @@
         // Social Icons
         .socialIcons {
             display: flex;
-            gap: 20px;
+            gap: 10px;
 
             a {
-                opacity: .4;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background-color: #ffffff2c;
+                border-radius: 50%;
+                width: 40px;
+                height: 40px;
 
-                svg path {
-                    fill: #fff;
+                svg {
+                    height: 16px;
+                    path {
+                        fill: #fff;
+                    }
                 }
+                
             }
         }
     }
