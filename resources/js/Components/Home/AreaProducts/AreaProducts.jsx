@@ -8,12 +8,28 @@ export default function AreaProducts() {
             <div className={style.textArea2}>
                 <video src="./video/video1.mp4" autoPlay loop muted></video>
 
+                <div className={style.iconDeco}>
+                    <div className={style.iconArea}>
+                        <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_612_329)">
+                            <path d="M5.57227 16.9999C11.8841 16.9999 17.0008 11.8832 17.0008 5.57129C17.0008 11.8832 22.1175 16.9999 28.4294 16.9999C22.1175 16.9999 17.0008 22.1166 17.0008 28.4285C17.0008 22.1166 11.8841 16.9999 5.57227 16.9999Z" fill="white"/>
+                            <path opacity="0.3" d="M33 17C33 25.8366 25.8366 33 17 33M33 17C33 8.16344 25.8366 1 17 1M33 17C33 12.5817 25.8366 9 17 9C8.16344 9 1 12.5817 1 17M33 17C33 21.4183 25.8366 25 17 25C8.16344 25 1 21.4183 1 17M17 33C8.16344 33 1 25.8366 1 17M17 33C21.4183 33 25 25.8366 25 17C25 8.16344 21.4183 1 17 1M17 33C12.5817 33 9 25.8366 9 17C9 8.16344 12.5817 1 17 1M17 1C8.16344 1 1 8.16344 1 17" stroke="white"/>
+                            </g>
+                            <defs>
+                            <clipPath id="clip0_612_329">
+                            <rect width="34" height="34" fill="white"/>
+                            </clipPath>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+
                 <div className={style.textCapsule}>
                     {/* Title */}
                     <h1 className={style.title}>Conheça nossos produtos</h1>
                     {/* Description */}
                     <p className={style.description}>
-                    A Biofábrica de Corais possui 5 grandes categorias de produtos. Manejar ambientes recifais exige uma atuação multidisciplinar.
+                        A Biofábrica de Corais possui 5 grandes categorias de produtos. Manejar ambientes recifais exige uma atuação multidisciplinar.
                         Assim, executamos uma série de atividades que convergem para podermos aplicar nossa metodologia de restauração de ambientes recifais, considerando fatores ambientais, socioeconômicos e tecnológicos.
                         Dentro desta perspectiva, buscamos conectar a restauração às demandas atuais da sociedade como uso de tecnologias, sistemas e afins e posicionar as atividades de restauração como algo que viabilize os negócios tradicionais e os ajudem a adotar novas práticas e perspectivas.
 
@@ -36,12 +52,14 @@ export default function AreaProducts() {
                     <div className={style.text}>
                         <h1>Projetos</h1>
                         <p>Frente de trabalho que foca na restauração de corais e sensibilização do público geral, via atividades de PDI, patrocínio e prestação de serviços.</p>
-                        <Link href="/projetos">
-                            Saiba mais
-                            <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="#fff" />
-                            </svg>
-                        </Link>
+                        <a href="/projetos">
+                            <p>Saiba Mais</p>
+                            <div className={style.buttonArea}>
+                                <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
+                                </svg>
+                            </div>
+                        </a>
                     </div>
                 </div>
                 {/* Image Area */}
@@ -59,12 +77,14 @@ export default function AreaProducts() {
                     <div className={style.text}>
                         <h1>Turismo Regenerativo</h1>
                         <p> Programa exclusivo no Brasil. Envolve a Biofábrica de Corais, a comunidade local e os turistas na restauração dos recifes de corais. Premiado no mercado do turismo, já contou com mais de 200 visitantes no cultivo de cerca de 2.000 corais em Porto de Galinhas (Ipojuca, PE) em uma jornada imersiva de sustentabilidade e impacto social. Possui, pelo menos 4 grupos de produtos turísticos, sendo a principal os produtos premium (imersivos), onde os turistas tornam-se cientistas por um dia.</p>
-                        <Link href="/turismoregenerativo">
-                            Conheça agora
-                            <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="#fff" />
-                            </svg>
-                        </Link>
+                        <a href="/turismoregenerativo">
+                            <p>Conheça agora</p>
+                            <div className={style.buttonArea}>
+                                <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
+                                </svg>
+                            </div>
+                        </a>
                     </div>
                 </div>
                 {/* Image Area */}
@@ -81,12 +101,14 @@ export default function AreaProducts() {
                     <div className={style.text}>
                         <h1>Adoção de corais</h1>
                         <p>A adoção de corais possui como premissa acelerar o programa de transplantação de corais BFC. E promove a conexão e o engajamento de pessoas de qualquer lugar do planeta com os recifes brasileiros. Conta com a tutela de pessoas físicas e jurídicas e a jornada de adoção pode ser personalizada de acordo com os objetivos de um dado parceiro.</p>
-                        <Link href="/adote">
-                            Adote agora
-                            <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="#fff" />
-                            </svg>
-                        </Link>
+                        <a href="/adote">
+                            <p>Adote agora</p>
+                            <div className={style.buttonArea}>
+                                <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
+                                </svg>
+                            </div>
+                        </a>
                     </div>
                 </div>
                 {/* Image Area */}
@@ -103,12 +125,14 @@ export default function AreaProducts() {
                     <div className={style.text}>
                         <h1>BFC e Você</h1>
                         <p>Aproxima-se da Biofábrica de Corais e do seu propósito. Envolva-se nesta jornada onde a criatividade se transforma em um poderoso instrumento para apoiar e proteger os corais.</p>
-                        <Link href="/loja">
-                            Ver produtos
-                            <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="#fff" />
-                            </svg>
-                        </Link>
+                        <a href="/loja">
+                            <p>Ver produtos</p>
+                            <div className={style.buttonArea}>
+                                <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
+                                </svg>
+                            </div>
+                        </a>
                     </div>
                 </div>
                 {/* Image Area */}
@@ -125,12 +149,14 @@ export default function AreaProducts() {
                     <div className={style.text}>
                         <h1>Educa bio</h1>
                         <p>Participe deste programa destinado a difundir a cultura oceânica, emergência climática e a biodiversidade recifal.Atende diversos públicos e seu principal foco passa por oferecer ao  público a compreensão da cultura oceânica, dos ecossistemas recifais e do trabalho da BFC, por meio de oficinas, palestras, cursos, eventos e afins. </p>
-                        <Link href="/">
-                            Saiba mais
-                            <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="#fff" />
-                            </svg>
-                        </Link>
+                        <a href="/">
+                            <p>Saiba mais</p>
+                            <div className={style.buttonArea}>
+                                <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
+                                </svg>
+                            </div>
+                        </a>
                     </div>
                 </div>
                 {/* Image Area */}

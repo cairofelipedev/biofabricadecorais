@@ -32,7 +32,31 @@
         z-index: -1;
     }
 
+    .iconDeco {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: absolute;
+        left: calc(50% - 40px);
+        top: -40px;
+        background-color: #fff;
+        border-radius: 50%;
+        width: 80px;
+        height: 80px;
+
+        .iconArea {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            background-color: #0049c4;
+        }
+    }
+
     .textCapsule {
+        position: relative;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -82,13 +106,14 @@
         max-width: 70%;
         h1 {
             // font-family: "Montserrat Alternates", sans-serif;
-            font-size: 32px;
+            font-size: 28px;
             color: #fff;
         }
 
         p {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 500;
+            max-width: 400px;
             margin-bottom: 20px;
             margin-top: 20px;
             padding-right: 40px;
@@ -98,12 +123,34 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            color: #fff;
-
-            svg path{
-                fill: #35bbed;
+            margin-top: 20px;
+            cursor: pointer;
+            width: fit-content;
+            p {
+                font-size: 15px;
+                font-weight: 600;
+                margin: 0px;
+                padding: 0px;
+                // margin-top: 10px;
             }
-
+            .buttonArea {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 24px;
+                height: 24px;
+                border: 1px solid #fff;
+                border-radius: 50%;
+    
+                svg {
+                    transform: rotate(-45deg);
+                    height: 10px;
+                    width: auto;
+                    path {
+                        fill: #fff;
+                    }
+                }
+            }
         }
 
     }

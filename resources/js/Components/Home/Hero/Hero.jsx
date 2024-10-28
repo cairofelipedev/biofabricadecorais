@@ -161,7 +161,7 @@ export default function Hero() {
                             <div className={style.middleText}>
                                 <h1>Você pode ajudar a salvar os oceanos</h1>
                                 <p className={style.description}>Be first to access the future of banking with an all-in-one app that enables you to secure, transact, and grow your Bitcoin wealth. We put financial freedom in your hands with unparalleled security for your holdings, effortless sending and spending, and unique earning opportunities including interest on your Bitcoin, paid out daily.</p>
-                                <a href="">
+                                <a onClick={scrollToNextSection}>
                                     <p>Conheça o projeto</p>
                                     <div className={style.buttonArea}>
                                         <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
