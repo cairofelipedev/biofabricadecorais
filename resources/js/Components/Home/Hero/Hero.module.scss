@@ -414,6 +414,12 @@
     }
 }
 
+@media only screen and (max-width: 1450px) {
+    .middleText {
+        padding-left: 40px;
+    }
+}
+
 @media only screen and (max-width: 1000px) {
     .heroTextArea {
         h1 {
@@ -440,6 +446,18 @@
             }
         }
     }
+    .middleText {
+        padding-left: 20px;
+        
+        h1 {
+            max-width: 300px;
+            font-size: 28px;
+        }
+    }
+
+    .iconDecoration {
+        display: none;
+    }
 
     .heroTextArea {
         h1 {
@@ -454,5 +472,13 @@
 
     .containerBottomArea {
         display: none;
+    }
+}
+
+@media only screen and (max-width: 500px) {
+    .internalContainer {
+        .iconDecoInter {
+            top: 100px;
+        }
     }
 }
