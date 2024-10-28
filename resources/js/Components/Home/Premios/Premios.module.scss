@@ -55,15 +55,32 @@
     gap: 10px;
     margin: 0 auto;
 
+    .iconDecor {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 32px;
+        height: 32px;
+        border: 1px solid #0048c46a;
+        border-radius: 50%;
+        transform: translateY(10px);
+
+        svg {
+            height: 14px;
+            fill: #0048c46a;
+        }
+    }
+
     .title {
         font-size: 20px;
         color: #000000;
     }
 
     .title.titleSection {
-        font-size: 36px;
+        font-size: 32px;
         // font-weight: 900;
         color: #35bbed;
+        color: #0049c4;
     }
 
     .description {
@@ -87,12 +104,13 @@
         height: 40px;
         border-radius: 50%;
         background-color: transparent;
-        background-color: #ffbf36;
+        // background-color: #ffbf36;
+        border: 1px solid #ffbf36;
     }
 
     .plusButton svg {
-        height: 18px;
-        fill: #fff;
+        height: 16px;
+        fill: #ffbf36;
     }
 
     // .plusButton::after {
