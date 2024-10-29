@@ -18,8 +18,9 @@ export default function ProductCards() {
             <WhatIs 
                 image={'./BANNER-07.jpg'}
                 alt={'Imagem mesa de Turismo Regenerativo'}
-                title={'O que é o Turismo Regenerativo?'}
-                text={'Programa exclusivo no Brasil. Envolve a Biofábrica de Corais, a comunidade local e os turistas na restauração dos recifes de corais. Sua execução, corresponde a última etapa da aplicação da Metodologia Biofábrica de Corais de Restauração Recifal e é um meio de escalonar as atividades de restauração da Biofábrica em um dado território.'}
+                title={'Envolve a Biofábrica de Corais, a comunidade local e os bioturistas na restauração dos recifes de corais. '}
+                text={'Sua execução corresponde à última etapa da aplicação da Metodologia Biofábrica de Corais de Restauração Recifal e é um meio de escalonar as atividades de restauração da Biofábrica em um dado território.'}
+                text2={'Premiado no mercado do turismo, já contou com mais de 400 visitantes no cultivo de cerca de 2.000 corais em Porto de Galinhas (Ipojuca, PE) em uma jornada imersiva de sustentabilidade e impacto social.'}
             />
 
             <About />

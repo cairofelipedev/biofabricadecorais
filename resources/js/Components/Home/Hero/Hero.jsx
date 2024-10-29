@@ -72,17 +72,50 @@ export default function Hero() {
 
     return (
         <>
-            <section className={`${style.offContainer} z-0`} ref={container}>
+            <section className={`${style.offContainer}`} ref={container}>
                 <div className={style.container}>
+                    {/* Icon Decoration */}
+                    <div className={style.iconDecoration}>
+                        <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_607_613)">
+                            <path d="M5.57227 16.9999C11.8841 16.9999 17.0008 11.8832 17.0008 5.57129C17.0008 11.8832 22.1175 16.9999 28.4294 16.9999C22.1175 16.9999 17.0008 22.1166 17.0008 28.4285C17.0008 22.1166 11.8841 16.9999 5.57227 16.9999Z" fill="#0049C4"/>
+                            <path opacity="0.3" d="M33 17C33 25.8366 25.8366 33 17 33M33 17C33 8.16344 25.8366 1 17 1M33 17C33 12.5817 25.8366 9 17 9C8.16344 9 1 12.5817 1 17M33 17C33 21.4183 25.8366 25 17 25C8.16344 25 1 21.4183 1 17M17 33C8.16344 33 1 25.8366 1 17M17 33C21.4183 33 25 25.8366 25 17C25 8.16344 21.4183 1 17 1M17 33C12.5817 33 9 25.8366 9 17C9 8.16344 12.5817 1 17 1M17 1C8.16344 1 1 8.16344 1 17" stroke="#0049C4"/>
+                            </g>
+                            <defs>
+                            <clipPath id="clip0_607_613">
+                            <rect width="34" height="34" fill="white"/>
+                            </clipPath>
+                            </defs>
+                        </svg>
+                    </div>
                     {/* Internal Container */}
                     <motion.article
                         className={style.internalContainer}
                         scrollYProgress={scrollYProgress}
                         style={{ width, height, borderRadius }}
                     >
+                        <div className={style.iconDecoInter}>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <g clip-path="url(#clip0_611_319)">
+                                <path d="M12 12L20 7.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12V21" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12L4 7.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12L20 16.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 3V12" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12L4 16.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </g>
+                                <defs>
+                                <clipPath id="clip0_611_319">
+                                <rect width="24" height="24" fill="white"/>
+                                </clipPath>
+                                </defs>
+                            </svg>
+                        </div>
                         {/* Background Video */}
                         <motion.video className={style.videoBackground}
-                            src="./video/videobfc2.mp4"
+                            // src="./video/videobfc2.mp4"
+                            // src="https://static-media-cdn.xapobank.com/videos/homepage/homepage.webm?cache=1729783606613"
+                            src="./video/novovideo2.mp4"
                             autoPlay
                             loop
                             muted
@@ -94,8 +127,7 @@ export default function Hero() {
 
                         {/* Hero Text - Slider */}
                         <div className="">
-                            <div className={style.heroTextArea}>
-                                {/* Transição de Títulos */}
+                            {/* <div className={style.heroTextArea}>
                                 <motion.div
                                     key={currentTitle}
                                     initial={{ opacity: 0, y: 20 }}
@@ -124,6 +156,19 @@ export default function Hero() {
                                         </span>
                                     </div>
                                 </div>
+                            </div> */}
+
+                            <div className={style.middleText}>
+                                <h1>Você pode ajudar a salvar os oceanos</h1>
+                                <p className={style.description}>A Biofábrica de Corais é uma startup focada na restauração de ecossistemas recifais, nascida no Laboratório de Enzimologia Luiz Accioly (LABENZ), no Departamento de Bioquímica da Universidade Federal de Pernambuco.</p>
+                                <a onClick={scrollToNextSection}>
+                                    <p>Conheça o projeto</p>
+                                    <div className={style.buttonArea}>
+                                        <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M10.7692 7.07384C11.0761 6.75646 11.0761 6.24103 10.7692 5.92365L6.84062 1.86115C6.53371 1.54376 6.03527 1.54376 5.72835 1.86115C5.42143 2.17853 5.42143 2.69396 5.72835 3.01134L8.31875 5.68751H0.785714C0.351116 5.68751 0 6.0506 0 6.50001C0 6.94943 0.351116 7.31251 0.785714 7.31251H8.31629L5.7308 9.98868C5.42388 10.3061 5.42388 10.8215 5.7308 11.1389C6.03772 11.4563 6.53616 11.4563 6.84308 11.1389L10.7717 7.07638L10.7692 7.07384Z" fill="black"/>
+                                        </svg>
+                                    </div>
+                                </a>
                             </div>
                         </div>
                         {/* Bottom Area */}

@@ -1,8 +1,10 @@
 .container {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     align-items: center;
-    margin-bottom: 60px;
+    // margin-bottom: 60px;
+    height: 100vh;
 }
 
 .titleSection {
@@ -10,123 +12,20 @@
     margin-top: 10px;
 }
 
-// Grid Cards
-.gridCards {
-    display: grid;
-    grid-template-columns: 320px 1fr;
-    grid-template-rows: 340px 270px;
+.areaBanner {
+    height: 300px;
     width: 100%;
+    background-color: #e3e3e3;
+    border-radius: 20px;
     margin-top: 40px;
-    gap: 10px;
-
-    .principalCard {
-        position: relative;
-        grid-column: 1/span 2;
-
-        .imageFlutuante {
-            position: absolute;
-            top: 0px;
-            left: 0px;
-            z-index: 999;
-        }
-    }
-
-    .minorCard {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        position: relative;
-        background-color: #f6f6f6;
-        border-radius: 20px;
-
-        img {
-            width: 200px;
-        }
-    }
-
-    .midCard {
-        position: relative;
-
-        .areaText {
-            background: linear-gradient(90deg, rgba(0,0,0,0.5998774509803921) 0%, rgba(0,0,0,0.1) 90%, rgba(0, 0, 0, 0) 100%);
-            border-radius: 20px;
-        }
-    }
-
-    .backgroundImageCard {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        border-radius: 20px;
-    }
-
-    video {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        border-radius: 20px;
-    }
-
-    .areaText {
-        position: absolute;
-        left: 0px;
-        top: 0px;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        padding: 40px 40px;
-        height: 100%;
-        width: 50%;
-        background: linear-gradient(90deg, rgba(0,0,0,0.5998774509803921) 0%, rgba(0,0,0,0.1) 90%, rgba(0,0,0,0) 100%);
-        border-radius: 20px;
-        color: #fff;
-
-        img {
-            width: 60px;
-            margin-bottom: 0px;
-        }
-
-        h1 {
-            font-size: 32px;
-            font-weight: 500;
-        }
-
-        p {
-            font-size: 14px;
-        }
-    }
-
-    .numberCard {
-        position: absolute;
-        bottom: 10px;
-        right: 10px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 50px;
-        height: 50px;
-        font-size: 16px;
-        border-radius: 50%;
-        font-weight: 500;
-        color: #0049C4;
-        background-color: #fff;
-
-        svg {
-            height: 16px;
-            fill: #0049C4;
-        }
-    }
+    z-index: 4;
 }
 
-
-.textDescription {
-    text-align: center;
-    font-size: 18px;
-    margin-top: 40px;
-
-    b {
-        color: #0049C4;
-    }
+.areaBanner img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 20px;
 }
 
 .buttonsArea {
@@ -134,29 +33,76 @@
     align-items: center;
     margin-top: 20px;
     gap: 10px;
+    z-index: 9;
 
     .callToActionPrincipal {
         display: flex;
         align-items: center;
         padding: 14px 24px 14px 24px;
         border-radius: 40px;
-        font-weight: 500;
-        font-size: 14px;
-        text-transform: uppercase;
+        font-weight: 600;
+        font-size: 15px;
         transition: .3s;
         color: #35bbed;
-        letter-spacing: 2px;
+        border: 1px solid #35bbed;
+        border: 1px solid #2b4cc5;
+        background-color: #2b4cc5;
+        color: #fff;
 
         svg {
             height: 14px;
             fill: #35bbed;
+            fill: #0049c4;
             margin-left: 10px;
             transition: .3s;
         }
     }
 
     .callToActionPrincipal:hover {
-        letter-spacing: 1.6px;
+        color: #0049c4;
+        background-color: transparent;
+        border: 1px solid #2b4cc5;
+
+        svg {
+            fill: #ffffff;
+            margin-left: 8px;
+        }
+    }
+
+    .callToActionSecun {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 14px 24px 14px 24px;
+        border-radius: 40px;
+        font-weight: 600;
+        font-size: 15px;
+        // text-transform: uppercase;
+        transition: .3s;
+        color: #000000;
+        font-weight: 600;
+        // letter-spacing: 2px;
+        // border: 1px solid #35bbed;
+        // background-color: #35bbed;
+
+        .areaIcon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 24px;
+            height: 24px;
+            border: 1px solid #000;
+            border-radius: 50%;
+            svg {
+                height: 12px;
+                fill: #000000;
+                transition: .3s;
+            }
+        }
+    }
+
+    .callToActionSecun:hover {
+        // letter-spacing: 1.6px;
         color: #000000;
 
         svg {
@@ -193,6 +139,25 @@
         }
     }
 
+    .buttonsArea {
+        flex-direction: column;
+        .callToActionPrincipal {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 250px;
+            font-size: 12px;
+        }
+
+        .callToActionSecun {
+            font-size: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 250px;
+        }
+    }
+
     .principalCard {
         position: relative;
         grid-column: 1/4;
@@ -214,6 +179,22 @@
     justify-content: center;
     align-items: center;
 
+    .iconDecor {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 24px;
+        height: 24px;
+        border: 1px solid #0048c46a;
+        border-radius: 50%;
+        margin-bottom: 10px;
+
+        svg {
+            height: 12px;
+            fill: #0048c46a;
+        }
+    }
+
     // Counter
     .counter {
         position: absolute;
@@ -226,10 +207,8 @@
 
     .sectionTitle {
         text-align: center;
-        font-size: 32px;
-        // font-weight: 500;
-        margin-top: 20px;
-        // font-family: 'Montserrat Alternates';
+        font-size: 28px;
+        color: #0049c4;
     }
 
     .subTitle {

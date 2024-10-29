@@ -1,6 +1,6 @@
 import style from './WhatIs.module.scss'
 
-export default function WhatIs({image, alt, title, text}) {
+export default function WhatIs({image, alt, title, text, text2}) {
     return (
         <section className={style.container}>
             {/* Style Area Image */}
@@ -12,7 +12,7 @@ export default function WhatIs({image, alt, title, text}) {
             <div className={style.textArea}>
                 <h2>{title}</h2>
                 <p>{text}</p>
-
+                <p>{text2}</p>
                 {/* Scroll Animation */}
                 <div className={style.scrollAnimation}>
                     Mais informações

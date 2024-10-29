@@ -16,12 +16,12 @@ import Comunication from "@/Components/Home/Comunication/Comunication";
 import Premios from "@/Components/Home/Premios/Premios";
 import Instagram from "@/Components/Home/Instagram/Instagram";
 import UniversoBFC from "@/Components/Home/UniversoBFC/UniversoBFC";
-import InstagramFeed from "@/Components/Instagram";
 import Parceiros2 from "@/Components/Home/Parceiros2/Parceiros2";
+import InstagramFeed from "@/Components/Instagram/Instagram";
 
 export default function Home() {
     return (
-        <Inner key={'home'}>
+        <>
             <Head title="Página Inicial" />
             <NavBar scrollEffect="true" />
             <Hero />
@@ -30,16 +30,16 @@ export default function Home() {
             {/* <ProductCards /> */}
             <AreaProducts />
             <Products />
-            <Cases />
+            {/* <Cases /> */}
             {/* <TextParallax /> */}
-            {/* <Parceiros /> */}
+            <Parceiros />
             {/* <Parceiros2 /> */}
             <Comunication />
             <Premios />
-            {/* <Instagram /> */}
+            <Instagram />
             <UniversoBFC />
-            <InstagramFeed />
+            {/* <InstagramFeed /> */}
             <Footer />
-        </Inner>
+        </>
     );
 }

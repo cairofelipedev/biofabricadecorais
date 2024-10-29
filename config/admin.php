@@ -11,7 +11,7 @@ return [
     | login page.
     |
     */
-    'name' => 'Biofabrica de corais',
+    'name' => '',
 
     /*
     |--------------------------------------------------------------------------
@@ -22,7 +22,8 @@ return [
     | `img` tag, eg '<img src="http://logo-url" alt="Admin logo">'.
     |
     */
-    'logo' => '<b>Biofabrica</b> Admin',
+   'logo' => '<img src="/logoofc.png " alt="Logo" style="height: 40px;">',
+
 
     /*
     |--------------------------------------------------------------------------
@@ -34,7 +35,7 @@ return [
     | '<img src="http://logo-url" alt="Admin logo">'.
     |
     */
-    'logo-mini' => '<b>OA</b>',
+    'logo-mini' => '<img src="/iconbfc.png" alt="Logo" style="height: 40px;">',
 
     /*
     |--------------------------------------------------------------------------
@@ -307,7 +308,7 @@ return [
     | This value is used to set the background image of login page.
     |
     */
-    'login_background_image' => '/bg.jpg',
+    'login_background_image' => '/bgbfcteste.png',
 
     /*
     |--------------------------------------------------------------------------

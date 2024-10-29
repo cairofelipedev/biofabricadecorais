@@ -24,6 +24,7 @@
     height: 200px;
     overflow: hidden;
     animation: 5s ease-in;
+    border-radius: 20px;
 }
 
 .areaImage img {
@@ -40,17 +41,6 @@
     margin: 0 auto;
 }
 
-.container::after {
-    content: '';
-    position: absolute;
-    left: -80px;
-    top:90px;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background-color: #35bbed;
-}
-
 .containerPremios {
     max-width: 450px;
 }
@@ -61,35 +51,66 @@
     justify-content: start;
     align-items: start;
     flex-direction: column;
-    padding: 40px 20px;
-    gap: 20px;
+    padding: 20px 20px;
+    gap: 10px;
     margin: 0 auto;
 
-    .title {
-        font-size: 28px;
-        color: #000000;
-    }
-
-    .description {
-        font-size: 15px;
-        color: rgb(120, 120, 120);
-    }
-
-    .plusButton {
-        position: relative;
+    .iconDecor {
         display: flex;
         justify-content: center;
         align-items: center;
-        width: 54px;
-        height: 54px;
+        width: 32px;
+        height: 32px;
+        border: 1px solid #0048c46a;
+        border-radius: 50%;
+        transform: translateY(10px);
+
+        svg {
+            height: 14px;
+            fill: #0048c46a;
+        }
+    }
+
+    .title {
+        font-size: 20px;
+        color: #000000;
+    }
+
+    .title.titleSection {
+        font-size: 32px;
+        // font-weight: 900;
+        color: #35bbed;
+        color: #0049c4;
+    }
+
+    .description {
+        font-size: 13px;
+        color: rgb(120, 120, 120);
+    }
+    
+    .description.descriptionSection {
+        font-size: 14px;
+        color: #717171;
+        font-weight: 500;
+    }
+
+    .plusButton {
+        position: absolute;
+        left: -50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 40px;
+        height: 40px;
         border-radius: 50%;
         background-color: transparent;
-        background-color: #ffbf36;
+        // background-color: #ffbf36;
+        border: 1px solid #ffbf36;
     }
 
     .plusButton svg {
-        height: 18px;
-        fill: #fff;
+        height: 16px;
+        fill: #ffbf36;
     }
 
     // .plusButton::after {
@@ -101,6 +122,57 @@
     //     width: 1px;
     //     background-color: #fff;
     // }
+
+    img {
+        display: none;
+        height: 200px;
+        width: 100%;
+        object-fit: cover;
+    }
+}
+
+.containerGeneral.onepage .textArea img {
+    display: block;
+}
+
+.onepageDescriptiob {
+    display: none;
+}
+
+// .containerGeneral.onepage .description {
+//     display: none;
+// }
+
+.containerGeneral.onepage .description.onepageDescriptiob {
+    display: block;
+}
+
+.buttonsArea {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+    gap: 10px;
+
+    .callToActionPrincipal {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 24px 14px 24px;
+        border-radius: 40px;
+        font-weight: 500;
+        background-color: #35BBED;
+        color: #fff;
+        transition: .3s;
+
+        svg {
+            height: 15px;
+            fill: #fff;
+        }
+    }
+
+    .callToActionPrincipal:hover {
+        background-color: #1e3a8a;
+    }
 }
 
 // Counter
@@ -122,9 +194,13 @@
 @media (max-width: 1100px) {
     .textArea {
         .title {
-            font-size: 24px;
+            font-size: 18px;
+        }
+        .plusButton {
+            position: static;
         }
     }
+
 }
 
 @media only screen and (max-width: 1000px) {

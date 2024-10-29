@@ -1,6 +1,7 @@
 import style from './Footer.module.scss'
 import { Link } from '@inertiajs/react'
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import axios from 'axios';
 import Swal from 'sweetalert2';
 
@@ -22,6 +23,20 @@ export default function Footer() {
             [name]: value
         });
     };
+
+    const container = useRef()
+    const { scrollYProgress } = useScroll({
+        target: container,
+        offset: ['start end', 'end start']
+    })
+
+    const topFloatingSm = useTransform(scrollYProgress, [0, 1], [800, 0])
+    const topFloatingLg = useTransform(scrollYProgress, [0, 1], [-200, -100])
+    const topFloatingX = useTransform(scrollYProgress, [0, 1], [300, -500])
+    const topFloatingXL = useTransform(scrollYProgress, [0, 1], [200, -100])
+    const topFloatingFive = useTransform(scrollYProgress, [0, 1], [-160, 0])
+    const topFloatingSix = useTransform(scrollYProgress, [0, 1], [100, 300])
+    const topFloatingSeven = useTransform(scrollYProgress, [0, 1], [-100, 100])
 
 
     const handleSubmit = async (e) => {
@@ -49,7 +64,24 @@ export default function Footer() {
     };
     return (
         <>
-            <section className={style.topFooter}>
+            <section className={style.topFooter} ref={container}>
+                <div className={style.iconDecor}>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g clip-path="url(#clip0_611_319)">
+                        <path d="M12 12L20 7.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 12V21" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 12L4 7.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 12L20 16.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 3V12" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 12L4 16.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                        <defs>
+                        <clipPath id="clip0_611_319">
+                        <rect width="24" height="24" fill="white"/>
+                        </clipPath>
+                        </defs>
+                    </svg>
+                </div>
                 <h1>Acompanhe nosso trabalho</h1>
                 <p>Você pode ajudar a Salvar os oceano junto <br /> conosco nesse jornada agora mesmo!</p>
 
@@ -89,15 +121,48 @@ export default function Footer() {
                 </ul>
 
                 {/* Floating Images */}
-                <img
+                {/* Images Floating */}
+                <motion.img
                     className={`${style.floatingImage} ${style.first}`}
-                    src="./floatingImage1.png"
-                    alt="Imagem FLutuante"
+                    src="./bio5.png" alt="Image Floating"
+                    scrollYProgress={scrollYProgress}
+                    style={{ top: topFloatingSm }}
                 />
-                <img
+                <motion.img
                     className={`${style.floatingImage} ${style.second}`}
-                    src="./floatingImage2.png"
-                    alt="Imagem FLutuante"
+                    src="./bio6.jpg" alt="Image Floating"
+                    scrollYProgress={scrollYProgress}
+                    style={{ top: topFloatingLg }}
+                />
+                <motion.img
+                    className={`${style.floatingImage} ${style.third}`}
+                    src="./bio4.png" alt="Image Floating"
+                    scrollYProgress={scrollYProgress}
+                    style={{ top: topFloatingX }}
+                />
+                <motion.img
+                    className={`${style.floatingImage} ${style.fouth}`}
+                    src="./bio2.png" alt="Image Floating"
+                    scrollYProgress={scrollYProgress}
+                    style={{ top: topFloatingXL }}
+                />
+                <motion.img
+                    className={`${style.floatingImage} ${style.five}`}
+                    src="./bio7.jpg" alt="Image Floating"
+                    scrollYProgress={scrollYProgress}
+                    style={{ top: topFloatingFive }}
+                />
+                <motion.img
+                    className={`${style.floatingImage} ${style.six}`}
+                    src="./bio3.jpg" alt="Image Floating"
+                    scrollYProgress={scrollYProgress}
+                    style={{ top: topFloatingSix }}
+                />
+                <motion.img
+                    className={`${style.floatingImage} ${style.seven}`}
+                    src="./bio1.png" alt="Image Floating"
+                    scrollYProgress={scrollYProgress}
+                    style={{ top: topFloatingSeven }}
                 />
             </section>
 
@@ -105,6 +170,24 @@ export default function Footer() {
             <footer className={style.container}>
                 {/* Internal Conteiner */}
                 <article className={style.internalContainer}>
+
+                    <div className={style.iconDecoInter}>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_611_319)">
+                            <path d="M12 12L20 7.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 12V21" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 12L4 7.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 12L20 16.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 3V12" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 12L4 16.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </g>
+                            <defs>
+                            <clipPath id="clip0_611_319">
+                            <rect width="24" height="24" fill="white"/>
+                            </clipPath>
+                            </defs>
+                        </svg>
+                    </div>
 
                     {/* Background Video */}
                     <video className={style.videoBackground}
@@ -118,10 +201,17 @@ export default function Footer() {
                     {/* Scroll Animation */}
                     <span className={style.scrollAnimationArea}>
                         <div className={style.mouseBody}>
-                            <svg width="40" height="39" viewBox="0 0 40 39" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M29.1395 19.776L39.6035 25.44L34.8995 33.312L24.3396 27.072L24.5315 38.688H15.5075L15.6035 26.976L5.04355 33.312L0.435547 25.44L10.8995 19.776L0.435547 14.016L5.04355 6.144L15.6035 12.48L15.5075 0.768005H24.5315L24.3396 12.48L34.8995 6.144L39.6035 14.016L29.1395 19.776Z" fill="#0049c4" />
+                            <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <g clip-path="url(#clip0_612_329)">
+                                <path d="M5.57227 16.9999C11.8841 16.9999 17.0008 11.8832 17.0008 5.57129C17.0008 11.8832 22.1175 16.9999 28.4294 16.9999C22.1175 16.9999 17.0008 22.1166 17.0008 28.4285C17.0008 22.1166 11.8841 16.9999 5.57227 16.9999Z" fill="white"/>
+                                <path opacity="0.3" d="M33 17C33 25.8366 25.8366 33 17 33M33 17C33 8.16344 25.8366 1 17 1M33 17C33 12.5817 25.8366 9 17 9C8.16344 9 1 12.5817 1 17M33 17C33 21.4183 25.8366 25 17 25C8.16344 25 1 21.4183 1 17M17 33C8.16344 33 1 25.8366 1 17M17 33C21.4183 33 25 25.8366 25 17C25 8.16344 21.4183 1 17 1M17 33C12.5817 33 9 25.8366 9 17C9 8.16344 12.5817 1 17 1M17 1C8.16344 1 1 8.16344 1 17" stroke="white"/>
+                                </g>
+                                <defs>
+                                <clipPath id="clip0_612_329">
+                                <rect width="34" height="34" fill="white"/>
+                                </clipPath>
+                                </defs>
                             </svg>
-
                         </div>
                     </span>
 
@@ -147,20 +237,8 @@ export default function Footer() {
                     <div className={style.navBar}>
                         <h2>Explore</h2>
                         <nav>
-                            <Link href="/" className="text-white">
-                                Home
-                            </Link>
-                            <Link href="/adote" className="text-white">
-                                Adoção
-                            </Link>
-                            <Link href="/turismoregenerativo" className="text-white">
-                                Turismo Regenerativo
-                            </Link>
-                            <Link href="/projetos" className="text-white">
-                                Projetos
-                            </Link>
-                            <Link href="/loja" className="text-white">
-                                Loja
+                            <Link href="/contato" className="text-white">
+                                Newsletter
                             </Link>
                             <Link href="/politicas-de-privacidade" className="text-white">
                                 Políticas de Privacidade

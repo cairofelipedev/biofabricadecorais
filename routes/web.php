@@ -91,6 +91,23 @@ Route::get('/politicas-de-privacidade', function () {
     return Inertia::render('Politicas');
 });
 
+Route::get('/agendas-emergentes-e-politicas-publicas', function () {
+    return Inertia::render('Agendas');
+});
+
+Route::get('/produtos', function () {
+    return Inertia::render('Produtos');
+});
+
+Route::get('/bfc-e-voce', function () {
+    return Inertia::render('BfcYou');
+});
+
+Route::get('/educa-bio', function () {
+    return Inertia::render('EducaBio');
+});
+
+
 Route::middleware(['auth', 'check.role:parceiro'])->group(function () {
     Route::get('/clientes', [ClientController::class, 'index'])->name('clientes');
 });

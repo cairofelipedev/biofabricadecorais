@@ -6,12 +6,35 @@
     padding: 180px 0px;
 }
 
+@media only screen and (max-width: 1000px) {
+    .container {
+        padding: 20px 0px;
+    }
+}
+
+
 .contentArea {
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+
+    .iconDecor {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 24px;
+        height: 24px;
+        border: 1px solid #0048c46a;
+        border-radius: 50%;
+        margin-bottom: 10px;
+
+        svg {
+            height: 12px;
+            fill: #0048c46a;
+        }
+    }
 
     // Counter
     .counter {
@@ -27,6 +50,8 @@
         text-align: center;
         font-size: 28px;
         margin-top: 0px;
+        // font-weight: 900;
+        color: #0049c4;
         // font-family: 'Montserrat Alternates';
     }
 
@@ -34,6 +59,7 @@
         margin-top: 20px;
         text-align: center;
         color: #787878;
+        font-size: 15px;
 
         span {
             font-weight: 500;
@@ -63,26 +89,49 @@
 
     // FLoating Images
     .floatingImage {
+        object-fit: cover;
+        border-radius: 50%;
+        aspect-ratio: 1/1;
         position: absolute;
     }
 
     .floatingImage.first {
-        left: -100px;
+        width: 90px;
+        left: -200px;
         top: -140px;
     }
     .floatingImage.second {
+        width: 80px;
         top: -180px;
-        right: 100px;
+        right: 40px;
         z-index: -1;
     }
     .floatingImage.third {
+        width: 110px;
         top: -40px;
-        right: -180px;
+        right: -240px;
     }
     .floatingImage.fouth {
         width: 90px;
         bottom: -140px;
         left: 0px;
+    }
+    .floatingImage.five {
+        width: 90px;
+        bottom: -140px;
+        left: -40px;
+    }
+    .floatingImage.six {
+        width: 100px;
+        bottom: -100px;
+        right: -300px;
+        z-index: 2;
+    }
+    .floatingImage.seven {
+        width: 90px;
+        bottom: -100px;
+        right: -80px;
+        z-index: 1;
     }
 
     .numbers {
@@ -191,12 +240,14 @@
     top: -25vh;
     width: 100%;
     left: -80px;
+    z-index: -1;
 }
 .containerLine2 {
     position: absolute;
     top: 0vh;
     width: 100%;
     left: -80px;
+    z-index: -1;
 }
 
 .line {

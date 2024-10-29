@@ -11,35 +11,81 @@
 
 /* Text Area */
 .textArea2 {
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
     padding: 10px 10px 40px 20px;
     gap: 20px;
-    max-width: 560px;
     text-align: center;
     margin: 0 auto;
+    background-color: #05196186;
 
-    .title {
-        font-size: 28px;
+    video {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
     }
 
-    .description {
-        font-weight: 500;
-        font-size: 15px;
-        color: #324668;
-        color: #787878;
-    }
-
-    .plusButton {
+    .iconDeco {
         display: flex;
         justify-content: center;
         align-items: center;
-        width: 54px;
-        height: 54px;
+        position: absolute;
+        left: calc(50% - 40px);
+        top: -40px;
+        background-color: #fff;
         border-radius: 50%;
-        background-color: #2B4CC5;
+        width: 80px;
+        height: 80px;
+
+        .iconArea {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            background-color: #0049c4;
+        }
+    }
+
+    .textCapsule {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        padding-top: 40px;
+        gap: 20px;
+        max-width: 560px;
+
+        .title {
+            font-size: 28px;
+            color: #fff;
+        }
+    
+        .description {
+            font-weight: 500;
+            font-size: 15px;
+            color: #324668;
+            color: #dfdfdf;
+        }
+    
+        .plusButton {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background-color: #2B4CC5;
+        }
     }
 }
 
@@ -60,13 +106,14 @@
         max-width: 70%;
         h1 {
             // font-family: "Montserrat Alternates", sans-serif;
-            font-size: 32px;
+            font-size: 28px;
             color: #fff;
         }
 
         p {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 500;
+            max-width: 400px;
             margin-bottom: 20px;
             margin-top: 20px;
             padding-right: 40px;
@@ -76,12 +123,34 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            color: #fff;
-
-            svg path{
-                fill: #35bbed;
+            margin-top: 20px;
+            cursor: pointer;
+            width: fit-content;
+            p {
+                font-size: 15px;
+                font-weight: 600;
+                margin: 0px;
+                padding: 0px;
+                // margin-top: 10px;
             }
-
+            .buttonArea {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 24px;
+                height: 24px;
+                border: 1px solid #fff;
+                border-radius: 50%;
+    
+                svg {
+                    transform: rotate(-45deg);
+                    height: 10px;
+                    width: auto;
+                    path {
+                        fill: #fff;
+                    }
+                }
+            }
         }
 
     }
@@ -120,11 +189,11 @@
     position: relative;
     width: 50%;
 
-    .gradient {
-        position: absolute;
-        width: 40%;
-        height: 100%;
-    }
+    // .gradient {
+    //     position: absolute;
+    //     width: 40%;
+    //     height: 100%;
+    // }
 
     img {
         width: 100%;
@@ -259,8 +328,10 @@
     }
 
     .textArea2 {
-        .title {
-            font-size: 24px;
+        .textCapsule {
+            .title {
+                font-size: 24px;
+            }
         }
     }
 }
@@ -300,6 +371,7 @@
             }
 
             p {
+                font-size: 13px;
                 margin-top: 10px;
             }
         }

@@ -37,14 +37,40 @@
         color: #ECECEC;
     }
 
+    .iconDecor {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 24px;
+        height: 24px;
+        border: 1px solid #0048c46a;
+        border-radius: 50%;
+        transform: translateY(10px);
+
+        svg {
+            height: 12px;
+            fill: #0048c46a;
+        }
+    }
+
     .title {
+        font-size: 28px;
+        color: #0049c4;
+    }
+
+    .titleOnePage {
+        display: none;
         font-size: 32px;
     }
 
     .description {
-        font-weight: 500;
         font-size: 15px;
         color: #324668;
+        color: #787878;
+    }
+
+    .descriptionOnePage {
+        display: none;
         color: #787878;
     }
 
@@ -59,10 +85,94 @@
     }
 }
 
+.buttonsArea {
+    display: flex;
+    align-items: center;
+    margin-top: 0px;
+    gap: 10px;
+
+    .callToActionPrincipal {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 24px 14px 24px;
+        border-radius: 40px;
+        font-weight: 500;
+        background-color: #35BBED;
+        color: #fff;
+        transition: .3s;
+
+        svg {
+            height: 15px;
+            fill: #fff;
+        }
+    }
+
+    .callToActionPrincipal:hover {
+        background-color: #1e3a8a;
+    }
+}
+
+.buttonsAreaOnePage {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 0px;
+    gap: 10px;
+
+    .callToActionPrincipal {
+        display: flex;
+        align-items: center;
+        width: fit-content;
+        gap: 10px;
+        padding: 14px 24px 14px 24px;
+        border-radius: 40px;
+        font-weight: 500;
+        background-color: #17d840;
+        color: #fff;
+        transition: .3s;
+
+        svg {
+            height: 15px;
+            fill: #fff;
+        }
+    }
+    .callToActionPrincipal.linkedin {
+        background-color: #1e3a8a;
+    }
+
+    .callToActionPrincipal:hover {
+        background-color: #1e3a8a;
+    }
+    .callToActionPrincipal:hover {
+        background-color: #35BBED;
+    }
+}
+
+.outContainer.onepage .title {
+    display: none;
+}
+.outContainer.onepage .titleOnePage {
+    display: block;
+}
+.outContainer.onepage .description {
+    display: none;
+}
+.outContainer.onepage .descriptionOnePage {
+    display: block;
+}
+.outContainer.onepage .buttonsAreaOnePage {
+    display: flex;
+}
+.outContainer.onepage .buttonsArea {
+    display: none;
+}
+
 //  Line
 .containerLine {
     position: absolute;
-    top: 0vh;
+    top: -35vh;
     left: -700px;
     width: 100%;
     z-index: -1;
@@ -188,10 +298,6 @@
     display: none;
 }
 
-.card:hover {
-    transform: translateY(-20px);
-}
-
 .outContainer.onepage .card:hover {
     transform: translateY(0px);
 }
@@ -206,6 +312,14 @@
     position: relative;
     width: 100%;
     height: 200px;
+    border: 1px solid #0048c434;
+    border-radius: 20px;
+    transition: .3s;
+    overflow: hidden;
+}
+
+.card:hover .areaImage{
+    border: 1px solid #0048c4c1;
 }
 
 .areaImage img {
@@ -236,7 +350,12 @@
     line-height: 24px;     /* fallback */
     max-height: 48px;      /* fallback */
     -webkit-line-clamp: 2; /* number of lines to show */
-    -webkit-box-orient: vertical
+    -webkit-box-orient: vertical;
+    transition: .3s;
+}
+
+.card:hover .areaInformation h1{
+    color: #2d9ec7;
 }
 
 .areaSpans {
@@ -248,13 +367,17 @@
 .areaInformation span {
     display: block;
     font-size: 13px;
-    font-weight: 600;
     color: #787878;
     width: fit-content;
     transition: .3s;
 }
 .areaInformation span.name {
-    color: #2B4CC5;
+    // color: #2B4CC5;
+    font-weight: 600;
+    background-color: #0049c4;
+    padding: 4px 12px;
+    color: #fff;
+    border-radius: 20px;
 }
 
 .linkButton {
@@ -264,14 +387,28 @@
     position: absolute;
     bottom: 50px;
     right: 10px;
-    width: 40px;
-    height: 40px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
-    background-color: #2B4CC5;
+    background-color: #35bbed;
     z-index: 2;
-    transform: translateY(40px);
+    transform: translateY(80px);
+    opacity: 0;
     // opacity: 0;
     transition: .3s;
+
+    svg {
+        transition: .3s;
+    }
+}
+
+.card:hover .linkButton {
+    opacity: 1;
+    transform: translateY(40px);
+
+    svg {
+        transform: rotate(-45deg);
+    }
 }
 
 .linkButton:hover {
