@@ -75,56 +75,58 @@
     }
 }
 
-// Hero Text
-.heroTextArea {
+.middleText {
     position: relative;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    margin-top: 10vh;
-    gap: 10px;
+    justify-content: center;
+    max-width: 1300px;
+    margin: 0 auto;
+    height: 80vh;
+    // gap: 10px;
     color: #fff;
     z-index: 9;
 
     h1 {
-        text-align: center;
-        font-family: "Montserrat Alternates", sans-serif;
-        font-size: 44px;
-        font-weight: 400;
-        width: calc(85vw - 40px);
+        font-size: 48px;
+        max-width: 520px;
+        line-height: 120%;
     }
 
-    p {
-        font-weight: 400;
-        margin-top: 0px;
-        margin-bottom: 20px;
-        text-align: center;
+    .description {
+        max-width: 380px;
+        font-size: 14px;
+        margin-top: 20px;
     }
 
-    .callToAction {
+    a {
         display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 100px;
-        height: 100px;
-        font-weight: 600;
-        padding: 14px 20px;
-        border-radius: 50%;
-        color: #000000;
-        background-color: #35BBED;
-
-        svg {
-            height: 18px;
-            width: auto;
-            transform: rotate(90deg);
+        gap: 10px;
+        margin-top: 20px;
+        cursor: pointer;
+        width: fit-content;
+        p {
+            font-size: 15px;
+            font-weight: 600;
         }
-    }
+        .buttonArea {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 24px;
+            height: 24px;
+            border: 1px solid #fff;
+            border-radius: 50%;
 
-    .buttonsArea {
-        display: flex;
-        margin-top: 10px;
-
-        
+            svg {
+                transform: rotate(-45deg);
+                height: 10px;
+                width: auto;
+                path {
+                    fill: #fff;
+                }
+            }
+        }
     }
 }
 
@@ -250,14 +252,12 @@
         }
     }
 
-    .heroTextArea {
+    .middleText {
+        padding-left: 20px;
+        
         h1 {
+            max-width: 300px;
             font-size: 28px;
-        }
-
-        .callToAction {
-            width: 60px;
-            height: 60px;
         }
     }
 
