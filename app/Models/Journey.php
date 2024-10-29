@@ -9,7 +9,7 @@ class Journey extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['client_id'];
+    protected $fillable = ['client_id', 'certificate'];
 
     public function client()
     {

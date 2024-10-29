@@ -7,6 +7,8 @@ use App\Models\Journey;
 use App\Models\Payment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Storage;
 
 class PaymentController extends Controller
 {
@@ -49,8 +51,30 @@ class PaymentController extends Controller
                 ]
             );
 
+            if (!$client) {
+                Log::error('Erro ao criar ou atualizar o cliente: ', ['data' => $webhookData['customer']]);
+                throw new \Exception('Falha ao criar ou atualizar cliente.');
+            }
+
             if (strpos($client->type, '3') !== false) {
-                Journey::create(['client_id' => $client->id]);
+                $data = [
+                    'nome' => $client->name,
+                    'dataAtual' => now()->format('d/m/Y')
+                ];
+                $pdf = Pdf::loadView('meu_pdf', $data);
+
+                $pdfPath = 'certificados/certificado_' . time() . '.pdf';
+                Storage::disk('public')->put($pdfPath, $pdf->output());
+
+                Journey::create([
+                    'client_id' => $client->id,
+                    'certificate' => $pdfPath
+                ]);
+
+                Log::info('Certificado gerado e jornada criada com sucesso.', [
+                    'client_id' => $client->id,
+                    'certificate' => $pdfPath
+                ]);
             }
         }
 
