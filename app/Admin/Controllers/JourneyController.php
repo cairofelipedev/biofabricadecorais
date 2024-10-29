@@ -30,9 +30,13 @@ class JourneyController extends AdminController
         $grid->column('updated_at', 'Atualizado em');
 
         // Coluna para Certificado com ícone de download
-        $grid->column('certificado', 'Certificado')->display(function () {
-            return 'Certificado digital';
-        })->sortable();
+        $grid->column('certificate', 'Certificado')->display(function ($certificate) {
+            if ($certificate) {
+                $url = asset('storage/' . $certificate);
+                return "<a href='$url' target='_blank' style='color:blue'>Certificado</a>";
+            }
+            return '';
+        });
 
         // Colunas com ícones do WhatsApp para cada período
         $dias = [1, 15, 90, 180, 270, 360];
