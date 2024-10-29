@@ -160,7 +160,7 @@ export default function Hero() {
 
                             <div className={style.middleText}>
                                 <h1>Você pode ajudar a salvar os oceanos</h1>
-                                <p className={style.description}>Be first to access the future of banking with an all-in-one app that enables you to secure, transact, and grow your Bitcoin wealth. We put financial freedom in your hands with unparalleled security for your holdings, effortless sending and spending, and unique earning opportunities including interest on your Bitcoin, paid out daily.</p>
+                                <p className={style.description}>A Biofábrica de Corais é uma startup focada na restauração de ecossistemas recifais, nascida no Laboratório de Enzimologia Luiz Accioly (LABENZ), no Departamento de Bioquímica da Universidade Federal de Pernambuco.</p>
                                 <a onClick={scrollToNextSection}>
                                     <p>Conheça o projeto</p>
                                     <div className={style.buttonArea}>
