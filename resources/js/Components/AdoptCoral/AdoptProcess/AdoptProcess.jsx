@@ -21,8 +21,8 @@ export default function AdoptProcess() {
                     <span className={style.number}>02</span>
 
                     <div className={style.informationArea}>
-                        <h1>12 meses de adoção</h1>
-                        <p>Esse é o período em que o coral ficará saudável para ser transplantado e voltar ao ambiente natural.</p>
+                        <h1>A cada 3 meses</h1>
+                        <p>Você recebe uma foto do seu coral adotado e já consegue acompanhar o seu impacto positivo no ecossistema.</p>
                     </div>
                 </article>
 
@@ -31,8 +31,8 @@ export default function AdoptProcess() {
                     <span className={style.number}>03</span>
 
                     <div className={style.informationArea}>
-                        <h1>12 meses de adoção</h1>
-                        <p>Esse é o período em que o coral ficará saudável para ser transplantado e voltar ao ambiente natural.</p>
+                        <h1>Depois de 1 ano</h1>
+                        <p>A Biofábrica de Corais entrará em contato para notificar o retorno do coral ao seu ambiente e dar mais informações.</p>
                     </div>
                 </article>
             </div>

@@ -71,35 +71,35 @@ export default function UniversoBFC() {
             <Gridspot
                 classe={style.five}
                 text={'Imprensa'}
-                image={'./universo6.png'}
+                image={'./turismo4.webp'}
                 alt={'Image Spot'}
                 href={'/imprensa'} // Adicionando o link
             />
             <Gridspot
                 classe={style.five}
                 text={'Quem Somos'}
-                image={'./universo6.png'}
+                image={'./turismo.webp'}
                 alt={'Image Spot'}
                 href={'/quem-somos'} // Adicionando o link
             />
             <Gridspot
                 classe={style.five}
                 text={'Um Mar de Histórias'}
-                image={'./universo6.png'}
+                image={'./adocao.webp'}
                 alt={'Image Spot'}
                 href={'/'} // Adicionando o link
             />
             <Gridspot
                 classe={style.five}
                 text={'Observatório dos corais'}
-                image={'./universo6.png'}
+                image={'./adocao2.webp'}
                 alt={'Image Spot'}
                 href={'/'} // Adicionando o link
             />
             <Gridspot
                 classe={style.five}
                 text={'Observatório dos corais'}
-                image={'./universo6.png'}
+                image={'./adocao3.webp'}
                 alt={'Image Spot'}
                 href={'/'} // Adicionando o link
             />

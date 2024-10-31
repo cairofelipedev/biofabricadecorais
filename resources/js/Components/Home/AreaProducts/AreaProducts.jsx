@@ -66,7 +66,7 @@ export default function AreaProducts() {
                 {/* Image Area */}
                 <div className={style.imageArea}>
                     <div className={style.gradient}></div>
-                    <img src="./BANNER-01.jpg" alt="" />
+                    <img src="./projetos.webp" alt="" />
                 </div>
             </article>
 
@@ -91,7 +91,7 @@ export default function AreaProducts() {
                 {/* Image Area */}
                 <div className={style.imageArea}>
                     <div className={style.gradient}></div>
-                    <img src="./Scuba_03-1.jpg" alt="" />
+                    <img src="./turismo.webp" alt="" />
                 </div>
             </article>
             {/* Section */}
@@ -115,7 +115,7 @@ export default function AreaProducts() {
                 {/* Image Area */}
                 <div className={style.imageArea}>
                     <div className={style.gradient}></div>
-                    <img src="./BANNER-03.jpg" alt="" />
+                    <img src="./adocao.webp" alt="" />
                 </div>
             </article>
             {/* Section */}
@@ -139,7 +139,7 @@ export default function AreaProducts() {
                 {/* Image Area */}
                 <div className={style.imageArea}>
                     <div className={style.gradient}></div>
-                    <img src="./bfcevoce.png" alt="" />
+                    <img src="./bfcevoce.webp" alt="" />
                 </div>
             </article>
             {/* Section */}
@@ -163,7 +163,7 @@ export default function AreaProducts() {
                 {/* Image Area */}
                 <div className={style.imageArea}>
                     <div className={style.gradient}></div>
-                    <img src="./educabio.jpeg" alt="" />
+                    <img src="./educabio.webp" alt="" />
                 </div>
             </article>
             <article className={`${style.sectionProduct} ${style.six}`}>

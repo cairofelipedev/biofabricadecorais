@@ -1,3 +1,6 @@
+.containerOff {
+    background-color: #152560;
+}
 // Top Footer
 .topFooter {
     position: relative;
@@ -6,58 +9,111 @@
     justify-content: center;
     align-items: center;
     margin: 0 auto;
-    margin-bottom: 50px;
-    margin-top: 60px;
+    margin-bottom: 80px;
+    margin-top: 0px;
+    padding-top: 60px;
     max-width: 700px;
     width: 95%;
 
+    .iconDecor {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 24px;
+        height: 24px;
+        border: 1px solid #ffffff6a;
+        border-radius: 50%;
+        margin-bottom: 10px;
+
+        svg {
+            height: 12px;
+            path {
+                stroke: #ffffff6a;
+            }
+        }
+    }
+
     h1 {
-        font-family: 'Montserrat Alternates';
-        font-size: 32px;
-        margin-bottom: 20px;
+        // font-family: 'Montserrat Alternates';
+        font-size: 28px;
+        margin-bottom: 10px;
+        color: #ffffff;
     }
 
     p {
-        color: #787878;
+        font-size: 15px;
+        color: #a2acd1;
     }
 
     // Cosial List
     .socialList {
         display: flex;
-        margin-top: 30px;
+        margin-top: 20px;
         gap: 12px;
 
         li a {
             display: flex;
             justify-content: center;
             align-items: center;
-            width: 56px;
-            height: 56px;
+            width: 36px;
+            height: 36px;
             border: 1px solid #d9dde6;
             border-radius: 50%;
 
             svg {
-                height: 20px;
+                height: 14px;
+                path {
+                    fill: #fff;
+                }
             }
         }
     }
 
     // FLoating Images
     .floatingImage {
+        object-fit: cover;
+        border-radius: 50%;
+        aspect-ratio: 1/1;
         position: absolute;
     }
 
     .floatingImage.first {
-        left: -80px;
+        width: 90px;
+        left: -200px;
+        top: 0px;
     }
     .floatingImage.second {
-        bottom: -80px;
-        right: 0px;
+        width: 80px;
+        top: -180px;
+        right: 130px;
         z-index: -1;
     }
     .floatingImage.third {
+        width: 60px;
         top: -40px;
+        right: -240px;
+    }
+    .floatingImage.fouth {
+        width: 90px;
+        bottom: -140px;
+        left: 0px;
+    }
+    .floatingImage.five {
+        width: 90px;
+        bottom: -140px;
+        left: -120px;
+    }
+    .floatingImage.six {
+        width: 100px;
+        bottom: -100px;
+        right: -300px;
+        z-index: -1;
+    }
+    .floatingImage.seven {
+        width: 90px;
+        bottom: -100px;
         right: -80px;
+        z-index: 1;
     }
 }
 
@@ -67,15 +123,34 @@
     justify-content: center;
     align-items: center;
     width: 100%;
-    padding-bottom: 5vh;
+    padding-bottom: 1vh;
 }
 
 .internalContainer {
     position: relative;
     background-color: #061440;
-    width: 95vw;
+    width: 98vw;
     border-radius: 40px;
     padding: 20px;
+
+    .iconDecoInter {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        padding-left: 10px;
+        background-color: #152560;
+        width: 60px;
+        height: 60px;
+        position: absolute;
+        border-radius: 0px 80px 80px 0px;
+        left: 0px;
+        z-index: 99;
+        top: calc(50% - 30px);
+
+        svg path{
+            stroke: #35BBED;
+        }
+    }
 
     .videoBackground {
         position: absolute;
@@ -96,33 +171,36 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-top: 100px;
+    margin-top: 40px;
     gap: 10px;
     color: #fff;
     z-index: 9;
 
     h1 {
         // font-family: 'Montserrat Alternates';
-        font-size: 42px;
+        font-size: 36px;
     }
 
     p {
         opacity: 0.8;
         text-align: center;
+        font-size: 15px;
         margin-bottom: 10px;
     }
 
     form {
         display: flex;
-        border: 1px solid #fff;
+        border: 1px solid #ffffff37;
         border-radius: 80px;
         padding: 8px ;
+        backdrop-filter: blur(6px);
 
         input {
             padding-left: 20px;
             color: #fff;
             background-color: transparent; 
             border: none;
+            font-size: 15px;
             width: 400px;
         }
         input::placeholder {
@@ -132,10 +210,22 @@
         button {
             font-size: 14px;
             font-weight: 600;
-            background-color: #35BBED;
+            background-color: #35bced73;
             padding: 14px 22px;
             border-radius: 40px;
             color: #000;
+            transition: .3s;
+
+            svg {
+                height: 12px;
+                path {
+                    fill: #fff;
+                }
+            }
+        }
+
+        button:hover {
+            background-color: #35BBED;
         }
     }
 
@@ -158,12 +248,23 @@
 
     h2 {
         font-size: 24px;
-        font-weight: 500;
+        font-weight: 300;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 16px;
     }
     nav {
         display: flex;
-        gap: 40px;
+        gap: 20px;
         color: #D9D9D9;
+        font-size: 14px;
+
+        a {
+            padding: 8px 12px;
+            background-color: #ffffff2c;
+            backdrop-filter: blur(4px);
+            border-radius: 40px;
+        }
     }
 
     .callToActionPrincipal {
@@ -192,7 +293,8 @@
     height: 48px;
     background-color: transparent;
     // border: 1px solid #fff;
-    background-color: #0049c4;
+    // background-color: #0049c4;
+    border: 1px solid #fff;
     border-radius: 50%;
     z-index: 9;
 
@@ -208,13 +310,13 @@
 .scrollAnimationArea {
     display: flex;
     justify-content: center;
-    align-items: flex-end;
+    align-items: center;
     position: absolute;
     top: -50px;
     left: calc(50% - 40px);
     width: 80px;
     height: 80px;
-    background-color: #fff;
+    background-color: #152560;
     border-radius: 50%;
     z-index: 10;
 
@@ -222,11 +324,12 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        width: 48px;
-        height: 48px;
-        border: 1px solid #d9dde6;
+        width: 60px;
+        height: 60px;
+        // border: 1px solid #d9dde6;
+        background-color: #0049c4;
         border-radius: 80px;
-        margin-bottom: 16px;
+        margin-bottom: 0px;
 
         svg {
             height: 20px;
@@ -238,8 +341,14 @@
     .topFooter {
         text-align: center;
         h1 {
-            font-size: 28px;
+            font-size: 24px;
             margin-bottom: 10px;
+            max-width: 300px;
+            margin-top: 80px;
+        }
+
+        p {
+            font-size: 14px;
         }
     }
     .navBar {

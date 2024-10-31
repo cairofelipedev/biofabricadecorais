@@ -19,7 +19,7 @@ export default function AdoptCoral() {
             <Hero />
 
             <WhatIs 
-                image={'./BANNER-03.jpg'}
+                image={'./adocao.webp'}
                 alt={'Imagem mesa de adoção de corais'}
                 title={'Adote Corais e se engaje nas atividades realizadas pela Biofábrica de Corais.'}
                 text={'Corresponde a um dos produtos de maior destaque da Biofábrica de Corais. E a adoção de corais, possui como premissa acelerar o programa de transplantação de corais BFC. '}
