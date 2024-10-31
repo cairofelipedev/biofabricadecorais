@@ -25,7 +25,7 @@ export default function ProductCards() {
 
             <About />
 
-            <TextParallax />
+            {/* <TextParallax /> */}
 
             <AdoptProcess />
 
