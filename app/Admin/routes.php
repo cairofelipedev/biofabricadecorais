@@ -21,4 +21,5 @@ Route::group([
     $router->resource('leads', 'ContactController');
     $router->resource('faqs', 'FaqController');
     $router->resource('jornadas', 'JourneyController');
+    $router->resource('projetos', 'ProjectController');
 });
