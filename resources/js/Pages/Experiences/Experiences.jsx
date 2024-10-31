@@ -16,7 +16,7 @@ export default function ProductCards() {
             <HeroExperiences />
 
             <WhatIs 
-                image={'./BANNER-07.jpg'}
+                image={'./turismo.webp'}
                 alt={'Imagem mesa de Turismo Regenerativo'}
                 title={'Envolve a Biofábrica de Corais, a comunidade local e os bioturistas na restauração dos recifes de corais. '}
                 text={'Sua execução corresponde à última etapa da aplicação da Metodologia Biofábrica de Corais de Restauração Recifal e é um meio de escalonar as atividades de restauração da Biofábrica em um dado território.'}

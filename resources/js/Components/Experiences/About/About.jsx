@@ -62,7 +62,7 @@ export default function About() {
                     scrollYProgress={scrollYProgress}
                     style={{top: topFloatingLg}}
                 >
-                    <img src="./Scuba_03-1.jpg" alt="foto01.png" />
+                    <img src="./turismo2.webp" alt="foto01.png" />
                 </motion.div>
             
             </section>
@@ -105,7 +105,7 @@ export default function About() {
                     scrollYProgress={scrollYProgress}
                     style={{top: topFloatingSm}}
                 >
-                    <img src="./Scuba_05-e1654288117450.jpg" alt="foto01.png" />
+                    <img src="./turismo3.webp" alt="foto01.png" />
                 </motion.div>
             
             </section>
@@ -147,7 +147,7 @@ export default function About() {
                     scrollYProgress={scrollYProgress}
                     style={{top: topFloatingLg}}
                 >
-                    <img src="./BANNER-07.jpg" alt="foto01.png" />
+                    <img src="./turismo4.webp" alt="foto01.png" />
                 </motion.div>
             
             </section>
