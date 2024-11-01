@@ -36,20 +36,21 @@ class ImportController extends Controller
                 'instagram'    => $row[10] ?? null,
                 'business'     => $row[11] ?? null,
                 'website'      => $row[12] ?? null,
+                'type'         => $row[13] ?? null, // Novo campo type
                 'created_at'   => now(), // Padrão para agora
                 'updated_at'   => now()
             ];
         
             // Verificar se a data existe e não está vazia
-            if (!empty($row[3])) {
-                try {
-                    $atributteData['created_at'] = Carbon::createFromFormat('d/m/Y', $row[3]);
-                } catch (\Exception $e) {
-                    // Caso a conversão falhe, mantenha a data atual
-                    // Você pode registrar o erro se necessário
-                    // Log::error('Data inválida: ' . $row[3]);
-                }
-            }
+            // if (!empty($row[3])) {
+            //     try {
+            //         $atributteData['created_at'] = Carbon::createFromFormat('d/m/Y', $row[3]);
+            //     } catch (\Exception $e) {
+            //         // Caso a conversão falhe, mantenha a data atual
+            //         // Você pode registrar o erro se necessário
+            //         // Log::error('Data inválida: ' . $row[3]);
+            //     }
+            // }
 
             Contact::create($atributteData);
         }
