@@ -6,10 +6,12 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CartsController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\ImportController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PdfController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\RocaSeguroController;
+use Sabberworm\CSS\Property\Import;
 
 /*
 |--------------------------------------------------------------------------
@@ -51,3 +53,5 @@ Route::get('/gerar-pdf/{nome}', [PdfController::class, 'gerarPdf']);
 Route::get('/enviar-pdf/{nome}/{numeroWhatsapp}', [PdfController::class, 'enviarPdfViaWhatsApp']);
 
 Route::resource('contacts', ContactController::class);
+
+Route::post('/import-contacts', [ImportController::class, 'import'])->name('contacts.import');

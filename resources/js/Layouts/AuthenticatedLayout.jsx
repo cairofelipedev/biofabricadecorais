@@ -17,35 +17,28 @@ export default function Authenticated({ user, header, children }) {
                             <ApplicationLogo className="block h-9 w-auto fill-current" />
                         </Link>
                     </div>
-                    <div className="overflow-y-auto ">
-                        <div className="space-y-1 p-4 ">
+                    <div className="overflow-y-auto">
+                        <div className="space-y-1 p-2">
                             <NavLink href={route('dashboard')} active={route().current('dashboard')}>
                                 Dashboard
                             </NavLink>
                         </div>
                     </div>
                     <div className="overflow-y-auto">
-                        <div className="space-y-1 p-4">
-                            <NavLink className="" href={route('dashboard')} active={route().current('dashboard')}>
-                                Produtos
+                        <div className="space-y-1 p-2">
+                            <NavLink className="" href="profile" active={route().current('profile')}>
+                                Perfil
                             </NavLink>
                         </div>
                     </div>
                     <div className="overflow-y-auto">
-                        <div className="space-y-1 p-4">
-                            <NavLink href={route('dashboard')} active={route().current('dashboard')}>
-                                Reservas
+                        <div className="space-y-1 p-2">
+                            <NavLink href="">
+                                Sair
                             </NavLink>
                         </div>
                     </div>
-                    <div className="overflow-y-auto">
-                        <div className="space-y-1 p-4">
-                            <NavLink href={route('dashboard')} active={route().current('dashboard')}>
-                                Adoção
-                            </NavLink>
-                        </div>
-                    </div>
-                    <div className="absolute right-0 p-4">
+                    <div className="absolute right-0">
                         <Dropdown>
                             <Dropdown.Trigger>
                                 <span className="inline-flex rounded-md w-full">
@@ -97,7 +90,7 @@ export default function Authenticated({ user, header, children }) {
 
             <div className="flex-grow">
                 {header && (
-                    <header className="bg-white shadow">
+                    <header className="bg-gray-100 shadow">
                         <div className="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">{header}</div>
                     </header>
                 )}

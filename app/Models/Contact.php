@@ -18,5 +18,16 @@ class Contact extends Model
         'interest',
         'type',
         'link',
+        'channels',
+        'potential',
+        'status',
+        'website',
+        'job',
+        'business',
+        'uf',
+        'material',
+        'origin',
+        'responsible',
+        'description'
     ];
 }
