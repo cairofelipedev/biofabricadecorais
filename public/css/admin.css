@@ -5,3 +5,15 @@
 .btn-secondary {
     background-color: #1e3a8a !important;
 }
+
+.small-chart {
+    width: 300px !important;
+    /* Ajuste a largura conforme necessário */
+    height: 300px !important;
+    /* Ajuste a altura conforme necessário */
+}
+
+.contentchart {
+    display: flex;
+    justify-content: center;
+}
