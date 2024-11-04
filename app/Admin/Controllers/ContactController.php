@@ -16,23 +16,45 @@ class ContactController extends AdminController
         $grid = new Grid(new Contact());
 
         $grid->column('id', 'ID')->sortable();
-        $grid->column('name', 'Name');
+        $grid->column('name', 'Nome'); // Nome
         $grid->column('email', 'Email');
         $grid->column('whatsapp', 'WhatsApp');
-        $grid->column('interest', 'Interest');
-        $grid->column('type', 'Type');
+        $grid->column('interest', 'Interesse');
+        $grid->column('type', 'Tipo');
         $grid->column('link', 'Link');
-        $grid->column('created_at', 'Created At');
-        $grid->column('updated_at', 'Updated At');
+        $grid->column('channels', 'Canais'); // Novo campo
+        $grid->column('potential', 'Potencial'); // Novo campo
+        $grid->column('status', 'Status'); // Novo campo
+        $grid->column('website', 'Website'); // Novo campo
+        $grid->column('job', 'Cargo'); // Novo campo
+        $grid->column('business', 'Negócio'); // Novo campo
+        $grid->column('uf', 'UF'); // Novo campo
+        $grid->column('material', 'Material'); // Novo campo
+        $grid->column('origin', 'Origem'); // Novo campo
+        $grid->column('responsible', 'Responsável'); // Novo campo
+        $grid->column('description', 'Descrição'); // Novo campo
+        $grid->column('created_at', 'Criado Em');
+        $grid->column('updated_at', 'Atualizado Em');
 
         // Filtros
         $grid->filter(function (Grid\Filter $filter) {
-            $filter->like('name', 'Name');
+            $filter->like('name', 'Nome');
             $filter->like('email', 'Email');
             $filter->like('whatsapp', 'WhatsApp');
-            $filter->like('interest', 'Interest');
-            $filter->equal('type', 'Type');
+            $filter->like('interest', 'Interesse');
+            $filter->equal('type', 'Tipo');
             $filter->like('link', 'Link');
+            $filter->like('channels', 'Canais'); // Novo campo
+            $filter->like('potential', 'Potencial'); // Novo campo
+            $filter->like('status', 'Status'); // Novo campo
+            $filter->like('website', 'Website'); // Novo campo
+            $filter->like('job', 'Cargo'); // Novo campo
+            $filter->like('business', 'Negócio'); // Novo campo
+            $filter->like('uf', 'UF'); // Novo campo
+            $filter->like('material', 'Material'); // Novo campo
+            $filter->like('origin', 'Origem'); // Novo campo
+            $filter->like('responsible', 'Responsável'); // Novo campo
+            $filter->like('description', 'Descrição'); // Novo campo
         });
 
         return $grid;
@@ -43,12 +65,23 @@ class ContactController extends AdminController
     {
         $form = new Form(new Contact());
 
-        $form->text('name', 'Name')->required();
+        $form->text('name', 'Nome')->required(); // Nome
         $form->email('email', 'Email')->required();
         $form->text('whatsapp', 'WhatsApp')->required();
-        $form->text('interest', 'Interest')->required();
-        $form->text('type', 'Type')->required();
+        $form->text('interest', 'Interesse')->required();
+        $form->text('type', 'Tipo')->required();
         $form->url('link', 'Link')->required();
+        $form->text('channels', 'Canais'); // Novo campo
+        $form->text('potential', 'Potencial'); // Novo campo
+        $form->text('status', 'Status'); // Novo campo
+        $form->text('website', 'Website'); // Novo campo
+        $form->text('job', 'Cargo'); // Novo campo
+        $form->text('business', 'Negócio'); // Novo campo
+        $form->text('uf', 'UF'); // Novo campo
+        $form->text('material', 'Material'); // Novo campo
+        $form->text('origin', 'Origem'); // Novo campo
+        $form->text('responsible', 'Responsável'); // Novo campo
+        $form->textarea('description', 'Descrição'); // Novo campo
 
         return $form;
     }
@@ -59,14 +92,25 @@ class ContactController extends AdminController
         $show = new Show(Contact::findOrFail($id));
 
         $show->field('id', 'ID');
-        $show->field('name', 'Name');
+        $show->field('name', 'Nome'); // Nome
         $show->field('email', 'Email');
         $show->field('whatsapp', 'WhatsApp');
-        $show->field('interest', 'Interest');
-        $show->field('type', 'Type');
+        $show->field('interest', 'Interesse');
+        $show->field('type', 'Tipo');
         $show->field('link', 'Link');
-        $show->field('created_at', 'Created At');
-        $show->field('updated_at', 'Updated At');
+        $show->field('channels', 'Canais'); // Novo campo
+        $show->field('potential', 'Potencial'); // Novo campo
+        $show->field('status', 'Status'); // Novo campo
+        $show->field('website', 'Website'); // Novo campo
+        $show->field('job', 'Cargo'); // Novo campo
+        $show->field('business', 'Negócio'); // Novo campo
+        $show->field('uf', 'UF'); // Novo campo
+        $show->field('material', 'Material'); // Novo campo
+        $show->field('origin', 'Origem'); // Novo campo
+        $show->field('responsible', 'Responsável'); // Novo campo
+        $show->field('description', 'Descrição'); // Novo campo
+        $show->field('created_at', 'Criado Em');
+        $show->field('updated_at', 'Atualizado Em');
 
         return $show;
     }
