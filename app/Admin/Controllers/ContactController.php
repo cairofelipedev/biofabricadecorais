@@ -10,11 +10,6 @@ use OpenAdmin\Admin\Show;
 
 class ContactController extends AdminController
 {   
-        /**
-     * Title for current resource.
-     *
-     * @var string
-     */
     protected $title = 'Prospecção de Leads';
 
     protected function grid()
@@ -22,23 +17,28 @@ class ContactController extends AdminController
         $grid = new Grid(new Contact());
 
         $grid->column('id', 'ID')->sortable();
-        $grid->column('name', 'Nome'); // Nome
+        $grid->column('name', 'Nome');
         $grid->column('email', 'Email');
         $grid->column('whatsapp', 'WhatsApp');
         $grid->column('interest', 'Interesse');
-        $grid->column('type', 'Tipo');
+
+        // Exibindo valores legíveis para o campo 'type'
+        $grid->column('type', 'Tipo')->display(function ($type) {
+            return $this->getTypeLabel($type);
+        });
+
         $grid->column('link', 'Link');
-        $grid->column('channels', 'Canais'); // Novo campo
-        $grid->column('potential', 'Potencial'); // Novo campo
-        $grid->column('status', 'Status'); // Novo campo
-        $grid->column('website', 'Website'); // Novo campo
-        $grid->column('job', 'Cargo'); // Novo campo
-        $grid->column('business', 'Negócio'); // Novo campo
-        $grid->column('uf', 'UF'); // Novo campo
-        $grid->column('material', 'Material'); // Novo campo
-        $grid->column('origin', 'Origem'); // Novo campo
-        $grid->column('responsible', 'Responsável'); // Novo campo
-        $grid->column('description', 'Descrição'); // Novo campo
+        $grid->column('channels', 'Canal'); 
+        $grid->column('potential', 'Potencial'); 
+        $grid->column('status', 'Status'); 
+        $grid->column('website', 'Website'); 
+        $grid->column('job', 'Cargo'); 
+        $grid->column('business', 'Negócio'); 
+        $grid->column('uf', 'UF'); 
+        $grid->column('material', 'Material'); 
+        $grid->column('origin', 'Origem'); 
+        $grid->column('responsible', 'Responsável'); 
+        $grid->column('description', 'Descrição'); 
         $grid->column('created_at', 'Criado Em');
         $grid->column('updated_at', 'Atualizado Em');
 
@@ -48,76 +48,110 @@ class ContactController extends AdminController
             $filter->like('email', 'Email');
             $filter->like('whatsapp', 'WhatsApp');
             $filter->like('interest', 'Interesse');
-            $filter->equal('type', 'Tipo');
+            $filter->equal('type', 'Tipo')->select($this->getTypeOptions());
             $filter->like('link', 'Link');
-            $filter->like('channels', 'Canais'); // Novo campo
-            $filter->like('potential', 'Potencial'); // Novo campo
-            $filter->like('status', 'Status'); // Novo campo
-            $filter->like('website', 'Website'); // Novo campo
-            $filter->like('job', 'Cargo'); // Novo campo
-            $filter->like('business', 'Negócio'); // Novo campo
-            $filter->like('uf', 'UF'); // Novo campo
-            $filter->like('material', 'Material'); // Novo campo
-            $filter->like('origin', 'Origem'); // Novo campo
-            $filter->like('responsible', 'Responsável'); // Novo campo
-            $filter->like('description', 'Descrição'); // Novo campo
+            $filter->like('channels', 'Canal'); 
+            $filter->like('potential', 'Potencial'); 
+            $filter->like('status', 'Status'); 
+            $filter->like('website', 'Website'); 
+            $filter->like('job', 'Cargo'); 
+            $filter->like('business', 'Negócio'); 
+            $filter->like('uf', 'UF'); 
+            $filter->like('material', 'Material'); 
+            $filter->like('origin', 'Origem'); 
+            $filter->like('responsible', 'Responsável'); 
+            $filter->like('description', 'Descrição'); 
         });
 
         return $grid;
     }
 
-    // Função para renderizar o formulário (Form)
     protected function form()
     {
         $form = new Form(new Contact());
 
-        $form->text('name', 'Nome')->required(); // Nome
+        $form->text('name', 'Nome')->required();
         $form->email('email', 'Email')->required();
         $form->text('whatsapp', 'WhatsApp')->required();
         $form->text('interest', 'Interesse')->required();
-        $form->text('type', 'Tipo')->required();
+
+        // Campo de seleção para o tipo de contato
+        $form->select('type', 'Tipo')->options($this->getTypeOptions())->required();
+
         $form->url('link', 'Link')->required();
-        $form->text('channels', 'Canais'); // Novo campo
-        $form->text('potential', 'Potencial'); // Novo campo
-        $form->text('status', 'Status'); // Novo campo
-        $form->text('website', 'Website'); // Novo campo
-        $form->text('job', 'Cargo'); // Novo campo
-        $form->text('business', 'Negócio'); // Novo campo
-        $form->text('uf', 'UF'); // Novo campo
-        $form->text('material', 'Material'); // Novo campo
-        $form->text('origin', 'Origem'); // Novo campo
-        $form->text('responsible', 'Responsável'); // Novo campo
-        $form->textarea('description', 'Descrição'); // Novo campo
+        $form->text('channels', 'Canal'); 
+        $form->text('potential', 'Potencial'); 
+        $form->text('status', 'Status'); 
+        $form->text('website', 'Website'); 
+        $form->text('job', 'Cargo'); 
+        $form->text('business', 'Negócio'); 
+        $form->text('uf', 'UF'); 
+        $form->text('material', 'Material'); 
+        $form->text('origin', 'Origem'); 
+        $form->text('responsible', 'Responsável'); 
+        $form->textarea('description', 'Descrição'); 
 
         return $form;
     }
 
-    // Função para exibir detalhes (Show)
     protected function detail($id)
     {
         $show = new Show(Contact::findOrFail($id));
 
         $show->field('id', 'ID');
-        $show->field('name', 'Nome'); // Nome
+        $show->field('name', 'Nome');
         $show->field('email', 'Email');
         $show->field('whatsapp', 'WhatsApp');
         $show->field('interest', 'Interesse');
-        $show->field('type', 'Tipo');
+
+        // Exibindo valores legíveis para o campo 'type'
+        $show->field('type', 'Tipo')->as(function ($type) {
+            return $this->getTypeLabel($type);
+        });
+
         $show->field('link', 'Link');
-        $show->field('channels', 'Canais'); // Novo campo
-        $show->field('potential', 'Potencial'); // Novo campo
-        $show->field('status', 'Status'); // Novo campo
-        $show->field('website', 'Website'); // Novo campo
-        $show->field('job', 'Cargo'); // Novo campo
-        $show->field('business', 'Negócio'); // Novo campo
-        $show->field('uf', 'UF'); // Novo campo
-        $show->field('material', 'Material'); // Novo campo
-        $show->field('origin', 'Origem'); // Novo campo
-        $show->field('responsible', 'Responsável'); // Novo campo
-        $show->field('description', 'Descrição'); // Novo campo
+        $show->field('channels', 'Canal'); 
+        $show->field('potential', 'Potencial'); 
+        $show->field('status', 'Status'); 
+        $show->field('website', 'Website'); 
+        $show->field('job', 'Cargo'); 
+        $show->field('business', 'Negócio'); 
+        $show->field('uf', 'UF'); 
+        $show->field('material', 'Material'); 
+        $show->field('origin', 'Origem'); 
+        $show->field('responsible', 'Responsável'); 
+        $show->field('description', 'Descrição'); 
         $show->field('created_at', 'Criado Em');
         $show->field('updated_at', 'Atualizado Em');
 
         return $show;
+    }
+
+    /**
+     * Obtenha o rótulo para um tipo específico.
+     *
+     * @param string $type
+     * @return string
+     */
+    protected function getTypeLabel($type)
+    {
+        $types = $this->getTypeOptions();
+        return $types[$type] ?? $type;
+    }
+
+    /**
+     * Obtenha as opções de tipo.
+     *
+     * @return array
+     */
+    protected function getTypeOptions()
+    {
+        return [
+            'pf' => 'Pessoa Física',
+            'pj' => 'Pessoa Jurídica',
+            'biojornalista' => 'Biojornalista',
+            'biovoluntario' => 'Biovoluntário',
+            'biosimpatizante' => 'Biosimpatizante'
+        ];
     }
 }
