@@ -9,8 +9,14 @@ use OpenAdmin\Admin\Grid;
 use OpenAdmin\Admin\Show;
 
 class ContactController extends AdminController
-{
-    // Função para renderizar a lista (Grid)
+{   
+        /**
+     * Title for current resource.
+     *
+     * @var string
+     */
+    protected $title = 'Prospecção de Leads';
+
     protected function grid()
     {
         $grid = new Grid(new Contact());
