@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Client;
 use App\Models\Contact;
 use App\Models\Payment;
+use App\Models\Project;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use OpenAdmin\Admin\Layout\Content;
@@ -20,10 +21,11 @@ class HomeController extends Controller
         $contactCounts = $this->getContactCounts();
         $dailyPayments = $this->getDailyPayments();
         $contactCounts2 = $this->getContactCounts();
+        $projectCounts = $this->getProjectCounts();
         return $content
             ->title('Dashboard')
             ->description('Visão Geral')
-            ->row(function (Row $row) use ($clientTypeCounts, $contactCounts, $dailyPayments, $contactCounts2) {
+            ->row(function (Row $row) use ($clientTypeCounts, $contactCounts, $dailyPayments, $contactCounts2,$projectCounts) {
                 // Gráfico de tipos de clientes
                 $row->column(4, view('admin.charts.clients', compact('clientTypeCounts')));
 
@@ -34,6 +36,8 @@ class HomeController extends Controller
                 $row->column(4, view('admin.charts.payments', compact('dailyPayments')));
 
                 $row->column(4, view('admin.charts.contacts_donut', compact('contactCounts2')));
+
+                $row->column(4, view('admin.charts.projects', compact('projectCounts'))); // Novo gráfico de projetos
             });
     }
 
@@ -84,5 +88,23 @@ class HomeController extends Controller
                     'total' => number_format($payment->total, 2, '.', ''),
                 ];
             });
+    }
+
+    protected function getProjectCounts()
+    {
+        return Project::select(
+            DB::raw('
+                CASE 
+                    WHEN segment = "Ong\'s" THEN "Ong\'s"
+                    WHEN segment = "Fundações e afins" THEN "Fundações e afins"
+                    WHEN segment = "Serviços" THEN "Serviços"
+                    WHEN segment = "Bens de Capital" THEN "Bens de Capital"
+                    ELSE "Outro"
+                END AS segment_name
+            '),
+            DB::raw('COUNT(*) as count')
+        )
+            ->groupBy('segment_name')
+            ->pluck('count', 'segment_name');
     }
 }

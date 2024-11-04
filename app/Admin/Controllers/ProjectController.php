@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Auth;
 
 class ProjectController extends AdminController
 {
-    protected $title = 'Projects';
+    protected $title = 'Projetos'; // Alterado para 'Projetos'
 
     protected function grid()
     {
@@ -20,28 +20,29 @@ class ProjectController extends AdminController
         $grid->model()->with('user');
 
         $grid->column('id', 'ID')->sortable();
-        $grid->column('funder', 'Funder');
-        $grid->column('segment', 'Segment');
-        $grid->column('channels', 'Channels');
+        $grid->column('funder', 'Financiador'); // Alterado para 'Financiador'
+        $grid->column('segment', 'Segmento'); // Alterado para 'Segmento'
+        $grid->column('channels', 'Canais'); // Alterado para 'Canais'
 
         // Ajuste para exibir o nome do usuário associado
-        $grid->column('user.name', 'User')->display(function ($userName) {
+        $grid->column('user.name', 'Usuário')->display(function ($userName) {
             return $userName ?: 'N/A';
         });
 
-        $grid->column('hyperlink', 'Hyperlink')->link();
-        $grid->column('announcement', 'Announcement');
-        $grid->column('funding', 'Funding')->sortable();
-        $grid->column('calls', 'Calls');
-        $grid->column('benefits', 'Benefits');
-        $grid->column('deadline', 'Deadline')->sortable();
-        $grid->column('focus', 'Focus');
-        $grid->column('difficulty', 'Difficulty');
-        $grid->column('location', 'Location');
-        $grid->column('description', 'Description')->limit(30);
+        $grid->column('hyperlink', 'Hiperlink')->link(); // Alterado para 'Hiperlink'
+        $grid->column('announcement', 'Anúncio'); // Alterado para 'Anúncio'
+        $grid->column('funding', 'Financiamento')->sortable(); // Alterado para 'Financiamento'
+        $grid->column('calls', 'Chamadas'); // Alterado para 'Chamadas'
+        $grid->column('benefits', 'Benefícios'); // Alterado para 'Benefícios'
+        $grid->column('deadline', 'Prazo'); // Alterado para 'Prazo'
+        $grid->column('focus', 'Foco'); // Alterado para 'Foco'
+        $grid->column('difficulty', 'Dificuldade'); // Alterado para 'Dificuldade'
+        $grid->column('location', 'Localização'); // Alterado para 'Localização'
+        $grid->column('contact', 'Contato'); // Alterado para 'Contato' (Nova coluna)
+        $grid->column('description', 'Descrição')->limit(30); // Alterado para 'Descrição'
         $grid->column('status', 'Status');
-        $grid->column('created_at', 'Created At');
-        $grid->column('updated_at', 'Updated At');
+        $grid->column('created_at', 'Criado Em'); // Alterado para 'Criado Em'
+        $grid->column('updated_at', 'Atualizado Em'); // Alterado para 'Atualizado Em'
 
         return $grid;
     }
@@ -50,23 +51,24 @@ class ProjectController extends AdminController
     {
         $form = new Form(new Project());
 
-        $form->text('funder', 'Funder')->required();
-        $form->text('segment', 'Segment')->required();
-        $form->text('channels', 'Channels')->required();
-        $form->url('hyperlink', 'Hyperlink');
-        $form->text('announcement', 'Announcement');
-        $form->decimal('funding', 'Funding')->required();
-        $form->text('calls', 'Calls');
-        $form->text('benefits', 'Benefits');
-        $form->date('deadline', 'Deadline');
-        $form->text('focus', 'Focus');
-        $form->text('difficulty', 'Difficulty');
-        $form->text('location', 'Location');
-        $form->textarea('description', 'Description');
+        $form->text('funder', 'Financiador')->required(); // Alterado para 'Financiador'
+        $form->text('segment', 'Segmento')->required(); // Alterado para 'Segmento'
+        $form->text('channels', 'Canais')->required(); // Alterado para 'Canais'
+        $form->url('hyperlink', 'Hiperlink'); // Alterado para 'Hiperlink'
+        $form->text('announcement', 'Anúncio'); // Alterado para 'Anúncio'
+        $form->text('funding', 'Financiamento')->required(); // Alterado para 'Financiamento'
+        $form->text('calls', 'Chamadas'); // Alterado para 'Chamadas'
+        $form->text('benefits', 'Benefícios'); // Alterado para 'Benefícios'
+        $form->date('deadline', 'Prazo'); // Alterado para 'Prazo'
+        $form->text('focus', 'Foco'); // Alterado para 'Foco'
+        $form->text('difficulty', 'Dificuldade'); // Alterado para 'Dificuldade'
+        $form->text('location', 'Localização'); // Alterado para 'Localização'
+        $form->text('contact', 'Contato'); // Alterado para 'Contato' (Nova coluna)
+        $form->textarea('description', 'Descrição'); // Alterado para 'Descrição'
         $form->select('status', 'Status')->options([
-            'pending' => 'Pending',
-            'in_progress' => 'In Progress',
-            'completed' => 'Completed',
+            'pending' => 'Pendente', // Alterado para 'Pendente'
+            'in_progress' => 'Em Progresso', // Alterado para 'Em Progresso'
+            'completed' => 'Concluído', // Alterado para 'Concluído'
         ]);
 
         // Define o ID do usuário autenticado ao criar um novo projeto
@@ -80,26 +82,27 @@ class ProjectController extends AdminController
         $show = new Show(Project::findOrFail($id));
 
         $show->field('id', 'ID');
-        $show->field('funder', 'Funder');
-        $show->field('segment', 'Segment');
-        $show->field('channels', 'Channels');
+        $show->field('funder', 'Financiador'); // Alterado para 'Financiador'
+        $show->field('segment', 'Segmento'); // Alterado para 'Segmento'
+        $show->field('channels', 'Canais'); // Alterado para 'Canais'
 
         // Exibe o nome do usuário usando o relacionamento `user`
-        $show->field('user.name', 'User');
+        $show->field('user.name', 'Usuário'); // Alterado para 'Usuário'
 
-        $show->field('hyperlink', 'Hyperlink');
-        $show->field('announcement', 'Announcement');
-        $show->field('funding', 'Funding');
-        $show->field('calls', 'Calls');
-        $show->field('benefits', 'Benefits');
-        $show->field('deadline', 'Deadline');
-        $show->field('focus', 'Focus');
-        $show->field('difficulty', 'Difficulty');
-        $show->field('location', 'Location');
-        $show->field('description', 'Description');
+        $show->field('hyperlink', 'Hiperlink'); // Alterado para 'Hiperlink'
+        $show->field('announcement', 'Anúncio'); // Alterado para 'Anúncio'
+        $show->field('funding', 'Financiamento'); // Alterado para 'Financiamento'
+        $show->field('calls', 'Chamadas'); // Alterado para 'Chamadas'
+        $show->field('benefits', 'Benefícios'); // Alterado para 'Benefícios'
+        $show->field('deadline', 'Prazo'); // Alterado para 'Prazo'
+        $show->field('focus', 'Foco'); // Alterado para 'Foco'
+        $show->field('difficulty', 'Dificuldade'); // Alterado para 'Dificuldade'
+        $show->field('location', 'Localização'); // Alterado para 'Localização'
+        $show->field('contact', 'Contato'); // Alterado para 'Contato' (Nova coluna)
+        $show->field('description', 'Descrição'); // Alterado para 'Descrição'
         $show->field('status', 'Status');
-        $show->field('created_at', 'Created At');
-        $show->field('updated_at', 'Updated At');
+        $show->field('created_at', 'Criado Em'); // Alterado para 'Criado Em'
+        $show->field('updated_at', 'Atualizado Em'); // Alterado para 'Atualizado Em'
 
         return $show;
     }

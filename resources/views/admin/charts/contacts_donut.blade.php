@@ -3,7 +3,7 @@
 </style>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <div class="pt-4">
-    <h5 class="text-center">Prospecção Leads</h5>
+    <h5 class="text-center">Prospecção - Geral</h5>
     <div class="contentchart">
         <canvas id="contactsChart2" class="small-chart"></canvas>
     </div>

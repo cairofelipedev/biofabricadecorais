@@ -1,6 +1,6 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <div>
-    <h5>Prospecção Leads</h5>
+    <h5>Prospecção</h5>
     <canvas id="contactsChart"></canvas>
 </div>
 

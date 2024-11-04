@@ -28,10 +28,10 @@ class Project extends Model
         'responsible'
     ];
 
-    protected $casts = [
-        'funding' => 'decimal:2',
-        'deadline' => 'date',
-    ];
+    // protected $casts = [
+    //     'funding' => 'decimal:2',
+    //     'deadline' => 'date',
+    // ];
 
     public function user()
     {
