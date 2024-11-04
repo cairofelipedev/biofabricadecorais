@@ -55,3 +55,4 @@ Route::get('/enviar-pdf/{nome}/{numeroWhatsapp}', [PdfController::class, 'enviar
 Route::resource('contacts', ContactController::class);
 
 Route::post('/import-contacts', [ImportController::class, 'import'])->name('contacts.import');
+Route::post('/import-projects', [ImportController::class, 'importProjects'])->name('contacts.importprojects');

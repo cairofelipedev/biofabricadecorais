@@ -25,6 +25,7 @@ class Project extends Model
         'location',
         'description',
         'status',
+        'responsible'
     ];
 
     protected $casts = [
