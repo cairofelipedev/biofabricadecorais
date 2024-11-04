@@ -23,8 +23,12 @@ class ContactController extends AdminController
 
         $grid->column('id', 'ID')->sortable();
         $grid->column('name', 'Nome');
-        $grid->column('email', 'Email');
-        $grid->column('whatsapp', 'WhatsApp');
+        $grid->column('email', 'Email')->display(function ($email) {
+            return empty($email) || strtolower($email) === 'n/a' ? 'não informado' : $email;
+        });
+        $grid->column('whatsapp', 'WhatsApp')->display(function ($whatsapp) {
+            return empty($whatsapp) || strtolower($whatsapp) === 'n/a' ? 'não informado' : $whatsapp;
+        });
         $grid->column('interest', 'Interesse');
         $grid->column('type', 'Tipo')->display(function ($type) {
             $types = [
