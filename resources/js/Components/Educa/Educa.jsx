@@ -3,7 +3,7 @@ import style from './Educa.module.css'
 export default function SectionServicos() {
     return (
         <>
-            <div className={`${style.heroTextArea} mx-auto max-w-5xl`}>
+            <div className={`${style.heroTextArea} mx-auto max-w-5xl pb-40`}>
                 <h1>Educa bio</h1>
                 <p>Muita gente ainda não entende o quão conectado sua vida é com o mar. Assim, o principal foco deste programa é oferecer a diferentes públicos a compreensão da cultura oceânica, dos ecossistemas recifais e do trabalho da BFC, por meio de oficinas, palestras, cursos, eventos e afins. 
                 </p>

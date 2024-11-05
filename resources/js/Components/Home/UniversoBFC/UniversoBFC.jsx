@@ -7,7 +7,7 @@ export default function UniversoBFC() {
         <section className={`${style.container} mx-auto max-w-7xl`}>
             <Gridspot
                 classe={style.first}
-                text={'Agendas de sustentabilidade aderentes ao nosso trabalho'}
+                text={'Agendas associadas e políticas públicas'}
                 image={'./universo2.jpg'}
                 alt={'Image Spot'}
                 href={'/agendas-emergentes-e-politicas-publicas'} // Adicionando o link

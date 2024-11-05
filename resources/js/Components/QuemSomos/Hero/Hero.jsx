@@ -12,8 +12,8 @@ export default function HeroLoja() {
 
                 {/* Background Video */}
                 <video className={style.videoBackground}
-                    // src="./video/bfc2.mp4"
-                    src="https://static-media-cdn.xapobank.com/videos/homepage/homepage.webm?cache=1729783606613"
+                    src="./video/bfc2.mp4"
+                    // src="https://static-media-cdn.xapobank.com/videos/homepage/homepage.webm?cache=1729783606613"
                     autoPlay='true'
                     loop='true'
                     muted='true'

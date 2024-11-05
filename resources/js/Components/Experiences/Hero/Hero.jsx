@@ -33,7 +33,7 @@ export default function HeroExperiences() {
                 
                 {/* Background Video */}
                 <video className={style.videoBackground} 
-                    src="./video/video2.mp4"
+                    src="./video/bfc2.mp4"
                     autoPlay='true'
                     loop='true'
                     muted='true'
