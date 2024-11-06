@@ -6,6 +6,9 @@ import TextParallax from "@/Components/Experiences/TextParallax/TextParallax";
 import { Head } from "@inertiajs/react";
 import NavBar from "@/Components/NavBar/NavBar";
 import WhatIs from "@/Components/AdoptCoral/WhatIs/WhatIs";
+import Comunication from "@/Components/Experiences/Importantion/Importantion";
+import Premios from "@/Components/Home/Premios/Premios";
+
 
 
 export default function ProductCards() {
@@ -22,6 +25,10 @@ export default function ProductCards() {
                 text={'Sua execução corresponde à última etapa da aplicação da Metodologia Biofábrica de Corais de Restauração Recifal e é um meio de escalonar as atividades de restauração da Biofábrica em um dado território.'}
                 text2={'Premiado no mercado do turismo, já contou com mais de 400 visitantes no cultivo de cerca de 2.000 corais em Porto de Galinhas (Ipojuca, PE) em uma jornada imersiva de sustentabilidade e impacto social.'}
             />
+
+            <Comunication />
+
+            <Premios onePage={true}/>
 
             <About />
 
