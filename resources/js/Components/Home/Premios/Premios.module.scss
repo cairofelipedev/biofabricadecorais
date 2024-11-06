@@ -113,21 +113,16 @@
         fill: #ffbf36;
     }
 
-    // .plusButton::after {
-    //     content: '';
-    //     position: absolute;
-    //     left: 50%;
-    //     bottom: -100px;
-    //     height: 100px;
-    //     width: 1px;
-    //     background-color: #fff;
-    // }
+    .gridImages {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 200px 200px;
 
-    img {
-        display: none;
-        height: 200px;
-        width: 100%;
-        object-fit: cover;
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
     }
 }
 
