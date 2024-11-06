@@ -8,6 +8,7 @@ import NavBar from "@/Components/NavBar/NavBar";
 import WhatIs from "@/Components/AdoptCoral/WhatIs/WhatIs";
 import Comunication from "@/Components/Experiences/Importantion/Importantion";
 import Premios from "@/Components/Home/Premios/Premios";
+import Diff from "@/Components/Experiences/Diff/Diff";
 
 
 
@@ -27,6 +28,8 @@ export default function ProductCards() {
             />
 
             <Comunication />
+
+            <Diff />
 
             <Premios onePage={true}/>
 
