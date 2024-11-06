@@ -1,0 +1,359 @@
+.outContainer {
+    position: relative;
+    width: 100%;
+    margin-top: 70px;
+    margin-bottom: 200px;
+}
+
+.container {
+    position: relative;
+    max-width: 1920px;
+    margin: 0 auto;
+    margin-bottom: 40px;
+}
+
+/* Text Area */
+.textArea {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 40px 20px;
+    gap: 20px;
+    max-width: 560px;
+    text-align: center;
+    margin: 0 auto;
+
+    .iconDecor {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 24px;
+        height: 24px;
+        border: 1px solid #0048c46a;
+        border-radius: 50%;
+        transform: translateY(10px);
+
+        svg {
+            height: 12px;
+            fill: #0048c46a;
+        }
+    }
+
+    // Counter
+    .counter {
+        font-size: 100px;
+        font-weight: 300;
+        font-style: italic;
+        color: #ECECEC;
+    }
+
+    .title {
+        font-size: 28px;
+        color: #ffffff;
+    }
+
+    .description {
+        color: #ffffff;
+        font-size: 15px;
+    }
+
+    .plusButton {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background-color: #2B4CC5;
+    }
+
+    .buttonsArea {
+        display: flex;
+        align-items: center;
+        margin-top: 0px;
+        gap: 10px;
+    
+        .callToActionPrincipal {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 24px 14px 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            background-color: #35BBED;
+            color: #fff;
+            transition: .3s;
+    
+            svg {
+                height: 15px;
+                fill: #fff;
+            }
+        }
+    
+        .callToActionPrincipal:hover {
+            background-color: #1e3a8a;
+        }
+    
+        .callToActionSecondary {
+            padding: 14px 24px;
+            border-radius: 40px;
+            color: #233145;
+            border: 1px solid #233145;
+        }
+    }
+}
+
+//  Line
+.containerLine {
+    display: none;
+    position: absolute;
+    top: 0vh;
+    left: -700px;
+    width: 100%;
+    z-index: -1;
+}
+
+.line {
+    width: 100vw;
+    color: #DDE4EF;
+
+    path {
+        stroke-dasharray: 2700;
+        stroke-dashoffset: 2700;
+        animation: paintLine linear both;
+        animation-timeline: view();
+        animation-range-end: 95%;
+        animation-range: entry 40% 70%;
+    }
+}
+
+@keyframes paintLine {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.rollContainer {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    margin: auto;
+    display: grid;
+    place-items: center;
+}
+
+// .rollContainer::after,
+// .rollContainer::before {
+//     content: '';
+//     position: absolute;
+//     height: 100%;
+//     width: 15%;
+//     z-index: 2;
+//     background: linear-gradient(to right, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+//     backdrop-filter: blur(1px);
+// }
+
+.rollContainer::after {
+    left: 0px;
+}
+
+.rollContainer::before {
+    right: 0px;
+    transform: rotateZ(180deg);
+}
+
+.rollContainer.roll2 {
+    margin-top: 20px;
+}
+
+.SlideContainer {
+    display: flex;
+    width: calc(300px * 10);
+    animation: scroll 20s linear infinite;
+    margin-top: 20px;
+    transition: .3s;
+}
+
+.SlideContainer:hover {
+    animation-play-state: paused;
+}
+
+.rollContainer.roll2 .SlideContainer {
+    animation: scroll2 20s linear infinite;
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(calc(-300px * 5));
+    }
+}
+
+@keyframes scroll2 {
+    0% {
+        transform: translateX(calc(-300px * 5))
+        
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.card {
+    position: relative;
+    width: 300px;
+    // height: 300px;
+    padding-right: 20px;
+    transition: .3s;
+}
+
+// .card:hover {
+//     transform: translateY(-20px);
+// }
+
+.card:hover::after {
+    height: 100%;
+    border-radius: 20px;
+    background:#0000007f;
+}
+
+.areaImage {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    border: 1px solid #0048c467;
+    border-radius: 20px;
+}
+
+.areaImage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.areaInformation {
+    // position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: #fff;
+    z-index: 99;
+}
+
+.areaInformation h1 {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    margin-top: 20px;
+    width: 90%;
+    overflow: hidden;
+    color: #4e4e4e;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    line-height: 24px;     /* fallback */
+    max-height: 48px;      /* fallback */
+    -webkit-line-clamp: 2; /* number of lines to show */
+    -webkit-box-orient: vertical;
+    transition: .2s;
+}
+
+.card:hover .areaInformation h1{
+    color: #0049c4;
+}
+
+.areaSpans {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.areaInformation span {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #787878;
+    width: fit-content;
+    transition: .3s;
+}
+
+.areaInformation span.name {
+    position: relative;
+    color: #7e7e7e;
+}
+
+.areaInformation span.name::after {
+    content: '';
+    position: absolute;
+    left: 0px;
+    top: calc(50% - 5px);
+    width: 10px;
+    height: 10px;
+    background-color: #35BBED;
+    border-radius: 50%;
+    opacity: 0;
+    transition: .3s;
+}
+
+.card:hover .areaInformation span.name::after {
+    opacity: 1;
+}
+
+.card:hover .areaInformation span.name {
+    padding-left: 20px;
+    color: #35BBED;
+}
+
+.linkButton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    bottom: 50px;
+    right: 10px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #2B4CC5;
+    border: 1px solid #0049c4;
+    z-index: 99;
+    transform: translateY(40px);
+    // opacity: 0;
+    transition: .3s;
+
+    svg {
+        transform: rotate(-45deg);
+        height: 10px;
+    }
+}
+
+.linkButton:hover {
+    background-color: #000;
+}
+
+// .linkButton svg {
+//     transform: rotate(-45deg);
+// }
+
+.linkButton svg path {
+    fill: #ffffff;
+}
+
+@media (max-width: 1100px) {
+    .textArea {
+        .title {
+            font-size: 24px;
+        }
+    }
+}
+@media (max-width: 900px) {
+    // .card {
+    //     height: 200px;
+    // }
+
+    .areaImage {
+        height: 160px;
+    }
+}
