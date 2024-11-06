@@ -2,6 +2,7 @@
 import About from "@/Components/AdoptCoral/About/About";
 import AdoptProcess from "@/Components/AdoptCoral/AdoptProcess/AdoptProcess";
 import AreaCards from "@/Components/AdoptCoral/AreaCards/AreaCards";
+import Diff from "@/Components/AdoptCoral/Diff/Diff";
 import Footer from "@/Components/AdoptCoral/Footer/Footer";
 import Hero from "@/Components/AdoptCoral/Hero/Hero";
 import Comunication from "@/Components/AdoptCoral/Importantion/Importantion";
@@ -28,6 +29,8 @@ export default function AdoptCoral() {
             />
 
             <Comunication />
+
+            <Diff />
 
             <About />
 
