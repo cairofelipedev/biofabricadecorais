@@ -1,9 +1,15 @@
 import { Link } from '@inertiajs/react'
 import style from './AreaProducts.module.scss'
 
-export default function AreaProducts() {
+export default function AreaProducts({onePage}) {
+    
+    let onePageComponentStyle = ''
+    if(onePage) {
+        onePageComponentStyle = style.onepage
+    }
+    
     return (
-        <section className={style.container}>
+        <section className={`${style.container} ${onePageComponentStyle}`}>
             {/* Section */}
             <div className={style.textArea2}>
                 <video src="./video/video1.mp4" autoPlay loop muted></video>
@@ -28,9 +34,13 @@ export default function AreaProducts() {
                 <div className={style.textCapsule}>
                     {/* Title */}
                     <h1 className={style.title}>Conheça nossos produtos</h1>
+                    <h1 className={style.title2}>E que são executados a partir de programas.</h1>
                     {/* Description */}
                     <p className={style.description}>
                         Manejar ambientes recifais exige uma atuação multidisciplinar. Assim, executamos uma série de atividades que convergem para podermos aplicar nossa metodologia de restauração de ambientes recifais, considerando fatores ambientais, socioeconômicos e tecnológicos. Dentro desta perspectiva, buscamos conectar a restauração às demandas atuais da sociedade como uso de tecnologias, sistemas e afins e posicionar as atividades de restauração como algo que viabilize os negócios tradicionais e os ajudem a adotar novas práticas e perspectivas.
+                    </p>
+                    <p className={style.description2}>
+                        Baseado no exposto, a Biofábrica de Corais possui 5 grandes categorias de produtos, nem todas estão comercialização. Cada categoria é composta por subprodutos. Abaixo é possível identificar esses produtos, e algumas peculiaridades sobre os mesmos.
                     </p>
                     {/* Plus Button */}
                     <div className={style.buttonsArea}>

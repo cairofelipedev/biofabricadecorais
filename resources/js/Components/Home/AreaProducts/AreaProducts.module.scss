@@ -69,8 +69,22 @@
             font-size: 28px;
             color: #fff;
         }
+        .title2 {
+            display: none;
+            font-size: 28px;
+            color: #fff;
+        }
     
         .description {
+            font-weight: 500;
+            font-size: 15px;
+            color: #324668;
+            color: #dfdfdf;
+            text-align: justify;
+        }
+
+        .description2 {
+            display: none;
             font-weight: 500;
             font-size: 15px;
             color: #324668;
@@ -87,6 +101,22 @@
             border-radius: 50%;
             background-color: #2B4CC5;
         }
+    }
+}
+
+.container.onepage {
+    .title {
+        display: none;
+    }
+    .title2 {
+        display: block;
+    }
+    .description {
+        display: none;
+    }
+    .description2 {
+        display: block;
+        text-align: center;
     }
 }
 
