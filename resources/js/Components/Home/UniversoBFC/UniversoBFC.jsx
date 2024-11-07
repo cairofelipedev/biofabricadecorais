@@ -24,7 +24,7 @@ export default function UniversoBFC() {
                 text={'Faça Parte'}
                 image={'./parceiros1.png'}
                 alt={'Image Spot'}
-                href={'/quem-somos#linhadotempo'} // Adicionando o link
+                href={'/trabalhe-conosco'} // Adicionando o link
             />
             <Gridspot
                 classe={style.four}
@@ -84,7 +84,7 @@ export default function UniversoBFC() {
             />
             <Gridspot
                 classe={style.five}
-                text={'Um Mar de Histórias'}
+                text={'Observatório dos corais (em breve)'}
                 image={'./adocao.webp'}
                 alt={'Image Spot'}
                 href={'/'} // Adicionando o link
