@@ -9,6 +9,7 @@ import WhatIs from "@/Components/AdoptCoral/WhatIs/WhatIs";
 import Comunication from "@/Components/Experiences/Importantion/Importantion";
 import Premios from "@/Components/Home/Premios/Premios";
 import Diff from "@/Components/Experiences/Diff/Diff";
+import Parceiros from "@/Components/About/Parceiros/Parceiros";
 
 
 
@@ -36,6 +37,8 @@ export default function ProductCards() {
             <About />
 
             {/* <TextParallax /> */}
+
+            <Parceiros />
 
             <AdoptProcess />
 

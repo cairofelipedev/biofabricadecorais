@@ -3,6 +3,7 @@ import { Head } from "@inertiajs/react";
 import NavBar from "@/Components/NavBar/NavBar";
 import Inner from "@/Components/Inner/Inner";
 import SectionServicos from '@/Components/About/SectionServicos/SectionServicos';
+import Parceiros from "@/Components/About/Parceiros/Parceiros";
 
 
 export default function Contact() {
@@ -11,6 +12,7 @@ export default function Contact() {
             <Head title="Projetos" />
             <NavBar />
             <SectionServicos onePage={true}/>
+            <Parceiros />
             <Footer />
         </Inner>
     );

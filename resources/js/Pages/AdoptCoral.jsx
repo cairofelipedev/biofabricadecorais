@@ -1,4 +1,5 @@
 
+import Parceiros from "@/Components/About/Parceiros/Parceiros";
 import About from "@/Components/AdoptCoral/About/About";
 import AdoptProcess from "@/Components/AdoptCoral/AdoptProcess/AdoptProcess";
 import AreaCards from "@/Components/AdoptCoral/AreaCards/AreaCards";
