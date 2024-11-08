@@ -6,6 +6,8 @@ import BfcYou from '@/Components/BfcYou/BfcYou';
 import HeroExperiences from "@/Components/BfcYou/Hero/Hero";
 import Comunication from "@/Components/BfcYou/Importantion/Importantion";
 import WhatIs from "@/Components/BfcYou/WhatIs/WhatIs";
+import Premios from "@/Components/Home/Premios/Premios";
+import BannerProducts from "@/Components/BfcYou/BannersProducts/BannerProducts";
 
 
 export default function Contact() {
@@ -22,6 +24,8 @@ export default function Contact() {
                 text2={'Nesta jornada buscamos transcender as fronteiras do presencial e da arte, ligando pessoas em diferentes localidades com o trabalho de restauração ambiental promovido pela Biofábrica de Corais.'}
             />
             <Comunication />
+            <Premios />
+            <BannerProducts />
             {/* <BfcYou /> */}
             <Footer />
         </>
