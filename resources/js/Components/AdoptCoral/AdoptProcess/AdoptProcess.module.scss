@@ -49,6 +49,43 @@
     }
 }
 
+// Area Button
+.areaButton {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 1300px;
+    margin: 0 auto;
+    margin-top: 80px;
+
+    h2 {
+        font-size: 36px;
+        font-weight: 600;
+        color: #fff;
+    }
+
+    a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background-color: #35bbed;
+        color: #fff;
+        padding: 10px 20px;
+        border-radius: 40px;
+        margin-top: 10px;
+        font-size: 18px;
+        font-weight: 500;
+
+        svg {
+            height: 14px;
+
+            path {
+                fill: #fff;
+            }
+        }
+    }
+}
+
 // Links Area
 .linksArea {
     display: flex;

@@ -14,19 +14,19 @@ const BioFabPage = () => {
                     A BioFábrica de Corais é uma startup de Biotecnologia, que possui como foco promover a restauração e resiliência recifal, a partir do uso de ferramentas biotecnológicas, integrando-se a perspectivas locais, de forma multidisciplinar.
                 </p>
                 <p className="text-[15px] mb-4">
-                    Nesse contexto, a BioFábrica desenvolve e opera uma série de produtos, processos e serviços que podem ser comercializados a partir de 3 contextos:
+                    Nesse contexto, a BioFábrica desenvolve e opera uma série de produtos, processos e serviços que podem ser comercializados a partir de 3 contextos: 
                 </p>
 
                 <ul className="list-disc list-inside text-[15px] mb-6 pl-[20px]">
-                    <li>Quando o ambiente recifal que vamos trabalhar está definido e vamos viabilizar que o mesmo seja manejado.</li>
-                    <li>Quando o ambiente recifal não está definido e vamos desenvolver tecnologias e processos, com foco em P&D, que possam viabilizar que uma dada região ou espécie possa ser manejada.</li>
-                    <li>Em atividades correlatas, que viabilizam nossa atividade fim, restaurar corais.</li>
+                    <li>Quando o ambiente recifal que vamos trabalhar está definido e vamos viabilizar que o mesmo seja manejado;</li>
+                    <li>Quando o ambiente recifal não está definido e vamos desenvolver tecnologias e processos, com foco em P&D que possam viabilizar que uma dada região ou espécie possa ser manejada;</li>
+                    <li>E em atividades correlatas, que viabilizam nossa atividade fim, restaurar corais.</li>
                 </ul>
 
-                {/* Título Programas */}
-                <h2 className="text-[28px] mb-[20px] mt-[60px]">E que são executados a partir de programas:</h2>
+                
+                {/* <h2 className="text-[28px] mb-[20px] mt-[60px]">E que são executados a partir de programas:</h2>
 
-                {/* Programa de Mapeamento e Monitoramento */}
+                
                 <div className="mb-8">
                     <h3 className="flex gap-[10px] items-center text-[18px] font-semibold mb-2">
                         <div className='flex items-center justify-center bg-[#0049c4] rounded-[50%] w-[44px] h-[44px]'>
@@ -41,7 +41,7 @@ const BioFabPage = () => {
                     </ul>
                 </div>
 
-                {/* Programa de Transplantação de Corais */}
+                
                 <div className="mb-8">
                     <h3 className="flex gap-[10px] items-center text-[18px] font-semibold mb-2">
                         <div className='flex items-center justify-center bg-[#0049c4] rounded-[50%] w-[44px] h-[44px]'>
@@ -62,7 +62,7 @@ const BioFabPage = () => {
                     </ul>
                 </div>
 
-                {/* Programa de Sensibilização */}
+                
                 <div className="mb-8">
                     <h3 className="flex gap-[10px] items-center text-[18px] font-semibold mb-2">
                         <div className='flex items-center justify-center bg-[#0049c4] rounded-[50%] w-[44px] h-[44px]'>
@@ -78,9 +78,9 @@ const BioFabPage = () => {
                             <strong>Difusão de conteúdo:</strong> Atividade realizada em sítios pré-determinados, que consiste em executar ações educativas.
                         </li>
                     </ul>
-                </div>
+                </div> */}
             </div>
-            <AreaProducts />
+            <AreaProducts onePage={true}/>
         </>
     );
 };

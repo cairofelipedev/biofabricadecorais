@@ -6,36 +6,36 @@ export default function UniversoBFC() {
     return (
         <section className={`${style.container} mx-auto max-w-7xl`}>
             <Gridspot
-                classe={style.first}
-                text={'Agendas associadas e políticas públicas'}
+                // classe={style.first}
+                text={'Quem somos'}
                 image={'./universo2.jpg'}
+                alt={'Image Spot'}
+                href={'/quem-somos'} // Adicionando o link
+            />
+            <Gridspot
+                classe={style.second}
+                text={'Agendas de sustentabilidade aderentes ao nosso trabalho'}
+                image={'./20210614-Coralizar-Project-Pernambuco-Copyright-Luiza-Sampaio-WWF-Brazil-29-scaled-e1644364789695.jpg'}
                 alt={'Image Spot'}
                 href={'/agendas-emergentes-e-politicas-publicas'} // Adicionando o link
             />
             <Gridspot
-                classe={style.second}
-                text={'Faça parte'}
-                image={'./20210614-Coralizar-Project-Pernambuco-Copyright-Luiza-Sampaio-WWF-Brazil-29-scaled-e1644364789695.jpg'}
-                alt={'Image Spot'}
-                href={'/contato'} // Adicionando o link
-            />
-            <Gridspot
                 classe={style.third}
-                text={'Linha do Tempo'}
+                text={'Faça Parte'}
                 image={'./parceiros1.png'}
                 alt={'Image Spot'}
-                href={'/quem-somos#linhadotempo'} // Adicionando o link
+                href={'/trabalhe-conosco'} // Adicionando o link
             />
             <Gridspot
                 classe={style.four}
-                text={'Contribuições tecnocientíficas'}
+                text={'Blog'}
                 image={'./universo1.png'}
                 alt={'Image Spot'}
                 href={'/'} // Adicionando o link
             />
             <Gridspot
                 classe={style.five}
-                text={'Blog'}
+                text={'Contribuições tecnocientíficas'}
                 image={'./universo3.png'}
                 alt={'Image Spot'}
                 href={'/'} // Adicionando o link
@@ -77,29 +77,15 @@ export default function UniversoBFC() {
             />
             <Gridspot
                 classe={style.five}
-                text={'Quem Somos'}
+                text={'Linha do Tempo'}
                 image={'./turismo.webp'}
                 alt={'Image Spot'}
-                href={'/quem-somos'} // Adicionando o link
+                href={'/quem-somos#linhadotempo'} // Adicionando o link
             />
             <Gridspot
                 classe={style.five}
-                text={'Um Mar de Histórias'}
+                text={'Observatório dos corais (em breve)'}
                 image={'./adocao.webp'}
-                alt={'Image Spot'}
-                href={'/'} // Adicionando o link
-            />
-            <Gridspot
-                classe={style.five}
-                text={'Observatório dos corais'}
-                image={'./adocao2.webp'}
-                alt={'Image Spot'}
-                href={'/'} // Adicionando o link
-            />
-            <Gridspot
-                classe={style.five}
-                text={'Observatório dos corais'}
-                image={'./adocao3.webp'}
                 alt={'Image Spot'}
                 href={'/'} // Adicionando o link
             />

@@ -8,7 +8,8 @@
 }
 
 .containerGeneral.onepage {
-    padding-top: 120px;
+    padding-top: 0px;
+    padding-bottom: 80px;
 }
 
 .containerTextArea {
@@ -113,21 +114,44 @@
         fill: #ffbf36;
     }
 
-    // .plusButton::after {
-    //     content: '';
-    //     position: absolute;
-    //     left: 50%;
-    //     bottom: -100px;
-    //     height: 100px;
-    //     width: 1px;
-    //     background-color: #fff;
-    // }
+    .gridImages {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 200px 200px;
 
-    img {
-        display: none;
-        height: 200px;
-        width: 100%;
-        object-fit: cover;
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+}
+
+.containerGeneral.onepage {
+    .textArea {
+        .iconDecor {
+            border: 1px solid #ffffff6a;
+    
+            svg {
+                fill: #ffffff6a;
+            }
+        }
+
+        .title.titleSection {
+            color: #ffffff;
+        }
+
+        .description.descriptionSection {
+            color: #ffffffab;
+        }
+
+        .title {
+            color: #ffffff;
+        }
+
+        .description {
+            color: rgba(255, 255, 255, 0.68);
+        }
     }
 }
 

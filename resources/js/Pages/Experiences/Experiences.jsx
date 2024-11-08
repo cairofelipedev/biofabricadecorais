@@ -6,6 +6,11 @@ import TextParallax from "@/Components/Experiences/TextParallax/TextParallax";
 import { Head } from "@inertiajs/react";
 import NavBar from "@/Components/NavBar/NavBar";
 import WhatIs from "@/Components/AdoptCoral/WhatIs/WhatIs";
+import Comunication from "@/Components/Experiences/Importantion/Importantion";
+import Premios from "@/Components/Home/Premios/Premios";
+import Diff from "@/Components/Experiences/Diff/Diff";
+import Parceiros from "@/Components/About/Parceiros/Parceiros";
+
 
 
 export default function ProductCards() {
@@ -23,9 +28,17 @@ export default function ProductCards() {
                 text2={'Premiado no mercado do turismo, já contou com mais de 400 visitantes no cultivo de cerca de 2.000 corais em Porto de Galinhas (Ipojuca, PE) em uma jornada imersiva de sustentabilidade e impacto social.'}
             />
 
+            <Comunication />
+
+            <Diff />
+
+            <Premios onePage={true}/>
+
             <About />
 
             {/* <TextParallax /> */}
+
+            <Parceiros />
 
             <AdoptProcess />
 

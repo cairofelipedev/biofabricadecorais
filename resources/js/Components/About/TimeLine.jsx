@@ -98,63 +98,63 @@ export default function CarroselDepoimentos() {
                     <div>
                         <CardCarrosel
                             date={'2015'}
-                            text={'O Inicio de tudo'}
+                            // text={'O Inicio de tudo'}
                             text2={'Buscamos nos inspirar na biologia dos animais para redigir ações de manejos de corais nativos'}
-                            img={'https://coralgardeners.org/cdn/shop/files/6.jpg?v=1717768456&width=1000'}
+                            img={'https://biofabricadecorais.com/wp-content/webp-express/webp-images/uploads/2022/02/IMG-20180302-WA0076-300x225.jpg.webp'}
                             alt={'Imagem'}
                         />
                     </div>
                     <div>
                         <CardCarrosel
                             date={'2016'}
-                            text={'O Inicio de tudo'}
+                            // text={'O Inicio de tudo'}
                             text2={'Incubamos as atividades com corais, via o manejo de esponjas'}
-                            img={'https://coralgardeners.org/cdn/shop/files/4_612c940f-7cb7-4ca5-8a02-7549314c7703.jpg?v=1717768456&width=1000'}
+                            img={'https://biofabricadecorais.com/wp-content/webp-express/webp-images/uploads/2022/03/2016-300x225.png.webp'}
                             alt={'Imagem'}
                         />
                     </div>
                     <div>
                         <CardCarrosel
                             date={'2017'}
-                            text={'O Inicio de tudo'}
+                            // text={'O Inicio de tudo'}
                             text2={'Desenvolvemos nossa 1 patente com o cultivo de esponjas do mar e recebemos licença da ICMBIO para trabalhar com os primeiros manejos de corais em Porto de Galinhas'}
-                            img={'https://coralgardeners.org/cdn/shop/files/10.jpg?v=1717768695&width=1000'}
+                            img={'https://biofabricadecorais.com/wp-content/webp-express/webp-images/uploads/2022/02/WhatsApp-Image-2017-12-05-at-17.24.01-300x225.jpg.webp'}
                             alt={'Imagem'}
                         />
                     </div>
                     <div>
                         <CardCarrosel
                             date={'2018'}
-                            text={'O Inicio de tudo'}
+                            // text={'O Inicio de tudo'}
                             text2={'Produzimos patente do dispositivo de corais e aumentamos a equipe com a aprovação do primeiro projeto do grupo com foco na reconstituição ambiental (Fundação Grupo Boticário)'}
-                            img={'https://coralgardeners.org/cdn/shop/files/8.jpg?v=1717768695&width=1000'}
+                            img={'https://biofabricadecorais.com/wp-content/webp-express/webp-images/uploads/2022/02/IMG-20180302-WA0076-1-300x225.jpg.webp'}
                             alt={'Imagem'}
                         />
                     </div>
                     <div>
                         <CardCarrosel
                             date={'2019'}
-                            text={'O Inicio de tudo'}
+                            // text={'O Inicio de tudo'}
                             text2={'Realizamos os primeiros eventos presenciais de educação ambiental e de capacitação com a comunidade local'}
-                            img={'https://coralgardeners.org/cdn/shop/files/1698338146163_7qu90mmc_7ceb7d01-fd39-4944-9219-6a2d51505ecd.jpg?v=1725069240&width=600'}
+                            img={'https://biofabricadecorais.com/wp-content/webp-express/webp-images/uploads/2022/02/IMG-20180302-WA0076-2-300x225.jpg.webp'}
                             alt={'Imagem'}
                         />
                     </div>
                     <div>
                         <CardCarrosel
                             date={'2020'}
-                            text={'O Inicio de tudo'}
+                            // text={'O Inicio de tudo'}
                             text2={'Aprovamos mais 2 projetos: O primeiro na Uber Brasil com foco na capacitação técnica de profissionais locais; o segundo no instituto Serrapilheira com o podcast "Um Mar de Histórias"'}
-                            img={'https://coralgardeners.org/cdn/shop/files/1698338146163_7qu90mmc_7ceb7d01-fd39-4944-9219-6a2d51505ecd.jpg?v=1725069240&width=600'}
+                            img={'https://biofabricadecorais.com/wp-content/webp-express/webp-images/uploads/2022/02/Oficina-de-mapeamento-Ronaldo-Guillen-6-300x225.jpg.webp'}
                             alt={'Imagem'}
                         />
                     </div>
                     <div>
                         <CardCarrosel
                             date={'2021'}
-                            text={'O Inicio de tudo'}
+                            // text={'O Inicio de tudo'}
                             text2={'Biofábrica de Corais se torna uma startup de bioteclogogia e aprova mais 3 projetos: WWF Brasil; Fundação Grupo Boticário; PoloTec UFPE'}
-                            img={'https://coralgardeners.org/cdn/shop/files/1698338146163_7qu90mmc_7ceb7d01-fd39-4944-9219-6a2d51505ecd.jpg?v=1725069240&width=600'}
+                            img={'https://biofabricadecorais.com/wp-content/webp-express/webp-images/uploads/2022/02/IMG-20180302-WA0076-3-300x225.jpg.webp'}
                             alt={'Imagem'}
                         />
                     </div>
