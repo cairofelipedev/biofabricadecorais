@@ -2,7 +2,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: 80px;
+    padding-top: 120px;
+    margin-bottom: 240px;
 }
 
 .internalContainer {
@@ -29,10 +30,20 @@
 
 .cardPergunta {
     display: flex;
-    gap: 10px;
+    gap: 20px;
 
     .number {
-        font-size: 32px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-width: 40px;
+        min-height: 40px;
+        width: 40px;
+        height: 40px;
+        border: 1px solid #0049c4;
+        border-radius: 50%;
+        font-size: 20px;
+        color: #0049c4;
     }
 
     .textArea {
