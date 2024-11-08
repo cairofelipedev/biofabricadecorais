@@ -4,39 +4,80 @@ namespace App\Http\Controllers;
 
 use Mailgun\Mailgun;
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Storage;
 
 class MailgunController extends Controller
 {
     public function sendMail(Request $request)
     {
+        // Validação para garantir que o nome seja fornecido na requisição
+        // $request->validate([
+        //     'nome' => 'required|string', // O nome é obrigatório
+        // ]);
+
+        // Receber o nome do parâmetro da requisição
+        $nome = $request->input('nome');
+
+        if (!$nome) {
+            return response()->json(['success' => false, 'message' => 'Nome não fornecido'], 400);
+        }
+
+        // Gerar o PDF personalizado com o nome
+        $data = [
+            'nome' => $nome,
+            'dataAtual' => now()->format('d/m/Y') // Passa a data atual no formato desejado
+        ];
+
+        // Gerar o PDF a partir de uma view (ou você pode gerar com dados dinâmicos)
+        $pdf = Pdf::loadView('meu_pdf', $data);
+
+        // Salvar o PDF na pasta pública acessível
+        $pdfPath = 'certificados/certificado_' . time() . '.pdf';
+        Storage::disk('public')->put($pdfPath, $pdf->output());
+
+        // Obter a URL pública do PDF
+        $pdfUrl = url('storage/' . $pdfPath); // Exemplo: https://seusite.com/storage/certificados/certificado_123456789.pdf
+
         // Inicialize o cliente Mailgun
         $mgClient = Mailgun::create('00c7e9292de9fe3179fb37ebf7b92bad-f6fe91d3-e80bb8f0'); // Substitua pela sua chave de API do Mailgun
 
         // Substitua pelo seu domínio configurado no Mailgun
         $domain = 'sandbox7c6bfc15edf14b359b5db6d703dd2d7b.mailgun.org';
 
-        // URL da imagem que você quer anexar
-        $imageUrl = 'https://acainograu.com.br/storage/1730861891.png';
+        // Texto formatado com quebras de parágrafos
+        $emailText = "
+        Oi, Tudo bem?
 
-        // Parâmetros da mensagem (substitua pelos valores desejados)
+        Obrigado por adotar uma das nossas Milleporas. Seu gesto é muito importante para nos ajudar a salvar espécies de corais ameaçadas e impactadas pelos últimos eventos de branqueamento.
+
+        Estamos enviando os seus certificados de adoção automaticamente aqui no WhatsApp! É uma grande felicidade poder compartilhar o início da sua trajetória com o seu coral adotado. Nos comprometemos a cuidar muito bem dele durante esta jornada!
+
+        Em 1 semana, te enviaremos mais atualizações deste trabalho.
+
+        Atenciosamente, 
+        *Equipe Biofábrica de Corais* 
+
+        Mensagem enviada automaticamente pela Plataforma BFC
+        ";
+
+        // Parâmetros da mensagem
         $params = [
             'from'    => 'Excited User <mailgun@sandbox7c6bfc15edf14b359b5db6d703dd2d7b.mailgun.org>',
             'to'      => 'Destinatario <cairocodespro@gmail.com>',
-            'subject' => 'Hello with Image from URL',
-            'text'    => 'Testing Mailgun awesomeness with an image from a URL!',
-            // Anexo da imagem via URL
-            'inline' => [
+            'subject' => 'Parabéns! Você adotou um coral. O nosso muito obrigado!',
+            'text'    => $emailText, // O conteúdo com quebras de parágrafo
+            // Anexo do PDF
+            'attachment' => [
                 [
-                    'filePath' => $imageUrl,  // URL da imagem
-                    'filename' => 'imagem.png',  // Nome do arquivo que aparecerá no e-mail
-                    'contentType' => 'image/png',  // Tipo de conteúdo da imagem
-                    'disposition' => 'inline',  // Para exibir a imagem no corpo do e-mail
+                    'filePath' => storage_path('app/public/' . $pdfPath),  // Caminho completo do PDF salvo
+                    'filename' => 'certificado.pdf',  // Nome do arquivo que aparecerá no e-mail
                 ]
             ]
         ];
 
         try {
-            // Envio da mensagem com anexo
+            // Envio da mensagem com o anexo
             $result = $mgClient->messages()->send($domain, $params);
 
             return response()->json([

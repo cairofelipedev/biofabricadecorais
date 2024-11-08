@@ -59,4 +59,6 @@ Route::post('/import-contacts', [ImportController::class, 'import'])->name('cont
 Route::post('/import-projects', [ImportController::class, 'importProjects'])->name('contacts.importprojects');
 
 
-Route::get('/send-mailgun-email', [MailgunController::class, 'sendMail']);
+Route::get('/send-mailgun-email', [MailgunController::class, 'sendMail'])->name('send-mailgun-email');;
+
+// Route::post('/send-mailgun-email', [MailgunController::class, 'sendMail'])->name('send-mailgun-email');

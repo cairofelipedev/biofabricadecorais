@@ -12,6 +12,7 @@ use App\Services\PagSeguroService;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Session;
 use App\Services\CarrinhoService;
+use Carbon\Carbon;
 use Inertia\Inertia;
 
 class BookingController extends Controller
@@ -206,8 +207,8 @@ class BookingController extends Controller
             ],
             "notification_urls" => [
                 // env('APP_URL') . '/api/confirmar-pagamento'
-                //'https://57e8-2804-25ac-40-1163-acb8-dc0f-b1b2-900b.ngrok-free.app/api/confirmar-pagamento'
-                "https://sitenovo.biofabricadecorais.com/api/confirmar-pagamento"
+                //'https://a08f-2804-25ac-40-1163-5ae-be87-45d-1320.ngrok-free.app/api/confirmar-pagamento'
+                // "https://sitenovo.biofabricadecorais.com/api/confirmar-pagamento"
             ]
         ];
         return $base;
@@ -294,13 +295,14 @@ class BookingController extends Controller
 
     private function getBodyPix(Request $request, int $total): array
     {
+        $expiration_date = Carbon::tomorrow()->format('Y-m-d\TH:i:s') . '-03:00'; // um dia além da data atual com o fuso horário
         $data = [
             "qr_codes" => [
                 (object) [
                     "amount" => [
                         "value" => $total
                     ],
-                    "expiration_date" => "2024-10-30T20:15:59-03:00"
+                    "expiration_date" => $expiration_date
                 ]
             ]
         ];
