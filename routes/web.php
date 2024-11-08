@@ -53,6 +53,10 @@ Route::get('/galeria', function () {
     return Inertia::render('Galeria');
 });
 
+Route::get('/faq', function () {
+    return Inertia::render('Faq');
+});
+
 Route::get('/contato', function () {
     return Inertia::render('Contact');
 });

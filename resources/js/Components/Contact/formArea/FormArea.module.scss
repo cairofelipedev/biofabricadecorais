@@ -5,6 +5,7 @@
     margin: 0 auto;
     padding: 10px 0px;
     padding-top: 120px;
+    padding-bottom: 140px;
 }
 
 .Formulario.Telalogin {
@@ -76,11 +77,19 @@
 }
 
 .Formlabel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     color: #3B4044;
     font-size: 16px;
     font-weight: 700;
     margin-bottom: 10px;
     margin-top: 20px;
+
+    svg {
+        fill: #0049c4;
+        height: 14px;
+    }
 }
 
 .Formlabel i{
@@ -102,19 +111,21 @@
 
 .Frominput {
     border: none;
-    background-color: #f5f5f5;
+    background-color: #f5f5f569;
     min-height: 50px;
     width: 100%;
-    border-radius: 10px;
+    border-radius: 8px;
     padding: 10px;
     font-weight: 500;
     color: #4b4b4b;
     max-height: auto;
-    border: 1px solid #d2d2d2;
+    font-size: 15px;
+    border: 1px solid #d2d2d293;
 }
 
 .Frominput::placeholder {
-    color: #ababab;
+    font-size: 15px;
+    color: #868686;
 }
 
 .Areamanterconectadoeesqueceusenha {
@@ -130,7 +141,7 @@
 
 .Formbutton,
 .Formsecodarybutton {
-    background-color: #1e3a8a;
+    background-color: #0049c4;
     font-size: 16px;
     padding: 10px;
     font-weight: 700;

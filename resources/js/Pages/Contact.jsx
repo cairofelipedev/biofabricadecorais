@@ -3,7 +3,6 @@ import { Head } from "@inertiajs/react";
 import NavBar from "@/Components/NavBar/NavBar";
 import Inner from "@/Components/Inner/Inner";
 import FormArea from "@/Components/Contact/formArea/FormArea";
-import Faq from "@/Components/Contact/faq/Faq";
 
 
 export default function Contact() {
@@ -12,7 +11,6 @@ export default function Contact() {
             <Head title="Contato" />
             <NavBar />
             <FormArea />
-            <Faq />
             <Footer />
         </Inner>
     );
