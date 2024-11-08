@@ -7,6 +7,7 @@ use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CartsController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ImportController;
+use App\Http\Controllers\MailgunController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PdfController;
 use App\Http\Controllers\ProductController;
@@ -56,3 +57,8 @@ Route::resource('contacts', ContactController::class);
 
 Route::post('/import-contacts', [ImportController::class, 'import'])->name('contacts.import');
 Route::post('/import-projects', [ImportController::class, 'importProjects'])->name('contacts.importprojects');
+
+
+Route::get('/send-mailgun-email', [MailgunController::class, 'sendMail'])->name('send-mailgun-email');;
+
+// Route::post('/send-mailgun-email', [MailgunController::class, 'sendMail'])->name('send-mailgun-email');

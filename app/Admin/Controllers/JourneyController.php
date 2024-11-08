@@ -23,13 +23,15 @@ class JourneyController extends AdminController
         $grid = new Grid(new Journey());
 
         $grid->column('id', 'ID')->sortable();
-        $grid->column('client_id', 'Cliente')->display(function ($clientId) {
-            return Client::find($clientId)->name ?? 'N/A';
+        $grid->column('client_id', 'Cliente')->display(function () {
+            return Client::find($this->client_id)->name ?? 'N/A';
         });
-        $grid->column('created_at', 'Criado em');
-        $grid->column('updated_at', 'Atualizado em');
 
-        // Coluna para Certificado com ícone de download
+        // Coluna "Criado em" com formatação de data brasileira
+        $grid->column('created_at', 'Criado em')->display(function ($value) {
+            return \Carbon\Carbon::parse($value)->format('d/m/Y H:i');
+        });
+
         $grid->column('certificate', 'Certificado')->display(function ($certificate) {
             if ($certificate) {
                 $url = asset('storage/' . $certificate);
@@ -38,14 +40,19 @@ class JourneyController extends AdminController
             return '';
         });
 
-        // Colunas com ícones do WhatsApp para cada período
-        $dias = [1, 15, 90, 180, 270, 360];
-        foreach ($dias as $dia) {
-            $grid->column("{$dia}_dias", "{$dia} dias")->display(function () {
-                return 'WhatsApp';
-            });
-        }
 
+        // Coluna "1 dia" com o botão para enviar email
+        $grid->column('1_dia', '1 dia')->display(function () {
+            $clientName = Client::find($this->client_id)->name ?? 'N/A';
+            $encodedName = urlencode($clientName);
+            $url = route('send-mailgun-email');
+            return "<a href='{$url}?nome={$encodedName}' class='btn btn-primary' target='_blank'>Enviar Certificado</a>";
+        });
+
+        // Coluna "Atualizado em" com formatação de data brasileira, colocada por último
+        $grid->column('updated_at', 'Atualizado em')->display(function ($value) {
+            return \Carbon\Carbon::parse($value)->format('d/m/Y H:i');
+        });
 
         return $grid;
     }
