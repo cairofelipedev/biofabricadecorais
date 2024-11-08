@@ -49,6 +49,10 @@ Route::get('/loja', function () {
     return Inertia::render('Shop');
 });
 
+Route::get('/galeria', function () {
+    return Inertia::render('Galeria');
+});
+
 Route::get('/contato', function () {
     return Inertia::render('Contact');
 });
