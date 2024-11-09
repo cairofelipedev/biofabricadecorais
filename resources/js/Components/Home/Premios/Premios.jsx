@@ -37,11 +37,40 @@ export default function Premios({onePage}) {
                         Conheça um pouco mais nossas premiações, suas histórias e um pouco da emoção que sentimos ao ser premiados.
                     </p>
 
-                    <div className={style.gridImages}>
+                    {/* <div className={style.gridImages}>
                         <img src="./premio1.jpg" alt="Premio 1" />
                         <img src="./premio2.jpg" alt="Premio 1" />
                         <img src="./premio3.jpeg" alt="Premio 1" />
                         <img src="./premio4.jpg" alt="Premio 1" />
+                    </div> */}
+
+                    {/* Roll Container */}
+                    <div className={style.rollContainer}>
+                        {/* Slide Container */}
+                        <div className={style.SlideContainer}>
+
+                            <img src="./premio1.jpg" alt="Premio 1" />
+
+                            <img src="./premio2.jpg" alt="Premio 1" />
+
+                            <img src="./premio3.jpeg" alt="Premio 1" />
+
+                            <img src="./premio4.jpg" alt="Premio 1" />
+                            
+                            <img src="./premio2.jpg" alt="Premio 1" />
+
+
+                            
+                            <img src="./premio1.jpg" alt="Premio 1" />
+
+                            <img src="./premio2.jpg" alt="Premio 1" />
+
+                            <img src="./premio3.jpeg" alt="Premio 1" />
+
+                            <img src="./premio4.jpg" alt="Premio 1" />
+                            
+                            <img src="./premio2.jpg" alt="Premio 1" />
+                        </div>
                     </div>
                 </div>
             </article>

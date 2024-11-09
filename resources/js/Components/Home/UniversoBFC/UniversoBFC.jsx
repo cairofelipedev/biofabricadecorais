@@ -45,7 +45,7 @@ export default function UniversoBFC() {
                 text={'Perguntas Frequentes'}
                 image={'./universo5.jpg'}
                 alt={'Image Spot'}
-                href={'/contato#faq'} // Adicionando o link
+                href={'/faq'} // Adicionando o link
             />
             <Gridspot
                 classe={style.five}
