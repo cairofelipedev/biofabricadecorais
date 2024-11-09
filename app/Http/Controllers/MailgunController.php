@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Client;
+use App\Models\Journey;
 use Mailgun\Mailgun;
 use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -11,21 +13,22 @@ class MailgunController extends Controller
 {
     public function sendMail(Request $request)
     {
-        // Validação para garantir que o nome seja fornecido na requisição
-        // $request->validate([
-        //     'nome' => 'required|string', // O nome é obrigatório
-        // ]);
+        $journeyId = $request->query('id'); // Recupera o ID da jornada
 
-        // Receber o nome do parâmetro da requisição
-        $nome = $request->input('nome');
+        // Busca a jornada pelo ID
+        $journey = Journey::find($journeyId);
 
-        if (!$nome) {
-            return response()->json(['success' => false, 'message' => 'Nome não fornecido'], 400);
+        if (!$journey) {
+            return response()->json(['error' => 'Jornada não encontrada.'], 404);
         }
+
+        // Obtém o nome do cliente associado à jornada
+        $clientName = Client::find($journey->client_id)->name ?? 'N/A';
+
 
         // Gerar o PDF personalizado com o nome
         $data = [
-            'nome' => $nome,
+            'nome' => $clientName,
             'dataAtual' => now()->format('d/m/Y') // Passa a data atual no formato desejado
         ];
 
@@ -77,6 +80,10 @@ class MailgunController extends Controller
         ];
 
         try {
+
+            $journey->email_sent_at = now(); // Certifique-se de criar a coluna 'email_sent_at'
+            $journey->save();
+        
             // Envio da mensagem com o anexo
             $result = $mgClient->messages()->send($domain, $params);
 

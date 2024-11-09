@@ -42,11 +42,21 @@ class JourneyController extends AdminController
 
 
         // Coluna "1 dia" com o botão para enviar email
-        $grid->column('1_dia', '1 dia')->display(function () {
-            $clientName = Client::find($this->client_id)->name ?? 'N/A';
-            $encodedName = urlencode($clientName);
-            $url = route('send-mailgun-email');
-            return "<a href='{$url}?nome={$encodedName}' class='btn btn-primary' target='_blank'>Enviar Certificado</a>";
+        // Coluna "1 dia" com o botão para enviar email usando o ID da jornada
+        $grid->column('1_dia', 'Email 1 (1 dia)')->display(function () {
+            $journeyId = $this->id; // Pega o ID da jornada
+            $url = route('send-mailgun-email'); // Rota do endpoint
+            $buttonText = $this->email_sent_at ? 'Reenviar Certificado' : 'Enviar Certificado';
+
+            return "<a href='{$url}?id={$journeyId}' class='btn btn-primary' target='_blank'>{$buttonText}</a>";
+        });
+
+        $grid->column('email_sent', 'E-mail 1 Enviado')->display(function () {
+            if ($this->email_sent_at) {
+                $formattedDate = \Carbon\Carbon::parse($this->email_sent_at)->format('d/m/Y H:i');
+                return "<span style='color:green;'>&#10004; {$formattedDate}</span>"; // Ícone de checkbox verde com a data
+            }
+            return "<span style='color:gray;'>&#10008; Não enviado</span>"; // Ícone de "X" cinza com mensagem
         });
 
         // Coluna "Atualizado em" com formatação de data brasileira, colocada por último
@@ -62,7 +72,31 @@ class JourneyController extends AdminController
     {
         $form = new Form(new Journey());
 
-        $form->select('client_id', 'Cliente')->options(Client::pluck('name', 'id'))->required();
+        $form->display('id', __('ID'));
+        $form->select('client_id', 'Cliente')
+            ->options(Client::pluck('name', 'id'))
+            ->rules('required')
+            ->help('Selecione o cliente associado à jornada.');
+
+        // Campos de imagem para cada email (1 a 6)
+        for ($i = 1; $i <= 6; $i++) {
+            $form->image("email{$i}_img", "Imagem do Email {$i}")
+                ->uniqueName()
+                ->removable()
+                ->downloadable()
+                ->help("Tamanho máximo: 2MB para a Imagem do Email {$i}");
+        }
+
+        // Campos para exibir os timestamps das datas de envio (somente leitura)
+        for ($i = 1; $i <= 6; $i++) {
+            $form->datetime("email_sent_at_{$i}", "Data de Envio {$i}")
+                ->readonly()
+                ->help("Data em que o Email {$i} foi enviado.");
+        }
+
+        $form->saving(function (Form $form) {
+            // Adicione validação extra ou manipulação aqui, se necessário
+        });
 
         return $form;
     }
