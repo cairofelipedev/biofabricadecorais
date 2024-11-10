@@ -83,7 +83,7 @@ class MailgunController extends Controller
 
             $journey->email_sent_at = now(); // Certifique-se de criar a coluna 'email_sent_at'
             $journey->save();
-        
+
             // Envio da mensagem com o anexo
             $result = $mgClient->messages()->send($domain, $params);
 
@@ -94,6 +94,67 @@ class MailgunController extends Controller
         } catch (\Exception $e) {
             return response()->json([
                 'error' => 'Erro ao enviar e-mail: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function sendFirstEmailWithAttachment(Request $request)
+    {
+        $journeyId = $request->query('id'); // Recupera o ID da jornada
+
+        // Busca a jornada pelo ID
+        $journey = Journey::find($journeyId);
+
+        if (!$journey) {
+            return response()->json(['error' => 'Jornada não encontrada.'], 404);
+        }
+
+        $clientName = $journey->client->name ?? 'N/A';
+        $lote = $journey->lote ?? '0000xxxxx'; // Usa o valor padrão se não estiver definido
+        $imagePath = public_path('uploads/' . $journey->email1_img);
+        // dd($imagePath);
+
+        // Corpo do e-mail com valores dinâmicos
+        $emailBody = "
+        Seu coral faz parte do lote {$lote} da mesa de cultivo da Millepora
+        Olá {$clientName},
+        Tudo bem? Não aguentamos de tanto entusiasmo com o cultivo do seu coral adotado e já
+        voltamos mais cedo do que o previsto para te dar notícias sobre o seu bebê coral.
+        ... (texto completo omitido por simplicidade) ...
+    ";
+
+        try {
+            // Configuração do envio do e-mail (ajuste de acordo com seu sistema de envio)
+            // Inicialize o cliente Mailgun
+            $mgClient = Mailgun::create('00c7e9292de9fe3179fb37ebf7b92bad-f6fe91d3-e80bb8f0'); // Substitua pela sua chave de API do Mailgun
+
+            // Substitua pelo seu domínio configurado no Mailgun
+            $domain = 'sandbox7c6bfc15edf14b359b5db6d703dd2d7b.mailgun.org';
+            $params = [
+                'from'    => 'Excited User <mailgun@sandbox7c6bfc15edf14b359b5db6d703dd2d7b.mailgun.org>',
+                'to'      => 'Destinatario <cairocodespro@gmail.com>',
+                'subject' => 'Atualização do Cultivo do Coral',
+                'text'    => $emailBody,
+                'attachment' => [
+                    [
+                        'filePath' => $imagePath,
+                        'filename' => 'email1_img.jpg'
+                    ]
+                ]
+            ];
+
+            $mgClient->messages()->send($domain, $params);
+
+            // Atualiza a coluna 'email_sent_at_1' com a data/hora atual
+            $journey->email_sent_at_1 = now(); // Certifique-se de criar a coluna 'email_sent_at'
+            $journey->save();
+
+            return response()->json([
+                'message' => 'E-mail enviado com sucesso!',
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Erro ao enviar o e-mail: ' . $e->getMessage(),
             ], 500);
         }
     }

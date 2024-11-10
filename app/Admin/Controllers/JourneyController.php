@@ -59,6 +59,21 @@ class JourneyController extends AdminController
             return "<span style='color:gray;'>&#10008; Não enviado</span>"; // Ícone de "X" cinza com mensagem
         });
 
+        $grid->column('enviar_email_1', '1 dia')->display(function () {
+            $url = route('send-first-email', ['id' => $this->id]);
+            $label = $this->email_sent_at_1 ? 'Reenviar para Mailgun' : 'Enviar para Mailgun';
+            return "<a href='{$url}' target='_blank' class='btn btn-primary'>{$label}</a>";
+        });
+
+        $grid->column('lote', 'Lote');
+        $grid->column('email_sent_at_1', 'Email 1 Enviado')->display(function ($value) {
+            if ($value) {
+                $formattedDate = \Carbon\Carbon::parse($this->email_sent_at_1)->format('d/m/Y H:i');
+                return "<span style='color:green;'>&#10004; {$formattedDate}</span>";
+            }
+            return "<span style='color:gray;'>&#x2718;</span> Não enviado";
+        });
+
         // Coluna "Atualizado em" com formatação de data brasileira, colocada por último
         $grid->column('updated_at', 'Atualizado em')->display(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i');
@@ -77,6 +92,8 @@ class JourneyController extends AdminController
             ->options(Client::pluck('name', 'id'))
             ->rules('required')
             ->help('Selecione o cliente associado à jornada.');
+
+        $form->text('lote', 'Lote');
 
         // Campos de imagem para cada email (1 a 6)
         for ($i = 1; $i <= 6; $i++) {
