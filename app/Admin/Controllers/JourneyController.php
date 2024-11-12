@@ -51,7 +51,9 @@ class JourneyController extends AdminController
             return "<a href='{$url}?id={$journeyId}' class='btn btn-primary' target='_blank'>{$buttonText}</a>";
         });
 
-        $grid->column('email_sent', 'Email 2')->display(function () {
+
+
+        $grid->column('email_sent', 'Email 1 enviado')->display(function () {
             if ($this->email_sent_at) {
                 $formattedDate = \Carbon\Carbon::parse($this->email_sent_at)->format('d/m/Y H:i');
                 return "<span style='color:green;'>&#10004; {$formattedDate}</span>"; // Ícone de checkbox verde com a data
@@ -59,28 +61,15 @@ class JourneyController extends AdminController
             return "<span style='color:gray;'>&#10008; Não enviado</span>"; // Ícone de "X" cinza com mensagem
         });
 
-        $grid->column('enviar_email_1', '1 dia')->display(function () {
-            $url = route('send-first-email', ['id' => $this->id]);
-            $label = $this->email_sent_at_1 ? 'Reenviar para Mailgun' : 'Enviar para Mailgun';
-            return "<a href='{$url}' target='_blank' class='btn btn-primary'>{$label}</a>";
-        });
-
-        $grid->column('email_sent', 'Email 3')->display(function () {
-            if ($this->email_sent_at_2) {
-                $formattedDate = \Carbon\Carbon::parse($this->email_sent_at_2)->format('d/m/Y H:i');
-                return "<span style='color:green;'>&#10004; {$formattedDate}</span>"; // Ícone de checkbox verde com a data
-            }
-            return "<span style='color:gray;'>&#10008; Não enviado</span>"; // Ícone de "X" cinza com mensagem
-        });
-
-        $grid->column('enviar_email_3', 'Email 3')->display(function () {
-            $url = route('send-first-email', ['id' => $this->id]);
-            $label = $this->email_sent_at_2 ? 'Reenviar para Mailgun' : 'Enviar para Mailgun';
-            return "<a href='{$url}' target='_blank' class='btn btn-primary'>{$label}</a>";
-        });
-
         $grid->column('lote', 'Lote');
-        $grid->column('email_sent_at_1', 'Email 1 Enviado')->display(function ($value) {
+
+        $grid->column('enviar_email_1', 'Email 2')->display(function () {
+            $url = route('send-first-email', ['id' => $this->id]);
+            $label = $this->email_sent_at_1 ? 'Reenviar Email 2' : 'Enviar Email 2';
+            return "<a href='{$url}' target='_blank' class='btn btn-primary'>{$label}</a>";
+        });
+
+        $grid->column('email_sent_at_1', 'Email 2 enviado')->display(function ($value) {
             if ($value) {
                 $formattedDate = \Carbon\Carbon::parse($this->email_sent_at_1)->format('d/m/Y H:i');
                 return "<span style='color:green;'>&#10004; {$formattedDate}</span>";
