@@ -54,7 +54,7 @@ class MailgunController extends Controller
 
         Obrigado por adotar uma das nossas Milleporas. Seu gesto é muito importante para nos ajudar a salvar espécies de corais ameaçadas e impactadas pelos últimos eventos de branqueamento.
 
-        Estamos enviando os seus certificados de adoção automaticamente aqui no WhatsApp! É uma grande felicidade poder compartilhar o início da sua trajetória com o seu coral adotado. Nos comprometemos a cuidar muito bem dele durante esta jornada!
+        Estamos enviando os seus certificados de adoção em anexo! É uma grande felicidade poder compartilhar o início da sua trajetória com o seu coral adotado. Nos comprometemos a cuidar muito bem dele durante esta jornada!
 
         Em 1 semana, te enviaremos mais atualizações deste trabalho.
 
@@ -66,7 +66,7 @@ class MailgunController extends Controller
 
         // Parâmetros da mensagem
         $params = [
-            'from'    => 'Excited User <mailgun@sandbox7c6bfc15edf14b359b5db6d703dd2d7b.mailgun.org>',
+            'from'    => 'Biofábrica De Corais - Jornada do Programa Adoção de Corais <mailgun@sandbox7c6bfc15edf14b359b5db6d703dd2d7b.mailgun.org>',
             'to'      => 'Destinatario <cairocodespro@gmail.com>',
             'subject' => 'Parabéns! Você adotou um coral. O nosso muito obrigado!',
             'text'    => $emailText, // O conteúdo com quebras de parágrafo
@@ -119,8 +119,21 @@ class MailgunController extends Controller
         Seu coral faz parte do lote {$lote} da mesa de cultivo da Millepora
         Olá {$clientName},
         Tudo bem? Não aguentamos de tanto entusiasmo com o cultivo do seu coral adotado e já
-        voltamos mais cedo do que o previsto para te dar notícias sobre o seu bebê coral.
-        ... (texto completo omitido por simplicidade) ...
+        voltamos mais cedo do que o previsto para te dar notícias sobre o seu bebê coral. 
+        Estamos enviando em anexo uma imagem! Que está na mesa de cultivo junto com outros corais do seu lote e, durante os próximos  meses, nós da Biofábrica de Corais iremos te atualizar com mais informações sobre
+
+        Cada mesa de corais é de um lote diferente, sendo identificada pelo número presente no lacre 
+        de segurança, como é possível ver na imagem acima. Dessa forma, você receberá 
+        atualizações de todo o lote e não somente do seu coral adotado. 
+        E agora que você sabe que o seu bebê coral já está em um dos berços da mesa e está sendo 
+        bem cuidado em sua jornada de cultivo pelos Biofabricantes, te convidamos a seguir as nossas 
+        redes sociais, caso você ainda não siga, para saber das novidades e acompanhar o trabalho 
+        da equipe nas atividades de restauração em Porto de Galinhas (Ipojuca, PE).
+
+        Atenciosamente, 
+        *Equipe Biofábrica de Corais* 
+
+        Mensagem enviada automaticamente pela Plataforma BFC
     ";
 
         try {
@@ -131,9 +144,9 @@ class MailgunController extends Controller
             // Substitua pelo seu domínio configurado no Mailgun
             $domain = 'sandbox7c6bfc15edf14b359b5db6d703dd2d7b.mailgun.org';
             $params = [
-                'from'    => 'Excited User <mailgun@sandbox7c6bfc15edf14b359b5db6d703dd2d7b.mailgun.org>',
+                'from'    => 'Biofábrica De Corais <mailgun@sandbox7c6bfc15edf14b359b5db6d703dd2d7b.mailgun.org>',
                 'to'      => 'Destinatario <cairocodespro@gmail.com>',
-                'subject' => 'Atualização do Cultivo do Coral',
+                'subject' => "Seu coral faz parte do lote {$lote} da mesa de cultivo da Millepora",
                 'text'    => $emailBody,
                 'attachment' => [
                     [

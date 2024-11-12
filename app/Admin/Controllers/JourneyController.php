@@ -43,15 +43,15 @@ class JourneyController extends AdminController
 
         // Coluna "1 dia" com o botão para enviar email
         // Coluna "1 dia" com o botão para enviar email usando o ID da jornada
-        $grid->column('1_dia', 'Email 1 (1 dia)')->display(function () {
+        $grid->column('1_dia', 'Email 1')->display(function () {
             $journeyId = $this->id; // Pega o ID da jornada
             $url = route('send-mailgun-email'); // Rota do endpoint
-            $buttonText = $this->email_sent_at ? 'Reenviar Certificado' : 'Enviar Certificado';
+            $buttonText = $this->email_sent_at ? 'Reenviar Email 1' : 'Enviar Email 1';
 
             return "<a href='{$url}?id={$journeyId}' class='btn btn-primary' target='_blank'>{$buttonText}</a>";
         });
 
-        $grid->column('email_sent', 'E-mail 1 Enviado')->display(function () {
+        $grid->column('email_sent', 'Email 2')->display(function () {
             if ($this->email_sent_at) {
                 $formattedDate = \Carbon\Carbon::parse($this->email_sent_at)->format('d/m/Y H:i');
                 return "<span style='color:green;'>&#10004; {$formattedDate}</span>"; // Ícone de checkbox verde com a data
@@ -62,6 +62,20 @@ class JourneyController extends AdminController
         $grid->column('enviar_email_1', '1 dia')->display(function () {
             $url = route('send-first-email', ['id' => $this->id]);
             $label = $this->email_sent_at_1 ? 'Reenviar para Mailgun' : 'Enviar para Mailgun';
+            return "<a href='{$url}' target='_blank' class='btn btn-primary'>{$label}</a>";
+        });
+
+        $grid->column('email_sent', 'Email 3')->display(function () {
+            if ($this->email_sent_at_2) {
+                $formattedDate = \Carbon\Carbon::parse($this->email_sent_at_2)->format('d/m/Y H:i');
+                return "<span style='color:green;'>&#10004; {$formattedDate}</span>"; // Ícone de checkbox verde com a data
+            }
+            return "<span style='color:gray;'>&#10008; Não enviado</span>"; // Ícone de "X" cinza com mensagem
+        });
+
+        $grid->column('enviar_email_3', 'Email 3')->display(function () {
+            $url = route('send-first-email', ['id' => $this->id]);
+            $label = $this->email_sent_at_2 ? 'Reenviar para Mailgun' : 'Enviar para Mailgun';
             return "<a href='{$url}' target='_blank' class='btn btn-primary'>{$label}</a>";
         });
 
