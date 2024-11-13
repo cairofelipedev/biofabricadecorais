@@ -77,6 +77,62 @@ class JourneyController extends AdminController
             return "<span style='color:gray;'>&#x2718;</span> Não enviado";
         });
 
+        $grid->column('enviar_email_1', 'Email 3')->display(function () {
+            $url = route('send-first-email', ['id' => $this->id]);
+            $label = $this->email_sent_at_1 ? 'Reenviar Email 2' : 'Enviar Email 2';
+            return "<a href='{$url}' target='_blank' class='btn btn-primary'>{$label}</a>";
+        });
+
+        $grid->column('email_sent_at_1', 'Email 3 enviado')->display(function ($value) {
+            if ($value) {
+                $formattedDate = \Carbon\Carbon::parse($this->email_sent_at_1)->format('d/m/Y H:i');
+                return "<span style='color:green;'>&#10004; {$formattedDate}</span>";
+            }
+            return "<span style='color:gray;'>&#x2718;</span> Não enviado";
+        });
+
+        $grid->column('enviar_email_1', 'Email 4')->display(function () {
+            $url = route('send-first-email', ['id' => $this->id]);
+            $label = $this->email_sent_at_1 ? 'Reenviar Email 2' : 'Enviar Email 2';
+            return "<a href='{$url}' target='_blank' class='btn btn-primary'>{$label}</a>";
+        });
+
+        $grid->column('email_sent_at_1', 'Email 4 enviado')->display(function ($value) {
+            if ($value) {
+                $formattedDate = \Carbon\Carbon::parse($this->email_sent_at_1)->format('d/m/Y H:i');
+                return "<span style='color:green;'>&#10004; {$formattedDate}</span>";
+            }
+            return "<span style='color:gray;'>&#x2718;</span> Não enviado";
+        });
+
+        $grid->column('enviar_email_1', 'Email 5')->display(function () {
+            $url = route('send-first-email', ['id' => $this->id]);
+            $label = $this->email_sent_at_1 ? 'Reenviar Email 2' : 'Enviar Email 2';
+            return "<a href='{$url}' target='_blank' class='btn btn-primary'>{$label}</a>";
+        });
+
+        $grid->column('email_sent_at_1', 'Email 5 enviado')->display(function ($value) {
+            if ($value) {
+                $formattedDate = \Carbon\Carbon::parse($this->email_sent_at_1)->format('d/m/Y H:i');
+                return "<span style='color:green;'>&#10004; {$formattedDate}</span>";
+            }
+            return "<span style='color:gray;'>&#x2718;</span> Não enviado";
+        });
+
+        $grid->column('enviar_email_1', 'Email 6')->display(function () {
+            $url = route('send-first-email', ['id' => $this->id]);
+            $label = $this->email_sent_at_1 ? 'Reenviar Email 2' : 'Enviar Email 2';
+            return "<a href='{$url}' target='_blank' class='btn btn-primary'>{$label}</a>";
+        });
+
+        $grid->column('email_sent_at_1', 'Email 6 enviado')->display(function ($value) {
+            if ($value) {
+                $formattedDate = \Carbon\Carbon::parse($this->email_sent_at_1)->format('d/m/Y H:i');
+                return "<span style='color:green;'>&#10004; {$formattedDate}</span>";
+            }
+            return "<span style='color:gray;'>&#x2718;</span> Não enviado";
+        });
+
         // Coluna "Atualizado em" com formatação de data brasileira, colocada por último
         $grid->column('updated_at', 'Atualizado em')->display(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i');
