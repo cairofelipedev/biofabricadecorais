@@ -17,9 +17,10 @@ class BfcReportController extends AdminController
         $grid = new Grid(new BfcReport);
 
         $grid->column('id', __('ID'))->sortable();
-        $grid->column('art', 'Arte')->image();
-        $grid->column('description', 'Descrição');
-        $grid->column('link', 'Link')->link();
+        $grid->column('name', 'Nome');
+        $grid->column('artwork', 'Arte')->image();
+        $grid->column('mini_description', 'Mini Descrição')->limit(50);
+        $grid->column('original_link', 'Link Original')->link();
         $grid->column('publish', 'Publicado')->switch();
         $grid->column('created_at', __('Criado em'))->display(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
@@ -33,9 +34,10 @@ class BfcReportController extends AdminController
         $show = new Show(BfcReport::findOrFail($id));
 
         $show->field('id', __('ID'));
-        $show->field('art', 'Arte')->image();
-        $show->field('description', 'Descrição');
-        $show->field('link', 'Link');
+        $show->field('name', 'Nome');
+        $show->field('artwork', 'Arte')->image();
+        $show->field('mini_description', 'Mini Descrição');
+        $show->field('original_link', 'Link Original');
         $show->field('publish', 'Publicado');
         $show->field('created_at', __('Criado em'))->as(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
@@ -49,9 +51,10 @@ class BfcReportController extends AdminController
         $form = new Form(new BfcReport);
 
         $form->display('id', __('ID'));
-        $form->image('art', 'Arte')->uniqueName()->removable();
-        $form->textarea('description', 'Descrição')->rules('required');
-        $form->url('link', 'Link')->rules('required');
+        $form->text('name', 'Nome')->rules('required|min:3|max:100');
+        $form->image('artwork', 'Arte')->uniqueName()->removable();
+        $form->textarea('mini_description', 'Mini Descrição')->rules('required|max:255');
+        $form->url('original_link', 'Link Original')->rules('required|url');
         $form->switch('publish', 'Publicado')->default(false);
 
         return $form;

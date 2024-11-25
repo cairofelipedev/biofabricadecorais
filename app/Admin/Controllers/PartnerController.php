@@ -17,6 +17,7 @@ class PartnerController extends AdminController
         $grid = new Grid(new Partner);
 
         $grid->column('id', __('ID'))->sortable();
+        $grid->column('name', 'Nome'); // Nova coluna 'name' no grid
         $grid->column('category', 'Categoria');
         $grid->column('logo', 'Logo')->image();
         $grid->column('mini_bio', 'Mini Bio');
@@ -33,6 +34,7 @@ class PartnerController extends AdminController
         $show = new Show(Partner::findOrFail($id));
 
         $show->field('id', __('ID'));
+        $show->field('name', 'Nome'); // Nova coluna 'name' no detalhe
         $show->field('category', 'Categoria');
         $show->field('logo', 'Logo')->image();
         $show->field('mini_bio', 'Mini Bio');
@@ -49,6 +51,7 @@ class PartnerController extends AdminController
         $form = new Form(new Partner);
 
         $form->display('id', __('ID'));
+        $form->text('name', 'Nome')->rules('required|min:3|max:100'); // Campo 'name' adicionado
         $form->text('category', 'Categoria')->rules('required');
         $form->image('logo', 'Logo')->uniqueName()->removable();
         $form->textarea('mini_bio', 'Mini Bio')->rules('required');

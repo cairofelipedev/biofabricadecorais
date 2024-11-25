@@ -22,4 +22,12 @@ Route::group([
     $router->resource('faqs', 'FaqController');
     $router->resource('jornadas', 'JourneyController');
     $router->resource('projetos', 'ProjectController');
+
+    $router->resource('reportagens', 'BfcReportController');
+    $router->resource('indicadores', 'IndicatorController');
+    $router->resource('parceiros', 'PartnerController');
+    $router->resource('premios', 'AwardController');
+    $router->resource('contribuicoes-tecnocientificas', 'TechnoscientificContributionController');
+    $router->resource('blog', 'BlogController');
+    $router->resource('linha-do-tempo', 'BfcTimelineController');
 });

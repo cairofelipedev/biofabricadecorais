@@ -7,13 +7,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class TechnoscientificContribution extends Model
 {
+
     use HasFactory;
+
+    protected $table = 'techno_scientific_contributions';
 
     protected $fillable = [
         'category',
-        'art',
-        'description',
-        'link',
+        'artwork',
+        'mini_description',
+        'external_link',
         'publish',
     ];
 }
