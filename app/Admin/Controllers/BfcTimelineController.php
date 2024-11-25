@@ -17,8 +17,9 @@ class BfcTimelineController extends AdminController
         $grid = new Grid(new BfcTimeline);
 
         $grid->column('id', __('ID'))->sortable();
-        $grid->column('art', 'Arte')->image();
-        $grid->column('description', 'Descrição');
+        $grid->column('name', 'Nome'); // Nova coluna 'name' no grid
+        $grid->column('artwork', 'Arte')->image(); // 'art' atualizado para 'artwork'
+        $grid->column('mini_description', 'Mini Descrição'); // 'description' atualizado para 'mini_description'
         $grid->column('publish', 'Publicado')->switch();
         $grid->column('created_at', __('Criado em'))->display(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
@@ -32,8 +33,9 @@ class BfcTimelineController extends AdminController
         $show = new Show(BfcTimeline::findOrFail($id));
 
         $show->field('id', __('ID'));
-        $show->field('art', 'Arte')->image();
-        $show->field('description', 'Descrição');
+        $show->field('name', 'Nome'); // Nova coluna 'name' no detalhe
+        $show->field('artwork', 'Arte')->image(); // 'art' atualizado para 'artwork'
+        $show->field('mini_description', 'Mini Descrição'); // 'description' atualizado para 'mini_description'
         $show->field('publish', 'Publicado');
         $show->field('created_at', __('Criado em'))->as(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
@@ -47,8 +49,9 @@ class BfcTimelineController extends AdminController
         $form = new Form(new BfcTimeline);
 
         $form->display('id', __('ID'));
-        $form->image('art', 'Arte')->uniqueName()->removable();
-        $form->textarea('description', 'Descrição')->rules('required');
+        $form->text('name', 'Nome')->rules('required|min:3|max:150'); // Campo 'name' adicionado
+        $form->image('artwork', 'Arte')->uniqueName()->removable(); // 'art' atualizado para 'artwork'
+        $form->textarea('mini_description', 'Mini Descrição')->rules('required'); // 'description' atualizado para 'mini_description'
         $form->switch('publish', 'Publicado')->default(false);
 
         return $form;

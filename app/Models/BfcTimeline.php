@@ -9,9 +9,11 @@ class BfcTimeline extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'art',
-        'description',
-        'publish',
-    ];
+    protected $table = 'bfc_timeline';
+    
+    // protected $fillable = [
+    //     'art',
+    //     'description',
+    //     'publish',
+    // ];
 }
