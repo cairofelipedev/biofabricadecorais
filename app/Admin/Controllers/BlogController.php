@@ -17,10 +17,11 @@ class BlogController extends AdminController
         $grid = new Grid(new Blog);
 
         $grid->column('id', __('ID'))->sortable();
+        $grid->column('title', 'Título'); // Nova coluna 'title' no grid
         $grid->column('category', 'Categoria');
-        $grid->column('art', 'Arte')->image();
-        $grid->column('description', 'Descrição');
-        $grid->column('text', 'Texto')->limit(50);
+        $grid->column('artwork', 'Arte')->image(); // 'artwork' atualizado
+        $grid->column('mini_description', 'Mini Descrição'); // 'mini_description' atualizado
+        $grid->column('content', 'Conteúdo')->limit(50); // 'content' atualizado
         $grid->column('publish', 'Publicado')->switch();
         $grid->column('created_at', __('Criado em'))->display(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
@@ -34,10 +35,11 @@ class BlogController extends AdminController
         $show = new Show(Blog::findOrFail($id));
 
         $show->field('id', __('ID'));
+        $show->field('title', 'Título'); // Nova coluna 'title' no detalhe
         $show->field('category', 'Categoria');
-        $show->field('art', 'Arte')->image();
-        $show->field('description', 'Descrição');
-        $show->field('text', 'Texto');
+        $show->field('artwork', 'Arte')->image(); // 'artwork' atualizado
+        $show->field('mini_description', 'Mini Descrição'); // 'mini_description' atualizado
+        $show->field('content', 'Conteúdo'); // 'content' atualizado
         $show->field('publish', 'Publicado');
         $show->field('created_at', __('Criado em'))->as(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
@@ -51,10 +53,11 @@ class BlogController extends AdminController
         $form = new Form(new Blog);
 
         $form->display('id', __('ID'));
+        $form->text('title', 'Título')->rules('required|min:3|max:150'); // Campo 'title' adicionado
         $form->text('category', 'Categoria')->rules('required');
-        $form->image('art', 'Arte')->uniqueName()->removable();
-        $form->textarea('description', 'Descrição')->rules('required');
-        $form->textarea('text', 'Texto')->rows(10)->rules('required');
+        $form->image('artwork', 'Arte')->uniqueName()->removable(); // 'artwork' atualizado
+        $form->textarea('mini_description', 'Mini Descrição')->rules('required'); // 'mini_description' atualizado
+        $form->textarea('content', 'Conteúdo')->rows(10)->rules('required'); // 'content' atualizado
         $form->switch('publish', 'Publicado')->default(false);
 
         return $form;
