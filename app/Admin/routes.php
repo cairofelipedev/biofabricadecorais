@@ -30,4 +30,6 @@ Route::group([
     $router->resource('contribuicoes-tecnocientificas', 'TechnoscientificContributionController');
     $router->resource('blog', 'BlogController');
     $router->resource('linha-do-tempo', 'BfcTimelineController');
+
+    $router->resource('email-jornada-biotutor', 'EmailTemplateController');
 });
