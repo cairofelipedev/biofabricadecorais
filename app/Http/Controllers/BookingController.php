@@ -112,14 +112,14 @@ class BookingController extends Controller
         $products = CartsItems::join('carts', 'carts_items.cart_id', '=', 'carts.id')
             ->join('product', 'carts_items.product_id', '=', 'product.id')
             ->where('carts.session_id', $session_id)
-            ->select('product.name', 'carts_items.quantity', 'product.value', 'product.type') // Inclui o type
+            ->select('product.id', 'product.name', 'carts_items.quantity', 'product.value', 'product.type') // Inclui o type
             ->get();
 
         $total = 0;
         $array_products = array();
         foreach ($products as $product) {
             $objeto = (object) [
-                "name" => $product->name . ' - ' . $product->type,
+                "name" => $product->name . ' - ' . $product->type . ',' . $product->id,
                 "quantity" => $product->quantity ?? 1,
                 "unit_amount" => $product->value * 100
             ];
@@ -207,7 +207,7 @@ class BookingController extends Controller
             ],
             "notification_urls" => [
                 // env('APP_URL') . '/api/confirmar-pagamento'
-                'https://f97b-2804-25ac-40-1163-e53c-96d9-4f03-2e87.ngrok-free.app/api/confirmar-pagamento'
+                'https://7cbe-2804-25ac-40-1163-7c53-e9b3-4f87-feee.ngrok-free.app/api/confirmar-pagamento'
                 // "https://sitenovo.biofabricadecorais.com/api/confirmar-pagamento"
             ]
         ];
