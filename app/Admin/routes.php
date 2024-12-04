@@ -32,4 +32,8 @@ Route::group([
     $router->resource('linha-do-tempo', 'BfcTimelineController');
 
     $router->resource('email-jornada-biotutor', 'EmailTemplateController');
+
+    $router->resource('categorias-de-produtos', 'MainTypeController');
+
+    $router->resource('subcategorias-de-produtos', 'TypeController');
 });
