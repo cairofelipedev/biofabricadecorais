@@ -41,7 +41,7 @@ export default function SectionServicos({ onePage }) {
         smatphone:pr-[20px] smatphone:pl-[20px] tablet:pr-[20px] tablet:pl-[20px] laptop:pr-[80px] laptop:pl-[80px] smallDesktop:pr-[100px] smallDesktop:pl-[100px]
         pt-[20px] pb-[80px]`}>
             <div className={style.heroTextArea}>
-                <h1>Produtos e jornadas</h1>
+                <h1>Projetos, Patricinios, Prestação de serviços e afins</h1>
                 <div className={style.areaText}>
                     <p>Corresponde a serviços BFC relacionados a viabilização da implementação de Programas de Restauração Recifal em uma dada região, atividade fim da Biofábrica de Corais, e que necessita ser implementada em 4 etapas, executadas gradualmente ou preferencialmente integralmente;</p>
                     <p>Engloba a execução de atividades de pesquisa, desenvolvimento e inovação (PDI), com o foco no aperfeiçoamento dos mecanismos de manejo dos corais e atividades correlatas, mas também  abrange o desenvolvimento personalizado de produtos e processos. Isso inclui validação de técnicas de manejo, ações de conscientização, educação ambiental e assuntos correlatos;

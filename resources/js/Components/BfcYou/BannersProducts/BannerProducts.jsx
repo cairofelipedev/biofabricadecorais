@@ -2,7 +2,7 @@ import style from './BannerProducts.module.scss'
 
 export default function BannerProducts() {
     return (
-        <section className={style.container}>
+        <section id='produtos' className={style.container}>
             <div className={style.titleArea}>
                 <h2>Experiências Disponiveis</h2>
                 <h3>Neste programa, a criatividade se transforma em um poderoso instrumento para apoiar e proteger os corais e algumas de suas sutilezas, são demonstradas através das peças produzidas pela nossa equipe e nossos parceiros.</h3>

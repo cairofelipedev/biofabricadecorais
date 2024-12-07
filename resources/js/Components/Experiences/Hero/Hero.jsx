@@ -50,7 +50,7 @@ export default function HeroExperiences() {
                 <div className={style.middleText}>
                     <h1>Turismo regenerativo</h1>
                     <p className={style.description}>Programa exclusivo no Brasil. Onde o Bioturista participa de atividades imersivas, inéditas e cheias de propósito.</p>
-                    <a>
+                    <a href='#diferenciais'>
                         <p>Saiba mais</p>
                         <div className={style.buttonArea}>
                             <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">

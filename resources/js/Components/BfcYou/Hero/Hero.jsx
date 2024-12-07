@@ -45,7 +45,7 @@ export default function HeroExperiences() {
                 <div className={style.middleText}>
                     <h1>BFC e Você</h1>
                     <p className={style.description}>Linha de produtos destinada a aproximar a Biofábrica de Corais de entusiastas da startup e do seu propósito</p>
-                    <a>
+                    <a href='#produtos'>
                         <p>Ver todas</p>
                         <div className={style.buttonArea}>
                             <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
