@@ -42,6 +42,7 @@
     border-radius: 0px;
     padding: 20px;
     z-index: -1;
+    background-color: #000000;
 
     .iconDecoInter {
         display: flex;
@@ -70,6 +71,7 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+        opacity: .8;
         // z-index: 1;
         border-radius: 0px;
     }
@@ -255,12 +257,16 @@
         font-size: 48px;
         max-width: 520px;
         line-height: 120%;
+        text-decoration: underline wavy rgb(38, 0, 255);
     }
 
     .description {
         max-width: 380px;
-        font-size: 22px;
+        font-size: 20px;
         margin-top: 20px;
+        padding: 0px 10px;
+        background-color: #0049C4;
+        width: fit-content;
     }
 
     a {

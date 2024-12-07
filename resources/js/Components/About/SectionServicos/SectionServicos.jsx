@@ -75,7 +75,7 @@ export default function SectionServicos({ onePage }) {
                 </div>
             </ModalInformation>
 
-            {/* <h1 id='projetos' className={`${style.sectionTitle} ${onePageComponentStyle}`}>Projetos</h1> */}
+            <h1 id='projetos' className={`${style.sectionTitle} ${onePageComponentStyle}`}>Clientes, patrocinadores e afins</h1>
             <section className={`${style.gridCardsProjects} ${style.first}`}>
 
                 <ServiceCard

@@ -1,6 +1,7 @@
 import React from 'react';
 import { FaMapMarkedAlt, FaSeedling, FaHandsHelping } from 'react-icons/fa'; // Exemplos de ícones do react-icons
 import AreaProducts from './Home/AreaProducts/AreaProducts';
+import BannerProducts from './BfcYou/BannersProducts/BannerProducts';
 
 const BioFabPage = () => {
     return (
@@ -80,7 +81,8 @@ const BioFabPage = () => {
                     </ul>
                 </div> */}
             </div>
-            <AreaProducts onePage={true}/>
+            {/* <AreaProducts onePage={true}/> */}
+            <BannerProducts />
         </>
     );
 };
