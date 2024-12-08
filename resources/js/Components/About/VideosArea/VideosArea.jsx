@@ -1,8 +1,14 @@
 import style from './VideosArea.module.scss'
 
-export default function VideoArea() {
+export default function VideoArea({ onePage }) {
+
+    let onePageComponentStyle = ''
+    if (onePage) {
+        onePageComponentStyle = style.onepage
+    }
+
     return (
-        <section className={style.container}>
+        <section className={`${style.container} ${onePageComponentStyle}`}>
             <div className={style.titleArea}>
                 <h2>Veja o que nossos parceiros tem a dizer sobre a BFC</h2>
             </div>

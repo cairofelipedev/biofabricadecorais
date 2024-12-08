@@ -10,6 +10,7 @@ import Comunication from "@/Components/Experiences/Importantion/Importantion";
 import Premios from "@/Components/Home/Premios/Premios";
 import Diff from "@/Components/Experiences/Diff/Diff";
 import Parceiros from "@/Components/About/Parceiros/Parceiros";
+import VideoArea from "@/Components/About/VideosArea/VideosArea";
 
 
 
@@ -17,7 +18,9 @@ export default function ProductCards() {
     return (
         <main className="blueBackground">
             <Head title="Turismo Regenerativo" />
+            
             <NavBar scrollEffect="true" />
+
             <HeroExperiences />
 
             <WhatIs 
@@ -28,17 +31,15 @@ export default function ProductCards() {
                 text2={'Premiado no mercado do turismo, já contou com mais de 400 visitantes no cultivo de cerca de 2.000 corais em Porto de Galinhas (Ipojuca, PE) em uma jornada imersiva de sustentabilidade e impacto social.'}
             />
 
-            <Comunication />
-
             <Diff />
+
+            <VideoArea onePage={true}/>
 
             <Premios onePage={true}/>
 
             <About />
 
-            {/* <TextParallax /> */}
-
-            <Parceiros />
+            <Comunication />
 
             <AdoptProcess />
 

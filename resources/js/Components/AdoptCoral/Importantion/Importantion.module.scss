@@ -250,7 +250,7 @@
     margin-top: 20px;
     width: 90%;
     overflow: hidden;
-    color: #4e4e4e;
+    color: #ffffff;
     text-overflow: ellipsis;
     display: -webkit-box;
     line-height: 24px;     /* fallback */
@@ -277,11 +277,13 @@
     color: #787878;
     width: fit-content;
     transition: .3s;
+    display: none;
 }
 
 .areaInformation span.name {
     position: relative;
-    color: #7e7e7e;
+    color: #ced8ff;
+    display: block;
 }
 
 .areaInformation span.name::after {

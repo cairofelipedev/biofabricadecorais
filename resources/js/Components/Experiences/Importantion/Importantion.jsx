@@ -1,9 +1,9 @@
 import style from './Importantion.module.scss'
 
-export function CardComunication({title, name, date, image, alt}) {
+export function CardComunication({title, name, date, link, image, alt}) {
     return (
-        <article className={style.card}>
-
+        <a href={link} className={style.card}>
+                
             <div className={style.areaImage}>
                 <img src={image} alt={alt} />
             </div>
@@ -15,7 +15,7 @@ export function CardComunication({title, name, date, image, alt}) {
                     <span>{date}</span>
                 </div>
             </div> */}
-        </article>
+        </a>
     )
 }
 
@@ -50,6 +50,7 @@ export default function Comunication() {
                             title={'Os corais do mundo estão sofrendo branqueamento. Entenda por que e o que isso significa para o futuro do oceano.'}
                             name={'ONU'}
                             date={'06/06/2024'}
+                            link={'https://g1.globo.com/jornal-nacional/noticia/2024/12/06/rebeldes-sirios-expandem-controle-territorial-aproveitando-se-do-menor-apoio-de-russia-e-ira-ao-regime-de-bashar-al-assad-de.ghtml'}
                         />
 
                         <CardComunication

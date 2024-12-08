@@ -1,5 +1,5 @@
 
-import Parceiros from "@/Components/About/Parceiros/Parceiros";
+import Parceiros from "@/Components/AdoptCoral/Parceiros/Parceiros";
 import About from "@/Components/AdoptCoral/About/About";
 import AdoptProcess from "@/Components/AdoptCoral/AdoptProcess/AdoptProcess";
 import AreaCards from "@/Components/AdoptCoral/AreaCards/AreaCards";
@@ -29,14 +29,17 @@ export default function AdoptCoral() {
                 text2={'Promove a conexão e o engajamento de pessoas de qualquer lugar do planeta com os recifes que manejamos. Conta com a tutela de pessoas físicas e jurídicas e a jornada de adoção dos tutores pode ser personalizada de acordo com os objetivos de um dado parceiro.'}
             />
 
-            <Comunication />
-
             <Diff />
+
+            <Parceiros />
+
+            <Comunication />
 
             <About />
 
             <AreaCards />
 
+            
             <AdoptProcess />
 
             <Footer />

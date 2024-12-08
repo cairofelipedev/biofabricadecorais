@@ -6,7 +6,7 @@ export default function AdoptProcess() {
     return (
         <>
         
-            <section className={style.contianer}>
+            <section >
                 {/* Cards Area */}
                 <div className={style.cardsArea}>
                     {/* Card */}
@@ -49,8 +49,6 @@ export default function AdoptProcess() {
                     </a>
                 </div>
             </section>
-
-            <Parceiros />
 
             <section className={style.contianer}>
                 {/* Links Area */}

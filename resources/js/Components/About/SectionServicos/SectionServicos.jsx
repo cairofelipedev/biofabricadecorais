@@ -22,7 +22,7 @@ export default function SectionServicos({ onePage }) {
         cardsServiceList.forEach((cardService) => {
             cardService.addEventListener('click', () => {
                 // var titulo = cardService.querySelector('h2').innerText
-                var descricao = cardService.querySelector('.modalDescription').innerText
+                var descricao = cardService. querySelector('.modalDescription').innerText
                 var imagem = cardService.querySelector('img').src
                 // setTitulo(titulo)
                 setDescription(descricao)
