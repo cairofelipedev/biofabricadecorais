@@ -29,17 +29,20 @@ class ProductController extends AdminController
 
         $grid->column('id', __('ID'))->sortable();
         $grid->column('name', 'Nome');
-        $grid->column('type', 'Tipo de produto')->display(function($value){
+        $grid->column('type', 'Tipo de produto')->display(function ($value) {
             $options = ["" => "Selecione um item", 1 => 'Reserva', 2 => 'Loja', 3 => 'Adoção'];
             return $options[$value];
         });
-        $grid->column('value', 'Valor')->display(function($value){
+        $grid->column('value', 'Valor')->display(function ($value) {
             return "R$" . $value;
         });
-        $grid->column('created_at', __('Created at'))->display(function($value){
+        $grid->column('file', 'Jornada')->display(function ($value) {
+            return $value ? '<a href="' . asset("storage/" . $value) . '" target="_blank">Baixar</a>' : '-';
+        });
+        $grid->column('created_at', __('Created at'))->display(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
         });
-        $grid->column('updated_at', __('Updated at'))->display(function($value){
+        $grid->column('updated_at', __('Updated at'))->display(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
         });
 
@@ -57,6 +60,17 @@ class ProductController extends AdminController
         $show = new Show(Product::findOrFail($id));
 
         $show->field('id', __('ID'));
+        $show->field('name', 'Nome');
+        $show->field('type', 'Tipo')->as(function ($value) {
+            $options = ["" => "Selecione um item", 1 => 'Reserva', 2 => 'Loja', 3 => 'Adoção'];
+            return $options[$value];
+        });
+        $show->field('value', 'Valor')->as(function ($value) {
+            return "R$" . $value;
+        });
+        $show->field('file', 'Jornada')->as(function ($value) {
+            return $value ? '<a href="' . asset("storage/" . $value) . '" target="_blank">Baixar</a>' : '-';
+        });
         $show->field('created_at', __('Data de criação'))->as(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
         });
@@ -79,7 +93,7 @@ class ProductController extends AdminController
         $form->display('id', __('ID'));
         $form->text('name', 'Nome do produto')->rules('required|min:6|max:100');
         $form->currency("value", "Valor do produto")->symbol('R$')->rules('required');
-        $form->select('type','Tipo de produto')
+        $form->select('type', 'Tipo de produto')
             ->options(["" => "Selecione um item", 1 => 'Reserva', 2 => 'Loja', 3 => 'Adoção'])
             ->default("")
             ->rules('required')
@@ -95,6 +109,12 @@ class ProductController extends AdminController
             ->removable()
             ->downloadable()
             ->help('Tamanho máximo: 2MB por imagem');
+        $form->file('file', 'Jornada')
+            ->uniqueName()
+            ->removable()
+            ->downloadable()
+            ->help('Faça upload de um arquivo. Tamanho máximo: 2MB')
+            ->rules('nullable|file|max:2048');
         $form->saving(function (Form $form) {
             $floatValue = floatval($form->value);
             $validator = Validator::make(
@@ -107,7 +127,6 @@ class ProductController extends AdminController
             );
 
             if ($validator->fails()) {
-                // Redireciona de volta com mensagens de erro
                 return back()->withInput()->withErrors($validator);
             }
         });
