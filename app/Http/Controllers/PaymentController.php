@@ -23,9 +23,9 @@ class PaymentController extends Controller
         $numerosExtraidos = [];
 
         foreach ($items as $item) {
-            if (preg_match('/\d+$/', $item['name'], $matches)) {
-                $numerosExtraidos[] = $matches[0];
-                Log::info('Número extraído do item: ' . $matches[0]);
+            if (preg_match('/(\d+),/', $item['name'], $matches)) {
+                $numerosExtraidos[] = $matches[1]; // Captura o número antes da vírgula
+                Log::info('Número extraído do item: ' . $matches[1]);
             } else {
                 Log::info('Nenhum número encontrado no nome do item: ' . $item['name']);
             }
