@@ -1,7 +1,7 @@
 import { Link } from '@inertiajs/react'
 import style from './AdoptProcess.module.scss'
 import Parceiros from '@/Components/About/Parceiros/Parceiros'
-import Carrosel from '../Carrosel/carrosel'
+import Carrosel from '../Carrosel/Carrosel'
 import Categories from '../Categories/Categories'
 
 export default function AdoptProcess() {
