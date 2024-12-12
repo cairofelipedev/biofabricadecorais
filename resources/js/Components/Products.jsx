@@ -3,7 +3,8 @@ import { FaMapMarkedAlt, FaSeedling, FaHandsHelping } from 'react-icons/fa'; // 
 import AreaProducts from './Home/AreaProducts/AreaProducts';
 import BannerProducts from './BfcYou/BannersProducts/BannerProducts';
 import HeroExperiences from './Products/Hero/Hero';
-import NossaAtuacao from './Products/Hero/NossaAtuacao/NossaAtuacao';
+import NossaAtuacao from './Products/NossaAtuacao/NossaAtuacao';
+import Faixa from './Products/Faixa/Faixa';
 
 const BioFabPage = () => {
     return (
@@ -30,6 +31,8 @@ const BioFabPage = () => {
             <HeroExperiences />
 
             <NossaAtuacao />
+
+            <Faixa />
             {/* <AreaProducts onePage={true}/> */}
             <BannerProducts />
         </>
