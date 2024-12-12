@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react'
 import style from './AdoptProcess.module.scss'
 import Parceiros from '@/Components/About/Parceiros/Parceiros'
+import Carrosel from '../Carrosel/carrosel'
 
 export default function AdoptProcess() {
     return (
@@ -49,6 +50,8 @@ export default function AdoptProcess() {
                     </a>
                 </div>
             </section>
+
+            <Carrosel />
 
             <section className={style.contianer}>
                 {/* Links Area */}

@@ -45,7 +45,7 @@ export default function Comunication() {
                     <div className={style.SlideContainer}>
 
                         <CardComunication
-                            image={'/importancia1.jpg'}
+                            image={'/images/carroselTurismo/1.jpg'}
                             alt={'noticia 1'}
                             title={'Os corais do mundo estão sofrendo branqueamento. Entenda por que e o que isso significa para o futuro do oceano.'}
                             name={'ONU'}
@@ -54,7 +54,7 @@ export default function Comunication() {
                         />
 
                         <CardComunication
-                            image={'/importancia2.jpg'}
+                            image={'/images/carroselTurismo/2.jpg'}
                             alt={'noticia 2'}
                             title={'Brasil pode estar próximo de seu pior branqueamento de corais da história'}
                             name={'Exame'}
@@ -62,7 +62,7 @@ export default function Comunication() {
                         />
 
                         <CardComunication
-                            image={'/importancia3.jpg'}
+                            image={'/images/carroselTurismo/3.jpg'}
                             alt={'noticia 3'}
                             title={'Nova onda global de branqueamento de corais é sinal da morte dos oceanos?'}
                             name={'BBC NEWS'}
@@ -70,7 +70,7 @@ export default function Comunication() {
                         />
 
                         <CardComunication
-                            image={'/importancia4.jpg'}
+                            image={'/images/carroselTurismo/4.jpg'}
                             alt={'noticia 4'}
                             title={'O que é turismo regenerativo e quais são seus benefícios?'}
                             name={'National Geographic'}
@@ -78,7 +78,7 @@ export default function Comunication() {
                         />
                         
                         <CardComunication
-                            image={'/importancia5.jpg'}
+                            image={'/images/carroselTurismo/5.jpg'}
                             alt={'noticia 5'}
                             title={'Nova epidemia de branqueamento já atinge corais no Brasil '}
                             name={'Observatório do clima'}
@@ -88,7 +88,7 @@ export default function Comunication() {
 
                         
                         <CardComunication
-                            image={'/importancia1.jpg'}
+                            image={'/images/carroselTurismo/1.jpg'}
                             alt={'noticia 1'}
                             title={'Os corais do mundo estão sofrendo branqueamento. Entenda por que e o que isso significa para o futuro do oceano.'}
                             name={'ONU'}
@@ -96,7 +96,7 @@ export default function Comunication() {
                         />
 
                         <CardComunication
-                            image={'/importancia2.jpg'}
+                            image={'/images/carroselTurismo/2.jpg'}
                             alt={'noticia 2'}
                             title={'Brasil pode estar próximo de seu pior branqueamento de corais da história'}
                             name={'Exame'}
@@ -104,7 +104,7 @@ export default function Comunication() {
                         />
 
                         <CardComunication
-                            image={'/importancia3.jpg'}
+                            image={'/images/carroselTurismo/3.jpg'}
                             alt={'noticia 3'}
                             title={'Nova onda global de branqueamento de corais é sinal da morte dos oceanos?'}
                             name={'BBC NEWS'}
@@ -112,7 +112,7 @@ export default function Comunication() {
                         />
 
                         <CardComunication
-                            image={'/importancia4.jpg'}
+                            image={'/images/carroselTurismo/4.jpg'}
                             alt={'noticia 4'}
                             title={'O que é turismo regenerativo e quais são seus benefícios?'}
                             name={'National Geographic'}
@@ -120,7 +120,7 @@ export default function Comunication() {
                         />
                         
                         <CardComunication
-                            image={'/importancia5.jpg'}
+                            image={'/images/carroselTurismo/5.jpg'}
                             alt={'noticia 5'}
                             title={'Nova epidemia de branqueamento já atinge corais no Brasil '}
                             name={'Observatório do clima'}
