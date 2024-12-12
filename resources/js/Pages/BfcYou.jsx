@@ -8,6 +8,8 @@ import Comunication from "@/Components/BfcYou/Importantion/Importantion";
 import WhatIs from "@/Components/BfcYou/WhatIs/WhatIs";
 import Premios from "@/Components/Home/Premios/Premios";
 import BannerProducts from "@/Components/BfcYou/BannersProducts/BannerProducts";
+import Diff from "@/Components/BfcYou/Diff/Diff";
+import Categories from "@/Components/BfcYou/Categories/Categories";
 
 
 export default function Contact() {
@@ -23,9 +25,8 @@ export default function Contact() {
                 text={'Possui 3 categorias de produtos, a primeira corresponde a linha de vestuários da Biofábrica e acessórios,  enquanto a segunda e terceira categoria, correspondem a nossa colaboração com artistas e artesãos engajados na causa ambiental, onde oferecemos obras exclusivas produzidas pelos mesmos.'}
                 text2={'Nesta jornada buscamos transcender as fronteiras do presencial e da arte, ligando pessoas em diferentes localidades com o trabalho de restauração ambiental promovido pela Biofábrica de Corais.'}
             />
-            <Comunication />
-            <Premios />
-            <BannerProducts />
+            <Diff />
+            <Categories />
             {/* <BfcYou /> */}
             <Footer />
         </>
