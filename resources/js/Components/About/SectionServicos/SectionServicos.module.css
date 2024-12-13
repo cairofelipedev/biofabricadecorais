@@ -74,12 +74,6 @@
 }
 
 /* Section Title */
-.sectionTitle {
-    font-size: 96px;
-    font-weight: 800;
-    color: #1e3a8a;
-    transform: translateY(45px);
-}
 
 .sectionTitle.onepage {
     padding-top: 80px;
@@ -253,10 +247,11 @@
     margin-top: 40px;
 }
 
-.heroTextArea h1 {
+.heroTextArea h1,
+.sectionTitle {
     text-align: center;
-    font-family: "Montserrat Alternates", sans-serif;
-    font-size: 40px;
+    /* font-family: "Montserrat Alternates", sans-serif; */
+    font-size: 28px;
     font-weight: 400;
     width: calc(85vw - 40px);
     color: #1e3a8a;

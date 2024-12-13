@@ -1,0 +1,135 @@
+.container {
+    max-width: 1300px;
+    padding: 0px 20px;
+    margin: 0 auto;
+    // padding-bottom: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 80px;
+}
+
+.banners {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+.iconDecor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid #ffffff6a;
+    border-radius: 50%;
+    margin-bottom: 10px;
+
+    svg {
+        height: 12px;
+        fill: #ffffff6a;
+    }
+}
+
+// Counter
+.counter {
+    position: absolute;
+    font-size: 80px;
+    top: -140px;
+    font-weight: 300;
+    font-style: italic;
+    color: #ECECEC;
+}
+
+.sectionTitle {
+    text-align: center;
+    font-size: 28px;
+    margin-top: 0px;
+    margin-bottom: 40px;
+    color: #ffffff;
+}
+
+.subTitle {
+    margin-top: 20px;
+    text-align: center;
+    color: #787878;
+    font-size: 15px;
+
+    span {
+        font-weight: 500;
+        color: #2e2e2e;
+    }
+}
+
+.areaCategoria {
+    height: 300px;
+    transition: .3s;
+    border-radius: 20px;
+
+    img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+        border-radius: 20px;
+    }
+}
+
+.verCategoria {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    font-weight: 600;
+    transition: .3s;
+    color: #fff;
+
+    .iconArea {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 1px solid #35bbed;
+        background-color: #35bbed;
+        transition: .3s;
+
+        svg {
+            height: 10px;
+            
+            path {
+                fill: #ffffff;
+                transition: .3s;
+            }
+        }
+    }
+}
+
+.containerCategoria p {
+    color: #ffffffbe;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+
+.containerCategoria:hover {
+    .areaCategoria {
+        box-shadow: 0px 0px 0px 1px #ffffff8e;
+    }
+
+    .verCategoria  {
+        color: #ffffffcf;
+        .iconArea {
+            border: 1px solid #f0f0f0;
+            background-color: #ffffff;
+    
+            svg {                
+                path {
+                    fill: #35bbed;
+                }
+            }
+        }
+    }
+}

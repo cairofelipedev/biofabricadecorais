@@ -22,7 +22,7 @@ export default function HeroLoja() {
                 <div className={style.middleText}>
                     <h1>Adote um coral</h1>
                     <p className={style.description}>Você pode ajudar a Salvar os oceano junto conosco <br /> nesse jornada agora mesmo!</p>
-                    <a>
+                    <a href='#diferenciais'>
                         <p>Saiba mais</p>
                         <div className={style.buttonArea}>
                             <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">

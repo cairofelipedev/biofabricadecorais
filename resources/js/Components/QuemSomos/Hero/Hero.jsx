@@ -44,7 +44,7 @@ export default function HeroLoja() {
                         {/* <br /> */}
                         {/* A base de nossa abordagem é a metodologia Biofábrica de Corais de Manejo Recifal. Sua aplicação é  composta por 4 etapas: */}
                     </p>
-                    <a href=''>
+                    <a href='#linhadotempo'>
                         <p>Ver mais</p>
                         <div className={style.buttonArea}>
                             <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">

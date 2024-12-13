@@ -46,9 +46,9 @@ export default function About() {
             </section>
 
             <AreaProducts />
-            <TimeLine />
-            <SectionServicos />
-            <Parceiros />
+            {/* <TimeLine /> */}
+            {/* <SectionServicos /> */}
+            {/* <Parceiros /> */}
             {/* <Depoiment /> */}
         </>
     );

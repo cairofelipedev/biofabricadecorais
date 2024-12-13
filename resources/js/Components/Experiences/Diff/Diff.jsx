@@ -19,7 +19,7 @@ export default function Diff({onePage}) {
     }
 
     return (
-        <section ref={container} className={`${style.containerGeneral} ${onePageComponentStyle}`}>
+        <section ref={container} id='diferenciais' className={`${style.containerGeneral} ${onePageComponentStyle}`}>
 
             <article className={style.containerTextArea}>
                 {/* Text Area */}
