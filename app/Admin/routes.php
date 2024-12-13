@@ -33,7 +33,7 @@ Route::group([
 
     $router->resource('email-jornada-biotutor', 'EmailTemplateController');
 
-    $router->resource('categorias-de-produtos', 'MainTypeController');
 
-    $router->resource('subcategorias-de-produtos', 'TypeController');
+    $router->resource('subcategorias', 'TypeController');
+    $router->resource('categorias', 'MainTypeController');
 });

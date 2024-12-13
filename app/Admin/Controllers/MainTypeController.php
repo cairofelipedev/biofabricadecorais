@@ -16,7 +16,7 @@ class MainTypeController extends AdminController
      *
      * @var string
      */
-    protected $title = 'Categorias e Tipos';
+    protected $title = 'Categorias';
 
     /**
      * Constrói o grid.
@@ -27,25 +27,21 @@ class MainTypeController extends AdminController
     {
         $grid = new Grid(new MainType);
 
+        // Adiciona um botão no topo para acessar a rota admin/subcategorias
+        $grid->tools(function (Grid\Tools $tools) {
+            $tools->append('<a href="' . url('admin/subcategorias') . '" class="btn btn-default">Subcategorias</a>');
+        });
+
         // Eager loading para carregar os tipos associados
         $grid->model()->with('types');
 
         $grid->column('id', __('ID'))->sortable();
         $grid->column('name', 'Nome da Categoria');
 
-        // A função pluck() agora deve funcionar, pois a relação 'types' está sendo carregada corretamente
-        $grid->column('types', 'Tipos Associados')->display(function ($value) {
-            // Verifica se a relação foi carregada corretamente como uma coleção
-            if ($value instanceof \Illuminate\Database\Eloquent\Collection) {
-                return $value->pluck('name')->implode(', ');
-            }
-            return ''; // Caso a relação não tenha sido carregada corretamente
-        });
-
-        $grid->created_at()->display(function ($value) {
+        $grid->column('created_at', 'Criado em')->display(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
         });
-        $grid->updated_at()->display(function ($value) {
+        $grid->column('updated_at', 'Atualizado em')->display(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
         });
 
@@ -62,11 +58,6 @@ class MainTypeController extends AdminController
         $form = new Form(new MainType);
 
         $form->text('name', 'Nome da Categoria')->rules('required|min:3|max:100');
-
-        // Subformulário para gerenciar tipos associados
-        $form->hasMany('types', 'Tipos Associados', function (Form\NestedForm $form) {
-            $form->text('name', 'Nome do Tipo')->rules('required|min:3|max:100');
-        });
 
         return $form;
     }

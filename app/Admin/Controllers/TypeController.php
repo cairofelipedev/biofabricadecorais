@@ -16,7 +16,7 @@ class TypeController extends AdminController
      *
      * @var string
      */
-    protected $title = 'Tipos de Espaços de Eventos';
+    protected $title = 'Subcategorias';
 
     /**
      * Constrói o grid.
@@ -39,10 +39,11 @@ class TypeController extends AdminController
             return $this->mainType ? $this->mainType->name : 'Nenhuma Categoria';
         });
 
-        $grid->created_at()->display(function ($value) {
+        // Colunas de data em português
+        $grid->column('created_at', 'Criado em')->display(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
         });
-        $grid->updated_at()->display(function ($value) {
+        $grid->column('updated_at', 'Atualizado em')->display(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
         });
 
@@ -87,10 +88,11 @@ class TypeController extends AdminController
             return $mainType ? $mainType->name : 'Nenhuma Categoria';
         });
 
-        $show->created_at()->as(function ($value) {
+        // Campos de data em português
+        $show->field('created_at', 'Criado em')->as(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
         });
-        $show->updated_at()->as(function ($value) {
+        $show->field('updated_at', 'Atualizado em')->as(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
         });
 
