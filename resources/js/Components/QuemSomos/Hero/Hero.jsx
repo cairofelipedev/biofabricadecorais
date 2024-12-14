@@ -13,36 +13,16 @@ export default function HeroLoja() {
                 {/* Background Video */}
                 <video className={style.videoBackground}
                     src="./video/bfc2.mp4"
-                    // src="https://static-media-cdn.xapobank.com/videos/homepage/homepage.webm?cache=1729783606613"
                     autoPlay='true'
                     loop='true'
                     muted='true'
                 >
                 </video>
 
-                {/* Hero Text */}
-                {/* <div className={style.heroTextArea}>
-                    <h1>Quem é a Biofábrica?</h1>
-                    <p>
-                        A Biofábrica de Corais é uma startup focada na restauração de ecossistemas recifais, nascida no Laboratório de Enzimologia Luiz Accioly (LABENZ), no Departamento de Bioquímica da Universidade Federal de Pernambuco. 
-                        <br />
-                        <br />
-                        Atuamos na geração de bens, produtos, processos e serviços, com foco na promoção de resiliência e na restauração recifal. A partir da realização de um conjunto de atividades ligadas ao manejo de corais e a áreas correlatas, que convergem para  aplicarmos nossa metodologia de restauração em ambientes recifais.
-                        <br />
-                        <br />
-                        A base de nossa abordagem é a metodologia Biofábrica de Corais de Manejo Recifal. Sua aplicação é  composta por 4 etapas:
-                    </p>
-                </div> */}
-
                 <div className={style.middleText}>
                     <h1>Quem somos?</h1>
-                    <p className={style.description}>A Biofábrica de Corais é uma startup focada na restauração de ecossistemas recifais, nascida no Laboratório de Enzimologia Luiz Accioly (LABENZ), no Departamento de Bioquímica da Universidade Federal de Pernambuco.
-                        <br />
-                        <br />
-                        Atuamos na geração de bens, produtos, processos e serviços, com foco na promoção de resiliência e na restauração recifal. A partir da realização de um conjunto de atividades ligadas ao manejo de corais e a áreas correlatas, que convergem para  aplicarmos nossa metodologia de restauração em ambientes recifais.
-                        {/* <br /> */}
-                        {/* <br /> */}
-                        {/* A base de nossa abordagem é a metodologia Biofábrica de Corais de Manejo Recifal. Sua aplicação é  composta por 4 etapas: */}
+                    <p className={style.description}>
+                        Ciência criativa e sustentabilidade
                     </p>
                     <a href='#linhadotempo'>
                         <p>Ver mais</p>

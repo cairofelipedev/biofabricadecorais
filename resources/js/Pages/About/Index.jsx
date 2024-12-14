@@ -1,5 +1,5 @@
 import Footer from "@/Components/Home/Footer/Footer";
-import About from "@/Components/About/Index";
+import QuemSomos from "@/Components/About/Index";
 import { Head } from "@inertiajs/react";
 import HeroLoja from "@/Components/QuemSomos/Hero/Hero";
 import NavBar from "@/Components/NavBar/NavBar";
@@ -10,7 +10,7 @@ export default function ProductCards() {
             <Head title="Quem Somos" /> 
             <NavBar scrollEffect="true" />
             <HeroLoja />
-            <About />
+            <QuemSomos />
             <Footer />
 
         </main>
