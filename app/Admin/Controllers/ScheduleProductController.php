@@ -61,10 +61,10 @@ class ScheduleProductController extends AdminController
             }
             return $value;
         });
-        $grid->column('created_at', __('Created at'))->display(function ($value) {
+        $grid->column('created_at', __('Creado em'))->display(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
         });
-        $grid->column('updated_at', __('Updated at'))->display(function ($value) {
+        $grid->column('updated_at', __('Atualizado em'))->display(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
         });
 

@@ -37,12 +37,12 @@ class ProductController extends AdminController
             return "R$" . $value;
         });
         $grid->column('file', 'Jornada')->display(function ($value) {
-            return $value ? '<a href="' . asset("storage/" . $value) . '" target="_blank">Baixar</a>' : '-';
+            return $value ? '<a href="' . asset("uploads/" . $value) . '" target="_blank">Baixar</a>' : '-';
         });
-        $grid->column('created_at', __('Created at'))->display(function ($value) {
+        $grid->column('created_at', __('Criado em'))->display(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
         });
-        $grid->column('updated_at', __('Updated at'))->display(function ($value) {
+        $grid->column('updated_at', __('Atualizado em'))->display(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
         });
 
