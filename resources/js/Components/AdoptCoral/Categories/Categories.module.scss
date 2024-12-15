@@ -133,3 +133,17 @@
         }
     }
 }
+
+@media only screen and (max-width: 1000px) {
+    .container {
+        max-width: 600px;
+    }
+
+    .banners {
+        grid-template-columns: 1fr;
+    }
+
+    .areaCategoria {
+        height: 250px;
+    }
+}
