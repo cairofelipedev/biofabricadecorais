@@ -1,0 +1,33 @@
+.container  {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding-top: 120px;
+}
+
+.titleArea {
+    display: flex;
+    justify-content: space-between;
+
+    h2 {
+        font-size: 28px;
+        color: #0095ff;
+        max-width: 800px;
+    }
+
+    p {
+        max-width: 500px;
+        font-size: 18px;
+    }
+}
+
+.etapas {
+    display: grid;
+    grid-template-columns:  1fr 1fr 1fr 1fr;
+    margin-top: 40px;
+    gap: 20px;
+
+    p {
+        font-size: 14px;
+        text-align: center;
+    }
+}

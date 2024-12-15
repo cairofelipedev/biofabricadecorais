@@ -1,7 +1,9 @@
 import About from '../QuemSomos/About/About';
+import Ambientes from '../QuemSomos/Ambientes/Ambientes';
 import Desafio from '../QuemSomos/Desafio/Desafio';
 import Importante from '../QuemSomos/Importante/Importante';
 import MaisArea from '../QuemSomos/MaisArea/MaisArea';
+import Metodologia from '../QuemSomos/Metodologia/Metodologia';
 import Missao from '../QuemSomos/Missao/Missao';
 import ProgramasManejo from '../QuemSomos/ProgramasManejo/ProgramasManejo';
 
@@ -16,6 +18,10 @@ export default function QuemSomos() {
             <Importante />
 
             <Missao />
+
+            <Metodologia />
+
+            <Ambientes />
 
             <ProgramasManejo />
 
