@@ -2,6 +2,11 @@
     max-width: 1000px;
     margin: 0 auto;
     padding-top: 120px;
+
+    img {
+        width: 100%;
+        margin-top: 40px;
+    }
 }
 
 .titleArea {
@@ -23,11 +28,36 @@
 .etapas {
     display: grid;
     grid-template-columns:  1fr 1fr 1fr 1fr;
-    margin-top: 40px;
     gap: 20px;
 
     p {
         font-size: 14px;
-        text-align: center;
+    }
+}
+
+@media only screen and (max-width: 1000px) {
+    .container {
+        padding: 0px 20px;
+        max-width: 600px;
+        margin-top: 80px;
+    }
+
+    .titleArea {
+        flex-direction: column;
+        p {
+            font-size: 14px;
+        }
+    }
+
+    .etapas {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .titleArea {
+        h2 {
+            font-size: 24px;
+        }
     }
 }

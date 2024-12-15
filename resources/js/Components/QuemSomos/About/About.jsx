@@ -21,11 +21,6 @@ export default function About() {
                 {/* Content Area */}
                 <div className={style.contentArea}>
 
-                    {/* Counter */}
-                    {/* <div className={`${style.counter} ${style.second}`}>
-                        03
-                    </div> */}
-
                     {/* Section Title */}
                     <div className={style.iconDecor}>
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M182.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L128 109.3l0 293.5L86.6 361.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 402.7l0-293.5 41.4 41.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-96-96z"/></svg>
@@ -35,7 +30,7 @@ export default function About() {
             
                     {/* Numbers Area */}
                     <div className={style.numbersArea}>
-                        {/* Images Floating */}
+                        
                         <motion.img
                             className={`${style.floatingImage} ${style.first}`}
                             src="./bio5.png" alt="Image Floating"

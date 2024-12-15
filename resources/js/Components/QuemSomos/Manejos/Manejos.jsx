@@ -9,7 +9,7 @@ export default function Manejos() {
                 <p>Nossa metodologia é inspirada nos conceitos de metologia ágil. Para sua aplicação  completa, há 4 etapas.</p>
             
                 <div className={style.areaImage}>
-                    <img src="./universo1.png" alt="" />
+                    <img src="./AreaManejo.png" alt="" />
                 </div>
             </div>
         </section>

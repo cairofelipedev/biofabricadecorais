@@ -1,27 +1,10 @@
-import { useRef } from 'react';
 import style from './Importante.module.scss'
-import { motion, useScroll, useTransform } from 'framer-motion';
 
 export default function Importante() {
-    const container = useRef()
-    const { scrollYProgress } = useScroll({
-        target: container,
-        offset: ['start end', 'end start']
-    })
-
-
-
-    const topFloatingSm = useTransform(scrollYProgress, [0, 1], [-200, 0])
-    const topFloatingLg = useTransform(scrollYProgress, [0, 1], [-140, -300])
-    const topFloatingX = useTransform(scrollYProgress, [0, 1], [200, -300])
-    const topFloatingXL = useTransform(scrollYProgress, [0, 1], [200, -600])
-    const topFloatingFive = useTransform(scrollYProgress, [0, 1], [-300, -700])
-    const topFloatingSix = useTransform(scrollYProgress, [0, 1], [-500, -100])
-    const topFloatingSeven = useTransform(scrollYProgress, [0, 1], [-600, 100])
 
     return (
         <>
-            <section className={`${style.container}`} ref={container}>
+            <section className={`${style.container}`}>
 
                 {/* Content Area */}
                 <div className={style.contentArea}>

@@ -10,7 +10,7 @@ export default function ProgramasManejo() {
                 <div className={style.areaInfo}>
                     <h3>Programa de Mapeamento e monitoramento</h3>
                     <div className={style.area}>
-                        <img src="./universo1.png" alt="" />
+                        <img src="./manejo1.png" alt="" />
                         <p>Mapeamento autônomo.</p>
                     </div>
                 </div>
@@ -18,7 +18,7 @@ export default function ProgramasManejo() {
                 <div className={style.areaInfo}>
                     <h3>Programa de Mapeamento e monitoramento</h3>
                     <div className={style.area}>
-                        <img src="./universo1.png" alt="" />
+                        <img src="./manejo2.png" alt="" />
                         <p>Manejo de limpeza de colônias enfermas.</p>
                     </div>
                 </div>
@@ -27,22 +27,22 @@ export default function ProgramasManejo() {
                     <h3>Programa de recuperação de colônias</h3>
                     <div className={style.gridAreas}>
                         <div className={style.area}>
-                            <img src="./universo1.png" alt="" />
+                            <img src="./manejo3.png" alt="" />
                             <p>Montagem dos ciclos de cultivo nos berçários
                                 <br />
                                 Montagem dos ciclos de cultivo nos pacotes de transplantação
                             </p>
                         </div>
                         <div className={style.area}>
-                            <img src="./universo1.png" alt="" />
+                            <img src="./manejo4.png" alt="" />
                             <p>Manejo de inserção de enxertos nas colônias enfermas</p>
                         </div>
                         <div className={style.area}>
-                            <img src="./universo1.png" alt="" />
+                            <img src="./manejo5.png" alt="" />
                             <p>Monitoramento das colônias, via mergulho</p>
                         </div>
                         <div className={style.area}>
-                            <img src="./universo1.png" alt="" />
+                            <img src="./manejo6.png" alt="" />
                             <p>Manejo de minitoramento e manutenção das colônias enfermas</p>
                         </div>
 

@@ -18,6 +18,8 @@ export default function MaisArea() {
                 <img src="./agenda7.png" alt="" />
                 <img src="./agenda2.png" alt="" />
                 <img src="./agenda1.png" alt="" />
+                <img src="./esg.png" alt="" />
+                <img className={style.min} src="./ciclo.png" alt="" />
             </div>
         </section>
     )
