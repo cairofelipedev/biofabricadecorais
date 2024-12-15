@@ -1,0 +1,44 @@
+.container {
+    display: flex;
+    max-width: 1000px;
+    gap: 40px;
+    margin: 0 auto;
+    margin-bottom: 280px;
+}
+
+.textArea {
+    display: flex;
+    // align-items: center;
+    // justify-content: center;
+    flex-direction: column;
+
+    h2 {
+        font-weight: 600;
+        font-size: 28px;
+        color: #0095ff;
+    }
+    a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: fit-content;
+        gap: 10px;
+        font-weight: 600;
+        background-color: #0095ff;
+        margin-top: 20px;
+        padding: 12px 24px;
+        border-radius: 40px;
+        color: #fff;
+    }
+}
+
+.gridImage {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 1fr 1fr;
+    height: fit-content;
+
+    img {
+        width: 180px;
+    }
+}
