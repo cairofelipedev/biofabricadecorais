@@ -28,6 +28,7 @@ class Contact extends Model
         'material',
         'origin',
         'responsible',
-        'description'
+        'description',
+        'linkedin'
     ];
 }

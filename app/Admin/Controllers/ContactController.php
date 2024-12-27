@@ -52,33 +52,39 @@ class ContactController extends AdminController
         $grid->column('origin', 'Origem');
         $grid->column('responsible', 'Responsável');
         $grid->column('description', 'Descrição');
-        $grid->column('created_at', 'Criado Em');
-        $grid->column('updated_at', 'Atualizado Em');
+
+        // Ajuste para as datas no formato brasileiro
+        $grid->column('created_at', 'Criado Em')->display(function ($createdAt) {
+            return \Carbon\Carbon::parse($createdAt)->format('d/m/Y');
+        });
+        $grid->column('updated_at', 'Atualizado Em')->display(function ($updatedAt) {
+            return \Carbon\Carbon::parse($updatedAt)->format('d/m/Y');
+        });
 
         // Filtros
         $grid->filter(function (Grid\Filter $filter) {
+            $filter->equal('type', 'Tipo')->select([
+                'pf' => 'Pessoa Física',
+                'pj' => 'Pessoa Jurídica',
+                'biojornalista' => 'Biojornalista',
+                'biovoluntario' => 'Biovoluntário',
+                'biosimpatizante' => 'Biosimpatizante'
+            ]);
             $filter->like('name', 'Nome');
             $filter->like('email', 'Email');
             $filter->like('whatsapp', 'WhatsApp');
             $filter->like('interest', 'Interesse');
-            $filter->equal('type', 'Tipo');
-            $filter->like('link', 'Link');
-            $filter->like('channels', 'Canal');
             $filter->like('potential', 'Potencial');
             $filter->like('status', 'Status');
-            $filter->like('website', 'Website');
-            $filter->like('job', 'Cargo');
             $filter->like('business', 'Negócio');
             $filter->like('uf', 'UF');
-            $filter->like('material', 'Material');
             $filter->like('origin', 'Origem');
             $filter->like('responsible', 'Responsável');
-            $filter->like('description', 'Descrição');
         });
 
         return $grid;
     }
-
+    
     // Função para renderizar o formulário (Form)
     protected function form()
     {
