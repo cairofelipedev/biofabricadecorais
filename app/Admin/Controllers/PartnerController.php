@@ -20,6 +20,7 @@ class PartnerController extends AdminController
         $grid->column('name', 'Nome'); // Nova coluna 'name' no grid
         $grid->column('category', 'Categoria');
         $grid->column('logo', 'Logo')->image();
+        $grid->column('certificate', 'Certificado')->image(); // Adiciona a coluna para visualizar o certificado
         $grid->column('mini_bio', 'Mini Bio');
         $grid->column('publish', 'Publicado')->switch();
         $grid->column('created_at', __('Criado em'))->display(function ($value) {
@@ -37,6 +38,7 @@ class PartnerController extends AdminController
         $show->field('name', 'Nome'); // Nova coluna 'name' no detalhe
         $show->field('category', 'Categoria');
         $show->field('logo', 'Logo')->image();
+        $show->field('certificate', 'Certificado')->image(); // Mostra a imagem do certificado no detalhe
         $show->field('mini_bio', 'Mini Bio');
         $show->field('publish', 'Publicado');
         $show->field('created_at', __('Criado em'))->as(function ($value) {
@@ -54,6 +56,7 @@ class PartnerController extends AdminController
         $form->text('name', 'Nome')->rules('required|min:3|max:100'); // Campo 'name' adicionado
         $form->text('category', 'Categoria')->rules('required');
         $form->image('logo', 'Logo')->uniqueName()->removable();
+        $form->image('certificate', 'Certificado')->uniqueName()->removable(); // Campo para gerenciar a imagem do certificado
         $form->textarea('mini_bio', 'Mini Bio')->rules('required');
         $form->multipleImage('photos', 'Fotos')->uniqueName()->removable();
         $form->switch('publish', 'Publicado')->default(false);

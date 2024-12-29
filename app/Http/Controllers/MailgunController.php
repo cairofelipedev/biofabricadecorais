@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Client;
 use App\Models\Journey;
+use App\Models\Partner;
 use Mailgun\Mailgun;
 use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -24,12 +25,19 @@ class MailgunController extends Controller
 
         // Obtém o nome do cliente associado à jornada
         $clientName = Client::find($journey->client_id)->name ?? 'N/A';
+        $partnerId = Client::find($journey->client_id)->partner_id ?? 'N/A'; // Recupera o partner_id ou usa um valor padrão
+        // Agora, em vez de buscar pelo ID da jornada, buscamos o parceiro pelo partner_id do cliente
+        $partner = Partner::find($partnerId); // Busca o parceiro com o partner_id do cliente
+
+        // Se o parceiro for encontrado, pega o caminho do certificado; caso contrário, usa um valor padrão
+        $backgroundImage = $partner ? './uploads/' . $partner->certificate : 'CertificadoA4.jpg';
 
 
-        // Gerar o PDF personalizado com o nome
         $data = [
             'nome' => $clientName,
-            'dataAtual' => now()->format('d/m/Y') // Passa a data atual no formato desejado
+            'dataAtual' => now()->format('d/m/Y'),
+            'partnerId' => $partnerId,
+            'backgroundImage' => $backgroundImage,
         ];
 
         // Gerar o PDF a partir de uma view (ou você pode gerar com dados dinâmicos)

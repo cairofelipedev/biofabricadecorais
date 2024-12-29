@@ -22,7 +22,7 @@
         body {
             font-family: 'Arial', sans-serif;
             text-align: center;
-            background-image: url('CertificadoA4.jpg');
+            background-image: url('{{ $backgroundImage }}');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -49,6 +49,12 @@
         </div>
         <div class="data">
             <h2>{{ $dataAtual }}</h2>
+        </div>
+        <div class="partner-id">
+            <p>ID do Parceiro: {{ $partnerId }}</p>
+        </div>
+        <div class="partner-id">
+            <p>ID back: {{ $backgroundImage }}</p>
         </div>
     </div>
 </body>
