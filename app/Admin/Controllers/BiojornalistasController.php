@@ -21,29 +21,28 @@ class BiojornalistasController extends AdminController
     {
         $grid = new Grid(new Contact());
 
-        // Filtro automático para mostrar apenas biojornalistas
-        $grid->model()->where('type', 'biojornalista');
         $grid->column('name', 'Nome');
         $grid->column('email', 'Email')->display(function ($email) {
             return empty($email) || strtolower($email) === 'n/a' ? 'não informado' : $email;
         });
+        $grid->column('job', 'Cargo');
+        $grid->column('business', 'Empresa');
+        $grid->column('channels', 'Canal');
         $grid->column('whatsapp', 'WhatsApp')->display(function ($whatsapp) {
             return empty($whatsapp) || strtolower($whatsapp) === 'n/a' ? 'não informado' : $whatsapp;
         });
-        $grid->column('Link', 'Link');
-        $grid->column('channels', 'Canal');
+        $grid->column('link', 'Link')->link(); // Exibe o link clicável
+        $grid->column('linkedin', 'LinkedIn')->link(); // Exibe o LinkedIn clicável
         $grid->column('uf', 'UF');
         $grid->column('created_at', 'Criado Em')->display(function ($createdAt) {
             return \Carbon\Carbon::parse($createdAt)->format('d/m/Y');
         });
 
-        // Filtros adicionais se necessário
+        // Filtros adicionais
         $grid->filter(function (Grid\Filter $filter) {
             $filter->like('name', 'Nome');
             $filter->like('email', 'Email');
             $filter->like('whatsapp', 'WhatsApp');
-            $filter->like('interest', 'Interesse');
-            $filter->like('potential', 'Potencial');
             $filter->like('status', 'Status');
         });
 
