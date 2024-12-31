@@ -34,7 +34,7 @@ export default function HeroProduct({ setProductName }) {
             // const cartItems = response.data.items;
 
             const addItemResponse = await axios.post('/api/cart/add', {
-                product_id: id,
+                product_id: product.id,
                 quantity: 1,
             });
             Swal.fire('Sucesso', addItemResponse.data.message, 'success');

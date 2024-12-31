@@ -9,7 +9,7 @@ export default function Product() {
     return (
         <>
             <Head title={productName ? productName : 'Produtos'} />
-            <NavBar />
+             <NavBar scrollEffect={false} />
             <HeroProduct setProductName={setProductName} />
             <Footer />
         </>
