@@ -19,6 +19,8 @@ class ImportController extends Controller
 
         $excelData = \PhpOffice\PhpSpreadsheet\IOFactory::load($file)->getActiveSheet()->toArray();
 
+        // Limpar a tabela antes de importar os novos dados
+        Contact::truncate();
         // Inserir os novos dados
         foreach ($excelData as $index => $row) {
             // Ignorar a primeira linha (caso seja o cabeçalho)
