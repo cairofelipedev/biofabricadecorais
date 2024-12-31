@@ -53,14 +53,28 @@ class ProductController extends Controller
         return $produto;
     }
 
-    public function getProduct($id)
-    {
-        return Inertia::render('Loja/Product/Show', [
-            'id' => $id,
-        ]);
-    }
+    // public function getProduct($id)
+    // {
+    //     return Inertia::render('Loja/Product/Show', [
+    //         'id' => $id,
+    //     ]);
+    // }
+
     public function getAllProducts()
     {
         return $this->model->all();
+    }
+
+    public function productHome($name)
+    {
+        return Inertia::render('Loja/Product/Show', [
+            'productName' => $name,
+        ]);
+    }
+
+    public function show(string $slug)
+    {
+        $product = Product::where('slug', $slug)->firstOrFail();
+        return $product;
     }
 }

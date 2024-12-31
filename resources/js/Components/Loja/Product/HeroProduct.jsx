@@ -4,9 +4,9 @@ import axios from 'axios';
 import Swal from 'sweetalert2';
 import CarroucelProducts from "@/Components/Loja/Product/CarroucelProducts";
 
-export default function HeroProduct() {
+export default function HeroProduct({ setProductName }) {
     const { props } = usePage();
-    const { id } = props;
+    const { productName } = props;
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
     const [cartItems, setCartItems] = useState([]);
@@ -15,7 +15,7 @@ export default function HeroProduct() {
     useEffect(() => {
         const fetchProduct = async () => {
             try {
-                const response = await axios.get(`/api/produtos/loja/${id}`);
+                const response = await axios.get(`/api/products/${productName}`);
                 setProduct(response.data);
                 setLoading(false);
                 console.log(response.data);
@@ -26,7 +26,7 @@ export default function HeroProduct() {
         };
 
         fetchProduct();
-    }, [id]);
+    }, [productName]);
 
     const addToCart = async () => {
         try {
@@ -41,20 +41,20 @@ export default function HeroProduct() {
             window.location.reload();
             // Verifica se o carrinho está vazio
             // if (cartItems.length === 0) {
-                // Se estiver vazio, adiciona o produto
-                // const addItemResponse = await axios.post('/api/cart/add', {
-                //     product_id: id,
-                //     quantity: 1,
-                // });
-                // Swal.fire('Sucesso', addItemResponse.data.message, 'success');
-                // window.location.reload();
+            // Se estiver vazio, adiciona o produto
+            // const addItemResponse = await axios.post('/api/cart/add', {
+            //     product_id: id,
+            //     quantity: 1,
+            // });
+            // Swal.fire('Sucesso', addItemResponse.data.message, 'success');
+            // window.location.reload();
             // } else {
-                // Se não estiver vazio, verifica se o produto já está no carrinho
-                // const productInCart = cartItems.find(item => item.product_id == id);
-                // if (productInCart) {
-                //     Swal.fire('Info', 'Produto já está no carrinho', 'info');
-                // } else {
-                    // Adiciona o produto ao carrinho
+            // Se não estiver vazio, verifica se o produto já está no carrinho
+            // const productInCart = cartItems.find(item => item.product_id == id);
+            // if (productInCart) {
+            //     Swal.fire('Info', 'Produto já está no carrinho', 'info');
+            // } else {
+            // Adiciona o produto ao carrinho
             //         const addItemResponse = await axios.post('/api/cart/add', {
             //             product_id: id,
             //             quantity: 1,
@@ -90,7 +90,7 @@ export default function HeroProduct() {
                                         <h1 className="text-3xl font-bold mb-4">{product.name}</h1>
                                         <p className="text-2xl font-bold mb-4 text-bfcblue">R$ {product.value}</p>
                                         <p className="mb-4 text-[#787878] text-[15px]">{product.description}</p>
-                                        
+
                                         {/* Condicionalmente renderize o botão e a tabela de datas se o produto for do tipo 1 */}
                                         {product.type == 1 && (
                                             <>
@@ -100,7 +100,7 @@ export default function HeroProduct() {
                                                 >
                                                     {showDates ? 'Ocultar Datas Disponíveis' : 'Visualizar Datas Disponíveis'}
                                                 </button>
-                                                
+
                                                 {showDates && (
                                                     <div className="mt-4">
                                                         <h2 className="text-xl font-bold mb-2">Datas Disponíveis</h2>
