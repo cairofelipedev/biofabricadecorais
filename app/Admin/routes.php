@@ -39,4 +39,6 @@ Route::group([
     $router->resource('materias-reportagens', 'BiojornalistasController');
 
     $router->resource('instituicoes-de-referencia', 'InstitutionController');
+
+    $router->resource('restauracao-categorias', 'RestorationActivityCategoryController');
 });
