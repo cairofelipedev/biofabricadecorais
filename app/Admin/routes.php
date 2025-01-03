@@ -41,4 +41,5 @@ Route::group([
     $router->resource('instituicoes-de-referencia', 'InstitutionController');
 
     $router->resource('restauracao-categorias', 'RestorationActivityCategoryController');
+    $router->resource('restauracao-atividades', 'RestorationActivityController');
 });
