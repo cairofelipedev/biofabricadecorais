@@ -10,7 +10,7 @@ export default function Dashboard({ auth }) {
             <Head title="Dashboard - Tipo de Clientes e Contatos" />
             <div className="mx-5 sm:px-6 lg:px-8 py-2 mt-5 flex justify-between">
                 <h1>Bem vindo! {auth.user.name} </h1>
-                <Link href="/profile">
+                <Link href="/perfil">
                     <IoMdSettings />
                 </Link>
             </div>

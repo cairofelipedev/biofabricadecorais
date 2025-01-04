@@ -45,30 +45,31 @@ class RestorationActivityController extends Controller
         return response()->json($restorationActivity);
     }
 
-    public function update(Request $request, RestorationActivity $restorationActivity)
+    public function update(Request $request, $id)
     {
-        if ($restorationActivity->user_id !== Auth::id()) {
-            return response()->json(['message' => 'Acesso negado.'], 403);
-        }
+        // Buscar a atividade pelo ID
+        $activity = RestorationActivity::findOrFail($id);
 
-        $validated = $request->validate([
-            'category_id'   => 'required|exists:restoration_activity_categories,id',
-            'description'   => 'required|min:10|max:500',
-            'start_date'    => 'required|date|before_or_equal:end_date',
-            'end_date'      => 'nullable|date|after_or_equal:start_date',
-            'geolocation'   => 'required|max:255',
-            'images.*'      => 'nullable|image|max:2048', // 2MB por imagem
-        ]);
+        // Recuperar todos os dados enviados pela requisição
+        $data = $request->all();
 
+        // Verificar e processar as imagens, caso existam
         if ($request->hasFile('images')) {
-            $validated['images'] = json_encode(array_map(function ($image) {
+            $images = is_array($request->file('images'))
+                ? $request->file('images')
+                : [$request->file('images')];
+
+            // Armazenar as imagens e adicionar os caminhos ao campo 'images'
+            $data['images'] = json_encode(array_map(function ($image) {
                 return $image->store('images', 'public');
-            }, $request->file('images')));
+            }, $images));
         }
 
-        $restorationActivity->update($validated);
+        // Atualiza a atividade com os dados recebidos
+        $activity->update($data);
 
-        return response()->json($restorationActivity);
+        // Retorna a atividade atualizada
+        return response()->json($activity);
     }
 
     public function destroy(RestorationActivity $restorationActivity)
