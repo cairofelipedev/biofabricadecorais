@@ -11,6 +11,7 @@ use App\Http\Controllers\MailgunController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PdfController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\RestorationActivityCategoryController;
 use App\Http\Controllers\RestorationActivityController;
 use App\Http\Controllers\RocaSeguroController;
 use App\Http\Controllers\TechnoscientificContributionController;
@@ -71,3 +72,5 @@ Route::get('imprensa', [TechnoscientificContributionController::class, 'index'])
 Route::resource('/products', ProductController::class);
 
 Route::resource('/restoration-activities', RestorationActivityController::class);
+
+Route::get('/restoration-activity-categories', [RestorationActivityCategoryController::class, 'index']);

@@ -28,7 +28,7 @@ export default function Authenticated({ user, header, children }) {
                     <div className="overflow-y-auto">
                         <div className="space-y-1 p-2">
                             <NavLink href="profile" active={route().current('profile')}>
-                                Perfil
+                                Configurações
                             </NavLink>
                         </div>
                     </div>
