@@ -11,6 +11,7 @@ use App\Http\Controllers\MailgunController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PdfController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\RestorationActivityController;
 use App\Http\Controllers\RocaSeguroController;
 use App\Http\Controllers\TechnoscientificContributionController;
 use Sabberworm\CSS\Property\Import;
@@ -68,3 +69,5 @@ Route::get('/send-first-email', [MailgunController::class, 'sendFirstEmailWithAt
 Route::get('imprensa', [TechnoscientificContributionController::class, 'index']);
 
 Route::resource('/products', ProductController::class);
+
+Route::resource('/restoration-activities', RestorationActivityController::class);
