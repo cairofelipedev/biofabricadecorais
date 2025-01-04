@@ -52,4 +52,14 @@ class RestorationActivity extends Model
     {
         return $this->belongsTo(User::class, 'user_id');
     }
+
+    public function setImagesAttribute($images)
+    {
+        $this->attributes['images'] = json_encode($images);
+    }
+
+    public function getImagesAttribute($images)
+    {
+        return json_decode($images, true);
+    }
 }

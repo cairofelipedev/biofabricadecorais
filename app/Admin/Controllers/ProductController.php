@@ -7,6 +7,7 @@ use OpenAdmin\Admin\Form;
 use OpenAdmin\Admin\Grid;
 use OpenAdmin\Admin\Show;
 use App\Models\Product;
+use App\Models\Type;
 use Illuminate\Support\Facades\Validator;
 
 class ProductController extends AdminController
@@ -29,15 +30,18 @@ class ProductController extends AdminController
 
         $grid->column('id', __('ID'))->sortable();
         $grid->column('name', 'Nome');
-        $grid->column('type', 'Tipo de produto')->display(function ($value) {
-            $options = ["" => "Selecione um item", 1 => 'Reserva', 2 => 'Loja', 3 => 'Adoção'];
-            return $options[$value];
+        $grid->column('type', 'Tipo de produto')->display(function ($typeId) {
+            return Type::find($typeId)->name ?? '-'; // Busca o nome pelo ID
         });
+
         $grid->column('value', 'Valor')->display(function ($value) {
             return "R$" . $value;
         });
         $grid->column('file', 'Jornada')->display(function ($value) {
             return $value ? '<a href="' . asset("uploads/" . $value) . '" target="_blank">Baixar</a>' : '-';
+        });
+        $grid->column('publication', 'Publicação')->display(function ($value) {
+            return $value ? 'Publicado' : 'Não publicado';
         });
         $grid->column('created_at', __('Criado em'))->display(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
@@ -61,15 +65,17 @@ class ProductController extends AdminController
 
         $show->field('id', __('ID'));
         $show->field('name', 'Nome');
-        $show->field('type', 'Tipo')->as(function ($value) {
-            $options = ["" => "Selecione um item", 1 => 'Reserva', 2 => 'Loja', 3 => 'Adoção'];
-            return $options[$value];
+        $show->field('type', 'Tipo')->as(function ($typeId) {
+            return Type::find($typeId)->name ?? '-'; // Busca o nome pelo ID
         });
         $show->field('value', 'Valor')->as(function ($value) {
             return "R$" . $value;
         });
         $show->field('file', 'Jornada')->as(function ($value) {
             return $value ? '<a href="' . asset("storage/" . $value) . '" target="_blank">Baixar</a>' : '-';
+        });
+        $show->field('publication', 'Publicação')->as(function ($value) {
+            return $value ? 'Publicado' : 'Não publicado';
         });
         $show->field('created_at', __('Data de criação'))->as(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
@@ -94,11 +100,10 @@ class ProductController extends AdminController
         $form->text('name', 'Nome do produto')->rules('required|min:6|max:100');
         $form->currency("value", "Valor do produto")->symbol('R$')->rules('required');
         $form->select('type', 'Tipo de produto')
-            ->options(["" => "Selecione um item", 1 => 'Reserva', 2 => 'Loja', 3 => 'Adoção'])
-            ->default("")
+            ->options(Type::pluck('name', 'id')->toArray()) // Busca 'id' como chave e 'name' como valor.
             ->rules('required')
             ->attribute('id', 'type-product');
-        $form->textarea("description", 'Descrição do produto')->rows(10)->rules('required|');
+        $form->textarea("description", 'Descrição do produto')->rows(10)->rules('required');
         $form->image('img', 'Imagem principal')
             ->uniqueName()
             ->removable()
@@ -115,6 +120,8 @@ class ProductController extends AdminController
             ->downloadable()
             ->help('Faça upload de um arquivo. Tamanho máximo: 2MB')
             ->rules('nullable|file|max:2048');
+        $form->switch('publication', 'Publicação')
+            ->default(0);
         $form->saving(function (Form $form) {
             $floatValue = floatval($form->value);
             $validator = Validator::make(

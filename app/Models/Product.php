@@ -11,6 +11,17 @@ class Product extends Model
     use HasFactory;
     protected $table = 'product';
 
+    // protected $fillable = [
+    //     'name',
+    //     'type',
+    //     'value',
+    //     'description',
+    //     'img',
+    //     'images',
+    //     'file',
+    //     'publication',
+    // ];
+
     public static function getProdutoByType(int $type): object
     {
         return self::query()

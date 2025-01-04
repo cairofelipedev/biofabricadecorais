@@ -53,16 +53,9 @@ class ProductController extends Controller
         return $produto;
     }
 
-    // public function getProduct($id)
-    // {
-    //     return Inertia::render('Loja/Product/Show', [
-    //         'id' => $id,
-    //     ]);
-    // }
-
     public function getAllProducts()
     {
-        return $this->model->all();
+        return $this->model->where('publication', true)->get();
     }
 
     public function productHome($name)
