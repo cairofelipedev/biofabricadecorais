@@ -93,7 +93,7 @@ export default function EditAtividade({ userId, activityId, showModal, setShowMo
                     text: 'Atividade editada com sucesso.',
                 });
 
-                // window.location.href = `/dashboard`;
+                window.location.href = `/dashboard`;
             })
             .catch((error) => {
                 console.error('Erro ao editar atividade:', error);

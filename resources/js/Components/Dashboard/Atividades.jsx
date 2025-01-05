@@ -2,13 +2,16 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { FaCalendarAlt } from 'react-icons/fa';
 import AddAtividade from "@/Components/Dashboard/AddAtividade";
-import EditAtividade from "@/Components/Dashboard/EditAtividade"; // Importe o componente de edição
+import EditAtividade from "@/Components/Dashboard/EditAtividade";
+import ViewAtividade from "@/Components/Dashboard/ViewAtividade"; // Importe o componente de visualização
 
 export default function RestorationActivitiesList({ userId }) {
     const [activities, setActivities] = useState([]);
     const [loading, setLoading] = useState(true);
-    const [showEditModal, setShowEditModal] = useState(false); // Controle do modal de edição
-    const [activityIdToEdit, setActivityIdToEdit] = useState(null); // ID da atividade para edição
+    const [showEditModal, setShowEditModal] = useState(false);
+    const [activityIdToEdit, setActivityIdToEdit] = useState(null);
+    const [showViewModal, setShowViewModal] = useState(false);
+    const [activityIdToView, setActivityIdToView] = useState(null);
 
     useEffect(() => {
         axios
@@ -30,8 +33,13 @@ export default function RestorationActivitiesList({ userId }) {
     };
 
     const handleEditClick = (id) => {
-        setActivityIdToEdit(id); // Definir o ID da atividade a ser editada
-        setShowEditModal(true); // Exibir o modal de edição
+        setActivityIdToEdit(id);
+        setShowEditModal(true);
+    };
+
+    const handleViewClick = (id) => {
+        setActivityIdToView(id);
+        setShowViewModal(true);
     };
 
     return (
@@ -62,10 +70,16 @@ export default function RestorationActivitiesList({ userId }) {
                             </div>
                             <div className="flex justify-end space-x-4 mt-4">
                                 <button
-                                    onClick={() => handleEditClick(activity.id)} // Ao clicar, abre o modal de edição
+                                    onClick={() => handleEditClick(activity.id)} // Abre o modal de edição
                                     className="px-4 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600 transition"
                                 >
                                     Editar
+                                </button>
+                                <button
+                                    onClick={() => handleViewClick(activity.id)} // Abre o modal de visualização
+                                    className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition"
+                                >
+                                    Visualizar
                                 </button>
                             </div>
                         </li>
@@ -77,9 +91,18 @@ export default function RestorationActivitiesList({ userId }) {
             {showEditModal && (
                 <EditAtividade
                     userId={userId}
-                    activityId={activityIdToEdit} // Passando o ID da atividade para o componente de edição
+                    activityId={activityIdToEdit}
                     showModal={showEditModal}
-                    setShowModal={setShowEditModal} // Função para esconder o modal após a edição
+                    setShowModal={setShowEditModal}
+                />
+            )}
+
+            {/* Modal de Visualização */}
+            {showViewModal && (
+                <ViewAtividade
+                    activityId={activityIdToView}
+                    showModal={showViewModal}
+                    setShowModal={setShowViewModal}
                 />
             )}
         </div>
