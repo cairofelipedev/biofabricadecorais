@@ -17,6 +17,7 @@ export default function HeroProduct({ setProductName }) {
             try {
                 const response = await axios.get(`/api/products/${productName}`);
                 setProduct(response.data);
+                setProductName(response.data.name);
                 setLoading(false);
                 console.log(response.data);
             } catch (error) {

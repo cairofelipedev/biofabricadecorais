@@ -29,6 +29,10 @@ class RestorationActivity extends Model
         'images',
         'category_id',
         'user_id',
+        'subcategory_id',
+        'type',
+        'observations',
+        'lote',
     ];
 
     /**
@@ -61,5 +65,10 @@ class RestorationActivity extends Model
     public function getImagesAttribute($images)
     {
         return json_decode($images, true);
+    }
+
+    public function subcategory()
+    {
+        return $this->belongsTo(RestorationActivitySubcategory::class, 'subcategory_id');
     }
 }

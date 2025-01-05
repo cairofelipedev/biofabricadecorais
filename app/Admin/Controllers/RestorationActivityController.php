@@ -8,30 +8,23 @@ use OpenAdmin\Admin\Grid;
 use OpenAdmin\Admin\Show;
 use App\Models\RestorationActivity;
 use App\Models\RestorationActivityCategory;
+use App\Models\RestorationActivitySubcategory;
 use App\Models\User;
-use Illuminate\Support\Facades\Validator;
 use Carbon\Carbon;
 
 class RestorationActivityController extends AdminController
 {
-    /**
-     * Título do recurso.
-     *
-     * @var string
-     */
+    // Título do recurso
     protected $title = 'Atividades de Restauração';
 
-    /**
-     * Constrói o grid.
-     *
-     * @return Grid
-     */
+    // Constrói o grid
     protected function grid()
     {
         $grid = new Grid(new RestorationActivity);
 
         $grid->column('id', 'ID')->sortable();
         $grid->column('category.name', 'Categoria');
+        $grid->column('subcategory.name', 'Subcategoria'); // Mostrando o nome da subcategoria, não o ID
         $grid->column('user.name', 'Usuário');
         $grid->column('description', 'Descrição')->limit(50);
         $grid->column('start_date', 'Data de Início')->display(function ($value) {
@@ -50,18 +43,21 @@ class RestorationActivityController extends AdminController
         return $grid;
     }
 
-    /**
-     * Constrói o formulário.
-     *
-     * @return Form
-     */
+    // Constrói o formulário
     protected function form()
     {
         $form = new Form(new RestorationActivity);
 
+        // Carrega categorias para o select
         $form->select('category_id', 'Categoria')
             ->options(RestorationActivityCategory::all()->pluck('name', 'id'))
             ->rules('required');
+
+        // Carrega subcategorias baseadas na categoria selecionada
+        $form->text('subcategory_id', 'Subcategoria'); // Campo lote
+
+
+        // Outros campos
         $form->select('user_id', 'Usuário')
             ->options(User::all()->pluck('name', 'id'))
             ->rules('required');
@@ -78,7 +74,12 @@ class RestorationActivityController extends AdminController
             ->removable()
             ->downloadable()
             ->help('Tamanho máximo: 2MB por imagem')
-            ->default('[]'); // Define um valor padrão para o campo
+            ->default('[]'); // Valor padrão para o campo
+
+        // Campos novos
+        $form->text('type', 'Tipo')->rules('nullable|string|max:255');
+        $form->textarea('observations', 'Observações (em inglês)')->rules('nullable|string');
+        $form->text('lote', 'Lote')->rules('nullable|string|max:255'); // Campo lote
 
         $form->saving(function (Form $form) {
             $startDate = Carbon::parse($form->start_date);
@@ -92,18 +93,14 @@ class RestorationActivityController extends AdminController
         return $form;
     }
 
-    /**
-     * Constrói a visão de detalhes.
-     *
-     * @param mixed $id
-     * @return Show
-     */
+    // Constrói a visão de detalhes
     protected function detail($id)
     {
         $show = new Show(RestorationActivity::findOrFail($id));
 
         $show->field('id', 'ID');
         $show->field('category.name', 'Categoria');
+        $show->field('subcategory.name', 'Subcategoria');
         $show->field('user.name', 'Usuário');
         $show->field('description', 'Descrição');
         $show->field('start_date', 'Data de Início')->as(function ($value) {
@@ -114,6 +111,9 @@ class RestorationActivityController extends AdminController
         });
         $show->field('geolocation', 'Geolocalização');
         $show->field('images', 'Imagens')->image();
+        $show->field('type', 'Tipo');
+        $show->field('observations', 'Observações');
+        $show->field('lote', 'Lote');
         $show->field('created_at', 'Criado em')->as(function ($value) {
             return Carbon::parse($value)->format('d/m/Y H:i:s');
         });
