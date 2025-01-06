@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import Swal from 'sweetalert2';
+import { GoPlusCircle } from "react-icons/go";
 
 export default function AddAtividade({ userId }) {
     const [showModal, setShowModal] = useState(false);
@@ -125,10 +126,11 @@ export default function AddAtividade({ userId }) {
     return (
         <div>
             <button
-                className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition"
+                className="text-sm px-4 py-2 bg-bfcblue text-white rounded-full hover:bg-blue-600 transition flex items-center"
                 onClick={() => setShowModal(true)}
             >
-                Adicionar Atividade
+                Adicionar
+                <GoPlusCircle className="mx-1"/>
             </button>
 
             {showModal && (
@@ -161,7 +163,7 @@ export default function AddAtividade({ userId }) {
                                 {/* Subcategoria */}
                                 <div className="mb-4">
                                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                                        Subcategoria
+                                        Atividade
                                     </label>
                                     <select
                                         name="subcategory_id"
@@ -170,7 +172,7 @@ export default function AddAtividade({ userId }) {
                                         required
                                         className="w-full border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500"
                                     >
-                                        <option value="">Selecione uma subcategoria</option>
+                                        <option value="">Selecione uma atividade</option>
                                         {subcategories.map((subcategory) => (
                                             <option key={subcategory.id} value={subcategory.id}>
                                                 {subcategory.name}
@@ -257,7 +259,7 @@ export default function AddAtividade({ userId }) {
                                 {/* Observações */}
                                 <div className="mb-4 col-span-2">
                                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                                        Observações (em inglês)
+                                        Observações
                                     </label>
                                     <textarea
                                         name="observations"
@@ -269,7 +271,7 @@ export default function AddAtividade({ userId }) {
                                 </div>
 
                                 {/* Lote */}
-                                <div className="mb-4">
+                                <div className="mb-4 col-span-2">
                                     <label className="block text-sm font-medium text-gray-700 mb-1">
                                         Lote
                                     </label>
@@ -300,14 +302,14 @@ export default function AddAtividade({ userId }) {
                             <div className="mt-6 flex justify-between items-center">
                                 <button
                                     type="submit"
-                                    className="px-6 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 disabled:opacity-50"
+                                    className="px-6 py-2 bg-bfcblue text-white rounded-full hover:bg-blue-600 disabled:opacity-50"
                                     disabled={loading}
                                 >
                                     {loading ? 'Carregando...' : 'Salvar'}
                                 </button>
                                 <button
                                     type="button"
-                                    className="px-4 py-2 bg-gray-300 text-black rounded hover:bg-gray-400"
+                                    className="px-4 py-2 bg-gray-300 text-black rounded-full hover:bg-gray-400"
                                     onClick={() => setShowModal(false)}
                                 >
                                     Fechar

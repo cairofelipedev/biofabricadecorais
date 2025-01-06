@@ -4,6 +4,12 @@ import { FaCalendarAlt } from 'react-icons/fa';
 import AddAtividade from "@/Components/Dashboard/AddAtividade";
 import EditAtividade from "@/Components/Dashboard/EditAtividade";
 import ViewAtividade from "@/Components/Dashboard/ViewAtividade"; // Importe o componente de visualização
+import { BiSolidEdit } from "react-icons/bi";
+import { IoOpenOutline } from "react-icons/io5";
+import { FaMapLocation } from "react-icons/fa6";
+
+import { FaRegClock } from "react-icons/fa";
+
 
 export default function RestorationActivitiesList({ userId }) {
     const [activities, setActivities] = useState([]);
@@ -19,6 +25,7 @@ export default function RestorationActivitiesList({ userId }) {
             .then((response) => {
                 setActivities(response.data);
                 setLoading(false);
+                console.log(response.data)
             })
             .catch((error) => {
                 console.error("Erro ao buscar as atividades de restauração:", error);
@@ -45,7 +52,7 @@ export default function RestorationActivitiesList({ userId }) {
     return (
         <div className="container mx-auto p-4">
             <div className="flex justify-between py-2">
-                <h1 className="text-xl font-semibold mb-4">Suas Atividades de Restauração</h1>
+                <h1 className="lg:text-xl text-md font-regular mb-4">Suas Atividades de Restauração</h1>
                 <AddAtividade userId={userId} />
             </div>
 
@@ -60,51 +67,86 @@ export default function RestorationActivitiesList({ userId }) {
                             key={activity.id}
                             className="p-4 border rounded-lg shadow-md bg-white hover:bg-gray-50 transition"
                         >
-                            <h2 className="text-xl font-semibold">{activity.category.name || 'Atividade sem nome'}</h2>
-                            <p className="text-gray-600">{activity.description || 'Sem descrição disponível'}</p>
-                            <div className="flex items-center text-gray-500 mt-2">
-                                <FaCalendarAlt className="mr-2" />
-                                <span>
-                                    {activity.created_at ? formatDate(activity.created_at) : 'Data não disponível'}
-                                </span>
-                            </div>
-                            <div className="flex justify-end space-x-4 mt-4">
-                                <button
-                                    onClick={() => handleEditClick(activity.id)} // Abre o modal de edição
-                                    className="px-4 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600 transition"
-                                >
-                                    Editar
-                                </button>
-                                <button
-                                    onClick={() => handleViewClick(activity.id)} // Abre o modal de visualização
-                                    className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition"
-                                >
-                                    Visualizar
-                                </button>
+                            <div className="lg:grid lg:grid-cols-4">
+                                <div>
+                                    <h2 className="text-xl font-semibold">{activity.category.name || 'Atividade sem nome'}</h2>
+                                    <p className="text-gray-600">
+                                        {activity.subcategory && activity.subcategory.name ? activity.subcategory.name : 'Sem atividade disponível'}
+                                    </p>
+                                    <p className="text-gray-600">
+                                        <span className="font-semibold">Tipo:</span> {activity.type && activity.type ? activity.type : 'Sem tipo de operação disponível'}
+                                    </p>
+                                    <div className="flex items-center text-gray-500 mt-2">
+                                        <FaCalendarAlt className="mr-2" />
+                                        <span>
+                                            {activity.created_at ? formatDate(activity.created_at) : 'Data não disponível'}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div className="text-gray-700 col-span-2">
+                                    <div className="flex items-center">
+                                        <FaRegClock className="mx-0.5" />
+                                        Início: {activity.start_date}
+                                    </div>
+                                    <div className="flex items-center">
+                                        <FaRegClock className="mx-0.5" />
+                                        Fim: {activity.end_date}
+                                    </div>
+                                    <div className="flex items-center">
+                                        <FaMapLocation className="mx-0.5" />
+                                        {activity.geolocation}
+                                    </div>
+                                </div>
+                                <div className="py-4">
+                                    <div className="py-1">
+                                        <button
+                                            onClick={() => handleEditClick(activity.id)} // Abre o modal de edição
+                                            className="w-32 justify-center px-4 py-2 bg-bfcblue text-sm text-white rounded-full transition flex items-center"
+                                        >
+                                            Editar
+                                            <BiSolidEdit />
+                                        </button>
+                                    </div>
+                                    <div>
+                                        <button
+                                            onClick={() => handleViewClick(activity.id)} // Abre o modal de visualização
+                                            className="w-32 justify-center px-4 py-2 bg-bfcblue text-sm text-white rounded-full transition flex items-center"
+                                        >
+                                            Visualizar
+                                            <IoOpenOutline className="mx-0.5" />
+
+                                        </button>
+                                    </div>
+                                </div>
                             </div>
                         </li>
                     ))}
                 </ul>
-            )}
+            )
+            }
 
             {/* Modal de Edição */}
-            {showEditModal && (
-                <EditAtividade
-                    userId={userId}
-                    activityId={activityIdToEdit}
-                    showModal={showEditModal}
-                    setShowModal={setShowEditModal}
-                />
-            )}
+            {
+                showEditModal && (
+                    <EditAtividade
+                        userId={userId}
+                        activityId={activityIdToEdit}
+                        showModal={showEditModal}
+                        setShowModal={setShowEditModal}
+                    />
+                )
+            }
 
             {/* Modal de Visualização */}
-            {showViewModal && (
-                <ViewAtividade
-                    activityId={activityIdToView}
-                    showModal={showViewModal}
-                    setShowModal={setShowViewModal}
-                />
-            )}
-        </div>
+            {
+                showViewModal && (
+                    <ViewAtividade
+                        activityId={activityIdToView}
+                        showModal={showViewModal}
+                        setShowModal={setShowViewModal}
+                    />
+                )
+            }
+        </div >
     );
 }

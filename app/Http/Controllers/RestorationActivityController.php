@@ -11,9 +11,11 @@ class RestorationActivityController extends Controller
 
     public function index()
     {
-        $activities = RestorationActivity::with('category') // Adiciona o relacionamento com 'category'
+        $activities = RestorationActivity::with(['category', 'subcategory']) // Adiciona 'subcategory' ao relacionamento
             ->where('user_id', Auth::id())
+            ->orderBy('created_at', 'desc') // Ordena pela data de criação em ordem decrescente
             ->get();
+
         return response()->json($activities);
     }
 
