@@ -38,15 +38,6 @@ class RestorationActivityController extends Controller
         return response()->json($activity, 201);
     }
 
-    // public function show(RestorationActivity $restorationActivity)
-    // {
-    //     if ($restorationActivity->user_id !== Auth::id()) {
-    //         return response()->json(['message' => 'Acesso negado.'], 403);
-    //     }
-
-    //     return response()->json($restorationActivity);
-    // }
-
     public function show($id)
     {
         // Buscar a atividade pelo ID
