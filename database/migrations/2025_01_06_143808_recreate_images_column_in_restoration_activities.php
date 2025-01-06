@@ -12,30 +12,26 @@ return new class extends Migration
     public function up()
     {
         Schema::table('restoration_activities', function (Blueprint $table) {
-            // Remove a coluna 'images'
+            // Remove a coluna 'images', caso exista
             $table->dropColumn('images');
         });
 
         Schema::table('restoration_activities', function (Blueprint $table) {
-            // Recria a coluna 'images' com o tipo e padrão desejado
+            // Recria a coluna 'images' com DEFAULT NULL
             $table->longText('images')
-                ->default('[]') // Define o valor padrão como um array vazio
-                ->comment('(DC2Type:json)'); // Adiciona o comentário para indicar que é um JSON
+                ->nullable() // Permite valores NULL
+                ->comment('(DC2Type:json)')
+                ->default(null); // Define o padrão como NULL
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down()
     {
         Schema::table('restoration_activities', function (Blueprint $table) {
-            // Remove a nova coluna 'images'
             $table->dropColumn('images');
         });
 
         Schema::table('restoration_activities', function (Blueprint $table) {
-            // Recria a coluna 'images' como JSON
             $table->json('images')->nullable(false);
         });
     }
