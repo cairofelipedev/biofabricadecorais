@@ -42,4 +42,8 @@ Route::group([
 
     $router->resource('restauracao-categorias', 'RestorationActivityCategoryController');
     $router->resource('restauracao-atividades', 'RestorationActivityController');
+
+    $router->resource('marketing-posts', 'MktPostController');
+    $router->resource('marketing-publicos', 'MktPublicController');
+    $router->resource('cadernos', 'MktBookController');
 });
