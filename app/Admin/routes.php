@@ -41,6 +41,7 @@ Route::group([
     $router->resource('instituicoes-de-referencia', 'InstitutionController');
 
     $router->resource('restauracao-categorias', 'RestorationActivityCategoryController');
+    $router->resource('restauracao-subcategorias', 'RestorationActivitySubcategoryController');
     $router->resource('restauracao-atividades', 'RestorationActivityController');
 
     $router->resource('marketing-posts', 'MktPostController');

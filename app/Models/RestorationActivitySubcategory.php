@@ -16,8 +16,11 @@ class RestorationActivitySubcategory extends Model
     protected $fillable = [
         'category_id',
         'name',
+        'allow_description',
+        'allow_geolocation',
+        'allow_lote',
+        'allow_images',
     ];
-
     // Relacionamento com a categoria
     public function category()
     {

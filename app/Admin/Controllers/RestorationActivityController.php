@@ -78,7 +78,7 @@ class RestorationActivityController extends AdminController
 
         // Campos novos
         $form->text('type', 'Tipo')->rules('nullable|string|max:255');
-        $form->textarea('observations', 'Observações (em inglês)')->rules('nullable|string');
+        $form->textarea('observations', 'Observações')->rules('nullable|string');
         $form->text('lote', 'Lote')->rules('nullable|string|max:255'); // Campo lote
 
         $form->saving(function (Form $form) {
