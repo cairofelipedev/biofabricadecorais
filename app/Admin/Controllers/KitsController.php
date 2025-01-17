@@ -1,0 +1,76 @@
+<?php
+
+namespace App\Admin\Controllers;
+
+use OpenAdmin\Admin\Controllers\AdminController;
+use OpenAdmin\Admin\Form;
+use OpenAdmin\Admin\Grid;
+use OpenAdmin\Admin\Show;
+use App\Models\Kit;
+
+class KitsController extends AdminController
+{
+    /**
+     * Título do recurso.
+     *
+     * @var string
+     */
+    protected $title = 'Kits';
+
+    /**
+     * Constrói o grid.
+     *
+     * @return Grid
+     */
+    protected function grid()
+    {
+        $grid = new Grid(new Kit);
+
+        $grid->column('name', 'Nome do Kit');
+        $grid->column('created_at', 'Criado em')->display(function ($value) {
+            return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
+        });
+        $grid->column('updated_at', 'Atualizado em')->display(function ($value) {
+            return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
+        });
+
+        return $grid;
+    }
+
+    /**
+     * Constrói o formulário.
+     *
+     * @return Form
+     */
+    protected function form()
+    {
+        $form = new Form(new Kit);
+
+        $form->text('name', 'Nome')->rules('required|min:3|max:100');
+
+        return $form;
+    }
+
+    /**
+     * Constrói a visão de detalhes.
+     *
+     * @param mixed $id
+     * @return Show
+     */
+    protected function detail($id)
+    {
+        $show = new Show(Kit::findOrFail($id));
+
+        $show->field('id', __('ID'));
+        $show->field('name', 'Nome');
+
+        $show->field('created_at', 'Criado em')->as(function ($value) {
+            return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
+        });
+        $show->field('updated_at', 'Atualizado em')->as(function ($value) {
+            return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
+        });
+
+        return $show;
+    }
+}
