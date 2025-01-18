@@ -2,6 +2,7 @@
 
 namespace App\Admin\Controllers;
 
+use App\Models\ChannelSubcategory;
 use OpenAdmin\Admin\Controllers\AdminController;
 use OpenAdmin\Admin\Form;
 use OpenAdmin\Admin\Grid;
@@ -9,6 +10,7 @@ use OpenAdmin\Admin\Show;
 use App\Models\MktPost;
 use App\Models\MktBook;
 use App\Models\MktPublic;
+use App\Models\PostCategory;
 use Illuminate\Support\Facades\Validator;
 use Carbon\Carbon;
 
@@ -29,6 +31,9 @@ class MktPostController extends AdminController
         $grid->column('public_id', 'Público')->display(function ($value) {
             $public = MktPublic::find($value);
             return $public ? $public->name : 'Público não encontrado';
+        });
+        $grid->column('channels', 'Canais')->display(function () {
+            return $this->channelSubcategories->pluck('name')->join(', ');
         });
         $grid->column('type', 'Tipo');
         $grid->column('date_start', 'Data de Início')->display(function ($value) {
@@ -102,6 +107,15 @@ class MktPostController extends AdminController
             'active' => 'Pronto',
             'inactive' => 'Em Andamento'
         ])->rules('required');
+
+        // Campo para selecionar múltiplas subcategorias
+        $form->multipleSelect('channelSubcategories', 'Canais')
+            ->options(ChannelSubcategory::pluck('name', 'id'));
+
+        // Campo para selecionar a categoria da postagem
+        $form->select('category_id', 'Categoria')
+            ->options(PostCategory::pluck('name', 'id'))
+            ->rules('required');
 
         return $form;
     }

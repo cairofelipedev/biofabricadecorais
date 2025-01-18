@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class ChannelsSubcategory extends Model
+class ChannelSubcategory extends Model
 {
     use HasFactory;
 
@@ -14,6 +14,11 @@ class ChannelsSubcategory extends Model
 
     public function category()
     {
-        return $this->belongsTo(ChannelsCategory::class, 'category_id');
+        return $this->belongsTo(ChannelCategory::class, 'category_id');
+    }
+
+    public function mktPosts()
+    {
+        return $this->belongsToMany(MktPost::class, 'mkt_post_channel_subcategory');
     }
 }

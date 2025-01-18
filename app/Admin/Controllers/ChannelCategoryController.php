@@ -6,15 +6,15 @@ use OpenAdmin\Admin\Controllers\AdminController;
 use OpenAdmin\Admin\Form;
 use OpenAdmin\Admin\Grid;
 use OpenAdmin\Admin\Show;
-use App\Models\ChannelsCategory;
+use App\Models\ChannelCategory;
 
-class ChannelsCategoryController extends AdminController
+class ChannelCategoryController extends AdminController
 {
     protected $title = 'Categorias de Canais';
 
     protected function grid()
     {
-        $grid = new Grid(new ChannelsCategory);
+        $grid = new Grid(new ChannelCategory);
 
         $grid->column('id', 'ID')->sortable();
         $grid->column('name', 'Nome da Categoria');
@@ -30,7 +30,7 @@ class ChannelsCategoryController extends AdminController
 
     protected function form()
     {
-        $form = new Form(new ChannelsCategory);
+        $form = new Form(new ChannelCategory);
 
         $form->text('name', 'Nome')->rules('required|min:3|max:100');
 
@@ -39,7 +39,7 @@ class ChannelsCategoryController extends AdminController
 
     protected function detail($id)
     {
-        $show = new Show(ChannelsCategory::findOrFail($id));
+        $show = new Show(ChannelCategory::findOrFail($id));
 
         $show->field('id', 'ID');
         $show->field('name', 'Nome');

@@ -28,4 +28,9 @@ class MktPost extends Model
     {
         return $this->belongsTo(MktPublic::class, 'public_id');
     }
+
+    public function channelSubcategories()
+    {
+        return $this->belongsToMany(ChannelSubcategory::class, 'mkt_post_channel_subcategory');
+    }
 }

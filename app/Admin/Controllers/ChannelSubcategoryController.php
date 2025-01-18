@@ -6,15 +6,15 @@ use OpenAdmin\Admin\Controllers\AdminController;
 use OpenAdmin\Admin\Form;
 use OpenAdmin\Admin\Grid;
 use OpenAdmin\Admin\Show;
-use App\Models\ChannelsSubcategory;
+use App\Models\ChannelSubcategory;
 
-class ChannelsSubcategoryController extends AdminController
+class ChannelSubcategoryController extends AdminController
 {
     protected $title = 'Subcategorias de Canais';
 
     protected function grid()
     {
-        $grid = new Grid(new ChannelsSubcategory);
+        $grid = new Grid(new ChannelSubcategory);
 
         $grid->column('id', 'ID')->sortable();
         $grid->column('category.name', 'Categoria');
@@ -31,10 +31,10 @@ class ChannelsSubcategoryController extends AdminController
 
     protected function form()
     {
-        $form = new Form(new ChannelsSubcategory);
+        $form = new Form(new ChannelSubcategory);
 
         $form->select('category_id', 'Categoria')->options(
-            \App\Models\ChannelsCategory::pluck('name', 'id')
+            \App\Models\ChannelCategory::pluck('name', 'id')
         )->rules('required');
         $form->text('name', 'Nome')->rules('required|min:3|max:100');
 
@@ -43,7 +43,7 @@ class ChannelsSubcategoryController extends AdminController
 
     protected function detail($id)
     {
-        $show = new Show(ChannelsSubcategory::findOrFail($id));
+        $show = new Show(ChannelSubcategory::findOrFail($id));
 
         $show->field('id', 'ID');
         $show->field('category.name', 'Categoria');
