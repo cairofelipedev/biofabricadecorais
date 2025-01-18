@@ -21,10 +21,10 @@ class MktPostController extends AdminController
         $grid = new Grid(new MktPost);
 
         $grid->column('id', __('ID'))->sortable();
-        $grid->column('name', 'Nome');
-        $grid->column('book_id', 'Livro')->display(function ($value) {
+        $grid->column('name', 'Título');
+        $grid->column('book_id', 'Caderno')->display(function ($value) {
             $book = MktBook::find($value);
-            return $book ? $book->name : 'Livro não encontrado';
+            return $book ? $book->name : 'Caderno não encontrado';
         });
         $grid->column('public_id', 'Público')->display(function ($value) {
             $public = MktPublic::find($value);
@@ -92,13 +92,15 @@ class MktPostController extends AdminController
         $form->select('public_id', 'Público')
             ->options(MktPublic::pluck('name', 'id'))
             ->rules('required');
-        $form->text('type', 'Tipo')->rules('required');
+        $form->select('type', 'Tipo')->options([
+            'programado' => 'Programado',
+            'sobdemanda' => 'Sob Demanda'
+        ])->rules('required');
         $form->datetime('date_start', 'Data de Início')->rules('required|date');
         $form->datetime('date_end', 'Data de Fim')->rules('nullable|date|after:date_start');
         $form->select('status', 'Status')->options([
-            'active' => 'Ativo',
-            'inactive' => 'Inativo',
-            'draft' => 'Rascunho',
+            'active' => 'Pronto',
+            'inactive' => 'Em Andamento'
         ])->rules('required');
 
         return $form;
