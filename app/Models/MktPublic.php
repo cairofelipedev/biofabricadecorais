@@ -15,4 +15,17 @@ class MktPublic extends Model
     {
         return $this->hasMany(MktPost::class, 'public_id');
     }
+
+    public function category()
+    {
+        return $this->belongsTo(PublicCategory::class, 'id_category');
+    }
+
+    /**
+     * Relação com a subcategoria.
+     */
+    public function subcategory()
+    {
+        return $this->belongsTo(PublicSubcategory::class, 'id_subcategory');
+    }
 }

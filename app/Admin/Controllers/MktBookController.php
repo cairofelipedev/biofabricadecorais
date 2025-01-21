@@ -6,21 +6,23 @@ use OpenAdmin\Admin\Controllers\AdminController;
 use OpenAdmin\Admin\Form;
 use OpenAdmin\Admin\Grid;
 use OpenAdmin\Admin\Show;
-use App\Models\MktBook;
+use App\Models\MktPublic;
+use App\Models\PublicCategory;
+use App\Models\PublicSubcategory;
 
-class MktBookController extends AdminController
+class MktPublicController extends AdminController
 {
-    protected $title = 'Cadernos';
+    protected $title = 'Públicos';
 
     protected function grid()
     {
-        $grid = new Grid(new MktBook);
+        $grid = new Grid(new MktPublic);
 
         $grid->column('id', __('ID'))->sortable();
         $grid->column('name', 'Nome');
-        $grid->column('category', 'Categoria');
-        $grid->column('description', 'Descrição')->limit(50); // Exibe até 50 caracteres
-        $grid->column('type', 'Tipo');
+        $grid->column('category.name', 'Categoria'); // Exibe o nome da categoria
+        $grid->column('subcategory.name', 'Subcategoria'); // Exibe o nome da subcategoria
+        $grid->column('definition', 'Definição')->limit(50); // Limita a exibição a 50 caracteres
         $grid->column('created_at', __('Criado em'))->display(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
         });
@@ -33,13 +35,13 @@ class MktBookController extends AdminController
 
     protected function detail($id)
     {
-        $show = new Show(MktBook::findOrFail($id));
+        $show = new Show(MktPublic::findOrFail($id));
 
         $show->field('id', __('ID'));
         $show->field('name', 'Nome');
-        $show->field('category', 'Categoria');
-        $show->field('description', 'Descrição');
-        $show->field('type', 'Tipo');
+        $show->field('category.name', 'Categoria');
+        $show->field('subcategory.name', 'Subcategoria');
+        $show->field('definition', 'Definição');
         $show->field('created_at', __('Criado em'))->as(function ($value) {
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i:s');
         });
@@ -52,18 +54,17 @@ class MktBookController extends AdminController
 
     protected function form()
     {
-        $form = new Form(new MktBook);
+        $form = new Form(new MktPublic);
 
         $form->display('id', __('ID'));
         $form->text('name', 'Nome')->rules('required');
-        $form->text('category', 'Categoria')->rules('required');
-        $form->textarea('description', 'Descrição')->rules('nullable|max:500');
-        $form->select('type', 'Tipo')->options([
-            'lote' => 'Lote',
-            'mista' => 'Mista',
-            'sobdemanda' => 'Sob Demanda',
-            'periodica' => 'Periódica',
-        ])->rules('required');
+        $form->select('id_category', 'Categoria')
+            ->options(PublicCategory::pluck('name', 'id'))
+            ->rules('required');
+        $form->select('id_subcategory', 'Subcategoria')
+            ->options(PublicSubcategory::pluck('name', 'id'))
+            ->rules('required');
+        $form->textarea('definition', 'Definição')->rules('nullable|max:500'); // Campo de texto para definição com limite de 500 caracteres
 
         return $form;
     }

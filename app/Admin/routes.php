@@ -46,6 +46,8 @@ Route::group([
 
     $router->resource('marketing-posts', 'MktPostController');
     $router->resource('publicos', 'MktPublicController');
+    $router->resource('publicos-categorias', 'PublicCategoryController');
+    $router->resource('publicos-subcategorias', 'PublicSubcategoryController');
     $router->resource('cadernos', 'MktBookController');
     $router->resource('kits', 'KitsController');
 
@@ -53,4 +55,5 @@ Route::group([
     $router->resource('canais-subcategorias', 'ChannelSubcategoryController');
 
     $router->resource('posts-categorias', 'MktPostCategoryController');
+
 });
