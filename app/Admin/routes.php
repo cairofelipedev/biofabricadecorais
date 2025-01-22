@@ -51,9 +51,9 @@ Route::group([
     $router->resource('cadernos', 'MktBookController');
     $router->resource('kits', 'KitsController');
 
-    $router->resource('canais', 'ChannelCategoryController');
+    $router->resource('canais', 'ChannelController');
+    $router->resource('canais-categorias', 'ChannelCategoryController');
     $router->resource('canais-subcategorias', 'ChannelSubcategoryController');
 
     $router->resource('posts-categorias', 'MktPostCategoryController');
-
 });
