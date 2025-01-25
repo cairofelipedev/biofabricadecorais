@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { usePage } from '@inertiajs/react';
 import axios from 'axios';
 import Swal from 'sweetalert2';
-import CarroucelProducts from "@/Components/Loja/Product/CarroucelProducts";
+import SliderProducts from "@/Components/Loja/Product/SliderProducts";
 
 export default function HeroProduct({ setProductName }) {
     const { props } = usePage();
@@ -56,17 +56,15 @@ export default function HeroProduct({ setProductName }) {
                         <div className="bg-white rounded p-6">
                             <div className="lg:grid lg:grid-cols-2 lg:gap-10">
                                 <div className="lg:grid lg:grid-cols-5 gap-3 ">
-                                    <div className="col-span-3 mb-2 h-[100%]">
-                                        <img className="rounded-xl w-full object-cover " src={`/uploads/${product.img}`} />
-                                    </div>
-                                    <div className="col-span-2 order-last md:order-first ">
-                                        <CarroucelProducts images={product.images} />
+                                    <div className="col-span-4 mb-2">
+                                        <img className="w-full object-cover pb-5" src={`/uploads/${product.img}`} />
+                                        <SliderProducts images={product.images} />
                                     </div>
                                 </div>
                                 <div className="flex-1 flex flex-col justify-between">
                                     <div className="pt-5">
                                         <h1 className="text-3xl font-bold mb-4">{product.name}</h1>
-                                        <p className="text-2xl font-bold mb-4 text-bfcblue">R$ {product.value}</p>
+                                        {/* <p className="text-2xl font-bold mb-4 text-bfcblue">R$ {product.value}</p> */}
                                         <p className="mb-4 text-[#787878] text-[15px]">{product.description}</p>
 
                                         {/* Condicionalmente renderize o botão e a tabela de datas se o produto for do tipo 1 */}
