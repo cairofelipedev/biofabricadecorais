@@ -10,7 +10,7 @@ use App\Models\MktPublic;
 use App\Models\PublicCategory;
 use App\Models\PublicSubcategory;
 
-class MktPublicController extends AdminController
+class MktBookController extends AdminController
 {
     protected $title = 'Públicos';
 

@@ -31,9 +31,9 @@ export default function ProductCards() {
                 text2={'Premiado no mercado do turismo, já contou com mais de 400 visitantes no cultivo de cerca de 2.000 corais em Porto de Galinhas (Ipojuca, PE) em uma jornada imersiva de sustentabilidade e impacto social.'}
             />
 
-            <Diff />
+            {/* <Diff />
 
-            <VideoArea onePage={true}/>
+            <VideoArea onePage={true}/> */}
 
             <Premios onePage={true}/>
 
