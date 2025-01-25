@@ -12,18 +12,8 @@ use Illuminate\Support\Facades\Validator;
 
 class ProductController extends AdminController
 {
-    /**
-     * Title for current resource.
-     *
-     * @var string
-     */
     protected $title = 'Produtos';
 
-    /**
-     * Make a grid builder.
-     *
-     * @return Grid
-     */
     protected function grid()
     {
         $grid = new Grid(new Product);
@@ -31,11 +21,14 @@ class ProductController extends AdminController
         $grid->column('id', __('ID'))->sortable();
         $grid->column('name', 'Nome');
         $grid->column('type', 'Tipo de produto')->display(function ($typeId) {
-            return Type::find($typeId)->name ?? '-'; // Busca o nome pelo ID
+            return Type::find($typeId)->name ?? '-';
         });
 
         $grid->column('value', 'Valor')->display(function ($value) {
             return "R$" . $value;
+        });
+        $grid->column('link', 'Link')->display(function ($value) {
+            return $value ? '<a href="' . $value . '" target="_blank">Acessar</a>' : '-';
         });
         $grid->column('file', 'Jornada')->display(function ($value) {
             return $value ? '<a href="' . asset("uploads/" . $value) . '" target="_blank">Baixar</a>' : '-';
@@ -53,12 +46,6 @@ class ProductController extends AdminController
         return $grid;
     }
 
-    /**
-     * Make a show builder.
-     *
-     * @param mixed   $id
-     * @return Show
-     */
     protected function detail($id)
     {
         $show = new Show(Product::findOrFail($id));
@@ -66,10 +53,13 @@ class ProductController extends AdminController
         $show->field('id', __('ID'));
         $show->field('name', 'Nome');
         $show->field('type', 'Tipo')->as(function ($typeId) {
-            return Type::find($typeId)->name ?? '-'; // Busca o nome pelo ID
+            return Type::find($typeId)->name ?? '-';
         });
         $show->field('value', 'Valor')->as(function ($value) {
             return "R$" . $value;
+        });
+        $show->field('link', 'Link')->as(function ($value) {
+            return $value ? '<a href="' . $value . '" target="_blank">Acessar</a>' : '-';
         });
         $show->field('file', 'Jornada')->as(function ($value) {
             return $value ? '<a href="' . asset("storage/" . $value) . '" target="_blank">Baixar</a>' : '-';
@@ -87,11 +77,6 @@ class ProductController extends AdminController
         return $show;
     }
 
-    /**
-     * Make a form builder.
-     *
-     * @return Form
-     */
     protected function form()
     {
         $form = new Form(new Product);
@@ -100,10 +85,11 @@ class ProductController extends AdminController
         $form->text('name', 'Nome do produto')->rules('required|min:6|max:100');
         $form->currency("value", "Valor do produto")->symbol('R$')->rules('required');
         $form->select('type', 'Tipo de produto')
-            ->options(Type::pluck('name', 'id')->toArray()) // Busca 'id' como chave e 'name' como valor.
+            ->options(Type::pluck('name', 'id')->toArray())
             ->rules('required')
             ->attribute('id', 'type-product');
         $form->textarea("description", 'Descrição do produto')->rows(10)->rules('required');
+        $form->text('link', 'Link do produto')->rules('nullable|url')->help('URL do produto');
         $form->image('img', 'Imagem principal')
             ->uniqueName()
             ->removable()
@@ -120,8 +106,8 @@ class ProductController extends AdminController
             ->downloadable()
             ->help('Faça upload de um arquivo. Tamanho máximo: 2MB')
             ->rules('nullable|file|max:2048');
-        $form->switch('publication', 'Publicação')
-            ->default(0);
+        $form->switch('publication', 'Publicação')->default(0);
+
         $form->saving(function (Form $form) {
             $floatValue = floatval($form->value);
             $validator = Validator::make(

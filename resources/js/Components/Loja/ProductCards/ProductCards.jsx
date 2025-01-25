@@ -134,18 +134,18 @@ export function SkeletonCard() {
 // Card
 export function Card({ name, description, slug, image }) {
     return (
-        <article className={`${style.card} grid grid-cols-2 gap-10 pt-20 mx-auto max-w-6xl items-center`}>
+        <article className={`${style.card} lg:grid lg:grid-cols-2 gap-10 mt-20 mx-auto max-w-6xl items-center shadow-lg rounded-xl`}>
             <div className={style.imageArea}>
                 <img src={`/uploads/${image}`} />
             </div>
-            <div>
+            <div className="px-5">
                 <h1 className={style.nameProduct}>{name}</h1>
                 <div className={style.buyArea}>
                     <div className={style.priceArea}>
                         <h2 className={style.price}>{description}</h2>
                     </div>
-                    <a className={style.buyButton} href={`/loja/produto/${slug}`}>
-                        <svg width="15" height="18" viewBox="0 0 15 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <a className={`${style.buyButton} relative left-5`} href={`/loja/produto/${slug}`}>
+                        <svg width="15" height="30" viewBox="0 0 15 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M8.57185 2.8125C8.57185 2.19023 8.09305 1.6875 7.50042 1.6875C6.90778 1.6875 6.42899 2.19023 6.42899 2.8125V7.875H1.60756C1.01493 7.875 0.536133 8.37773 0.536133 9C0.536133 9.62227 1.01493 10.125 1.60756 10.125H6.42899V15.1875C6.42899 15.8098 6.90778 16.3125 7.50042 16.3125C8.09305 16.3125 8.57185 15.8098 8.57185 15.1875V10.125H13.3933C13.9859 10.125 14.4647 9.62227 14.4647 9C14.4647 8.37773 13.9859 7.875 13.3933 7.875H8.57185V2.8125Z" fill="white" />
                         </svg>
                     </a>

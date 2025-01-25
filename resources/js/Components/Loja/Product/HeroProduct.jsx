@@ -40,29 +40,6 @@ export default function HeroProduct({ setProductName }) {
             });
             Swal.fire('Sucesso', addItemResponse.data.message, 'success');
             window.location.reload();
-            // Verifica se o carrinho está vazio
-            // if (cartItems.length === 0) {
-            // Se estiver vazio, adiciona o produto
-            // const addItemResponse = await axios.post('/api/cart/add', {
-            //     product_id: id,
-            //     quantity: 1,
-            // });
-            // Swal.fire('Sucesso', addItemResponse.data.message, 'success');
-            // window.location.reload();
-            // } else {
-            // Se não estiver vazio, verifica se o produto já está no carrinho
-            // const productInCart = cartItems.find(item => item.product_id == id);
-            // if (productInCart) {
-            //     Swal.fire('Info', 'Produto já está no carrinho', 'info');
-            // } else {
-            // Adiciona o produto ao carrinho
-            //         const addItemResponse = await axios.post('/api/cart/add', {
-            //             product_id: id,
-            //             quantity: 1,
-            //         });
-            //         Swal.fire('Sucesso', addItemResponse.data.message, 'success');
-            //     }
-            // }
         } catch (error) {
             console.error('Erro ao verificar ou adicionar ao carrinho:', error);
             Swal.fire('Erro', 'Não foi possível verificar ou adicionar ao carrinho', 'error');
@@ -93,7 +70,7 @@ export default function HeroProduct({ setProductName }) {
                                         <p className="mb-4 text-[#787878] text-[15px]">{product.description}</p>
 
                                         {/* Condicionalmente renderize o botão e a tabela de datas se o produto for do tipo 1 */}
-                                        {product.type == 1 && (
+                                        {/* {product.type == 1 && (
                                             <>
                                                 <button
                                                     onClick={() => setShowDates(!showDates)}
@@ -124,21 +101,28 @@ export default function HeroProduct({ setProductName }) {
                                                     </div>
                                                 )}
                                             </>
-                                        )}
+                                        )} */}
 
-                                        <button
+                                        {/* <button
                                             onClick={addToCart}
                                             className="bg-bfcblue transition-[.2s] text-white mt-[10px] py-[10px] px-[20px] font-semibold rounded-full hover:bg-[#35bbed] mr-2"
                                         >
                                             + Adicionar ao Carrinho
-                                        </button>
+                                        </button> */}
+                                        <a href={product.link}>
+                                            <button
+                                                className="bg-bfcblue transition-[.2s] text-white mt-[10px] py-[10px] px-[20px] font-semibold rounded-full hover:bg-[#35bbed] mr-2"
+                                            >
+                                                Compre aqui
+                                            </button>
+                                        </a>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     )
                 )}
-            </section>
+            </section >
         </>
     );
 }
