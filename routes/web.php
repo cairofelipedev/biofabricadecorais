@@ -118,6 +118,10 @@ Route::get('/educa-bio', function () {
     return Inertia::render('EducaBio');
 });
 
+Route::get('/galeria', function () {
+    return Inertia::render('Galeria');
+});
+
 
 Route::middleware(['auth', 'check.role:parceiro'])->group(function () {
     Route::get('/clientes', [ClientController::class, 'index'])->name('clientes');

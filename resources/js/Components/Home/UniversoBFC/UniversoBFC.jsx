@@ -66,7 +66,7 @@ export default function UniversoBFC() {
                 text={'Galeria'}
                 image={'./universo6.png'}
                 alt={'Image Spot'}
-                href={'/'} // Adicionando o link
+                href={'/galeria'} // Adicionando o link
             />
             <Gridspot
                 classe={style.five}
