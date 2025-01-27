@@ -9,7 +9,7 @@ export default function ContainerImages() {
                 <div className={style.areaTitle}>
                     <h2>Turismo Regenerativo</h2>
                     <div className={style.number}>
-                        <p>25</p>
+                        {/* <p>25</p> */}
                     </div>
                 </div>
                 
@@ -69,7 +69,7 @@ export default function ContainerImages() {
                 <div className={style.areaTitle}>
                     <h2>Adoção</h2>
                     <div className={style.number}>
-                        <p>25</p>
+                        {/* <p>25</p> */}
                     </div>
                 </div>
                 

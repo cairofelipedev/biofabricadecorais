@@ -33,9 +33,8 @@ export default function ResultCards() {
 export function Filters() {
     return (
         <>
-            <div className="grid grid-cols-4 space-x-5">
+            {/* <div className="grid grid-cols-4 space-x-5">
                 <aside className={style.filtersContainer}>
-                    {/* Conteúdo dos filtros */}
                     <img src="https://coralgardeners.org/cdn/shop/files/RBRNCG-0766.jpg?v=1670835919&width=1000" alt="" className="w-full" />
                     <div className={style.textFilter}>
                         <h2>Ajude o nossa causa consumindo os produtos BFC</h2>
@@ -48,7 +47,6 @@ export function Filters() {
                     </div>
                 </aside>
                 <aside className={style.filtersContainer}>
-                    {/* Conteúdo dos filtros */}
                     <img src="https://coralgardeners.org/cdn/shop/files/RBRNCG-0766.jpg?v=1670835919&width=1000" alt="" />
                     <div className={style.textFilter}>
                         <h2>Ajude o nossa causa consumindo os produtos BFC</h2>
@@ -61,7 +59,6 @@ export function Filters() {
                     </div>
                 </aside>
                 <aside className={style.filtersContainer}>
-                    {/* Conteúdo dos filtros */}
                     <img src="https://coralgardeners.org/cdn/shop/files/RBRNCG-0766.jpg?v=1670835919&width=1000" alt="" />
                     <div className={style.textFilter}>
                         <h2>Ajude o nossa causa consumindo os produtos BFC</h2>
@@ -74,7 +71,6 @@ export function Filters() {
                     </div>
                 </aside>
                 <aside className={style.filtersContainer}>
-                    {/* Conteúdo dos filtros */}
                     <img src="https://coralgardeners.org/cdn/shop/files/RBRNCG-0766.jpg?v=1670835919&width=1000" alt="" />
                     <div className={style.textFilter}>
                         <h2>Ajude o nossa causa consumindo os produtos BFC</h2>
@@ -86,7 +82,7 @@ export function Filters() {
                         </a>
                     </div>
                 </aside>
-            </div>
+            </div> */}
         </>
     );
 }
