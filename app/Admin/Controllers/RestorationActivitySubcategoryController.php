@@ -11,25 +11,17 @@ use App\Models\RestorationActivityCategory;
 
 class RestorationActivitySubcategoryController extends AdminController
 {
-    /**
-     * Título do recurso.
-     *
-     * @var string
-     */
     protected $title = 'Subcategorias de Atividades de Restauração';
 
-    /**
-     * Constrói o grid.
-     *
-     * @return Grid
-     */
     protected function grid()
     {
         $grid = new Grid(new RestorationActivitySubcategory);
+        $grid->model()->orderBy('created_at', 'desc');
 
         $grid->column('id', 'ID')->sortable();
         $grid->column('name', 'Nome');
         $grid->column('category.name', 'Categoria');
+        $grid->column('frequency', 'Frequência'); // Nova coluna
         $grid->column('allow_description', 'Permite Descrição')->bool();
         $grid->column('allow_geolocation', 'Permite Geolocalização')->bool();
         $grid->column('allow_lote', 'Permite Lote')->bool();
@@ -40,11 +32,6 @@ class RestorationActivitySubcategoryController extends AdminController
         return $grid;
     }
 
-    /**
-     * Constrói o formulário.
-     *
-     * @return Form
-     */
     protected function form()
     {
         $form = new Form(new RestorationActivitySubcategory);
@@ -57,16 +44,17 @@ class RestorationActivitySubcategoryController extends AdminController
         $form->switch('allow_geolocation', 'Permite Geolocalização');
         $form->switch('allow_lote', 'Permite Lote');
         $form->switch('allow_images', 'Permite Imagens');
+        $form->select('frequency', 'Frequência') // Select com as opções
+            ->options([
+                'Mensal' => 'Mensal',
+                'Diário' => 'Diário',
+                'Sob Demanda' => 'Sob Demanda',
+            ])
+            ->rules('required');
 
         return $form;
     }
 
-    /**
-     * Constrói a visão de detalhes.
-     *
-     * @param mixed $id
-     * @return Show
-     */
     protected function detail($id)
     {
         $show = new Show(RestorationActivitySubcategory::findOrFail($id));
@@ -86,6 +74,7 @@ class RestorationActivitySubcategoryController extends AdminController
         $show->field('allow_images', 'Permite Imagens')->as(function ($value) {
             return $value ? 'Sim' : 'Não';
         });
+        $show->field('frequency', 'Frequência'); // Nova coluna
         $show->field('created_at', 'Criado em');
         $show->field('updated_at', 'Atualizado em');
 

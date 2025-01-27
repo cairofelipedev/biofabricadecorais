@@ -20,7 +20,9 @@ class RestorationActivitySubcategory extends Model
         'allow_geolocation',
         'allow_lote',
         'allow_images',
+        'frequency', // Nova coluna
     ];
+
     // Relacionamento com a categoria
     public function category()
     {
