@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Client;
 use App\Models\Contact;
 use Illuminate\Http\Request;
 
@@ -65,5 +66,38 @@ class ContactController extends Controller
     {
         $contact->delete();
         return response()->json(null, 204);
+    }
+
+    public function convertToClient($id)
+    {
+        $contact = Contact::find($id);
+
+        if (!$contact) {
+            return response()->json(['error' => 'Contato não encontrado.'], 404);
+        }
+
+        // Verifica se já existe um cliente com o mesmo email
+        $existingClient = Client::where('email', $contact->email)->first();
+
+        if (!$existingClient) {
+            // Cria o cliente com status "pre"
+            $client = Client::create([
+                'name' => $contact->name,
+                'email' => $contact->email,
+                'whatsapp' => $contact->whatsapp,
+                'status' => 'pre',
+                'type' => '4'
+            ]);
+
+            // Atualiza o status do contato para "pre"
+            $contact->update(['status' => 'pre']);
+
+            return response()->json([
+                'message' => 'Contato convertido para cliente com sucesso.',
+                'client' => $client,
+            ], 201);
+        }
+
+        return response()->json(['error' => 'Cliente já existente.'], 409);
     }
 }
