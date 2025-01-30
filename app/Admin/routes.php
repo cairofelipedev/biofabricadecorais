@@ -56,4 +56,5 @@ Route::group([
     $router->resource('canais-subcategorias', 'ChannelSubcategoryController');
 
     $router->resource('posts-categorias', 'MktPostCategoryController');
+    $router->resource('banners', 'BannerController');
 });
