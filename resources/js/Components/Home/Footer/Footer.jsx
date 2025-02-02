@@ -124,43 +124,43 @@ export default function Footer() {
                 {/* Images Floating */}
                 <motion.img
                     className={`${style.floatingImage} ${style.first}`}
-                    src="https://sitenovo.biofabricadecorais.com/bio5.png" alt="Image Floating"
+                    src="https://biofabricadecorais.com/bio5.png" alt="Image Floating"
                     scrollYProgress={scrollYProgress}
                     style={{ top: topFloatingSm }}
                 />
                 <motion.img
                     className={`${style.floatingImage} ${style.second}`}
-                    src="https://sitenovo.biofabricadecorais.com/bio6.jpg" alt="Image Floating"
+                    src="https://biofabricadecorais.com/bio6.jpg" alt="Image Floating"
                     scrollYProgress={scrollYProgress}
                     style={{ top: topFloatingLg }}
                 />
                 <motion.img
                     className={`${style.floatingImage} ${style.third}`}
-                    src="https://sitenovo.biofabricadecorais.com/bio4.png" alt="Image Floating"
+                    src="https://biofabricadecorais.com/bio4.png" alt="Image Floating"
                     scrollYProgress={scrollYProgress}
                     style={{ top: topFloatingX }}
                 />
                 <motion.img
                     className={`${style.floatingImage} ${style.fouth}`}
-                    src="https://sitenovo.biofabricadecorais.com/bio2.png" alt="Image Floating"
+                    src="https://biofabricadecorais.com/bio2.png" alt="Image Floating"
                     scrollYProgress={scrollYProgress}
                     style={{ top: topFloatingXL }}
                 />
                 <motion.img
                     className={`${style.floatingImage} ${style.five}`}
-                    src="https://sitenovo.biofabricadecorais.com/bio7.jpg" alt="Image Floating"
+                    src="https://biofabricadecorais.com/bio7.jpg" alt="Image Floating"
                     scrollYProgress={scrollYProgress}
                     style={{ top: topFloatingFive }}
                 />
                 <motion.img
                     className={`${style.floatingImage} ${style.six}`}
-                    src="https://sitenovo.biofabricadecorais.com/bio3.jpg" alt="Image Floating"
+                    src="https://biofabricadecorais.com/bio3.jpg" alt="Image Floating"
                     scrollYProgress={scrollYProgress}
                     style={{ top: topFloatingSix }}
                 />
                 <motion.img
                     className={`${style.floatingImage} ${style.seven}`}
-                    src="https://sitenovo.biofabricadecorais.com/bio1.png" alt="Image Floating"
+                    src="https://biofabricadecorais.com/bio1.png" alt="Image Floating"
                     scrollYProgress={scrollYProgress}
                     style={{ top: topFloatingSeven }}
                 />
