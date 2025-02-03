@@ -24,7 +24,8 @@ class Client extends Model
         'country',
         'postal_code',
         'type',
-        'whatsapp'
+        'whatsapp',
+        'status'
     ];
 
     public function mapType($types)

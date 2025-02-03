@@ -26,6 +26,11 @@ class ContactController extends AdminController
         $grid->column('email', 'Email')->display(function ($email) {
             return empty($email) || strtolower($email) === 'n/a' ? 'não informado' : $email;
         });
+        $grid->column('pre_cliente', 'Pré Cliente')->display(function () {
+            $url = route('contacts.convert-to-client', ['id' => $this->id]); // Rota correta com ID dinâmico
+            $label = 'Pré Cliente';
+            return "<a href='{$url}' target='_blank' class='btn btn-primary'>{$label}</a>";
+        });
         $grid->column('whatsapp', 'WhatsApp')->display(function ($whatsapp) {
             return empty($whatsapp) || strtolower($whatsapp) === 'n/a' ? 'não informado' : $whatsapp;
         });
@@ -84,7 +89,7 @@ class ContactController extends AdminController
 
         return $grid;
     }
-    
+
     // Função para renderizar o formulário (Form)
     protected function form()
     {

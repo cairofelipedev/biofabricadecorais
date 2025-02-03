@@ -77,4 +77,4 @@ Route::get('/restoration-activity-categories', [RestorationActivityCategoryContr
 
 Route::get('/restoration-activity-subcategories/{categoryId}', [RestorationActivityCategoryController::class, 'subcategories']);
 
-Route::get('/contacts/{id}/convert-to-client', [ContactController::class, 'convertToClient']);
+Route::get('/contacts/{id}/convert-to-client', [ContactController::class, 'convertToClient'])->name('contacts.convert-to-client');;

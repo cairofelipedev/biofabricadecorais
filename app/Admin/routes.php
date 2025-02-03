@@ -58,4 +58,6 @@ Route::group([
     $router->resource('posts-categorias', 'MktPostCategoryController');
     $router->resource('banners', 'BannerController');
     $router->resource('mosaico', 'MosaicoController');
+
+    $router->resource('pre-clientes', 'PreClientController');
 });
