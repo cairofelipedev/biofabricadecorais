@@ -10,14 +10,14 @@ const TrabalheConosco = () => {
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {/* Biovoluntário */}
+                {/* Biovistante */}
                 <div className="bg-white p-6 shadow-lg rounded-lg">
-                    <h2 className="text-2xl font-bold mb-4">Seja um Biovoluntário</h2>
+                    <h2 className="text-2xl font-bold mb-4">Seja um Biovistante</h2>
                     <p className="mb-4">
-                        Destinado a moradores das localidades onde trabalhamos. Venha fazer a diferença para os corais! Junte-se à BFC e seja um biovoluntário.
+                        Destinado a moradores das localidades onde trabalhamos. Venha fazer a diferença para os corais! Junte-se à BFC e seja um biovistante.
                     </p>
-                    <Link href="/contato#biovoluntario" className="bg-bfcblue hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full">
-                        Seja um Biovoluntário
+                    <Link href="/contato#biovistante" className="bg-bfcblue hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full">
+                        Seja um Biovistante
                     </Link>
                 </div>
 

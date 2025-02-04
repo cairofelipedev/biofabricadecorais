@@ -18,12 +18,12 @@ export default function ProductCards() {
     return (
         <main className="blueBackground">
             <Head title="Turismo Regenerativo" />
-            
+
             <NavBar scrollEffect="true" />
 
             <HeroExperiences />
 
-            <WhatIs 
+            <WhatIs
                 image={'./turismo.webp'}
                 alt={'Imagem mesa de Turismo Regenerativo'}
                 title={'Envolve a Biofábrica de Corais, a comunidade local e os bioturistas na restauração dos recifes de corais. '}
@@ -34,10 +34,11 @@ export default function ProductCards() {
             {/* <Diff />
 
             <VideoArea onePage={true}/> */}
-
-            <Premios onePage={true}/>
-
             <About />
+
+            <Premios onePage={true} />
+
+
 
             <Comunication />
 

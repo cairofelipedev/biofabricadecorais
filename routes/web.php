@@ -122,9 +122,9 @@ Route::get('/galeria', function () {
     return Inertia::render('Galeria');
 });
 
-Route::get('/redirect-to-pre-clientes', function () {
-    return redirect()->route('admin.pre-clients');
-})->name('redirect.to.pre.clients');
+Route::get('/blog', function () {
+    return Inertia::render('Blog/BlogPage');
+});
 
 
 Route::middleware(['auth', 'check.role:parceiro'])->group(function () {
