@@ -68,17 +68,17 @@ export default function Footer() {
                 <div className={style.iconDecor}>
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <g clip-path="url(#clip0_611_319)">
-                        <path d="M12 12L20 7.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M12 12V21" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M12 12L4 7.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M12 12L20 16.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M12 3V12" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M12 12L4 16.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 12L20 7.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M12 12V21" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M12 12L4 7.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M12 12L20 16.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M12 3V12" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M12 12L4 16.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                         </g>
                         <defs>
-                        <clipPath id="clip0_611_319">
-                        <rect width="24" height="24" fill="white"/>
-                        </clipPath>
+                            <clipPath id="clip0_611_319">
+                                <rect width="24" height="24" fill="white" />
+                            </clipPath>
                         </defs>
                     </svg>
                 </div>
@@ -174,42 +174,38 @@ export default function Footer() {
                     <div className={style.iconDecoInter}>
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <g clip-path="url(#clip0_611_319)">
-                            <path d="M12 12L20 7.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M12 12V21" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M12 12L4 7.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M12 12L20 16.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M12 3V12" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M12 12L4 16.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12L20 7.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M12 12V21" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M12 12L4 7.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M12 12L20 16.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M12 3V12" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M12 12L4 16.5" stroke="#0049C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                             </g>
                             <defs>
-                            <clipPath id="clip0_611_319">
-                            <rect width="24" height="24" fill="white"/>
-                            </clipPath>
+                                <clipPath id="clip0_611_319">
+                                    <rect width="24" height="24" fill="white" />
+                                </clipPath>
                             </defs>
                         </svg>
                     </div>
 
                     {/* Background Video */}
-                    <video className={style.videoBackground}
-                        src="./video/video1.mp4"
-                        autoPlay='true'
-                        loop='true'
-                        muted='true'
-                    >
-                    </video>
+                    <img className={style.videoBackground}
+                        src="./BANNER-06.jpg"
+                    />
 
                     {/* Scroll Animation */}
                     <span className={style.scrollAnimationArea}>
                         <div className={style.mouseBody}>
                             <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <g clip-path="url(#clip0_612_329)">
-                                <path d="M5.57227 16.9999C11.8841 16.9999 17.0008 11.8832 17.0008 5.57129C17.0008 11.8832 22.1175 16.9999 28.4294 16.9999C22.1175 16.9999 17.0008 22.1166 17.0008 28.4285C17.0008 22.1166 11.8841 16.9999 5.57227 16.9999Z" fill="white"/>
-                                <path opacity="0.3" d="M33 17C33 25.8366 25.8366 33 17 33M33 17C33 8.16344 25.8366 1 17 1M33 17C33 12.5817 25.8366 9 17 9C8.16344 9 1 12.5817 1 17M33 17C33 21.4183 25.8366 25 17 25C8.16344 25 1 21.4183 1 17M17 33C8.16344 33 1 25.8366 1 17M17 33C21.4183 33 25 25.8366 25 17C25 8.16344 21.4183 1 17 1M17 33C12.5817 33 9 25.8366 9 17C9 8.16344 12.5817 1 17 1M17 1C8.16344 1 1 8.16344 1 17" stroke="white"/>
+                                    <path d="M5.57227 16.9999C11.8841 16.9999 17.0008 11.8832 17.0008 5.57129C17.0008 11.8832 22.1175 16.9999 28.4294 16.9999C22.1175 16.9999 17.0008 22.1166 17.0008 28.4285C17.0008 22.1166 11.8841 16.9999 5.57227 16.9999Z" fill="white" />
+                                    <path opacity="0.3" d="M33 17C33 25.8366 25.8366 33 17 33M33 17C33 8.16344 25.8366 1 17 1M33 17C33 12.5817 25.8366 9 17 9C8.16344 9 1 12.5817 1 17M33 17C33 21.4183 25.8366 25 17 25C8.16344 25 1 21.4183 1 17M17 33C8.16344 33 1 25.8366 1 17M17 33C21.4183 33 25 25.8366 25 17C25 8.16344 21.4183 1 17 1M17 33C12.5817 33 9 25.8366 9 17C9 8.16344 12.5817 1 17 1M17 1C8.16344 1 1 8.16344 1 17" stroke="white" />
                                 </g>
                                 <defs>
-                                <clipPath id="clip0_612_329">
-                                <rect width="34" height="34" fill="white"/>
-                                </clipPath>
+                                    <clipPath id="clip0_612_329">
+                                        <rect width="34" height="34" fill="white" />
+                                    </clipPath>
                                 </defs>
                             </svg>
                         </div>

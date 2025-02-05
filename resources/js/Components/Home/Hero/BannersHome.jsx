@@ -92,6 +92,7 @@ export default function SimpleSlider() {
                         src={`/banners/banner1.jpg`}
                         className="w-full h-full object-cover"
                         alt=""
+                        loading="lazy"
                     />
                     <div className="absolute inset-0 items-center justify-start text-white z-10">
                         <div className={style.middleText}>
@@ -113,6 +114,7 @@ export default function SimpleSlider() {
                         src={`/banners/banner2.jpg`}
                         className="w-full h-full object-cover"
                         alt=""
+                        loading="lazy"
                     />
                     <div className="absolute inset-0 items-center justify-start text-white z-10">
                         <div className={style.middleText}>

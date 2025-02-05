@@ -3,7 +3,7 @@ import style from './CarroselAtividade.module.css'
 export function CardCarrosel({ cidade, localização, img, alt }) {
     return (
         <article className={style.card}>
-            <img src={img} alt={alt} />
+            <img loading="lazy" src={img} alt={alt} />
             <div className={style.areaInformation}>
                 <h1 className='font-versus-semibold'>{cidade}</h1>
                 <div className={style.areaSpans}>

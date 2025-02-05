@@ -19,14 +19,14 @@ export default function Contact() {
             <NavBar />
             <HeroExperiences />
             <WhatIs 
-                image={'./turismo.webp'}
+                image={'./bbfefvc.png'}
                 alt={'Imagem mesa de Turismo Regenerativo'}
                 title={'Envolve a Biofábrica de Corais, a comunidade local e os bioturistas na restauração dos recifes de corais. '}
                 text={'Possui 3 categorias de produtos, a primeira corresponde a linha de vestuários da Biofábrica e acessórios,  enquanto a segunda e terceira categoria, correspondem a nossa colaboração com artistas e artesãos engajados na causa ambiental, onde oferecemos obras exclusivas produzidas pelos mesmos.'}
                 text2={'Nesta jornada buscamos transcender as fronteiras do presencial e da arte, ligando pessoas em diferentes localidades com o trabalho de restauração ambiental promovido pela Biofábrica de Corais.'}
             />
-            <Diff />
-            <Categories />
+            {/* <Diff />
+            <Categories /> */}
             {/* <BfcYou /> */}
             <Footer />
         </>

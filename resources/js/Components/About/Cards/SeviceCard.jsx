@@ -9,7 +9,7 @@ export default function SimpleCard({urlImage, label, animationClass, linkClassAn
             {/* Imagem Area */}
             <div className={`${style.simpleCardImage}`}>
                 <div className={style.imageArea}>
-                    <img className={style.backgroundImageCard}  src={urlImage} alt="" />
+                    <img loading="lazy" className={style.backgroundImageCard}  src={urlImage} alt="" />
                 </div>
                 
                 <h1>{label}</h1>
@@ -20,7 +20,7 @@ export default function SimpleCard({urlImage, label, animationClass, linkClassAn
                     </svg>
                 </span>
 
-                <img className={style.iconGiratorio}  src=".\images\icone-giratorio.png" alt="" />
+                <img loading="lazy" className={style.iconGiratorio}  src=".\images\icone-giratorio.png" alt="" />
             </div>
 
             {/* Text Area */}

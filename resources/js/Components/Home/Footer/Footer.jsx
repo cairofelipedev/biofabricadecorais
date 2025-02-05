@@ -190,13 +190,10 @@ export default function Footer() {
                     </div>
 
                     {/* Background Video */}
-                    <video className={style.videoBackground}
-                        src="./video/video1.mp4"
-                        autoPlay='true'
-                        loop='true'
-                        muted='true'
-                    >
-                    </video>
+                    <img className={style.videoBackground}
+                        src="./BANNER-06.jpg"
+
+                    />
 
                     {/* Scroll Animation */}
                     <span className={style.scrollAnimationArea}>
