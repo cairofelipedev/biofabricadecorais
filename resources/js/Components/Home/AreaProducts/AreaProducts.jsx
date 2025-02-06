@@ -1,18 +1,20 @@
 import { Link } from '@inertiajs/react'
 import style from './AreaProducts.module.scss'
 
-export default function AreaProducts({onePage}) {
-    
+export default function AreaProducts({ onePage }) {
+
     let onePageComponentStyle = ''
-    if(onePage) {
+    if (onePage) {
         onePageComponentStyle = style.onepage
     }
-    
+
     return (
         <section className={`${style.container} ${onePageComponentStyle}`}>
             {/* Section */}
             <div className={style.textArea2}>
-                <video src="./video/video1.mp4" autoPlay loop muted></video>
+                <img
+                    src="./BANNER-06.jpg"
+                />
                 {/* <video src="https://static-media-cdn.xapobank.com/videos/homepage/homepage.webm?cache=1729783606613" autoPlay loop muted></video> */}
 
                 <div className={style.iconDeco}>
@@ -45,7 +47,7 @@ export default function AreaProducts({onePage}) {
                     {/* Plus Button */}
                     <div className={style.buttonsArea}>
                         <a href="/produtos" className={style.callToActionPrincipal}>
-                        Saiba Mais
+                            Saiba Mais
                             <svg width="15" height="18" viewBox="0 0 15 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M8.57185 2.8125C8.57185 2.19023 8.09305 1.6875 7.50042 1.6875C6.90778 1.6875 6.42899 2.19023 6.42899 2.8125V7.875H1.60756C1.01493 7.875 0.536133 8.37773 0.536133 9C0.536133 9.62227 1.01493 10.125 1.60756 10.125H6.42899V15.1875C6.42899 15.8098 6.90778 16.3125 7.50042 16.3125C8.09305 16.3125 8.57185 15.8098 8.57185 15.1875V10.125H13.3933C13.9859 10.125 14.4647 9.62227 14.4647 9C14.4647 8.37773 13.9859 7.875 13.3933 7.875H8.57185V2.8125Z" fill="white" />
                             </svg>
@@ -74,7 +76,7 @@ export default function AreaProducts({onePage}) {
                 {/* Image Area */}
                 <div className={style.imageArea}>
                     <div className={style.gradient}></div>
-                    <img src="./projetos.webp" alt="" />
+                    <img src="./projetos.webp" loading="lazy" alt="" />
                 </div>
             </article>
 
@@ -99,7 +101,7 @@ export default function AreaProducts({onePage}) {
                 {/* Image Area */}
                 <div className={style.imageArea}>
                     <div className={style.gradient}></div>
-                    <img src="./turismo.webp" alt="" />
+                    <img loading="lazy" src="./turismo.webp" alt="" />
                 </div>
             </article>
             {/* Section */}
@@ -123,7 +125,7 @@ export default function AreaProducts({onePage}) {
                 {/* Image Area */}
                 <div className={style.imageArea}>
                     <div className={style.gradient}></div>
-                    <img src="./adocao.webp" alt="" />
+                    <img loading="lazy" src="./adocao.webp" alt="" />
                 </div>
             </article>
             {/* Section */}
@@ -147,7 +149,7 @@ export default function AreaProducts({onePage}) {
                 {/* Image Area */}
                 <div className={style.imageArea}>
                     <div className={style.gradient}></div>
-                    <img src="./bfcevoce.webp" alt="" />
+                    <img loading="lazy" src="./bfcevoce.webp" alt="" />
                 </div>
             </article>
             {/* Section */}
@@ -171,7 +173,7 @@ export default function AreaProducts({onePage}) {
                 {/* Image Area */}
                 <div className={style.imageArea}>
                     <div className={style.gradient}></div>
-                    <img src="./educabio.webp" alt="" />
+                    <img loading="lazy" src="./educabio.webp" alt="" />
                 </div>
             </article>
             <article className={`${style.sectionProduct} ${style.six}`}>

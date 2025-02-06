@@ -46,7 +46,7 @@ export default function About() {
                         </svg>
                     </a>
                     {/* Image Product*/}
-                    <img src="./TurismoRegerativo.png" alt="" />
+                    <img src="./universo3.png" alt="" className="rounded-2xl" />
                     {/* Call To Ation */}
                     <a href="https://mymento.com.br/biofabrica-de-corais/despertar-coralineo-uma-experiencia-exclusiva-de-cultivo-de-corais-5798" className={style.callToAction}>
                         Agendar Agora
@@ -62,7 +62,7 @@ export default function About() {
                     scrollYProgress={scrollYProgress}
                     style={{top: topFloatingLg}}
                 >
-                    <img src="./turismo2.webp" alt="foto01.png" />
+                    <img src="./parceiros1.png" alt="foto01.png" />
                 </motion.div>
             
             </section>
@@ -89,7 +89,7 @@ export default function About() {
                         </svg>
                     </a>
                     {/* Image Product*/}
-                    <img src="./TurismoRegerativo2.png" alt="" />
+                    <img src="./recifal.png" alt=""  className="rounded-2xl"  />
                     {/* Call To Ation */}
                     <a href="https://app.mymento.com.br/biofabrica-de-corais/proposito-recifal-uma-experiencia-unica-com-jangada-flutuacao-coral-e-ciencia-5947" className={style.callToAction}>
                         Agendar Agora
@@ -105,7 +105,7 @@ export default function About() {
                     scrollYProgress={scrollYProgress}
                     style={{top: topFloatingSm}}
                 >
-                    <img src="./turismo3.webp" alt="foto01.png" />
+                    <img src="./universo1.png" alt="foto01.png" />
                 </motion.div>
             
             </section>
@@ -131,7 +131,7 @@ export default function About() {
                         </svg>
                     </a>
                     {/* Image Product*/}
-                    <img src="./TurismoRegerativo3.png" alt="" />
+                    <img src="./Scuba_03-1.jpg" alt="" className="rounded-2xl" />
                     {/* Call To Ation */}
                     <a href="https://app.mymento.com.br/biofabrica-de-corais/liberdade-azul-um-registro-memoravel-da-sua-experiencia-de-regenerar-corais-5952" className={style.callToAction}>
                         Agendar Agora
@@ -147,7 +147,7 @@ export default function About() {
                     scrollYProgress={scrollYProgress}
                     style={{top: topFloatingLg}}
                 >
-                    <img src="./turismo4.webp" alt="foto01.png" />
+                    <img src="./azul.png" alt="foto01.png" />
                 </motion.div>
             
             </section>
@@ -173,7 +173,7 @@ export default function About() {
                         </svg>
                     </a>
                     {/* Image Product*/}
-                    <img src="./TurismoRegerativo4.png" alt="" />
+                    <img src="./imersao.png" alt="" className="rounded-2xl" />
                     {/* Call To Ation */}
                     <a href="" className={style.callToAction}>
                         Agendar Agora
@@ -189,7 +189,7 @@ export default function About() {
                     scrollYProgress={scrollYProgress}
                     style={{top: topFloatingLg}}
                 >
-                    <img src="./gifs/giphy4.gif" alt="foto01.png" />
+                    <img src="./oceanica.png" alt="foto01.png" />
                 </motion.div>
             
             </section>

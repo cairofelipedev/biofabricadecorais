@@ -6,7 +6,7 @@ import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 export function CardCarrosel({ text, date, img, alt, text2 }) {
     return (
         <article className={`${style.card} bg-white mx-5`}>
-            <img src={img} alt={alt} />
+            <img loading="lazy" src={img} alt={alt} />
             <div className={style.areaInformation}>
                 <p className={style.text}>{text}</p>
                 <p className={style.text2}>{text2}</p>
