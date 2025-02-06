@@ -3,13 +3,13 @@ import style from './Ambientes.module.module.scss'
 export default function Ambientes() {
     return (
         <section className={style.container}>
-            <h2>Dentro disso, precisamos de 3 ambientes nessários para a aplicação da metologia BFC</h2>
+            <h2>Dentro disso, precisamos de 3 ambientes necessários para a aplicação da metodologia BFC</h2>
 
             <div className={style.gridContainer}>
                 <div className={style.itemArea}>
-                    <h3>Informacional/Virutal</h3>
-                    <p>Ambiente que ajuda a controalr as ações e difundir os resultados obtidos em uma dada operação</p>
-                
+                    <h3>Informacional/Virtual</h3>
+                    <p>Ambiente que ajuda a controlar as ações e difundir os resultados obtidos em uma dada operação</p>
+
                     <img src="./ambientes1.png" alt="" />
                     <div className={style.flexArea}>
                         <div className={style.iconInfoArea}>
@@ -24,7 +24,7 @@ export default function Ambientes() {
                 <div className={style.itemArea}>
                     <h3>Área recifal</h3>
                     <p>Corresponde ao objeto da atividade fim Biofábrica, é onde a maioria das ações são realizadas</p>
-                
+
                     <img src="./ambientes2.png" alt="" />
                     <div className={style.flexArea}>
                         <div className={style.iconInfoArea}>
@@ -41,8 +41,8 @@ export default function Ambientes() {
 
                 <div className={style.itemArea}>
                     <h3>Área de apoio</h3>
-                    <p>Possibilita dar escala ás ações, apoio logístico das ações e difundir informações sobre a cultura oceânica</p>
-                
+                    <p>Possibilita dar escala às ações, apoio logístico das ações e difundir informações sobre a cultura oceânica</p>
+
                     <img src="./ambientes3.png" alt="" />
                     <div className={style.flexArea}>
                         <div className={style.iconInfoArea}>

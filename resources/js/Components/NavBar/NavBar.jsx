@@ -289,7 +289,7 @@ export default function NavBar({ scrollEffect = false }) {
                     initial="closed"
                 >
                     <li>
-                        <a href="#">
+                        <a href="https://wa.me/558199734029?text=Oi,%20estou%20vindo%20do%20site,%20gostaria%20de%20falar%20com%20alguém">
                             <FaWhatsapp className={style.icon} />
                             <div className={style.info}>
                                 <p>WhatsApp</p>
@@ -307,7 +307,7 @@ export default function NavBar({ scrollEffect = false }) {
                         </a>
                     </li>
                     <li>
-                        <a href="#">
+                        <a href="https://wa.me/558199734029?text=Oi,%20estou%20vindo%20do%20site,%20gostaria%20de%20falar%20com%20alguém">
                             <FaPhoneAlt className={style.icon} />
                             <div className={style.info}>
                                 <p>Ligue agora</p>

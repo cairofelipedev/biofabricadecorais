@@ -33,7 +33,7 @@ export default function Desafio() {
                     <p className={style.subTitle}>
                         Caso continuem as tendências atuais de aquecimento global, mais de 90% dos corais estariam ameaçados de extinção até o ano de 2030
                         <br /><br /><br />
-                        Segundo o IPCC(2022), estima-se que até 2050, 90% dos corais podem ser extintos, devido ao fenômeno de branqueamento de corais, que pode provocar mortalidade nos corais e é causado sobretudo pelo aquecimento global.
+                        Segundo o IPCC (2022), estima-se que até 2050, 90% dos corais podem ser extintos, devido ao fenômeno de branqueamento de corais, que pode provocar mortalidade nos corais e é causado sobretudo pelo aquecimento global.
                     </p>
             
                     {/* Numbers Area */}
