@@ -3,6 +3,7 @@
 namespace App\Admin\Controllers;
 
 use App\Models\Contact;
+use App\Models\MktPublic;
 use OpenAdmin\Admin\Controllers\AdminController;
 use OpenAdmin\Admin\Form;
 use OpenAdmin\Admin\Grid;
@@ -10,11 +11,6 @@ use OpenAdmin\Admin\Show;
 
 class ContactController extends AdminController
 {
-    /**
-     * Title for current resource.
-     *
-     * @var string
-     */
     protected $title = 'Prospecção de Leads';
 
     protected function grid()
@@ -27,7 +23,7 @@ class ContactController extends AdminController
             return empty($email) || strtolower($email) === 'n/a' ? 'não informado' : $email;
         });
         $grid->column('pre_cliente', 'Pré Cliente')->display(function () {
-            $url = route('contacts.convert-to-client', ['id' => $this->id]); // Rota correta com ID dinâmico
+            $url = route('contacts.convert-to-client', ['id' => $this->id]);
             $label = 'Pré Cliente';
             return "<a href='{$url}' target='_blank' class='btn btn-primary'>{$label}</a>";
         });
@@ -46,19 +42,24 @@ class ContactController extends AdminController
             return $types[$type] ?? $type;
         });
         $grid->column('link', 'Link');
-        $grid->column('channels', 'Canal');
+        $grid->column('channels', 'Subcategoria Pública')->display(function ($channels) {
+            $public = MktPublic::find($channels);
+            return $public ? $public->name : 'Não informado';
+        });
+
+        $grid->column('status', 'Status')->display(function ($status) {
+            return ucfirst($status);
+        });
+
         $grid->column('potential', 'Potencial');
-        $grid->column('status', 'Status');
         $grid->column('website', 'Website');
         $grid->column('job', 'Cargo');
         $grid->column('business', 'Negócio');
         $grid->column('uf', 'UF');
-        $grid->column('material', 'Material');
         $grid->column('origin', 'Origem');
         $grid->column('responsible', 'Responsável');
         $grid->column('description', 'Descrição');
 
-        // Ajuste para as datas no formato brasileiro
         $grid->column('created_at', 'Criado Em')->display(function ($createdAt) {
             return \Carbon\Carbon::parse($createdAt)->format('d/m/Y');
         });
@@ -66,7 +67,6 @@ class ContactController extends AdminController
             return \Carbon\Carbon::parse($updatedAt)->format('d/m/Y');
         });
 
-        // Filtros
         $grid->filter(function (Grid\Filter $filter) {
             $filter->equal('type', 'Tipo')->select([
                 'pf' => 'Pessoa Física',
@@ -90,25 +90,36 @@ class ContactController extends AdminController
         return $grid;
     }
 
-    // Função para renderizar o formulário (Form)
     protected function form()
     {
         $form = new Form(new Contact());
 
         $form->text('name', 'Nome')->required();
-        $form->email('email', 'Email')->required();
-        $form->text('whatsapp', 'WhatsApp')->required();
-        $form->text('interest', 'Interesse')->required();
+        $form->email('email', 'Email');
+        $form->text('whatsapp', 'WhatsApp');
+        $form->text('interest', 'Interesse');
         $form->text('type', 'Tipo')->required();
-        $form->url('link', 'Link')->required();
-        $form->text('channels', 'Canal');
+        $form->url('link', 'Link');
+
+        // Campo para vincular subcategorias públicas ao contato (salvar em "channels")
+        $form->select('channels', 'Subcategoria Pública')
+            ->options(MktPublic::pluck('name', 'id'))
+            ->rules('required');
+
         $form->text('potential', 'Potencial');
-        $form->text('status', 'Status');
+
+        // Adicionado select com opções para status
+        $form->select('status', 'Status')
+            ->options([
+                'encaminhado' => 'Encaminhado',
+                'frio' => 'Frio',
+                'inativo' => 'Inativo'
+            ])->default('encaminhado');
+
         $form->text('website', 'Website');
         $form->text('job', 'Cargo');
         $form->text('business', 'Negócio');
         $form->text('uf', 'UF');
-        $form->text('material', 'Material');
         $form->text('origin', 'Origem');
         $form->text('responsible', 'Responsável');
         $form->textarea('description', 'Descrição');
@@ -116,7 +127,6 @@ class ContactController extends AdminController
         return $form;
     }
 
-    // Função para exibir detalhes (Show)
     protected function detail($id)
     {
         $show = new Show(Contact::findOrFail($id));
@@ -128,14 +138,20 @@ class ContactController extends AdminController
         $show->field('interest', 'Interesse');
         $show->field('type', 'Tipo');
         $show->field('link', 'Link');
-        $show->field('channels', 'Canal');
+        $show->field('channels', 'Subcategoria Pública')->as(function ($channels) {
+            $public = MktPublic::find($channels);
+            return $public ? $public->name : 'Não informado';
+        });
+
+        $show->field('status', 'Status')->as(function ($status) {
+            return ucfirst($status);
+        });
+
         $show->field('potential', 'Potencial');
-        $show->field('status', 'Status');
         $show->field('website', 'Website');
         $show->field('job', 'Cargo');
         $show->field('business', 'Negócio');
         $show->field('uf', 'UF');
-        $show->field('material', 'Material');
         $show->field('origin', 'Origem');
         $show->field('responsible', 'Responsável');
         $show->field('description', 'Descrição');
