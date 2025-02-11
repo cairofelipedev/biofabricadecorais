@@ -34,7 +34,7 @@ export default function Authenticated({ user, header, children }) {
                     </div>
                     <div className="overflow-y-auto">
                         <div className="space-y-1 p-2">
-                            <NavLink href="">
+                            <NavLink method="post" href={route('logout')} as="button">
                                 Sair
                             </NavLink>
                         </div>
@@ -97,7 +97,7 @@ export default function Authenticated({ user, header, children }) {
                         <div className="mt-3 space-y-1">
                             <ResponsiveNavLink href={route('profile.edit')}>Configurações</ResponsiveNavLink>
                             <ResponsiveNavLink method="post" href={route('logout')} as="button">
-                               Sair
+                                Sair
                             </ResponsiveNavLink>
                         </div>
                     </div>

@@ -6,7 +6,7 @@ export default function Guest({ children }) {
         <div className="bg-bfcblue min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0">
             <div>
                 <Link href="/">
-                    <img src="https://biofabricadecorais.com/wp-content/uploads/2022/02/logonova-300x116.png" className='w-auto fill-current' />
+                    <img src="./logoofc.png" className='w-40 fill-current' />
                 </Link>
             </div>
 
