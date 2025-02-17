@@ -42,7 +42,7 @@ export default function ProductCards() {
 
             <Comunication />
 
-            <AdoptProcess />
+            {/* <AdoptProcess /> */}
 
             <Footer />
 

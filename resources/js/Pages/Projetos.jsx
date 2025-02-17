@@ -12,7 +12,7 @@ export default function Contact() {
             <Head title="Projetos" />
             <NavBar />
             <SectionServicos onePage={true}/>
-            <VideoArea />
+            {/* <VideoArea /> */}
             <Footer />
         </Inner>
     );
