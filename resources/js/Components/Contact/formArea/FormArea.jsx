@@ -66,7 +66,7 @@ export default function ContactForm() {
     return (
         <section className={`${style.Formulario} ${style.Telalogin}`}>
             <div className={style.Formarea2}>
-                <img src="./educabio.webp" alt="" />
+                <img src="./educabio.jpg" alt="" />
             </div>
 
             <form className={style.AreaContainerLogin} onSubmit={handleSubmit}>

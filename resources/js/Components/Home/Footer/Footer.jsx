@@ -142,7 +142,7 @@ export default function Footer() {
                 />
                 <motion.img
                     className={`${style.floatingImage} ${style.fouth}`}
-                    src="https://biofabricadecorais.com/bio2.png" alt="Image Floating"
+                    src="https://biofabricadecorais.com/bio2.jpg" alt="Image Floating"
                     scrollYProgress={scrollYProgress}
                     style={{ top: topFloatingXL }}
                 />
@@ -160,7 +160,7 @@ export default function Footer() {
                 />
                 <motion.img
                     className={`${style.floatingImage} ${style.seven}`}
-                    src="https://biofabricadecorais.com/bio1.png" alt="Image Floating"
+                    src="https://biofabricadecorais.com/bio1.jpg" alt="Image Floating"
                     scrollYProgress={scrollYProgress}
                     style={{ top: topFloatingSeven }}
                 />

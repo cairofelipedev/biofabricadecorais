@@ -105,7 +105,7 @@ export default function About() {
                     scrollYProgress={scrollYProgress}
                     style={{top: topFloatingSm}}
                 >
-                    <img src="./universo1.png" alt="foto01.png" />
+                    <img src="./universo1.jpg" alt="foto01.png" />
                 </motion.div>
             
             </section>

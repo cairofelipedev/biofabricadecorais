@@ -131,35 +131,12 @@ class BookingController extends Controller
         $status = 'PE';
 
         if ($forma_pagamento == '1') {
-            // $data = [
-            // "qr_codes" => [
-            //     (object) [
-            //         "amount" => [
-            //             "value" => $total
-            //         ],
-            //         "expiration_date" => "2024-10-10T20:15:59-03:00"
-            //     ]
-            // ],
-            // ];
             $data = $this->getBodyPix($request, $total);
             $merged = array_merge_recursive($base, $data);
         } else if ($forma_pagamento == '2') {
             $data = $this->getBodyBoleto($request, $total);
             $merged = array_merge_recursive($base, $data);
         } else if ($forma_pagamento == '3') {
-            // $validator = Validator::make($request->all(), [
-            //     "number" => ['required', 'string', 'max:16'],
-            //     "exp_month" => ['required', 'string', 'max:2'],
-            //     "exp_year" => ['required', 'string', 'max:4'],
-            //     "security_code" => ['required', 'string', 'max:3'],
-            // ]);
-            // if ($validator->fails()) {
-            //     return response()->json([
-            //         'success' => false,
-            //         'message' => 'Validation errors',
-            //         'errors' => $validator->errors(),
-            //     ], 422);
-            // }
             $data = $this->getBodyCreditCard($request, $total);
             $status = 'PAID';
             $merged = array_merge_recursive($base, $data);
