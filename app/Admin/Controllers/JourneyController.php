@@ -32,23 +32,24 @@ class JourneyController extends AdminController
             return \Carbon\Carbon::parse($value)->format('d/m/Y H:i');
         });
 
-        $grid->column('certificate', 'Certificado')->display(function ($certificate) {
-            if ($certificate) {
-                $url = asset('storage/' . $certificate);
-                return "<a href='$url' target='_blank' style='color:blue'>Certificado</a>";
-            }
-            return '';
-        });
+        // $grid->column('certificate', 'Certificado')->display(function ($certificate) {
+        //     if ($certificate) {
+        //         $url = asset('storage/' . $certificate);
+        //         return "<a href='$url' target='_blank' style='color:blue'>Certificado</a>";
+        //     }
+        //     return '';
+        // });
 
 
         // Coluna "1 dia" com o botão para enviar email
         // Coluna "1 dia" com o botão para enviar email usando o ID da jornada
         $grid->column('1_dia', 'Email 1')->display(function () {
             $journeyId = $this->id; // Pega o ID da jornada
+            $email = $this->client->email;
             $url = route('send-mailgun-email'); // Rota do endpoint
             $buttonText = $this->email_sent_at ? 'Reenviar Email 1' : 'Enviar Email 1';
 
-            return "<a href='{$url}?id={$journeyId}' class='btn btn-primary' target='_blank'>{$buttonText}</a>";
+            return "<button class='btn btn-primary send-email' data-url='{$url}?id={$journeyId}&email={$email}'>{$buttonText}</button>";
         });
 
 

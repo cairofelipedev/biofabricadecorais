@@ -214,7 +214,7 @@ export default function NavBar({ scrollEffect = false }) {
 
                     {/* Call To Action */}
                     <div className="flex gap-4">
-                        <CartModal />
+                        {/* <CartModal /> */}
                         <button className="lg:hidden" onClick={toggleMenu}>
                             {isMenuOpen ? <FaTimesCircle className="text-white text-2xl" /> : <FiMenu className="text-white text-2xl" />}
                         </button>
@@ -226,7 +226,7 @@ export default function NavBar({ scrollEffect = false }) {
                         </div>
                     </div>
                 </div>
-                <div className={`${style.menuMobile} lg:hidden lg:flex text-black space-x-10 ${isMenuOpen ? 'block' : 'hidden'}`}>
+                <div className={`${style.menuMobile} bg-bfcblue py-3 lg:hidden lg:flex text-black space-x-10 ${isMenuOpen ? 'block' : 'hidden'}`}>
                     <div className="justify-center flex text-white">
                         <div className="">
                             <Link href="/">
