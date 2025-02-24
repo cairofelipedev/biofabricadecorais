@@ -14,8 +14,8 @@ export default function Contact() {
             <Head title="Projetos" />
             <NavBar />
             <Educa />
-            <Diff />
-            <Comunication />
+            {/* <Diff />
+            <Comunication /> */}
             <Parceiros />
             <Footer />
         </Inner>

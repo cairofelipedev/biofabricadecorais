@@ -25,7 +25,7 @@ export default function UniversoBFC() {
             />
             <Gridspot
                 text={'Blog'}
-                image={'./universo1.png'}
+                image={'./universo1.jpg'}
                 alt={'Image Spot'}
                 href={'/'}
             />
@@ -73,7 +73,7 @@ export default function UniversoBFC() {
             />
             <Gridspot
                 text={'Observatório dos corais (em breve)'}
-                image={'./adocao.webp'}
+                image={'./adocao.jpg'}
                 alt={'Image Spot'}
                 href={'/'}
             />

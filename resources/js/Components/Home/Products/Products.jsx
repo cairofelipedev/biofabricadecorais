@@ -69,7 +69,7 @@ export default function Products() {
                         />
                         <motion.img 
                             className={`${style.floatingImage} ${style.fouth}`} 
-                            src="./bio1.png" alt="Image Floating" 
+                            src="./bio1.jpg" alt="Image Floating" 
                             scrollYProgress={scrollYProgress}
                             style={{top: topFloatingXL}}
                         />
@@ -81,7 +81,7 @@ export default function Products() {
                         />
                         <motion.img 
                             className={`${style.floatingImage} ${style.six}`} 
-                            src="./bio2.png" alt="Image Floating" 
+                            src="./bio2.jpg" alt="Image Floating" 
                             scrollYProgress={scrollYProgress}
                             style={{top: topFloatingSix}}
                         />

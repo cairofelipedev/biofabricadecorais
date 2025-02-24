@@ -23,3 +23,27 @@ use OpenAdmin\Admin\Admin;
 OpenAdmin\Admin\Form::forget(['editor']);
 Admin::css('/css/admin.css');
 Admin::favicon('/iconbfc.png');
+
+Admin::script("
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.send-email').forEach(button => {
+            button.addEventListener('click', function () {
+                let url = this.getAttribute('data-url');
+
+                fetch(url, { method: 'GET' })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.message) {
+                            alert('E-mail enviado com sucesso!');
+                            location.reload(); // Recarrega a página após sucesso
+                        } else {
+                            alert('Erro ao enviar o e-mail.');
+                        }
+                    })
+                    .catch(error => {
+                        alert('Erro ao enviar e-mail: ' + error);
+                    });
+            });
+        });
+    });
+");

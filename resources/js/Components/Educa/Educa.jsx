@@ -6,7 +6,7 @@ export default function SectionServicos() {
             <div className={`${style.heroTextArea} mx-auto max-w-5xl px-[20px]`}>
                 <h1>Educa bio</h1>
 
-                <img className='h-[250px] w-[100%] object-cover rounded-[30px] mb-[20px]' src="./educabio.webp" alt="" />
+                <img className='h-[250px] w-[100%] object-cover rounded-[30px] mb-[20px]' src="./educabio.jpg" alt="" />
                 <p className='text-[#3a3a3a]'>Muita gente ainda não entende o quão conectado sua vida é com o mar. Assim, o principal foco deste programa é oferecer a diferentes públicos a compreensão da cultura oceânica, dos ecossistemas recifais e do trabalho da BFC, por meio de oficinas, palestras, cursos, eventos e afins. 
                 </p>
                 <p className='text-[#3a3a3a]'>Baseado neste cenário, este programa abrange uma categoria ampla de ações, que engloba atividades de treinamento, capacitação e sensibilização de pessoas. Aplica-se a equipe BFC, parceiros e ao público geral. E algumas categorias de produtos que compõem essa linha são:

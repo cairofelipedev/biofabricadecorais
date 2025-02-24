@@ -85,7 +85,7 @@ export default function About() {
                     scrollYProgress={scrollYProgress}
                     style={{top: topFloatingLg}}
                 >
-                    <img src="./educabio.webp" alt="foto01.png" />
+                    <img src="./educabio.jpg" alt="foto01.png" />
                 </motion.div>
             
             </section>

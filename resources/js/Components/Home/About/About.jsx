@@ -81,7 +81,7 @@ export default function About() {
                         />
                         <motion.img
                             className={`${style.floatingImage} ${style.fouth}`}
-                            src="./bio2.png" alt="Image Floating"
+                            src="./bio2.jpg" alt="Image Floating"
                             scrollYProgress={scrollYProgress}
                             style={{ top: topFloatingXL }}
                         />
@@ -99,7 +99,7 @@ export default function About() {
                         />
                         <motion.img
                             className={`${style.floatingImage} ${style.seven}`}
-                            src="./bio1.png" alt="Image Floating"
+                            src="./bio1.jpg" alt="Image Floating"
                             scrollYProgress={scrollYProgress}
                             style={{ top: topFloatingSeven }}
                         />

@@ -20,7 +20,7 @@ export default function Parceiros() {
             </div>
             {/* Gird Cards */}
             <div className={style.areaBanner}>
-                <img src="./parceiros.webp" alt="" loading="lazy" />
+                <img src="./parceiros.jpg" alt="" loading="lazy" />
             </div>
             
 

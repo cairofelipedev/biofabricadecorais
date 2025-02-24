@@ -14,6 +14,7 @@ class MailgunController extends Controller
 {
     public function sendMail(Request $request)
     {
+        $email = $request->query('email');
         $journeyId = $request->query('id'); // Recupera o ID da jornada
 
         // Busca a jornada pelo ID
@@ -75,7 +76,7 @@ class MailgunController extends Controller
         // Parâmetros da mensagem
         $params = [
             'from'    => 'Biofábrica De Corais - Jornada do Programa Adoção de Corais <mailgun@sandbox7c6bfc15edf14b359b5db6d703dd2d7b.mailgun.org>',
-            'to'      => 'Destinatario <cairocodespro@gmail.com>',
+            'to' => "Destinatário <{$email}>",
             'subject' => 'Parabéns! Você adotou um coral. O nosso muito obrigado!',
             'text'    => $emailText, // O conteúdo com quebras de parágrafo
             // Anexo do PDF
@@ -153,7 +154,7 @@ class MailgunController extends Controller
             $domain = 'sandbox7c6bfc15edf14b359b5db6d703dd2d7b.mailgun.org';
             $params = [
                 'from'    => 'Biofábrica De Corais <mailgun@sandbox7c6bfc15edf14b359b5db6d703dd2d7b.mailgun.org>',
-                'to'      => 'Destinatario <cairocodespro@gmail.com>',
+                'to'      => 'Destinatario <cairoofelipe@gmail.com>',
                 'subject' => "Seu coral faz parte do lote {$lote} da mesa de cultivo da Millepora",
                 'text'    => $emailBody,
                 'attachment' => [

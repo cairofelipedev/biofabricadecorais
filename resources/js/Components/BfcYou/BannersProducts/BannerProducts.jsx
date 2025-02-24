@@ -25,13 +25,13 @@ export default function BannerProducts() {
                     link={'/turismoregenerativo'}
                 />
                 <CardBanner 
-                    img={'./adocao.webp'}
+                    img={'./adocao.jpg'}
                     product={'Adoção de corais'}
                     description={'A adoção de corais possui como premissa acelerar o programa de transplantação de corais BFC. E promove a conexão e o engajamento de pessoas de qualquer lugar do planeta com os recifes brasileiros. Conta com a tutela de pessoas físicas e jurídicas e a jornada de adoção pode ser personalizada de acordo com os objetivos de um dado parceiro.'}
                     link={'/adote'}
                 />
                 <CardBanner 
-                    img={'./educabio.webp'}
+                    img={'./educabio.jpg'}
                     product={'Educa bio'}
                     description={'Participe deste programa destinado a difundir a cultura oceânica, emergência climática e a biodiversidade recifal.Atende diversos públicos e seu principal foco passa por oferecer ao  público a compreensão da cultura oceânica, dos ecossistemas recifais e do trabalho da BFC, por meio de oficinas, palestras, cursos, eventos e afins.'}
                     link={'/educa-bio'}

@@ -78,24 +78,26 @@ class ClientController extends AdminController
             '2' => 'Cliente da Loja',
             '3' => 'Biotutor',
         ])->required();
-        $form->text('cpf_cnpj', 'CPF/CNPJ')->required();
-        $form->text('country', 'País')->required();
-        $form->text('city', 'Cidade')->required();
-        $form->text('region_code', 'Estado')->required();
-        $form->text('locality', 'Localidade')->required();
-        $form->text('street', 'Rua')->required();
+
+        $form->text('cpf_cnpj', 'CPF/CNPJ');
+        $form->text('country', 'País');
+        $form->text('city', 'Cidade');
+        $form->text('region_code', 'Estado');
+        $form->text('locality', 'Localidade');
+        $form->text('street', 'Rua');
         $form->text('complement', 'Complemento');
-        $form->text('number', 'Endereço')->required();
-        $form->text('postal_code', 'CEP')->required();
+        $form->text('number', 'Endereço');
+        $form->text('postal_code', 'CEP');
         $form->select('status', 'Status')->options([
             'active' => 'Ativo',
             'inactive' => 'Inativo',
-        ])->required();
-        $form->text('origin', 'Origem')->required();
-        $form->text('responsible', 'Responsável')->required();
+        ]);
+        $form->text('origin', 'Origem');
+        $form->text('responsible', 'Responsável');
 
         return $form;
     }
+
 
     // Função para exibir detalhes (Show)
     protected function detail($id)

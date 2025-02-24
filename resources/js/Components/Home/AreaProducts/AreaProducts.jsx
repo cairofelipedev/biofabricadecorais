@@ -125,7 +125,7 @@ export default function AreaProducts({ onePage }) {
                 {/* Image Area */}
                 <div className={style.imageArea}>
                     <div className={style.gradient}></div>
-                    <img loading="lazy" src="./adocao.webp" alt="" />
+                    <img loading="lazy" src="./adocao.jpg" alt="" />
                 </div>
             </article>
             {/* Section */}
@@ -173,7 +173,7 @@ export default function AreaProducts({ onePage }) {
                 {/* Image Area */}
                 <div className={style.imageArea}>
                     <div className={style.gradient}></div>
-                    <img loading="lazy" src="./educabio.webp" alt="" />
+                    <img loading="lazy" src="./educabio.jpg" alt="" />
                 </div>
             </article>
             <article className={`${style.sectionProduct} ${style.six}`}>
