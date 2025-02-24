@@ -60,4 +60,8 @@ Route::group([
     $router->resource('mosaico', 'MosaicoController');
 
     $router->resource('pre-clientes', 'PreClientController');
+
+    $router->resource('cargos', 'CargoController');
+    $router->resource('indicadores', 'IndicadorController');
+    $router->resource('pops', 'ProcedimentoController');
 });
