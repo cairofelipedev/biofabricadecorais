@@ -17,6 +17,8 @@ class ContactController extends AdminController
     {
         $grid = new Grid(new Contact());
 
+        $grid->model()->where('status', '!=', 'pre');
+
         $grid->column('id', 'ID')->sortable();
         $grid->column('name', 'Nome');
         $grid->column('email', 'Email')->display(function ($email) {
@@ -24,8 +26,7 @@ class ContactController extends AdminController
         });
         $grid->column('pre_cliente', 'Pré Cliente')->display(function () {
             $url = route('contacts.convert-to-client', ['id' => $this->id]);
-            $label = 'Pré Cliente';
-            return "<a href='{$url}' target='_blank' class='btn btn-primary'>{$label}</a>";
+            return "<button class='btn btn-primary convert-to-client' data-url='{$url}'>Pré Cliente</button>";
         });
         $grid->column('whatsapp', 'WhatsApp')->display(function ($whatsapp) {
             return empty($whatsapp) || strtolower($whatsapp) === 'n/a' ? 'não informado' : $whatsapp;

@@ -73,7 +73,7 @@ class ContactController extends Controller
         $contact = Contact::find($id);
 
         if (!$contact) {
-            return response()->json(['error' => 'Contato não encontrado.'], 404);
+            return response()->json(['success' => false, 'message' => 'Contato não encontrado.'], 404);
         }
 
         // Verifica se já existe um cliente com o mesmo email
@@ -93,11 +93,12 @@ class ContactController extends Controller
             $contact->update(['status' => 'pre']);
 
             return response()->json([
+                'success' => true,
                 'message' => 'Contato convertido para cliente com sucesso.',
                 'client' => $client,
             ], 201);
         }
 
-        return response()->json(['error' => 'Cliente já existente.'], 409);
+        return response()->json(['success' => false, 'message' => 'Cliente já existente.'], 409);
     }
 }

@@ -47,3 +47,26 @@ Admin::script("
         });
     });
 ");
+
+Admin::script("
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.convert-to-client').forEach(button => {
+            button.addEventListener('click', function () {
+                let url = this.getAttribute('data-url');
+
+                fetch(url, { method: 'GET' })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            window.location.href = '/admin/pre-clientes'; // Redireciona para a página de pré-clientes
+                        } else {
+                            alert('Erro ao converter para pré-cliente.');
+                        }
+                    })
+                    .catch(error => {
+                        alert('Erro na requisição: ' + error);
+                    });
+            });
+        });
+    });
+");
