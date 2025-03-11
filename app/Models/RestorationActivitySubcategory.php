@@ -9,23 +9,30 @@ class RestorationActivitySubcategory extends Model
 {
     use HasFactory;
 
-    // Nome da tabela no banco de dados
-    protected $table = 'restoration_activity_subcategories';
+    protected $fillable = ['name', 'category_id', 'frequency'];
 
-    // Atributos que podem ser preenchidos via mass-assignment
-    protected $fillable = [
-        'category_id',
-        'name',
-        'allow_description',
-        'allow_geolocation',
-        'allow_lote',
-        'allow_images',
-        'frequency', // Nova coluna
-    ];
-
-    // Relacionamento com a categoria
     public function category()
     {
         return $this->belongsTo(RestorationActivityCategory::class, 'category_id');
+    }
+
+    public function previousActivities()
+    {
+        return $this->belongsToMany(
+            self::class,
+            'activity_relations',
+            'activity_id',
+            'previous_activity_id'
+        );
+    }
+
+    public function nextActivities()
+    {
+        return $this->belongsToMany(
+            self::class,
+            'activity_relations',
+            'previous_activity_id',
+            'activity_id'
+        );
     }
 }

@@ -22,11 +22,6 @@ class RestorationActivitySubcategoryController extends AdminController
         $grid->column('name', 'Nome');
         $grid->column('category.name', 'Categoria');
         $grid->column('frequency', 'Frequência'); // Nova coluna
-        $grid->column('allow_description', 'Permite Descrição')->bool();
-        $grid->column('allow_geolocation', 'Permite Geolocalização')->bool();
-        $grid->column('allow_lote', 'Permite Lote')->bool();
-        $grid->column('allow_images', 'Permite Imagens')->bool();
-        $grid->column('created_at', 'Criado em');
         $grid->column('updated_at', 'Atualizado em');
 
         return $grid;
@@ -39,12 +34,10 @@ class RestorationActivitySubcategoryController extends AdminController
         $form->select('category_id', 'Categoria')
             ->options(RestorationActivityCategory::all()->pluck('name', 'id'))
             ->rules('required');
+
         $form->text('name', 'Nome')->rules('required|min:3|max:100');
-        $form->switch('allow_description', 'Permite Descrição');
-        $form->switch('allow_geolocation', 'Permite Geolocalização');
-        $form->switch('allow_lote', 'Permite Lote');
-        $form->switch('allow_images', 'Permite Imagens');
-        $form->select('frequency', 'Frequência') // Select com as opções
+
+        $form->select('frequency', 'Frequência')
             ->options([
                 'Mensal' => 'Mensal',
                 'Diário' => 'Diário',
@@ -52,9 +45,18 @@ class RestorationActivitySubcategoryController extends AdminController
             ])
             ->rules('required');
 
+        // Seleção de atividades anteriores
+        $form->multipleSelect('previousActivities', 'Atividades Anteriores')
+            ->options(RestorationActivitySubcategory::all()->pluck('name', 'id'))
+            ->help('Selecione atividades que devem ser concluídas antes desta.');
+
+        // Seleção de atividades posteriores
+        $form->multipleSelect('nextActivities', 'Atividades Posteriores')
+            ->options(RestorationActivitySubcategory::all()->pluck('name', 'id'))
+            ->help('Selecione atividades que serão geradas após a conclusão desta.');
+
         return $form;
     }
-
     protected function detail($id)
     {
         $show = new Show(RestorationActivitySubcategory::findOrFail($id));
@@ -62,18 +64,6 @@ class RestorationActivitySubcategoryController extends AdminController
         $show->field('id', 'ID');
         $show->field('name', 'Nome');
         $show->field('category.name', 'Categoria');
-        $show->field('allow_description', 'Permite Descrição')->as(function ($value) {
-            return $value ? 'Sim' : 'Não';
-        });
-        $show->field('allow_geolocation', 'Permite Geolocalização')->as(function ($value) {
-            return $value ? 'Sim' : 'Não';
-        });
-        $show->field('allow_lote', 'Permite Lote')->as(function ($value) {
-            return $value ? 'Sim' : 'Não';
-        });
-        $show->field('allow_images', 'Permite Imagens')->as(function ($value) {
-            return $value ? 'Sim' : 'Não';
-        });
         $show->field('frequency', 'Frequência'); // Nova coluna
         $show->field('created_at', 'Criado em');
         $show->field('updated_at', 'Atualizado em');
