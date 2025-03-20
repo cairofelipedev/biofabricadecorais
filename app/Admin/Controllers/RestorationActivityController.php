@@ -15,7 +15,7 @@ use Carbon\Carbon;
 class RestorationActivityController extends AdminController
 {
     // Título do recurso
-    protected $title = 'Atividades de Restauração';
+    protected $title = 'Registro de Atividades da Restauração';
 
     // Constrói o grid
     protected function grid()

@@ -133,7 +133,7 @@ export default function Products() {
                                     </div>
 
                                     <h3><b>+</b> 10M</h3>
-                                    <p>Mais de 5000 corais manejados até 2023.</p>
+                                    <p>Mais de 6000 corais manejados até 2023.</p>
                                 </div>
 
                                 
@@ -252,7 +252,7 @@ export default function Products() {
                                     </div>
 
                                     <h3><b>+</b> 10M</h3>
-                                    <p>Mais de 5000 corais manejados até 2023.</p>
+                                    <p>Mais de 6000 corais manejados até 2023.</p>
                                 </div>
 
                                 

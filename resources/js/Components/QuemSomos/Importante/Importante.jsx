@@ -30,7 +30,7 @@ export default function Importante() {
                         <ul className={style.statsArea}>
                             <li className={style.stat}>
                                 <h3>+6mil</h3>
-                                <p>Corais salvos</p>
+                                <p>Corais manejados</p>
                             </li>
                             <li className={style.stat}>
                                 <h3>+200</h3>

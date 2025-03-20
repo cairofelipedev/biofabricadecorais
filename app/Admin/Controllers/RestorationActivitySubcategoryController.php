@@ -11,7 +11,7 @@ use App\Models\RestorationActivityCategory;
 
 class RestorationActivitySubcategoryController extends AdminController
 {
-    protected $title = 'Subcategorias de Atividades de Restauração';
+    protected $title = 'Atividades da Restauração';
 
     protected function grid()
     {
@@ -21,7 +21,11 @@ class RestorationActivitySubcategoryController extends AdminController
         $grid->column('id', 'ID')->sortable();
         $grid->column('name', 'Nome');
         $grid->column('category.name', 'Categoria');
-        $grid->column('frequency', 'Frequência'); // Nova coluna
+        $grid->column('frequency', 'Frequência');
+        $grid->column('Entries', 'Entradas')->display(function () {
+            $url = "/admin/restauracao-entradas?activity_id={$this->id}";
+            return "<a href='{$url}' class='btn btn-primary'>Gerenciar Entradas</a>";
+        });
         $grid->column('updated_at', 'Atualizado em');
 
         return $grid;

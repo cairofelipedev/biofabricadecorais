@@ -42,8 +42,8 @@ Route::group([
     $router->resource('instituicoes-de-referencia', 'InstitutionController');
 
     $router->resource('restauracao-categorias', 'RestorationActivityCategoryController');
-    $router->resource('restauracao-subcategorias', 'RestorationActivitySubcategoryController');
-    $router->resource('restauracao-atividades', 'RestorationActivityController');
+    $router->resource('restauracao-atividades', 'RestorationActivitySubcategoryController');
+    $router->resource('restauracao-registro-atividades', 'RestorationActivityController');
 
     $router->resource('marketing-posts', 'MktPostController');
     $router->resource('publicos', 'MktPublicController');
@@ -65,4 +65,6 @@ Route::group([
     $router->resource('cargos', 'CargoController');
     $router->resource('indicadores', 'IndicadorController');
     $router->resource('pops', 'ProcedimentoController');
+
+    $router->resource('restauracao-entradas', 'RestorationActivityEntryTypeController');
 });

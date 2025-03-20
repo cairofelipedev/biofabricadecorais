@@ -98,7 +98,7 @@ export default function SimpleSlider() {
                         <div className={style.middleText}>
                             <h1>Junte-se a nós em nossa missão de salvar os corais</h1>
                             <p className={style.description}>Ciência criativa e Sustentabilidade</p>
-                            <a>
+                            <a href="/quem-somos">
                                 <p>Conheça a Biofábrica de Corais</p>
                                 <div className={style.buttonArea}>
                                     <svg width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
