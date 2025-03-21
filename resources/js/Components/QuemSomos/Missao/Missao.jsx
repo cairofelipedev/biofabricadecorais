@@ -25,11 +25,12 @@ export default function Missao() {
                 <div className={style.containerArea}>
 
                     <div className={style.infoArea}>
-                        <h3>O que buscamos com a restauração <br /> dos recifes de corais?</h3>
+                        <h3 className='text-bfcblue'>Nossa Missão com a
+                            <br /> Restauração dos Recifes de Corais</h3>
                         <p className={style.subTitle}>
-                            Integrar as atividades de restauração de corais com a perspectiva de trabalho e social dos mais diversos setores da sociedade.
+                            Buscamos integrar a restauração de corais à vida social e econômica de diferentes setores da sociedade, promovendo um impacto positivo tanto no meio ambiente quanto nas comunidades locais.
                             <br /><br />
-                            De forma que a restauração seja vista como algo que promove a manutenção do nosso modo de vida e não como uma atividade isolada, impossível de se conciliar com os diferentes setores da sociedade. Para isso, desenvolvemos programas nos quais buscamos engajar comunidades em prol da restauração de corais, com mecanismos de geração de renda, permitindo que essas pessoas gradualmente deixem de exercer práticas que não promovem a resiliência recifal.
+                            Acreditamos que a restauração dos recifes não deve ser vista como uma ação isolada, mas sim como uma iniciativa essencial para a preservação do nosso modo de vida. Para isso, desenvolvemos programas que envolvem diretamente as comunidades, criando oportunidades de geração de renda sustentável. Dessa forma, incentivamos práticas que fortalecem a resiliência recifal e reduzimos a dependência de atividades prejudiciais ao ecossistema marinho.
                         </p>
                     </div>
                     <div className={style.imageArea}>

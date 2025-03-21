@@ -11,24 +11,29 @@ export default function ProgramasManejo() {
                     <h3>Programa de Mapeamento e Monitoramento</h3>
                     <div className={style.area}>
                         <img src="./manejo1.png" alt="" />
-                        <p>Mapeamento autônomo.</p>
+                        <p>Georreferenciamento de colônias de coral</p>
+                        <p>Diagnóstico ambiental do recife</p>
+
                     </div>
                 </div>
 
                 <div className={style.areaInfo}>
-                    <h3>Programa de Limpeza de Colônias Enfermas</h3>
+                    <h3>rograma de manejo de colônias de coral.</h3>
                     <div className={style.area}>
                         <img src="./manejo2.png" alt="" />
-                        <p>Manejo de limpeza de colônias enfermas.</p>
+                        <p>Controle de predação e remoção de algas e sedimento</p>
+                        <p>Monitoramento de colônias manejadas</p>
                     </div>
                 </div>
 
                 <div className={`${style.areaInfo} ${style.more}`}>
-                    <h3>Programa de Recuperação de Colônias</h3>
+                    <h3>Programa de recuperação</h3>
                     <div className={style.gridAreas}>
                         <div className={style.area}>
                             <img src="./manejo3.png" alt="" />
-                            <p>Montagem dos ciclos de cultivo nos berçários e nos pacotes de transplantação.</p>
+                            <p>Montagem de ciclos de cultivo para transplantação</p>
+                            <p>Monitoramento dos corais sob cultivo e transplantados</p>
+                            <p>Manejo de inserção de enxertos em colônias doentes</p>
                         </div>
                         <div className={style.area}>
                             <img src="./manejo4.png" alt="" />
