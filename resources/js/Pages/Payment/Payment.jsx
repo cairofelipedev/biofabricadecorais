@@ -23,6 +23,7 @@ export default function HeroProduct() {
         name: '',
         email: '',
         cpf_cnpj: '',
+        installments: '',
         address: {
             street: '',
             bairro: '',
@@ -127,9 +128,11 @@ export default function HeroProduct() {
                     type: paymentData.type,
                     encrypted: encryptedCard,
                     address: paymentData.address,
+                    installments: paymentData.installments, // Passando o número de parcelas
                     cart_id: paymentData.cart_id,
                     cpf_cnpj: paymentData.cpf_cnpj,
                     email: paymentData.email,
+                    name: paymentData.name,
                 };
             } else {
                 // Remove as informações desnecessárias para tipos 1 e 2
@@ -137,6 +140,7 @@ export default function HeroProduct() {
                 delete dataToSend.exp_month;
                 delete dataToSend.exp_year;
                 delete dataToSend.security_code;
+                delete dataToSend.installments;
             }
 
             // Envia o dataToSend (securePaymentData se type for 3, ou paymentData padrão)
@@ -443,6 +447,24 @@ export default function HeroProduct() {
                                         onChange={handlePaymentChange}
                                     />
                                     {errors.security_code && <div className="text-red-600">{errors.security_code}</div>}
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700">Parcelas</label>
+                                    <select
+                                        name="installments"
+                                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bfcblue focus:border-bfcblue sm:text-sm"
+                                        value={paymentData.installments || ''}
+                                        onChange={handlePaymentChange}
+                                        required
+                                    >
+                                        <option value="" disabled>Selecione o número de parcelas</option>
+                                        {Array.from({ length: 12 }, (_, i) => (
+                                            <option key={i + 1} value={i + 1}>
+                                                {i + 1}x
+                                            </option>
+                                        ))}
+                                    </select>
+                                    {errors.installments && <div className="text-red-600">{errors.installments}</div>}
                                 </div>
                             </>
                         )}

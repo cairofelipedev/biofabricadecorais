@@ -247,16 +247,10 @@ class BookingController extends Controller
                     ],
                     "payment_method" => (object) [
                         "type" => "CREDIT_CARD",
-                        "installments" => 1,
+                        "installments" => $request->installments,
                         "capture" => true,
                         "card" => (object) [
                             "encrypted" => $request->encrypted,
-
-                            // "number" => $request->number,
-                            // "exp_month" => $request->exp_month,
-                            // "exp_year" => $request->exp_year,
-                            // "security_code" => $request->security_code,
-
                             "store" => false
                         ],
                         "holder" => (object) [

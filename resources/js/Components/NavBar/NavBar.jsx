@@ -214,7 +214,7 @@ export default function NavBar({ scrollEffect = false }) {
 
                     {/* Call To Action */}
                     <div className="flex gap-4">
-                        {/* <CartModal /> */}
+                        <CartModal />
                         <button className="lg:hidden" onClick={toggleMenu}>
                             {isMenuOpen ? <FaTimesCircle className="text-white text-2xl" /> : <FiMenu className="text-white text-2xl" />}
                         </button>

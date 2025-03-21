@@ -42,7 +42,7 @@ const ModalProduct = () => {
         });
 
         try {
-            const response = await axios.post('/api/products', formData, {
+            const response = await axios.post('ts', formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
                 },
