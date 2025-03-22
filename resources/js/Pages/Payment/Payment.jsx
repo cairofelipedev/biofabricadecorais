@@ -10,12 +10,10 @@ import { FaDownload } from 'react-icons/fa';
 
 export default function HeroProduct() {
     const { props } = usePage();
-    // const { recaptchaSiteKey, publiKey } = props;
     const { publiKey } = props;
-    // const RECAPTCHA_SITE_KEY = recaptchaSiteKey;
     const PUBLIC_KEY_PAGSEGURO = publiKey;
-    // console.log(RECAPTCHA_SITE_KEY);
     const [totalValue, setTotalValue] = useState(0);
+    const [totalValueWithInterest, setTotalValueWithInterest] = useState(0); // Novo estado para valor com juros
     const [cartItems, setCartItems] = useState([]);
     const [paymentData, setPaymentData] = useState({
         type: '',
@@ -43,10 +41,19 @@ export default function HeroProduct() {
     const [successMessage, setSuccessMessage] = useState('');
     const [errorMessage, setErrorMessage] = useState('');
     const [pixData, setPixData] = useState(null);
-    // const [recaptchaValue, setRecaptchaValue] = useState(null);
     const [encrypted, setEncrypted] = useState(null);
-
     const [modalIsOpen, setModalIsOpen] = useState(false);
+    const [copied, setCopied] = useState(false);
+
+    // Função para calcular o valor total com juros
+    const calculateTotalWithInterest = (totalValue, installments) => {
+        if (installments === 1) {
+            return totalValue; // Sem juros se for à vista
+        }
+        const interestRate = 0.005; // 0.5% ao mês
+        const totalInterest = totalValue * interestRate * (installments - 1);
+        return totalValue + totalInterest;
+    };
 
     const fetchCartItems = async () => {
         try {
@@ -58,7 +65,8 @@ export default function HeroProduct() {
                     cart_id: response.data.items[0].id
                 }));
                 setTotalValue(response.data.total_value); // Armazenar o valor total do carrinho
-                console.log(response.data.items)
+                setTotalValueWithInterest(response.data.total_value); // Inicializar o valor com juros
+                console.log(response.data.items);
             }
         } catch (error) {
             console.error('Erro ao buscar itens do carrinho:', error);
@@ -85,25 +93,22 @@ export default function HeroProduct() {
                 ...prevData,
                 [name]: value
             }));
+
+            // Se o campo alterado for o número de parcelas, recalcule o valor com juros
+            if (name === 'installments') {
+                const installments = parseInt(value, 10);
+                const totalWithInterest = calculateTotalWithInterest(totalValue, installments);
+                setTotalValueWithInterest(totalWithInterest);
+            }
         }
     };
-
-    // const handleRecaptchaChange = (value) => {
-    //     setRecaptchaValue(value);
-    // };
 
     const handlePaymentSubmit = async (e) => {
         e.preventDefault();
         setIsSubmitting(true);
 
-        // if (!recaptchaValue) {
-        //     Swal.fire('Erro', 'Por favor, complete o reCAPTCHA.', 'error');
-        //     setIsSubmitting(false);
-        //     return;
-        // }
-
         try {
-            let dataToSend = { ...paymentData };
+            let dataToSend = { ...paymentData, totalValue: totalValueWithInterest };
 
             if (paymentData.type === '3') {
                 // Criptografa os dados do cartão
@@ -125,7 +130,7 @@ export default function HeroProduct() {
 
                 // Adiciona os dados criptografados ao payload
                 dataToSend = {
-                    type: paymentData.type,
+                    ...dataToSend,
                     encrypted: encryptedCard,
                     address: paymentData.address,
                     installments: paymentData.installments, // Passando o número de parcelas
@@ -156,18 +161,7 @@ export default function HeroProduct() {
 
             if (response.status === 200) {
                 setPixData(response.data);
-
-                if (paymentData.type === '1') {
-                    setSuccessMessage('Efetue o pagamento do PIX abaixo');
-                }
-
-                if (paymentData.type === '2') {
-                    setSuccessMessage('Efetue o pagamento do Boleto abaixo');
-                }
-                if (paymentData.type === '3') {
-                    setSuccessMessage('Pagamento realizado com sucesso!');
-                }
-
+                setSuccessMessage('Pagamento realizado com sucesso!');
                 setErrorMessage('');
                 setModalIsOpen(true);
             } else {
@@ -187,12 +181,6 @@ export default function HeroProduct() {
     const closeModal = () => {
         setModalIsOpen(false);
     };
-
-    // const openModal = () => {
-    //     setModalIsOpen(true);
-    // };
-
-    const [copied, setCopied] = useState(false);
 
     const handleCopyToClipboard = () => {
         navigator.clipboard.writeText(pixData.qrcode_text)
@@ -215,7 +203,6 @@ export default function HeroProduct() {
         setFormData({ ...formData, [name]: value });
     };
 
-    // Função para atualizar os campos dos participantes
     const handleParticipantChange = (index, field, value) => {
         const newParticipants = [...formData.participantes];
         newParticipants[index] = {
@@ -228,16 +215,14 @@ export default function HeroProduct() {
         setFormData({ ...formData, participantes: newParticipants });
     };
 
-    // Função para submeter o formulário
     const handleSubmit = (e) => {
         e.preventDefault();
 
-        // Monta o JSON final com os dados
         const finalData = {
             nomeEvento: formData.nomeEvento,
             dataInicio: formData.dataInicio,
             horaInicio: formData.horaInicio,
-            dataFinal: formData.dataInicio, // Mantém a data final igual à data inicial para este exemplo
+            dataFinal: formData.dataInicio,
             localEvento: formData.localEvento,
             descricao: formData.descricao,
             participantes: formData.participantes.map((participant, index) => ({
@@ -255,9 +240,8 @@ export default function HeroProduct() {
             }))
         };
 
-        console.log(finalData); // Para debug, veja o formato do JSON
+        console.log(finalData);
 
-        // Faz a requisição POST com os dados
         axios.post('api/criar-evento', finalData)
             .then(response => {
                 console.log('Evento criado com sucesso:', response.data);
@@ -355,17 +339,17 @@ export default function HeroProduct() {
                                 return (
                                     <div key={field}>
                                         <label className="block text-sm font-medium text-gray-700">
-                                            {labels[field]} {/* Exibir o label em português */}
+                                            {labels[field]}
                                         </label>
 
-                                        {field === 'state' ? ( // Se o campo for "state", renderiza um select
+                                        {field === 'state' ? (
                                             <select
                                                 name={`address.${field}`}
                                                 className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bfcblue focus:border-bfcblue sm:text-sm"
                                                 value={paymentData.address[field]}
                                                 onChange={handlePaymentChange}
                                             >
-                                                <option value="">Selecione um estado</option> {/* Opção padrão vazia */}
+                                                <option value="">Selecione um estado</option>
                                                 {estadosBrasil.map((estado) => (
                                                     <option key={estado} value={estado}>
                                                         {estado}
@@ -466,6 +450,17 @@ export default function HeroProduct() {
                                     </select>
                                     {errors.installments && <div className="text-red-600">{errors.installments}</div>}
                                 </div>
+
+                                {/* Exibir o valor total com juros */}
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700">Valor Total com Juros</label>
+                                    <input
+                                        type="text"
+                                        readOnly
+                                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bfcblue focus:border-bfcblue sm:text-sm"
+                                        value={`R$ ${totalValueWithInterest.toFixed(2)}`}
+                                    />
+                                </div>
                             </>
                         )}
 
@@ -483,11 +478,7 @@ export default function HeroProduct() {
                         >
                             {isSubmitting ? 'Processando...' : 'Finalizar Pagamento'}
                         </button>
-                        {/* <button className="mt-4 w-full bg-bfcblue text-white py-2 px-4 rounded-md" onClick={openModal}>
-                            Volte para o pagamento
-                        </button> */}
                         {errorMessage && <div className="text-red-600">{errorMessage}</div>}
-                        {/* {successMessage && <div className="text-green-600">{successMessage}</div>} */}
                     </form>
                 </div>
                 <div className="bg-gray-100 lg:pr-72 pt-5  lg:pl-10 px-5">
@@ -513,11 +504,9 @@ export default function HeroProduct() {
                                     {item.type == 1 && (
                                         <div className="mt-4">
                                             <form onSubmit={handleSubmit}>
-                                                {/* Nome do evento (nome do produto) */}
                                                 <input type="hidden" name="nomeEvento" value={item.name} />
                                                 <input type="hidden" name="descricao" value={item.description} />
 
-                                                {/* Data e Hora do Evento */}
                                                 <div>
                                                     <label htmlFor="dataInicio" className="block text-sm font-medium text-gray-700">Data Início</label>
                                                     <input
@@ -543,7 +532,6 @@ export default function HeroProduct() {
                                                     />
                                                 </div>
 
-                                                {/* Participantes */}
                                                 <h4 className="text-lg font-bold mt-4">Participantes</h4>
                                                 {[...Array(item.quantity)].map((_, index) => (
                                                     <div key={index} className="mb-4">
@@ -616,9 +604,9 @@ export default function HeroProduct() {
                 onRequestClose={closeModal}
                 style={{
                     content: {
-                        maxWidth: '600px', // Define uma largura máxima para o modal
-                        maxHeight: '80%', // Define uma altura máxima para o modal
-                        margin: 'auto', // Centraliza o modal na tela
+                        maxWidth: '600px',
+                        maxHeight: '80%',
+                        margin: 'auto',
                     },
                 }}
             >
@@ -627,9 +615,6 @@ export default function HeroProduct() {
                         <img src="/pagseguro-logo.png" alt="Logo" className={`w-40`} />
                         <h2 className="lg:text-2xl text-lg font-bold text-bfcblue">Compra 100% Segura</h2>
                     </div>
-                    {/* <button onClick={closeModal}>
-                        <IoIosCloseCircle className="text-bfcblue text-[34px] hover:text-red-500 transition-[.2s]" />
-                    </button> */}
                 </div>
                 <div className="flex justify-center text-center">
                     {paymentData.type == '1' && pixData && (
@@ -649,32 +634,22 @@ export default function HeroProduct() {
                             >
                                 {copied ? 'Código Copiado!' : 'Copiar Código PIX'}
                             </button>
-                            {/* <Link href="/">
-                                <button className="mt-10 px-4 py-2 bg-bfcblue text-white rounded-md w-full hover:bg-blue-600 transition" >
-                                    Voltar para Home
-                                </button>
-                            </Link> */}
                         </div>
                     )}
 
                     {paymentData.type == '2' && pixData && (
                         <div className="mt-8">
                             <h3 className="text-lg font-medium text-gray-900">Pague o Boleto</h3>
-
-                            {/* Frase orientando o download do boleto */}
                             <p className="mt-2">Baixe o boleto abaixo:</p>
-
-                            {/* Botão para baixar o boleto com ícone de download */}
                             <a
                                 href={`${pixData.boleto_png}`}
                                 target="_blank"
                                 download
                                 className="flex items-center justify-center mt-2 px-4 py-2 bg-bfcblue text-white rounded-md w-full hover:bg-blue-600 transition"
                             >
-                                <FaDownload className="mr-2" /> {/* Ícone de download */}
+                                <FaDownload className="mr-2" />
                                 Baixar Boleto
                             </a>
-
                             <p className="mt-4">Ou Copie o código abaixo para pagamento:</p>
                             <textarea
                                 className="mt-2 p-2 w-full border border-gray-300 rounded-md"
@@ -693,12 +668,9 @@ export default function HeroProduct() {
                     {paymentData.type == '3' && pixData && (
                         <div className="mt-8">
                             <h3 className="text-lg font-medium text-gray-900">Obrigado! Seu pedido foi concluído</h3>
-
                             <button className="mt-10 px-4 py-2 bg-bfcblue text-white rounded-md w-full hover:bg-blue-600 transition" >
                                 Voltar para Home
                             </button>
-
-                            <p className="mt-2">Baixe o boleto abaixo:</p>
                         </div>
                     )}
                 </div>
