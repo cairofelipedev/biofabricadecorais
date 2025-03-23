@@ -67,4 +67,6 @@ Route::group([
     $router->resource('pops', 'ProcedimentoController');
 
     $router->resource('restauracao-entradas', 'RestorationActivityEntryTypeController');
+
+    $router->resource('jornadas-biotutores', 'JourneyBiotouristController');
 });

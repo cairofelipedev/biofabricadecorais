@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Client;
 use App\Models\Journey;
+use App\Models\JourneyBiotourist;
 use App\Models\Partner;
+use App\Models\Product;
 use Mailgun\Mailgun;
 use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -177,6 +179,92 @@ class MailgunController extends Controller
         } catch (\Exception $e) {
             return response()->json([
                 'message' => 'Erro ao enviar o e-mail: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    public function sendEmailBiotourists(Request $request)
+    {
+        $journeyId = $request->query('id'); // ID da jornada do bioturista
+
+        // Busca a jornada do bioturista pelo ID
+        $journey = JourneyBiotourist::find($journeyId);
+
+        if (!$journey) {
+            return response()->json(['error' => 'Jornada do bioturista não encontrada.'], 404);
+        }
+
+        // Obtém o cliente associado à jornada
+        $client = Client::find($journey->client_id);
+
+        if (!$client) {
+            return response()->json(['error' => 'Cliente não encontrado.'], 404);
+        }
+
+        $clientName = $client->name;
+        $email = $client->email;
+
+        // Obtém a experiência do bioturista
+        $product = Product::find($journey->experience);
+
+        if (!$product || !$product->file) {
+            return response()->json(['error' => 'Arquivo da experiência não encontrado.'], 404);
+        }
+
+        // Caminho do arquivo anexo
+        $filePath = storage_path('app/public/' . $product->file);
+
+        if (!file_exists($filePath)) {
+            return response()->json(['error' => 'Arquivo do anexo não encontrado no servidor.'], 404);
+        }
+
+        // Texto do e-mail
+        $emailText = "
+        Oi, {$clientName}, 
+
+        Obrigado pela compra! Segue em anexo o seu pacote de turismo.
+
+        Atenciosamente, 
+        *Equipe Biofábrica de Corais* 
+
+        Mensagem enviada automaticamente pela Plataforma BFC
+        ";
+
+        // Inicializa o cliente Mailgun
+        $mgClient = Mailgun::create('00c7e9292de9fe3179fb37ebf7b92bad-f6fe91d3-e80bb8f0'); // Substitua pela sua chave de API
+
+        // Substitua pelo seu domínio configurado no Mailgun
+        $domain = 'sandbox7c6bfc15edf14b359b5db6d703dd2d7b.mailgun.org';
+
+        // Parâmetros do e-mail
+        $params = [
+            'from'    => 'Biofábrica De Corais <mailgun@sandbox7c6bfc15edf14b359b5db6d703dd2d7b.mailgun.org>',
+            'to'      => "{$clientName} <cairocodespro@gmail.com>",
+            'subject' => 'Seu pacote de turismo está aqui!',
+            'text'    => $emailText,
+            'attachment' => [
+                [
+                    'filePath' => $filePath,
+                    'filename' => 'pacote_turismo.pdf',
+                ]
+            ]
+        ];
+
+        try {
+            // Atualiza a coluna send_guide para 1 (enviado)
+            $journey->send_guide = 1;
+            $journey->save();
+
+            // Envio do e-mail
+            $result = $mgClient->messages()->send($domain, $params);
+
+            return response()->json([
+                'message' => 'E-mail enviado com sucesso!',
+                'result' => $result
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => 'Erro ao enviar e-mail: ' . $e->getMessage()
             ], 500);
         }
     }

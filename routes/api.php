@@ -67,6 +67,9 @@ Route::get('/send-mailgun-email', [MailgunController::class, 'sendMail'])->name(
 // Route::post('/send-mailgun-email', [MailgunController::class, 'sendMail'])->name('send-mailgun-email');
 Route::get('/send-first-email', [MailgunController::class, 'sendFirstEmailWithAttachment'])->name('send-first-email');
 
+
+Route::get('/send-email-bioturists', [MailgunController::class, 'sendEmailBiotourists'])->name('send-email-bioturists');
+
 Route::get('imprensa', [TechnoscientificContributionController::class, 'index']);
 
 Route::resource('/products', ProductController::class);
