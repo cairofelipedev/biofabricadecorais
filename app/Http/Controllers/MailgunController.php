@@ -212,11 +212,26 @@ class MailgunController extends Controller
         }
 
         // Caminho do arquivo anexo
-        $filePath = storage_path('app/public/' . $product->file);
+        $filePath = public_path('uploads/' . $product->file);
 
         if (!file_exists($filePath)) {
             return response()->json(['error' => 'Arquivo do anexo não encontrado no servidor.'], 404);
         }
+
+        // Caminho do arquivo do produto (imagem de fundo)
+        $backgroundImage = public_path('uploads/' . $product->file);
+
+        // Preparar dados para o PDF
+        $data = [
+            'backgroundImage' => $backgroundImage,
+        ];
+
+        // Gerar o PDF usando a view correta
+        $pdf = Pdf::loadView('meu_pdf_bioturistas', $data);
+
+        // Salvar o PDF
+        $pdfPath = 'certificados/bioturista_' . time() . '.pdf';
+        Storage::disk('public')->put($pdfPath, $pdf->output());
 
         // Texto do e-mail
         $emailText = "
@@ -244,7 +259,7 @@ class MailgunController extends Controller
             'text'    => $emailText,
             'attachment' => [
                 [
-                    'filePath' => $filePath,
+                    'filePath' => storage_path('app/public/' . $pdfPath),
                     'filename' => 'pacote_turismo.pdf',
                 ]
             ]

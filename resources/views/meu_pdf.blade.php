@@ -53,9 +53,6 @@
         <div class="partner-id">
             <p>ID do Parceiro: {{ $partnerId }}</p>
         </div>
-        <!-- <div class="partner-id">
-            <p>ID back: {{ $backgroundImage }}</p>
-        </div> -->
     </div>
 </body>
 
