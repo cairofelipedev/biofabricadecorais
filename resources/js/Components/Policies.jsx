@@ -197,7 +197,33 @@ const PrivacyPolicy = () => {
           <FaLock /> Como protegemos seus dados?
         </h2>
         <p>
-          Adotamos medidas rigorosas de segurança, como criptografia, restrição de acesso e monitoramento contínuo. No entanto, nenhuma tecnologia é 100% segura.
+          Adotamos <span className="font-semibold">medidas técnicas e organizacionais</span> para proteger seus dados contra acessos não autorizados e vazamentos, incluindo:
+        </p>
+        <p className="mt-4">
+          🔹 <strong>Criptografia de informações financeiras;</strong> <br />
+          🔹 <strong>Restrição de acesso a dados sensíveis;</strong> <br />
+          🔹 <strong>Firewalls e monitoramento contínuo de segurança.</strong>
+        </p>
+        <p className="mt-4">
+          ⚠️ <strong className="font-medium">Nenhuma tecnologia é 100% segura, mas <span className="font-bold">nos comprometemos a agir prontamente em caso de incidente.</span></strong>
+        </p>
+      </section>
+
+      <section className="mb-8">
+        <h2 className="text-xl font-semibold flex items-center gap-2">
+          <FaClipboardList /> Relato de Incidentes de Segurança
+        </h2>
+
+        <p>
+          Em caso de <span className="font-semibold">incidente de segurança com dados pessoais, adotaremos medidas para minimizar impactos e notificaremos a Autoridade Nacional de Proteção de Dados (ANPD) e os titulares afetados</span>, conforme exigido pelo <span className="font-semibold">art. 48 da LGPD.</span>
+        </p>
+        <p className="mt-4 font-semibold">
+          Quem é o Encarregado de Proteção de Dados (DPO)?
+        </p>
+        <p className="mt-4">
+          O Encarregado de Proteção de Dados (DPO) da BioFábrica de Corais é:<br /><br />
+          <strong>📌 Nome: Matheus José Da silva</strong> <br />
+          <strong>📌 E-mail: atendimento@biofabricadecorais.com</strong>
         </p>
       </section>
 
@@ -206,24 +232,25 @@ const PrivacyPolicy = () => {
         <h2 className="text-xl font-semibold flex items-center gap-2">
           <FaClipboardList /> Alterações nesta política
         </h2>
-        <p>
-          Esta política pode ser atualizada periodicamente. Notificaremos mudanças relevantes.
+        <p className="mt-4">
+          Podemos atualizar esta política <span className="font-semibold">a qualquer momento</span>, e eventuais mudanças relevantes serão notificadas.
         </p>
+        <p className="mt-4">Última atualização: 07/03/2025.</p>
       </section>
 
       {/* Seção: Contato */}
       <section className="mb-8">
         <h2 className="text-xl font-semibold flex items-center gap-2">
-          <FaEnvelope /> Contato
+          <FaEnvelope /> Como entrar em contato?
         </h2>
-        <p>
-          Para dúvidas ou solicitações, entre em contato pelo e-mail:{" "}
+        <p className="mt-4">
+          Para dúvidas ou solicitações, entre em contato:{" "} <br/>
           <a href="mailto:atendimento@biofabricadecorais.com" className="text-blue-600 underline">
             atendimento@biofabricadecorais.com
           </a>.
         </p>
       </section>
-    </div>
+    </div >
   );
 };
 
