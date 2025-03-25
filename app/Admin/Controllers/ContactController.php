@@ -16,9 +16,7 @@ class ContactController extends AdminController
     protected function grid()
     {
         $grid = new Grid(new Contact());
-
-        $grid->model()->where('status', '!=', 'pre');
-
+        $grid->model()->orderBy('id', 'desc');
         $grid->column('id', 'ID')->sortable();
         $grid->column('name', 'Nome');
         $grid->column('email', 'Email')->display(function ($email) {
