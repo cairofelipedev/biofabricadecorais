@@ -22,7 +22,7 @@ export default function SectionServicos({ onePage }) {
         cardsServiceList.forEach((cardService) => {
             cardService.addEventListener('click', () => {
                 // var titulo = cardService.querySelector('h2').innerText
-                var descricao = cardService. querySelector('.modalDescription').innerText
+                var descricao = cardService.querySelector('.modalDescription').innerText
                 var imagem = cardService.querySelector('img').src
                 // setTitulo(titulo)
                 setDescription(descricao)
@@ -41,15 +41,42 @@ export default function SectionServicos({ onePage }) {
         smatphone:pr-[20px] smatphone:pl-[20px] tablet:pr-[20px] tablet:pl-[20px] laptop:pr-[80px] laptop:pl-[80px] smallDesktop:pr-[100px] smallDesktop:pl-[100px]
         pt-[20px] pb-[80px]`}>
             <div className={style.heroTextArea}>
-                <h1>Projetos, Patricinios, Prestação de serviços e afins</h1>
+                <h1>Projetos, Patriocínios, Prestação de Serviçoss</h1>
                 <div className={style.areaText}>
-                    <p>Corresponde a serviços BFC relacionados a viabilização da implementação de Programas de Restauração Recifal em uma dada região, atividade fim da Biofábrica de Corais, e que necessita ser implementada em 4 etapas, executadas gradualmente ou preferencialmente integralmente;</p>
-                    <p>Engloba a execução de atividades de pesquisa, desenvolvimento e inovação (PDI), com o foco no aperfeiçoamento dos mecanismos de manejo dos corais e atividades correlatas, mas também  abrange o desenvolvimento personalizado de produtos e processos. Isso inclui validação de técnicas de manejo, ações de conscientização, educação ambiental e assuntos correlatos;
+                    <p>Os serviços oferecidos pela Biofábrica de Corais (BFC) viabilizam a implementação de <span className='font-semibold'>Programas de Restauração Recifal</span> em diferentes regiões. Nossa metodologia é estruturada em quatro etapas que podem ser executadas de forma gradual ou integral, garantindo máxima eficiência na recuperação dos recifes de corais.</p>
+                    <p className='mt-4'>Nossos serviços abrangem diversas frentes, incluindo:
+                    </p>
+                    <p className='mb-4'>
+                        <span className='font-semibold'>Pesquisa, Desenvolvimento e Inovação (PDI)</span>
+                    </p>
+                    <p>
+                        Investimos continuamente na inovação e aprimoramento das técnicas de manejo de corais, garantindo soluções cada vez mais eficazes para a conservação marinha. Além disso, desenvolvemos produtos e processos personalizados, incorporando atividades como:
+                    </p>
+                    <p className='px-5'>
+                        ● <strong>Validação de técnicas de manejo para restauração recifal;</strong> <br />
+                        ● <strong>Ações de conscientização e educação ambiental para comunidades e stakeholders;</strong> <br />
+                        ● <strong>Pesquisa aplicada ao aprimoramento da resiliência recifal e adaptação a mudanças climáticas.</strong> <br />
                     </p>
 
-                    <p> A adesão de uma dada instituição / empresa ao nosso programa de patrocínio institucional, onde essa associação a Biofábrica de Corais possibilita a obtenção de contrapartidas como a participação em nosso programa de turismo, divulgação de sua marca em nosso canais de comunicação, entre outros benefícios</p>
+                    <p className='mb-4'>
+                        <span className='font-semibold'>Patrocínio Institucional</span>
+                    </p>
                     <p>
-                        E a prestação de serviços a partir da aplicação da Metodologia BFC (MBFC) de restauração recifal , executado a partir de um conjunto de ações desenhadas para implementar programas de restauração de corais em uma determinada região. Pode ser contratado por trades turísticos, prefeituras, órgãos públicos e afins. A aplicação da MBFC se dá a partir da elaboração de diagnósticos dos ambientes de trabalho e da implementação de programas como: o de transplantação de corais, recuperação de colônias enfermas e o de mapeamento e monitoramento de corais.
+                        Empresas e instituições podem se associar à Biofábrica de Corais por meio do nosso programa de patrocínio, que oferece contrapartidas estratégicas, como:
+                    </p>
+                    <p className='px-5'>
+                        ● <strong>Participação no programa de turismo ecológico da BFC;</strong> <br />
+                        ● <strong>Divulgação da marca em nossos canais de comunicação e materiais institucionais;</strong> <br />
+                        ● <strong>Oportunidade de alinhamento com uma causa ambiental de grande impacto.</strong> <br />
+                    </p>
+
+                    <p className='mb-4'>
+                        <span className='font-semibold'>Prestação de Serviços com a Metodologia BFC (MBFC)</span>
+                    </p>
+                    <p>
+                        A Metodologia BFC de restauração recifal é um conjunto de ações estruturadas para implementar programas de restauração de corais em áreas específicas. Esse serviço pode ser contratado por trades turísticos, prefeituras, órgãos públicos e empresas do setor ambiental <br />
+                        Nosso compromisso é oferecer soluções inovadoras para a recuperação dos recifes de corais, alinhando ciência, tecnologia e impacto social para fortalecer a resiliência dos oceanos.
+
                     </p>
                 </div>
             </div>

@@ -5,7 +5,7 @@ const PrivacyPolicy = () => {
   return (
     <div className="pt-20 px-6 max-w-4xl mx-auto text-gray-800">
       <h1 className="text-3xl font-bold text-center mb-6">Política de Privacidade</h1>
-      <p className="text-center text-sm text-gray-500 mb-8">Versão atualizada em 07/03/2025</p>
+      <p className="text-center text-sm text-gray-500 mb-8">Versão atualizada em 24/03/2025</p>
 
       {/* Seção: Introdução */}
       <section className="mb-8">
