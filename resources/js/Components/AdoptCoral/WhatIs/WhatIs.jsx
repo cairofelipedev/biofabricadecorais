@@ -10,7 +10,8 @@ export default function WhatIs({ image, alt, title, text, text2 }) {
 
             {/* Text Area */}
             <div className={style.textArea}>
-                <h1 className="text-white font-bold text-5xl">Nossas experiências imersivas</h1>
+                <h1 className="text-white font-bold text-5xl">Engajamento na Restauração dos Recifes de Corais
+                </h1>
                 <h2>{title}</h2>
                 <p>{text}</p>
                 <p>{text2}</p>
