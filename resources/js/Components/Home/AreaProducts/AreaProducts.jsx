@@ -110,8 +110,11 @@ export default function AreaProducts({ onePage }) {
                 <div className={`${style.textArea}`}>
                     <div className={style.number}></div>
                     <div className={style.text}>
-                        <h1>Adoção de corais</h1>
-                        <p>A adoção de corais possui como premissa acelerar o programa de transplantação de corais BFC. E promove a conexão e o engajamento de pessoas de qualquer lugar do planeta com os recifes brasileiros. Conta com a tutela de pessoas físicas e jurídicas e a jornada de adoção pode ser personalizada de acordo com os objetivos de um dado parceiro.</p>
+                        <h1>Adote Corais e Apoie a Restauração Recifal</h1>
+                        <p>
+                            O programa Adoção de Corais é um dos destaques da Biofábrica de Corais, acelerando a transplantação e recuperação dos recifes. A iniciativa permite que pessoas e empresas de qualquer lugar do mundo se conectem e contribuam ativamente para a conservação marinha. <br />
+                            Os tutores — sejam indivíduos ou organizações — podem personalizar sua jornada de adoção, alinhando a experiência aos seus objetivos e ampliando seu impacto ambiental.
+                        </p>
                         <a href="/adote">
                             <p>Adote agora</p>
                             <div className={style.buttonArea}>
