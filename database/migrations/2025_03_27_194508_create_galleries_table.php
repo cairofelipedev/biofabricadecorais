@@ -1,0 +1,30 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up()
+    {
+        Schema::create('galleries', function (Blueprint $table) {
+            $table->id();
+            $table->string('name'); // Nome
+            $table->string('link')->nullable(); // Link
+            $table->string('partner')->nullable(); // Parceiro
+            $table->string('project')->nullable(); // Projeto
+            $table->string('location')->nullable(); // Local
+            $table->string('image'); // Imagem
+            $table->timestamps();
+        });
+    }
+
+    public function down()
+    {
+        Schema::dropIfExists('galleries');
+    }
+};
