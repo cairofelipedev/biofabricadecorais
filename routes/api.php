@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BlogController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
@@ -84,3 +85,6 @@ Route::get('/restoration-activity-subcategories/{categoryId}', [RestorationActiv
 Route::get('/contacts/{id}/convert-to-client', [ContactController::class, 'convertToClient'])->name('contacts.convert-to-client');
 
 Route::get('/galleries', [GalleryController::class, 'index']);
+
+Route::get('/blog', [BlogController::class, 'index']);
+Route::get('/blog/{slug}', [BlogController::class, 'show']);

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
@@ -125,6 +126,8 @@ Route::get('/galeria', function () {
 Route::get('/blog', function () {
     return Inertia::render('Blog/BlogPage');
 });
+
+Route::get('/post/{slug}', [BlogController::class, 'showPost']);
 
 
 Route::middleware(['auth', 'check.role:parceiro'])->group(function () {
