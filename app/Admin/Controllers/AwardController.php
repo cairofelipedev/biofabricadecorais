@@ -17,9 +17,11 @@ class AwardController extends AdminController
         $grid = new Grid(new Award);
 
         $grid->column('id', __('ID'))->sortable();
-        $grid->column('name', 'Nome'); // Nova coluna 'name' no grid
+        $grid->column('name', 'Nome');
         $grid->column('artwork', 'Arte')->image();
+        $grid->column('institution', 'Instituição'); // Novo campo
         $grid->column('mini_description', 'Descrição');
+        $grid->column('date', 'Data')->sortable(); // Novo campo
         $grid->column('original_link', 'Link')->link();
         $grid->column('publish', 'Publicado')->switch();
         $grid->column('created_at', __('Criado em'))->display(function ($value) {
@@ -34,9 +36,11 @@ class AwardController extends AdminController
         $show = new Show(Award::findOrFail($id));
 
         $show->field('id', __('ID'));
-        $show->field('name', 'Nome'); // Nova coluna 'name' no detalhe
+        $show->field('name', 'Nome');
         $show->field('artwork', 'Arte')->image();
-        $show->field('mini_mini_description', 'Descrição');
+        $show->field('institution', 'Instituição'); // Novo campo
+        $show->field('mini_description', 'Descrição');
+        $show->field('date', 'Data'); // Novo campo
         $show->field('original_link', 'Link');
         $show->field('publish', 'Publicado');
         $show->field('created_at', __('Criado em'))->as(function ($value) {
@@ -51,9 +55,11 @@ class AwardController extends AdminController
         $form = new Form(new Award);
 
         $form->display('id', __('ID'));
-        $form->text('name', 'Nome')->rules('required|min:3|max:100'); // Campo 'name' adicionado
+        $form->text('name', 'Nome')->rules('required|min:3|max:100');
         $form->image('artwork', 'Arte')->uniqueName()->removable();
+        $form->text('institution', 'Instituição')->rules('required'); // Novo campo
         $form->textarea('mini_description', 'Descrição')->rules('required');
+        $form->date('date', 'Data')->rules('required'); // Novo campo
         $form->url('original_link', 'Link')->rules('required');
         $form->switch('publish', 'Publicado')->default(false);
 
