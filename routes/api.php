@@ -6,6 +6,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CartsController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\MailgunController;
 use App\Http\Controllers\PaymentController;
@@ -80,4 +81,6 @@ Route::get('/restoration-activity-categories', [RestorationActivityCategoryContr
 
 Route::get('/restoration-activity-subcategories/{categoryId}', [RestorationActivityCategoryController::class, 'subcategories']);
 
-Route::get('/contacts/{id}/convert-to-client', [ContactController::class, 'convertToClient'])->name('contacts.convert-to-client');;
+Route::get('/contacts/{id}/convert-to-client', [ContactController::class, 'convertToClient'])->name('contacts.convert-to-client');
+
+Route::get('/galleries', [GalleryController::class, 'index']);
