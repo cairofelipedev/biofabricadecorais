@@ -19,18 +19,14 @@ return new class extends Migration
             $table->string('subcategoria_publica')->nullable()->after('origin'); // Subcategoria pública
             $table->string('uf')->nullable()->after('subcategoria_publica'); // Estado
             $table->string('country')->nullable()->after('uf'); // País
-            $table->unsignedBigInteger('responsible')->nullable()->after('description'); // Responsável
-            $table->unsignedBigInteger('negotiation_responsible')->nullable()->after('responsible'); // Indicar responsável
-
-            $table->foreign('responsible')->references('id')->on('admin_users')->onDelete('set null');
-            $table->foreign('negotiation_responsible')->references('id')->on('admin_users')->onDelete('set null');
+            $table->string('negotiation_responsible')->nullable(); // Indicar responsável
         });
     }
 
     public function down()
     {
         Schema::table('institution', function (Blueprint $table) {
-            $table->dropColumn(['keywords', 'instagram', 'vertical', 'origin', 'subcategoria_publica', 'uf', 'country', 'responsible', 'negotiation_responsible']);
+            $table->dropColumn(['keywords', 'instagram', 'vertical', 'origin', 'subcategoria_publica', 'uf', 'country', 'negotiation_responsible']);
         });
     }
 };
