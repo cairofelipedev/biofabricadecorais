@@ -102,8 +102,8 @@ export default function SectionServicos({ onePage }) {
                 </div>
             </ModalInformation>
 
-            <h1 id='projetos' className={`${style.sectionTitle} ${onePageComponentStyle}`}>Projetos</h1>
-            <section className={`${style.gridCardsProjects} ${style.first}`}>
+            {/* <h1 id='projetos' className={`${style.sectionTitle} ${onePageComponentStyle}`}>Projetos</h1> */}
+            {/* <section className={`${style.gridCardsProjects} ${style.first}`}>
 
                 <ServiceCard
                     modallstate={modalState}
@@ -185,7 +185,7 @@ export default function SectionServicos({ onePage }) {
                     headLine={'Monitoramento Faunístico'}
                     text={'Ferramentas biotecnológicas integradas ao turismo azul para restauração e preservação de recifes de corais.'}
                 />
-            </section>
+            </section> */}
             <div className={`${style.heroTextArea} ${style.bottom}`}>
                 <h1 className={style.areaDownText}>Gostou? Quer Saber Mais?</h1>
             </div>
