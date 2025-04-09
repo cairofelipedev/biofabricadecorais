@@ -47,12 +47,17 @@ export default function HeroProduct() {
 
     // Função para calcular o valor total com juros
     const calculateTotalWithInterest = (totalValue, installments) => {
-        if (installments === 1) {
-            return totalValue; // Sem juros se for à vista
-        }
-        const interestRate = 0.005; // 0.5% ao mês
-        const totalInterest = totalValue * interestRate * (installments - 1);
-        return totalValue + totalInterest;
+        const interestRates = {
+            1: 0.0658,
+            2: 0.1249,
+            3: 0.1426,
+            4: 0.1605,
+            5: 0.1787
+        };
+
+        const interest = interestRates[installments] || 0;
+
+        return +(totalValue * (1 + interest)).toFixed(2); // Arredonda para 2 casas decimais
     };
 
     const fetchCartItems = async () => {
