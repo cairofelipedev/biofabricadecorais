@@ -23,7 +23,9 @@ class ContactController extends AdminController
             return \Carbon\Carbon::parse($createdAt)->format('d/m/Y H:i');
         });
 
-        $grid->column('name', 'Nome');
+        $grid->column('name', 'Nome')->display(function ($value) {
+            return strlen($value) > 50 ? substr($value, 0, 50) . '...' : $value;
+        });
         $grid->column('email', 'E-mail')->display(function ($email) {
             return empty($email) || strtolower($email) === 'n/a' ? 'não informado' : $email;
         });
@@ -70,16 +72,18 @@ class ContactController extends AdminController
         $form = new Form(new Contact());
 
         $form->text('name', 'Nome')->required();
-        $form->email('email', 'E-mail')->required();
-        $form->number('whatsapp', 'WhatsApp')->required();
+
+        $form->email('email', 'E-mail');
+        $form->number('whatsapp', 'WhatsApp');
         $form->text('instagram', 'Instagram');
         $form->text('linkedin', 'LinkedIn');
         $form->text('website', 'Link do site');
-        $form->textarea('reason', 'Motivo do contato / Interesse')->required();
-        $form->text('potential', 'Potencial (R$)')->required();
+
+        $form->text('potential', 'Potencial (R$)');
         $form->text('job', 'Cargo');
         $form->text('business', 'Instituição / Negócio');
-        $form->checkbox('vertical', 'Vertical');
+
+        $form->text('vertical', 'Vertical');
 
         $form->select('interest', 'Interesse')->options([
             'alto' => 'Alto',
@@ -97,19 +101,15 @@ class ContactController extends AdminController
             'reportagens' => 'Reportagens'
         ])->default('organico');
 
-        $form->checkbox('channels', 'Canal');
-
-        $form->select('channels', 'Subcategoria Pública')
+        // $form->checkbox('channels', 'Canal');
+        $form->select('channels', 'Público')
             ->options(MktPublic::pluck('name', 'id'))
             ->rules('required');
 
-        // Mantemos UF e País como campos de texto para entrada manual
         $form->text('uf', 'Estado');
         $form->text('country', 'País');
-
         $form->textarea('description', 'Observação / Descrição');
 
-        // Carregamos os usuários de admin_users para os responsáveis
         $form->select('responsible', 'Responsável / Atendimento')->options(
             AdminUser::pluck('name', 'id')
         );
