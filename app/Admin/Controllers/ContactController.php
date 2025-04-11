@@ -77,7 +77,7 @@ class ContactController extends AdminController
         $form->number('whatsapp', 'WhatsApp');
         $form->text('instagram', 'Instagram');
         $form->text('linkedin', 'LinkedIn');
-        $form->text('website', 'Link do site');
+        $form->text('link', 'Link do site');
 
         $form->text('potential', 'Potencial (R$)');
         $form->text('job', 'Cargo');
