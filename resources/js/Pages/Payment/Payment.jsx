@@ -1,14 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import ReCAPTCHA from 'react-google-recaptcha';
 import axios from 'axios';
 import Swal from 'sweetalert2';
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Head, usePage } from '@inertiajs/react';
 import PagSeguroScript from '@/Components/PagSeguroScript';
 import Modal from 'react-modal';
-import { IoIosCloseCircle } from "react-icons/io";
 import { FaDownload } from 'react-icons/fa';
 
-export default function HeroProduct() {
+export default function Payment() {
     const { props } = usePage();
     const { publiKey } = props;
     const PUBLIC_KEY_PAGSEGURO = publiKey;
@@ -45,7 +43,6 @@ export default function HeroProduct() {
     const [modalIsOpen, setModalIsOpen] = useState(false);
     const [copied, setCopied] = useState(false);
 
-    // Função para calcular o valor total com juros
     const calculateTotalWithInterest = (totalValue, installments) => {
         const interestRates = {
             1: 0.0658,
@@ -537,10 +534,10 @@ export default function HeroProduct() {
                                                     />
                                                 </div>
 
-                                                <h4 className="text-lg font-bold mt-4">Participantes</h4>
+                                                <h4 className="text-lg font-bold mt-4">Turistas</h4>
                                                 {[...Array(item.quantity)].map((_, index) => (
                                                     <div key={index} className="mb-4">
-                                                        <h5>Participante {index + 1}</h5>
+                                                        <h5>Turista {index + 1}</h5>
                                                         <div>
                                                             <label className="block text-sm font-medium text-gray-700">Nome</label>
                                                             <input
@@ -594,7 +591,7 @@ export default function HeroProduct() {
                                                     </div>
                                                 ))}
 
-                                                <button type="submit" className="bg-blue-500 text-white px-4 py-2 rounded-md mt-4">Criar Evento</button>
+                                                <button type="submit" className="bg-blue-500 text-white px-4 py-2 rounded-md mt-4">Salvar Turistas</button>
                                             </form>
                                         </div>
                                     )}
