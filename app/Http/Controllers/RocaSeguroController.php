@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\TouristInsurance;
+use App\Models\InsuranceSubmission;
 use Illuminate\Http\Request;
 use App\Services\RocaSeguroService;
 
@@ -51,44 +51,22 @@ class RocaSeguroController extends Controller
     public function salvarSeguros(Request $request)
     {
         try {
-            $validated = $request->validate([
+            $request->validate([
                 'cart_id' => 'required|exists:carts,id',
-                'nomeEvento' => 'required|string',
-                'dataInicio' => 'required|date',
-                'horaInicio' => 'required',
-                'localEvento' => 'required|string',
-                'descricao' => 'nullable|string',
-                'participantes' => 'required|array',
-                'participantes.*.dados.nome' => 'required|string',
-                'participantes.*.dados.cpf' => 'required|string',
-                // outras validações
             ]);
 
-            foreach ($validated['participantes'] as $participante) {
-                TouristInsurance::create([
-                    'cart_id' => $validated['cart_id'],
-                    'nome_evento' => $validated['nomeEvento'],
-                    'data_inicio' => $validated['dataInicio'],
-                    'hora_inicio' => $validated['horaInicio'],
-                    'local_evento' => $validated['localEvento'],
-                    'descricao' => $validated['descricao'] ?? null,
-                    'numero_inscricao' => $participante['dados']['numeroInscricao'],
-                    'nome' => $participante['dados']['nome'],
-                    'cpf' => $participante['dados']['cpf'],
-                    'data_nascimento' => $participante['dados']['dataNascimento'],
-                    'email' => $participante['dados']['email'],
-                    'telefone' => $participante['dados']['telefone'],
-                    'estrangeiro' => $participante['dados']['estrangeiro'] ?? 'N',
-                    'numero_passaporte' => $participante['dados']['numeroPassaporte'] ?? null,
-                    'nacionalidade' => $participante['dados']['nacionalidade'] ?? null
-                ]);
-            }
+            // Remove o cart_id do payload antes de salvar
+            $payload = $request->except(['cart_id']);
 
-            return response()->json(['success' => true, 'message' => 'Seguros salvos com sucesso!']);
-        } catch (\Exception $e) {
+            InsuranceSubmission::create([
+                'cart_id' => $request->cart_id,
+                'payload' =>  $payload
+            ]);
+
+            return response()->json(['success' => true]);
+        } catch (\Exception  $e) {
             return response()->json([
                 'success' => false,
-                'message' => 'Erro ao salvar seguros',
                 'error' => $e->getMessage()
             ], 500);
         }
