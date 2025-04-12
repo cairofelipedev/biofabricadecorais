@@ -88,3 +88,5 @@ Route::get('/galleries', [GalleryController::class, 'index']);
 
 Route::get('/blog', [BlogController::class, 'index']);
 Route::get('/blog/{slug}', [BlogController::class, 'show']);
+
+Route::post('/salvar-seguro', [RocaSeguroController::class, 'salvarSeguros']);
