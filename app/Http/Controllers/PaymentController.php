@@ -20,20 +20,31 @@ class PaymentController extends Controller
         $orderId = $webhookData['id'];
         $webhookStatus = $webhookData['charges'][0]['status'];
         $items = $webhookData['items'] ?? [];
-        $numerosExtraidos = [];
+        // $numerosExtraidos = [];
+
+        $productIds = [];
+        $cartIds = [];
+        $types = [];
 
         foreach ($items as $item) {
-            if (preg_match('/(\d+),/', $item['name'], $matches)) {
-                $numerosExtraidos[] = $matches[1]; // Captura o número antes da vírgula
-                Log::info('Número extraído do item: ' . $matches[1]);
-            } else {
-                Log::info('Nenhum número encontrado no nome do item: ' . $item['name']);
+            // Extrai tipo, product_id e cart_id do nome (formato: "Nome - tipo,product_id,cart_id")
+            if (preg_match('/- (\d+),(\d+),(\d+)/', $item['name'], $matches)) {
+                $types[] = $matches[1];  // Tipo do produto
+                $productIds[] = $matches[2]; // ID do produto
+                $cartIds[] = $matches[3]; // ID do carrinho
+
+                Log::info('Dados extraídos do item:', [
+                    'tipo' => $matches[1],
+                    'product_id' => $matches[2],
+                    'cart_id' => $matches[3]
+                ]);
             }
         }
 
-        $numerosExtraidosString = implode(',', $numerosExtraidos);
-
         if ($webhookStatus === 'PAID') {
+            $typesUnicos = array_unique($types);
+            $typesString = implode(',', $typesUnicos);
+
             $client = Client::updateOrCreate(
                 ['email' => $webhookData['customer']['email']],
                 [
@@ -47,35 +58,19 @@ class PaymentController extends Controller
                     'region_code' => $webhookData['shipping']['address']['region_code'],
                     'country' => $webhookData['shipping']['address']['country'],
                     'postal_code' => $webhookData['shipping']['address']['postal_code'],
-                    'type' => $numerosExtraidosString
+                    'type' => $typesString, // Aqui atualizamos com todos os tipos únicos
                 ]
             );
 
             if (!$client) {
-                Log::error('Erro ao criar ou atualizar o cliente: ', ['data' => $webhookData['customer']]);
+                Log::error('Erro ao criar ou atualizar o cliente', ['data' => $webhookData['customer']]);
                 throw new \Exception('Falha ao criar ou atualizar cliente.');
             }
 
-            if (strpos($client->type, '3') !== false) {
-                $data = [
-                    'nome' => $client->name,
-                    'dataAtual' => now()->format('d/m/Y')
-                ];
-                $pdf = Pdf::loadView('meu_pdf', $data);
-
-                $pdfPath = 'certificados/certificado_' . time() . '.pdf';
-                Storage::disk('public')->put($pdfPath, $pdf->output());
-
-                Journey::create([
-                    'client_id' => $client->id,
-                    'certificate' => $pdfPath
-                ]);
-
-                Log::info('Certificado gerado e jornada criada com sucesso.', [
-                    'client_id' => $client->id,
-                    'certificate' => $pdfPath
-                ]);
-            }
+            Log::info('Cliente criado ou atualizado com sucesso.', [
+                'client_id' => $client->id,
+                'types' => $typesUnicos
+            ]);
         }
 
         $payment = Payment::where('order_id', $orderId)->first();

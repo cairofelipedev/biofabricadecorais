@@ -119,7 +119,7 @@ class BookingController extends Controller
         $array_products = array();
         foreach ($products as $product) {
             $objeto = (object) [
-                "name" => $product->name . ' - ' . $product->type . ',' . $product->id,
+                "name" => $product->name . ' - ' . $product->type . ',' . $product->id . ',' . $request->cart_id, // Adiciona cart_id
                 "quantity" => $product->quantity ?? 1,
                 "unit_amount" => $product->value * 100
             ];
@@ -184,8 +184,8 @@ class BookingController extends Controller
             ],
             "notification_urls" => [
                 // env('APP_URL') . '/api/confirmar-pagamento'
-                'https://2e5c-2804-25ac-40-1163-31f3-1db5-bc4b-d72b.ngrok-free.app/api/confirmar-pagamento'
-                // "https://sitenovo.biofabricadecorais.com/api/confirmar-pagamento"
+                'https://85dc-2804-25ac-40-1163-f02e-acfa-bd47-dd54.ngrok-free.app/api/confirmar-pagamento'
+                // "https://biofabricadecorais.com/api/confirmar-pagamento"
             ]
         ];
         return $base;
