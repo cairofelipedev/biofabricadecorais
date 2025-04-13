@@ -42,7 +42,7 @@ Route::get('/cart', [CartsController::class, 'consultarCart']);
 Route::post('/cart/remove', [CartsController::class, 'removeItem']);
 Route::post('/public-keys', [BookingController::class, 'gerarChavePublica']);
 
-Route::post('/criar-evento', [RocaSeguroController::class, 'criarEvento']);
+Route::post('/criar-evento', [RocaSeguroController::class, 'criarEvento'])->name('criar-evento');
 
 Route::get('/consultar-pagamento/{chargeId}', [BookingController::class, 'consultarPagamento']);
 

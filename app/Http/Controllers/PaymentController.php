@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Client;
+use App\Models\InsuranceSubmission;
 use App\Models\Journey;
 use App\Models\JourneyBiotourist;
 use App\Models\Payment;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 class PaymentController extends Controller
@@ -76,7 +78,7 @@ class PaymentController extends Controller
                 'types' => $typesUnicos
             ]);
 
-            // Criar registros nas tabelas de acordo com os tipos
+
             foreach ($typesUnicos as $tipo) {
                 switch ($tipo) {
                     case '1':
@@ -87,10 +89,38 @@ class PaymentController extends Controller
                                 'experience' => $produtoTipo1['product_id'],
                                 'send_guide' => false,
                             ]);
+
                             Log::info('JourneyBiotourist criado.', [
                                 'client_id' => $client->id,
                                 'experience' => $produtoTipo1['product_id'],
                             ]);
+
+                            // Enviar payload do seguro se existir
+                            $cartId = $produtoTipo1['cart_id'];
+                            $insurance = InsuranceSubmission::where('cart_id', $cartId)->first();
+
+                            if ($insurance) {
+                                $payload = $insurance->payload;
+
+                                try {
+                                    $response = Http::post(route('criar-evento'), $payload);
+
+                                    Log::info('Requisição para criarEvento enviada.', [
+                                        'cart_id' => $cartId,
+                                        'payload' => $payload,
+                                        'resposta' => $response->json(),
+                                    ]);
+                                } catch (\Exception $e) {
+                                    Log::error('Erro ao enviar para criarEvento', [
+                                        'cart_id' => $cartId,
+                                        'erro' => $e->getMessage(),
+                                    ]);
+                                }
+                            } else {
+                                Log::warning('Nenhum registro de InsuranceSubmission encontrado para o cart_id.', [
+                                    'cart_id' => $cartId
+                                ]);
+                            }
                         }
                         break;
 

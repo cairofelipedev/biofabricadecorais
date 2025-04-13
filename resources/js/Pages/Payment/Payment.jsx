@@ -64,7 +64,7 @@ export default function Payment() {
             if (response.data.items.length > 0) {
                 setPaymentData(prevData => ({
                     ...prevData,
-                    cart_id: response.data.items[0].id
+                    cart_id: response.data.cart_id
                 }));
                 setTotalValue(response.data.total_value); // Armazenar o valor total do carrinho
                 setTotalValueWithInterest(response.data.total_value); // Inicializar o valor com juros
@@ -220,8 +220,12 @@ export default function Payment() {
     const handleSubmit = (e) => {
         e.preventDefault();
 
+        // Pega o nome do primeiro item do carrinho (assumindo que há apenas um produto)
+        const nomeDoProduto = cartItems.length > 0 ? cartItems[0].name : 'Evento Sem Nome';
+
         const finalData = {
-            nomeEvento: formData.nomeEvento,
+            cart_id: paymentData.cart_id, // Adiciona o cart_id aqui
+            nomeEvento: nomeDoProduto,
             dataInicio: formData.dataInicio,
             horaInicio: formData.horaInicio,
             dataFinal: formData.dataInicio,
@@ -242,14 +246,19 @@ export default function Payment() {
             }))
         };
 
-        console.log(finalData);
+        console.log('Dados sendo enviados:', finalData);
 
-        axios.post('api/criar-evento', finalData)
+        // Altere o endpoint para /salvar-seguro
+        axios.post('/api/salvar-seguro', finalData)
             .then(response => {
-                console.log('Evento criado com sucesso:', response.data);
+                console.log('Seguro salvo com sucesso:', response.data);
+                // Adicione feedback visual para o usuário se necessário
+                Swal.fire('Sucesso!', 'Dados dos turistas salvos com sucesso.', 'success');
             })
             .catch(error => {
-                console.error('Erro ao criar evento:', error);
+                console.error('Erro ao salvar seguro:', error);
+                // Mostra erro detalhado para desenvolvimento
+                Swal.fire('Erro!', `Falha ao salvar: ${error.response?.data?.message || error.message}`, 'error');
             });
     };
 
