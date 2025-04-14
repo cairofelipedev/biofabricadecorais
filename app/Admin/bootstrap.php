@@ -58,9 +58,9 @@ Admin::script("
                     .then(response => response.json())
                     .then(data => {
                         if (data.success) {
-                            window.location.href = '/admin/pre-clientes'; // Redireciona para a página de pré-clientes
+                            window.location.href = '/admin/funil-negociacao'; // Redireciona para a página de funil
                         } else {
-                            alert('Erro ao converter para pré-cliente.');
+                            alert('Erro ao converter para cliente.');
                         }
                     })
                     .catch(error => {

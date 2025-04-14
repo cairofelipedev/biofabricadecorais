@@ -17,7 +17,9 @@ class ContactController extends AdminController
     protected function grid()
     {
         $grid = new Grid(new Contact());
-        $grid->model()->orderBy('id', 'desc');
+        $grid->model()
+        ->whereRaw("COALESCE(status, '') != 'pre'")
+        ->orderBy('id', 'desc');
 
         $grid->column('created_at', 'Data e Hora')->display(function ($createdAt) {
             return \Carbon\Carbon::parse($createdAt)->format('d/m/Y H:i');
@@ -28,6 +30,11 @@ class ContactController extends AdminController
         });
         $grid->column('email', 'E-mail')->display(function ($email) {
             return empty($email) || strtolower($email) === 'n/a' ? 'não informado' : $email;
+        });
+
+        $grid->column('funil', 'Funil')->display(function () {
+            $url = route('contacts.convert-to-client', ['id' => $this->id]);
+            return "<button class='btn btn-primary convert-to-client' data-url='{$url}'>Iniciar Funil</button>";
         });
 
         $grid->column('whatsapp', 'WhatsApp');

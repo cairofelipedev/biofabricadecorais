@@ -60,7 +60,7 @@ Route::group([
     $router->resource('banners', 'BannerController');
     $router->resource('mosaico', 'MosaicoController');
 
-    $router->resource('pre-clientes', 'PreClientController');
+    $router->resource('funil-negociacao', 'PreClientController');
 
     $router->resource('cargos', 'CargoController');
     $router->resource('indicadores', 'IndicadorController');
