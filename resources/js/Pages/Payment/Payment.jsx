@@ -230,7 +230,7 @@ export default function Payment() {
             horaInicio: formData.horaInicio,
             dataFinal: formData.dataInicio,
             localEvento: formData.localEvento,
-            descricao: formData.descricao,
+            descricao: nomeDoProduto,
             participantes: formData.participantes.map((participant, index) => ({
                 dados: {
                     numeroInscricao: String(index + 1).padStart(3, '0'),
