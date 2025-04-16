@@ -33,8 +33,8 @@ class ContactController extends AdminController
         });
 
         $grid->column('funil', 'Funil')->display(function () {
-            $url = route('contacts.convert-to-client', ['id' => $this->id]);
-            return "<button class='btn btn-primary convert-to-client' data-url='{$url}'>Iniciar Funil</button>";
+         $url = route('contacts.convert-to-client', ['type' => 'contact', 'id' => $this->id]);
+            return "<button class='btn btn-primary convert-to-client' data-url='{$url} data-type='contact''>Iniciar Funil</button>";
         });
 
         $grid->column('whatsapp', 'WhatsApp');

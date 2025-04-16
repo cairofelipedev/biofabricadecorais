@@ -30,8 +30,8 @@ class InstitutionController extends AdminController
         $grid->column('linkedin', 'LinkedIn')->link();
 
         $grid->column('funil', 'Funil')->display(function () {
-            $url = route('contacts.convert-to-client', ['id' => $this->id]);
-            return "<button class='btn btn-primary convert-to-client' data-url='{$url}' data-type='institution'>Iniciar Funil</button>";
+            $url = route('contacts.convert-to-client', ['type' => 'institution', 'id' => $this->id]);
+            return "<button class='btn btn-primary convert-to-client' data-url='{$url} data-type='institution''>Iniciar Funil</button>";
         });
 
         $grid->column('hyperlink', 'Link do site')->link();
@@ -46,7 +46,7 @@ class InstitutionController extends AdminController
         $grid->column('country', 'País');
         $grid->column('description', 'Observação / Descrição');
 
-        $grid->column('responsible', 'Responsável / Atendimento')->display(function ($id) {
+        $grid->column('user_id', 'Responsável / Atendimento')->display(function ($id) {
             return AdminUser::find($id)?->name ?? 'Não informado';
         });
 
@@ -86,7 +86,7 @@ class InstitutionController extends AdminController
         $form->text('country', 'País');
         $form->textarea('description', 'Observação / Descrição');
 
-        $form->select('responsible', 'Responsável / Atendimento')->options(
+        $form->select('user_id', 'Responsável / Atendimento')->options(
             AdminUser::pluck('name', 'id')
         );
 

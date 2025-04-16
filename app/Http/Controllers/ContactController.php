@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Client;
 use App\Models\Contact;
+use App\Models\Institution;
 use Illuminate\Http\Request;
 
 class ContactController extends Controller
@@ -68,33 +69,38 @@ class ContactController extends Controller
         return response()->json(null, 204);
     }
 
-    public function convertToClient($id)
+    public function convertToClient($type, $id)
     {
-        $contact = Contact::find($id);
+        if (!in_array($type, ['contact', 'institution'])) {
+            return response()->json(['success' => false, 'message' => 'Tipo inválido.'], 400);
+        }
 
-        if (!$contact) {
-            return response()->json(['success' => false, 'message' => 'Contato não encontrado.'], 404);
+        $entity = $type === 'contact' ? Contact::find($id) : Institution::find($id);
+
+        if (!$entity) {
+            return response()->json(['success' => false, 'message' => ucfirst($type) . ' não encontrado.'], 404);
         }
 
         // Verifica se já existe um cliente com o mesmo email
-        $existingClient = Client::where('email', $contact->email)->first();
+        $existingClient = Client::where('email', $entity->email)->first();
 
         if (!$existingClient) {
-            // Cria o cliente com status "pre"
             $client = Client::create([
-                'name' => $contact->name,
-                'email' => $contact->email,
-                'whatsapp' => $contact->whatsapp,
+                'name' => $entity->name,
+                'email' => $entity->email,
+                // 'whatsapp' => $entity->whatsapp ?? null,
                 'status' => 'pre',
-                'type' => '4'
+                'type' => '4',
             ]);
 
-            // Atualiza o status do contato para "pre"
-            $contact->update(['status' => 'pre']);
+            // Atualiza status, se for contato
+            if ($type === 'contact') {
+                $entity->update(['status' => 'pre']);
+            }
 
             return response()->json([
                 'success' => true,
-                'message' => 'Contato convertido para cliente com sucesso.',
+                'message' => ucfirst($type) . ' convertido com sucesso.',
                 'client' => $client,
             ], 201);
         }
