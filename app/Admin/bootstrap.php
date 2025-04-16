@@ -49,24 +49,22 @@ Admin::script("
 ");
 
 Admin::script("
-    document.addEventListener('DOMContentLoaded', function () {
-        document.querySelectorAll('.convert-to-client').forEach(button => {
-            button.addEventListener('click', function () {
-                let url = this.getAttribute('data-url');
+    document.addEventListener('click', function (e) {
+        if (e.target.classList.contains('convert-to-client')) {
+            let url = e.target.getAttribute('data-url');
 
-                fetch(url, { method: 'GET' })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.success) {
-                            window.location.href = '/admin/funil-negociacao'; // Redireciona para a página de funil
-                        } else {
-                            alert('Erro ao converter para cliente.');
-                        }
-                    })
-                    .catch(error => {
-                        alert('Erro na requisição: ' + error);
-                    });
-            });
-        });
+            fetch(url, { method: 'GET' })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        window.location.href = '/admin/funil-negociacao';
+                    } else {
+                        alert('Erro ao converter para cliente: ' + (data.message || 'Erro desconhecido.'));
+                    }
+                })
+                .catch(error => {
+                    alert('Erro na requisição: ' + error);
+                });
+        }
     });
 ");
