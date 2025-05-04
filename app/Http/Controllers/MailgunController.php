@@ -27,20 +27,20 @@ class MailgunController extends Controller
         }
 
         // Obtém o nome do cliente associado à jornada
-        $clientName = Client::find($journey->client_id)->name ?? 'N/A';
-        $partnerId = Client::find($journey->client_id)->partner_id ?? 'N/A'; // Recupera o partner_id ou usa um valor padrão
+         $clientName = Client::find($journey->client_id)->name ?? 'N/A';
+       // $partnerId = Client::find($journey->client_id)->partner_id ?? 'N/A'; // Recupera o partner_id ou usa um valor padrão
         // Agora, em vez de buscar pelo ID da jornada, buscamos o parceiro pelo partner_id do cliente
-        $partner = Partner::find($partnerId); // Busca o parceiro com o partner_id do cliente
+       // $partner = Partner::find($partnerId); // Busca o parceiro com o partner_id do cliente
 
         // Se o parceiro for encontrado, pega o caminho do certificado; caso contrário, usa um valor padrão
-        $backgroundImage = $partner ? './uploads/' . $partner->certificate : 'CertificadoA4.jpg';
-
+        //$backgroundImage = $partner ? './uploads/' . $partner->certificate : 'CertificadoA4.jpg';
+        $backgroundImage = 'CertificadoA4.jpg';
 
         $data = [
             'nome' => $clientName,
             'dataAtual' => now()->format('d/m/Y'),
-            'partnerId' => $partnerId,
-            'backgroundImage' => $backgroundImage,
+            //'partnerId' => $partnerId,
+            'backgroundImage' => public_path('CertificadoA4.jpg'),
         ];
 
         // Gerar o PDF a partir de uma view (ou você pode gerar com dados dinâmicos)
@@ -51,7 +51,7 @@ class MailgunController extends Controller
         Storage::disk('public')->put($pdfPath, $pdf->output());
 
         // Obter a URL pública do PDF
-        $pdfUrl = url('storage/' . $pdfPath); // Exemplo: https://seusite.com/storage/certificados/certificado_123456789.pdf
+        $pdfUrl = url('storage/' . $pdfPath);
 
         // Inicialize o cliente Mailgun
         $mgClient = Mailgun::create('00c7e9292de9fe3179fb37ebf7b92bad-f6fe91d3-e80bb8f0'); // Substitua pela sua chave de API do Mailgun
@@ -78,7 +78,7 @@ class MailgunController extends Controller
         // Parâmetros da mensagem
         $params = [
             'from'    => 'Biofábrica De Corais - Jornada do Programa Adoção de Corais <mailgun@sandbox7c6bfc15edf14b359b5db6d703dd2d7b.mailgun.org>',
-            'to' => "Destinatário <{$email}>",
+            'to' => "Destinatário <cairocodespro@gmail.com>",
             'subject' => 'Parabéns! Você adotou um coral. O nosso muito obrigado!',
             'text'    => $emailText, // O conteúdo com quebras de parágrafo
             // Anexo do PDF

@@ -1,4 +1,4 @@
-import BannersHome from "@/Components/Home/Hero/BannersHome";
+import Banners from "@/Components/Banners";
 
 import About from "@/Components/Home/About/About";
 import Products from "@/Components/Home/Products/Products";
@@ -18,7 +18,7 @@ export default function Home() {
             <Head title="Página Inicial" />
             <NavBar scrollEffect="true" />
             {/* <Hero /> */}
-            <BannersHome />
+            <Banners page="HOME" /> 
             <About />
             <Importantion />
             {/* <ProductCards /> */}

@@ -16,5 +16,8 @@ class Banner extends Model
         'btn_name',
         'btn_link',
         'publish',
+        'image_desktop',
+        'image_mobile',
+        'page',
     ];
 }

@@ -19,7 +19,9 @@ class BannerController extends AdminController
         $grid->column('id', __('ID'))->sortable();
         $grid->column('title', 'Título');
         $grid->column('subtitle', 'Subtítulo');
-        $grid->column('image', 'Imagem')->image();
+        $grid->column('image_desktop', 'Imagem Desktop')->image();
+        $grid->column('image_mobile', 'Imagem Mobile')->image();
+        $grid->column('page', 'Página');
         $grid->column('btn_name', 'Nome do Botão');
         $grid->column('btn_link', 'Link do Botão')->link();
         $grid->column('publish', 'Publicado')->switch();
@@ -37,7 +39,9 @@ class BannerController extends AdminController
         $show->field('id', __('ID'));
         $show->field('title', 'Título');
         $show->field('subtitle', 'Subtítulo');
-        $show->field('image', 'Imagem')->image();
+        $show->field('image_desktop', 'Imagem Desktop')->image();
+        $show->field('image_mobile', 'Imagem Mobile')->image();
+        $show->field('page', 'Página');
         $show->field('btn_name', 'Nome do Botão');
         $show->field('btn_link', 'Link do Botão');
         $show->field('publish', 'Publicado');
@@ -55,7 +59,14 @@ class BannerController extends AdminController
         $form->display('id', __('ID'));
         $form->text('title', 'Título')->rules('required|min:3|max:100');
         $form->text('subtitle', 'Subtítulo')->rules('nullable|max:255');
-        $form->image('image', 'Imagem')->uniqueName()->removable();
+        $form->image('image_desktop', 'Imagem Desktop')->uniqueName()->removable();
+        $form->image('image_mobile', 'Imagem Mobile')->uniqueName()->removable();
+        $form->select('page', 'Página')
+            ->options([
+                'HOME' => 'HOME',
+                'LOJA' => 'LOJA',
+            ])
+            ->rules('required');
         $form->text('btn_name', 'Nome do Botão')->rules('nullable|max:50');
         $form->url('btn_link', 'Link do Botão')->rules('nullable|url');
         $form->switch('publish', 'Publicado')->default(false);
