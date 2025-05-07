@@ -107,13 +107,13 @@ export default function HeroProduct({ setProductName }) {
                                         >
                                             + Adicionar ao Carrinho
                                         </button>
-                                        <a href={product.link}>
+                                        {/* <a href={product.link}>
                                             <button
                                                 className="bg-bfcblue transition-[.2s] text-white mt-[10px] py-[10px] px-[20px] font-semibold rounded-full hover:bg-[#35bbed] mr-2"
                                             >
                                                 Compre aqui
                                             </button>
-                                        </a>
+                                        </a> */}
                                     </div>
                                 </div>
                             </div>
