@@ -6,27 +6,33 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
+use OwenIt\Auditing\Contracts\Auditable;
 
-class User extends Authenticatable
+class User extends Authenticatable implements Auditable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable, \OwenIt\Auditing\Auditable;
 
+    // Remove a senha da coluna new_values
+    protected $auditExclude = [
+        'password',
+    ];
     /**
      * The attributes that are mass assignable.
      *
-     * @var list<string>
+     * @var array<int, string>
      */
     protected $fillable = [
         'name',
         'email',
         'password',
+        'role',
     ];
-
+    
     /**
      * The attributes that should be hidden for serialization.
      *
-     * @var list<string>
+     * @var array<int, string>
      */
     protected $hidden = [
         'password',
@@ -34,15 +40,35 @@ class User extends Authenticatable
     ];
 
     /**
-     * Get the attributes that should be cast.
+     * The attributes that should be cast.
      *
-     * @return array<string, string>
+     * @var array<string, string>
      */
-    protected function casts(): array
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+    ];
+
+    public static function getQuery()
     {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
+        return self::query()->where('is_active', true);
+    }
+
+    public static function getUsers(User $currentUser)
+    {
+        $query = self::getQuery();
+        if (!$currentUser->is_superuser) {
+            $query = self::getQuery()->where('id', $currentUser->id);
+        }
+        return $query;
+    }
+
+    public static function getById(User $currentUser, int $id)
+    {
+        // $query = self::getQuery();
+        // if (!$currentUser->is_superuser){
+        //     $query = self::getQuery()->where('id', $currentUser->id);
+        // }
+        $users = self::getUsers($currentUser)->find($id);
+        return $users;
     }
 }
